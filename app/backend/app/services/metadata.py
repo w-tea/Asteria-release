@@ -12,7 +12,6 @@ from urllib.parse import quote, unquote
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
-from app.services.image_metadata_text import first_generation_parameters_text, read_image_metadata_values
 from app.services.atomic_json import write_json_atomic
 
 
@@ -194,17 +193,6 @@ def parse_generation_parameters_text(text: str) -> dict[str, Any] | None:
     if metadata_tags:
         parsed["metadata_tags"] = metadata_tags
     return parsed
-
-
-def read_generation_parameters_from_image(path: Path) -> dict[str, Any] | None:
-    try:
-        image_info, metadata_values, _format, _width, _height = read_image_metadata_values(path)
-    except (OSError, ValueError):
-        return None
-    parameters = first_generation_parameters_text(image_info, metadata_values)
-    if not parameters:
-        return None
-    return parse_generation_parameters_text(parameters)
 
 
 def _split_parameter_fields(text: str) -> dict[str, str]:
@@ -1496,6 +1484,13 @@ def _unquoted_text(value: str | None) -> str | None:
 class MetadataWriter:
     def write_generation_sidecars(self, metadata: dict[str, Any], output_paths: list[str]) -> list[str]:
         sidecar_paths: list[str] = []
+        settings = metadata.get("settings") or {}
+        composited = set()
+        if settings.get("failure_code") == "inpaint_composite_failed":
+            # The job failed, but its already-composited siblings are valid images.
+            composited.update(p["path"] for p in settings.get("primary_outputs", []) if p.get("path"))
+            composited.update(r["saved_path"] for r in settings.get("image_check", {}).get("results", [])
+                              if r.get("saved_path"))
         for output_path in output_paths:
             path = self._safe_path(output_path)
             if path is None:
@@ -1508,6 +1503,8 @@ class MetadataWriter:
                 **metadata,
                 "image_path": str(path),
             }
+            if str(path) in composited:
+                payload["settings"] = {**settings, "inpaint_composited": True}
             if metadata.get('settings', {}).get('image_check', {}).get('target_stage') == 'final_output':
                 self._write_final_output_metadata(path, payload)
                 sidecar_paths.append(str(path.with_suffix('.asteria.json')))

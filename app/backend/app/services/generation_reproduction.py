@@ -19,7 +19,7 @@ def _normalize(value: str) -> str:
     return value.replace("\\", "/").casefold()
 
 
-def _candidates(reference: str, kind: str, library: ModelLibrary) -> list[ModelLibraryItem]:
+def generation_asset_candidates(reference: str, kind: str, library: ModelLibrary, *, include_hidden_names: bool = False) -> list[ModelLibraryItem]:
     target = _normalize(reference)
     items = library.by_type(kind)
     exact_items = [*items, *(item for item in library.aliases if item.type == kind)]
@@ -37,7 +37,7 @@ def _candidates(reference: str, kind: str, library: ModelLibrary) -> list[ModelL
                     break
     if not exact:
         exact = []
-        for item in items:
+        for item in exact_items if include_hidden_names else items:
             relative = _normalize(str(item.relative_path))
             aliases = {relative, item.name.casefold()}
             for directory in MODEL_TYPE_DIRECTORIES.get(kind, ()):
@@ -100,7 +100,7 @@ def capture_generation_assets(slots: dict, settings: dict, loras: list, embeddin
     assets = []
     for role, kind, reference in _references(slots, settings, loras, embeddings, slot_types or {}):
         entry: dict[str, Any] = {"role": role, "type": kind, "reference": reference}
-        candidates = _candidates(reference, kind, library)
+        candidates = generation_asset_candidates(reference, kind, library)
         if allow_identical_aliases and len(candidates) > 1:
             try:
                 identities = [_hash(item, hashes, refresh=False) for item in candidates]
@@ -135,7 +135,7 @@ def compare_generation_assets(snapshot: object, library: ModelLibrary, hashes: M
             continue
         result = {"role": saved.get("role", ""), "type": kind, "reference": reference,
                   "recorded_sha256": saved.get("sha256"), "status": "unknown"}
-        candidates = _candidates(reference, kind, library)
+        candidates = generation_asset_candidates(reference, kind, library)
         if len(candidates) != 1:
             result["status"] = "ambiguous" if candidates else "missing" if saved.get("sha256") else "unknown"
         else:

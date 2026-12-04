@@ -268,7 +268,7 @@ class EditAssetLifecycleService:
             return True
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeError, json.JSONDecodeError):
             return False
         return isinstance(payload, dict)
 

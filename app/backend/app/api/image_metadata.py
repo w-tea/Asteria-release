@@ -44,17 +44,17 @@ def _resource_context() -> tuple[object, set[str]]:
     return library, style_ids
 
 
-def _preview_from_receipt(
-    receipt: ImageMetadataReceipt,
+def _metadata_preview(
+    receipt: ImageMetadataReceipt | None,
     *,
     history_payload: dict[str, object] | None = None,
     sidecar_path: Path | None = None,
 ) -> ImageMetadataPreview:
     library, style_ids = _resource_context()
     return build_image_metadata_preview(
-        receipt.staged_path,
-        preview_token=receipt.token,
-        expires_at=receipt.expires_at,
+        receipt.staged_path if receipt else None,
+        preview_token=receipt.token if receipt else None,
+        expires_at=receipt.expires_at if receipt else None,
         history_payload=history_payload,
         model_library=library,
         model_slot_types_by_profile={
@@ -99,7 +99,7 @@ def pick_and_preview_image_metadata(x_asteria_lan: str | None = Header(default=N
     source = Path(selected)
     try:
         receipt = _receipt_store().stage_path(source)
-        preview = _preview_from_receipt(receipt, sidecar_path=source.with_suffix(".asteria.json"))
+        preview = _metadata_preview(receipt, sidecar_path=source.with_suffix(".asteria.json"))
     except ImageMetadataReceiptError as exc:
         _raise_receipt_error(exc)
     return ImageMetadataPickerSelected(preview=preview)
@@ -113,7 +113,7 @@ async def preview_uploaded_image_metadata(
     data = await request.body()
     try:
         receipt = _receipt_store().stage_bytes(data, filename=filename)
-        return _preview_from_receipt(receipt)
+        return _metadata_preview(receipt)
     except ImageMetadataReceiptError as exc:
         _raise_receipt_error(exc)
 
@@ -121,42 +121,62 @@ async def preview_uploaded_image_metadata(
 @router.post("/preview-library", response_model=ImageMetadataPreview)
 def preview_library_image_metadata(request: ImageMetadataLibraryPreviewRequest) -> ImageMetadataPreview:
     config = AppConfig()
-    item = HistoryRepository(config.data_dir / "asteria.db").get(request.generation_id)
-    if item is None:
+    rows = HistoryRepository.get_many_existing(config.data_dir / "asteria.db", [request.generation_id])
+    if not rows:
         raise HTTPException(
             status_code=404,
             detail={"code": api_errors.IMAGE_METADATA_LIBRARY_OUTPUT_NOT_FOUND},
         )
+    item = rows[0]
+    selected = Path(request.output_path)
+    registered = [Path(value) for value in item["output_paths"] if isinstance(value, str) and value.strip()]
+    unavailable = HTTPException(status_code=404, detail={"code": api_errors.IMAGE_METADATA_LIBRARY_OUTPUT_NOT_FOUND})
     try:
-        requested = Path(request.output_path).resolve(strict=True)
-        registered = {
-            Path(value).resolve(strict=True)
-            for value in item.get("output_paths", [])
-            if isinstance(value, str) and value.strip()
-        }
-    except OSError as exc:
-        raise HTTPException(
-            status_code=404,
-            detail={"code": api_errors.IMAGE_METADATA_LIBRARY_OUTPUT_NOT_FOUND},
-        ) from exc
-    if requested not in registered or not requested.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail={"code": api_errors.IMAGE_METADATA_LIBRARY_OUTPUT_NOT_FOUND},
-        )
+        requested = selected.resolve(strict=True)
+    except (FileNotFoundError, NotADirectoryError):
+        if selected in registered and item.get("media_kind") == "image":
+            return _metadata_preview(None, history_payload=_settings_for_output(item, selected))
+        raise unavailable from None
+    except (OSError, RuntimeError, ValueError):
+        raise unavailable from None
+    if selected not in registered:
+        match = next((value for value in registered if _same_existing_output(value, requested)), None)
+        if match is None:
+            raise unavailable
+        selected = match
+    if not requested.is_file():
+        raise unavailable
     try:
         receipt = _receipt_store().stage_path(
             requested,
             generation_id=request.generation_id,
             output_path=str(requested),
         )
-        return _preview_from_receipt(
+        return _metadata_preview(
             receipt,
-            history_payload=item,
+            history_payload=_settings_for_output(item, selected),
             sidecar_path=requested.with_suffix(".asteria.json"),
         )
     except ImageMetadataReceiptError as exc:
         _raise_receipt_error(exc)
+
+
+def _settings_for_output(item: dict, selected: Path) -> dict:
+    outputs = item["settings"].get("primary_outputs")
+    if isinstance(outputs, list):
+        seeds = {row["seed"] for row in outputs if isinstance(row, dict)
+                 and isinstance(row.get("path"), str) and Path(row["path"]) == selected
+                 and type(row.get("seed")) is int and row["seed"] >= 0}
+        if len(seeds) == 1:
+            return {**item, "seed": next(iter(seeds))}
+    return item
+
+
+def _same_existing_output(registered: Path, requested: Path) -> bool:
+    try:
+        return registered.resolve(strict=True) == requested
+    except (OSError, RuntimeError, ValueError):
+        return False
 
 
 @router.post("/use-as-input", response_model=ImageMetadataUseAsInputResponse)

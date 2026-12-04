@@ -874,7 +874,7 @@ class VideoUpscaleOperationExecutor:
                 outcome="consumed",
                 operation_status="completed",
             )
-            registry.cleanup(operation_status=lambda _operation_id: "completed")
+            registry.remove_retired_payloads(operation_id, tuple(artifact_ids))
         except GenerationWorkingArtifactError:
             return
 

@@ -30,6 +30,7 @@ from app.services.comfy_admission import (
     comfy_admission,
 )
 from app.services.runtime_process import RuntimeProcessManager
+from app.services.merge_sidecar_history import is_previous_sidecar, recorded_output_matches
 from app.services.merge_recipes import (
     BLOCK_SCHEMAS,
     CALCULATION_MODES,
@@ -515,7 +516,8 @@ def _read_safetensors_metadata(output_path: Path) -> dict[str, str]:
         return {}
 
 
-def _merge_metadata_audit(payload: dict[str, Any], output_path: Path, safetensors_metadata: dict[str, str]) -> MergeMetadataAudit:
+def _merge_metadata_audit(payload: dict[str, Any], output_path: Path, safetensors_metadata: dict[str, str],
+                          *, previous_output_unavailable: bool = False) -> MergeMetadataAudit:
     recipe = payload.get("recipe")
     recipe_dict = recipe if isinstance(recipe, dict) else {}
     safetensors_recipe: dict[str, Any] | None = None
@@ -530,7 +532,7 @@ def _merge_metadata_audit(payload: dict[str, Any], output_path: Path, safetensor
     warnings: list[str] = []
     if recipe_dict and not safetensors_recipe:
         warnings.append("safetensors_recipe_metadata_missing")
-    output_exists_state = _path_exists_or_none(output_path)
+    output_exists_state = False if previous_output_unavailable else _path_exists_or_none(output_path)
     output_exists = output_exists_state is True
     if output_exists_state is not False and not safetensors_metadata:
         warnings.append("safetensors_metadata_missing_or_unreadable")
@@ -605,6 +607,18 @@ def read_merge_metadata(path: str) -> MergeMetadataReadResponse:
         raise HTTPException(status_code=400, detail="merge_output_path_outside_allowed_roots")
 
     safetensors_metadata = _read_safetensors_metadata(output_path)
+    archived = is_previous_sidecar(metadata_path, output_path)
+    previous_output_unavailable = False
+    if archived or (requested_path == output_path and not safetensors_metadata.get('asteria.merge.recipe')):
+        try:
+            matches = recorded_output_matches(payload, output_path, output_path)
+        except OSError:
+            matches = None
+        if archived and matches is not True:
+            previous_output_unavailable = True
+            safetensors_metadata = {}
+        elif not archived and matches is False:
+            raise HTTPException(status_code=404, detail="merge_metadata_not_found")
     recipe = payload.get("recipe") if isinstance(payload.get("recipe"), dict) else {}
     logs = payload.get("logs") if isinstance(payload.get("logs"), list) else []
     return MergeMetadataReadResponse(
@@ -617,7 +631,8 @@ def read_merge_metadata(path: str) -> MergeMetadataReadResponse:
             "logs": [str(item) for item in logs],
             "payload": payload,
             "safetensors_metadata": safetensors_metadata,
-            "audit": _merge_metadata_audit(payload, output_path, safetensors_metadata),
+            "audit": _merge_metadata_audit(payload, output_path, safetensors_metadata,
+                                          previous_output_unavailable=previous_output_unavailable),
         }
     )
 
@@ -777,7 +792,7 @@ def save_merge_block_preset(request: MergeBlockPresetRequest) -> MergeBlockPrese
         compatible_schemas=[family],
     )
     try:
-        return _preset_repository().save_user_preset(preset)
+        return _preset_repository().save_user_preset(preset, by_name=True)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         raise HTTPException(status_code=409, detail=f"Could not save merge block preset: {exc}") from exc
 
@@ -803,7 +818,7 @@ def import_merge_block_presets(request: MergeBlockPresetImportRequest) -> MergeB
     if request.schema_ != "asteria.merge.block-presets.v1":
         raise HTTPException(status_code=400, detail="block_preset_import_schema_unsupported")
     repository = _preset_repository()
-    existing_ids = {preset.id for preset in repository.list()}
+    existing = {preset.id: preset for preset in repository.list()}
     imported: list[MergeBlockPreset] = []
     skipped: list[str] = []
     for item in request.items:
@@ -819,7 +834,7 @@ def import_merge_block_presets(request: MergeBlockPresetImportRequest) -> MergeB
         if len(weights) != len(BLOCK_SCHEMAS[family]):
             raise HTTPException(status_code=400, detail="block_preset_weight_count_mismatch")
         preset = MergeBlockPreset(
-            id=user_preset_id(family, name),
+            id=user_preset_id(family, name, existing, item.id),
             name=name,
             family=family,
             weights=weights,
@@ -828,14 +843,14 @@ def import_merge_block_presets(request: MergeBlockPresetImportRequest) -> MergeB
             derived_from=item.derived_from,
             compatible_schemas=[family],
         )
-        if preset.id in existing_ids and not request.overwrite:
+        if preset.id in existing and not request.overwrite:
             skipped.append(preset.id)
             continue
         try:
-            repository.save_user_preset(preset)
+            preset = repository.save_user_preset(preset, by_name=True)
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             raise HTTPException(status_code=409, detail=f"Could not save merge block preset: {exc}") from exc
-        existing_ids.add(preset.id)
+        existing[preset.id] = preset
         imported.append(preset)
     return MergeBlockPresetImportResponse(imported=len(imported), skipped=skipped, items=imported)
 

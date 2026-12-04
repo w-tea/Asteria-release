@@ -12,6 +12,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.error import URLError
 from urllib.parse import urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -41,6 +42,7 @@ from app.services.external_model_libraries import ExternalModelRoot
 from app.services.controlnet_preprocessor import (
     COMFY_CONTROLNET_PREPROCESSOR_NODES,
     ControlNetPreprocessorError,
+    PoseDetectorUnavailable,
     preprocess_control_image,
 )
 from app.services.controlnet_mode import (
@@ -93,6 +95,27 @@ class RuntimeErrorResponse(Exception):
 
 class RuntimeCancellationConfirmed(RuntimeErrorResponse):
     pass
+
+
+class RuntimePoseDetectorUnavailable(RuntimeErrorResponse):
+    pass
+
+
+class InpaintCompositeFailure(RuntimeErrorResponse):
+    def __init__(self, paths, seed, message="inpaint_composite_failed", *, generated_seeds, finished=()):
+        super().__init__(message)
+        self.paths = tuple(Path(p) for p in paths)
+        self.seed = seed
+        self.generated_seeds = list(generated_seeds)
+        # Only final, successfully composited primary images may enter normal publication.
+        self.partial = None
+        if finished:
+            jobs = list(dict.fromkeys(row["runtime_job_id"] for row in finished))
+            self.partial = {
+                "status": "failed", "output_paths": [row["path"] for row in finished],
+                "primary_outputs": list(finished), "generated_seeds": self.generated_seeds,
+                "runtime_adapter": "comfy_workflow", "runtime_job_id": jobs[0], "runtime_job_ids": jobs,
+            }
 
 
 def _valid_sha256(value: object) -> bool:
@@ -339,7 +362,8 @@ class ComfyClient:
                 with path.open("rb") as file:
                     response = client.post(
                         urljoin(self.base_url, "upload/image"),
-                        data={"type": "input", "overwrite": "true"},
+                        # Let the engine reuse identical bytes or choose a free name.
+                        data={"type": "input"},
                         files={"image": (path.name, file, "application/octet-stream")},
                     )
             response.raise_for_status()
@@ -4246,9 +4270,23 @@ class ComfyGenerationRuntime:
         self._apply_runtime_node_fallbacks(request)
         if only_masked:
             self._prepare_only_masked_inpaint(request, output_dir / "_inpaint_regions")
-        else:
-            self._prepare_init_image(request)
-            self._prepare_mask_image(request)
+            return self._run_prepared_inpaint(request, output_dir, only_masked=True)
+
+        work_dir = output_dir / "_inpaint_regions"
+        work_dir.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=work_dir, prefix="inputs-") as scratch:
+            snapshot_dir = Path(scratch)
+            init = self._prepare_init_image(request, snapshot_dir=snapshot_dir)
+            mask = self._prepare_mask_image(request, work_dir, snapshot_dir=snapshot_dir)
+            # Local to this job; history and reusable settings keep the original input paths.
+            request["_whole_inpaint_inputs"] = (init, mask)
+            try:
+                return self._run_prepared_inpaint(request, output_dir, only_masked=False)
+            finally:
+                request.pop("_whole_inpaint_inputs", None)
+
+    def _run_prepared_inpaint(self, request: dict, output_dir: Path, *, only_masked: bool) -> dict:
+        settings = request["settings"]
         if self._uses_image_check(request):
             result = self._generate_checked(request, output_dir)
             if only_masked:
@@ -4558,6 +4596,7 @@ class ComfyGenerationRuntime:
                 stage_nodes = settings.get('_enhancement_output_nodes', {})
                 stage_image_indices: dict[str, int] = {}
                 output_image_indices: dict[str, int] = {}
+                uncomposited_paths: list[Path] = []
                 for image in images:
                     filename = self._safe_filename(image.get("filename", "comfy-output.png"))
                     path = output_dir / f"{uuid4().hex}_{filename}"
@@ -4611,7 +4650,11 @@ class ComfyGenerationRuntime:
                                 self._merge_builder_runtime_settings(request, iteration_request)
                                 raise RuntimeErrorResponse(exc.code) from None
                         else:
-                            self._composite_inpaint_output(path, settings)
+                            self._composite_inpaint_output(path, settings, retained_inputs=request.get("_whole_inpaint_inputs"))
+                            if not settings["inpaint_composited"]:
+                                # Finish siblings already delivered by this prompt, but do not submit another batch.
+                                uncomposited_paths.append(path)
+                                continue
                         self._merge_builder_runtime_settings(request, iteration_request)
                     if str(image.get("node_id", "")) in primary_node_ids:
                         primary_outputs.append(
@@ -4624,6 +4667,9 @@ class ComfyGenerationRuntime:
                         )
                     if self.comfy_output_dir is not None and not self._remove_local_comfy_intermediate(image):
                         settings["comfy_intermediate_cleanup_warning"] = True
+                if uncomposited_paths:
+                    raise InpaintCompositeFailure(uncomposited_paths, seed, generated_seeds=generated_seeds,
+                                                  finished=primary_outputs)
                 self._publish_generation_progress(
                     progress_callback,
                     batch_index + 1,
@@ -4782,9 +4828,13 @@ class ComfyGenerationRuntime:
         path: Path,
         settings: dict,
         base_image_path: Path | None = None,
+        *,
+        retained_inputs: tuple[Path, Path] | None = None,
     ) -> None:
-        init_path = base_image_path or Path(str(settings.get("source_init_image_path", "")))
-        source_mask_path = settings.get("source_mask_image_path")
+        init_path = base_image_path or (
+            retained_inputs[0] if retained_inputs else Path(str(settings.get("source_init_image_path", "")))
+        )
+        source_mask_path = retained_inputs[1] if retained_inputs else settings.get("source_mask_image_path")
         processed_mask_path = settings.get("processed_mask_image_path")
         mask_path = Path(str(source_mask_path or processed_mask_path or ""))
         using_processed_mask = not source_mask_path and bool(processed_mask_path)
@@ -4796,6 +4846,7 @@ class ComfyGenerationRuntime:
         ):
             settings["inpaint_composited"] = False
             return
+        temporary = None
         try:
             with Image.open(path).convert("RGB") as generated:
                 with Image.open(init_path).convert("RGB") as init_image:
@@ -4816,11 +4867,19 @@ class ComfyGenerationRuntime:
                             mask = ImageOps.grayscale(mask_image.convert("RGB"))
                         if mask.size != generated.size:
                             mask = mask.resize(generated.size, Image.Resampling.LANCZOS)
-                        composited = Image.composite(generated, init_resized, mask)
-                        composited.save(path)
+                        with Image.composite(generated, init_resized, mask) as composited:
+                            with NamedTemporaryFile(dir=path.parent, prefix=".composite-", suffix=path.suffix,
+                                                    delete=False) as stream:
+                                temporary = Path(stream.name)
+                                composited.save(stream, format=Image.registered_extensions()[path.suffix.lower()])
+            temporary.replace(path)
+            temporary = None
             settings["inpaint_composited"] = True
         except OSError:
             settings["inpaint_composited"] = False
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     def _generate_topaz_hires(self, request: dict, output_dir: Path, *, first_result: dict | None = None) -> dict:
         settings = request.setdefault("settings", {})
@@ -4848,7 +4907,12 @@ class ComfyGenerationRuntime:
         settings["topaz_first_pass_batch_count"] = first_pass_count
         self._prepare_spatial_runtime_masks(first_request)
         if first_result is None:
-            first_result = self._generate(first_request, output_dir)
+            try:
+                first_result = self._generate(first_request, output_dir)
+            except InpaintCompositeFailure as exc:
+                # The first pass is input to Topaz, not the requested final image.
+                exc.partial = None
+                raise
         self._merge_builder_runtime_settings(request, first_request)
         # Topaz uses a copied request; retain the base execution evidence in the
         # owning request so history and final-image sidecars receive it too.
@@ -5018,15 +5082,21 @@ class ComfyGenerationRuntime:
                 composite_failed_paths: list[str] = []
                 for final_path_value in second_result["output_paths"]:
                     final_path = Path(final_path_value)
-                    self._composite_inpaint_output(final_path, settings, base_image_path=topaz_path)
+                    self._composite_inpaint_output(final_path, settings, base_image_path=topaz_path,
+                                                   retained_inputs=request.get("_whole_inpaint_inputs"))
                     if not settings.get("inpaint_composited"):
                         composite_failed_paths.append(str(final_path))
                 settings.setdefault("topaz_inpaint_composite_base_paths", []).append(str(topaz_path))
                 if composite_failed_paths:
                     settings["topaz_inpaint_composite_failed_paths"] = composite_failed_paths
-                    raise RuntimeErrorResponse(
+                    finished = primary_outputs.copy()
+                    for row in second_result.get("primary_outputs", []):
+                        if row["path"] not in composite_failed_paths:
+                            finished.append({**row, "output_index": len(finished)})
+                    raise InpaintCompositeFailure(composite_failed_paths, second_settings["seed"],
                         "Topaz Hires failed to composite inpaint second-pass outputs: "
-                        + ", ".join(composite_failed_paths)
+                        + ", ".join(composite_failed_paths), generated_seeds=generated_seeds[:index + 1],
+                        finished=finished,
                     )
             final_paths.extend(second_result["output_paths"])
             topaz_image_outputs.extend({**item, 'batch_index': index, 'image_index': 0}
@@ -5235,7 +5305,19 @@ class ComfyGenerationRuntime:
 
         return publish
 
-    def _prepare_init_image(self, request: dict) -> None:
+    @staticmethod
+    def _retain_inpaint_input(path: Path, directory: Path, kind: str) -> Path:
+        # Separate directories also handle a source and mask with identical basenames.
+        target = directory / kind / path.name
+        try:
+            target.parent.mkdir()
+            with path.open("rb") as src, target.open("xb") as dst:
+                shutil.copyfileobj(src, dst)
+        except OSError as exc:
+            raise RuntimeErrorResponse(f"Failed to prepare inpaint {kind} image: {path}") from exc
+        return target
+
+    def _prepare_init_image(self, request: dict, *, snapshot_dir: Path | None = None) -> Path:
         if request.get("profile") not in {"sdxl", "anima", "flux1", "flux2"}:
             raise RuntimeErrorResponse("ComfyUI img2img currently supports the sdxl, anima, flux1, and flux2 profiles.")
         settings = request.get("settings", {})
@@ -5245,6 +5327,9 @@ class ComfyGenerationRuntime:
         path = Path(str(image_path))
         if not _path_exists_safely(path) or not _path_is_file_safely(path):
             raise RuntimeErrorResponse(f"Init image not found: {path}")
+        source = path
+        if snapshot_dir is not None:
+            path = self._retain_inpaint_input(path, snapshot_dir, "init")
         try:
             with Image.open(path) as image:
                 source_width, source_height = image.size
@@ -5264,8 +5349,9 @@ class ComfyGenerationRuntime:
         settings["base_size_runtime"] = "source_image_dimensions_aligned_to_vae"
         settings["width"] = effective_width
         settings["height"] = effective_height
-        settings["source_init_image_path"] = str(path)
+        settings["source_init_image_path"] = str(source)
         settings["init_image_path"] = self.client.upload_image(path)
+        return path
 
     def _prepare_spatial_runtime_masks(self, request: dict) -> None:
         context = request.get("_spatial_runtime_context")
@@ -5283,7 +5369,7 @@ class ComfyGenerationRuntime:
         uploaded["mask_transport"] = "comfy_upload"
         request["_spatial_runtime_context"] = uploaded
 
-    def _prepare_mask_image(self, request: dict) -> None:
+    def _prepare_mask_image(self, request: dict, work_dir: Path, *, snapshot_dir: Path | None = None) -> Path:
         if request.get("profile") not in {"sdxl", "anima", "flux1", "flux2"}:
             raise RuntimeErrorResponse("ComfyUI inpaint currently supports the sdxl, anima, flux1, and flux2 profiles.")
         settings = request.get("settings", {})
@@ -5294,14 +5380,17 @@ class ComfyGenerationRuntime:
         if not _path_exists_safely(path) or not _path_is_file_safely(path):
             raise RuntimeErrorResponse(f"Mask image not found: {path}")
         settings["source_mask_image_path"] = str(path)
+        if snapshot_dir is not None:
+            path = self._retain_inpaint_input(path, snapshot_dir, "mask")
         blur_radius = int(settings.get("mask_blur") or 0)
-        normalized_path = self._normalize_inpaint_mask(path, blur_radius)
+        normalized_path = self._normalize_inpaint_mask(path, work_dir, blur_radius)
         if normalized_path != path:
             settings["processed_mask_image_path"] = str(normalized_path)
         settings["mask_image_path"] = self.client.upload_image(normalized_path)
+        return path
 
-    def _normalize_inpaint_mask(self, path: Path, blur_radius: int = 0) -> Path:
-        output_path = path.with_name(f"{path.stem}_comfy_mask.png")
+    def _normalize_inpaint_mask(self, path: Path, work_dir: Path, blur_radius: int = 0) -> Path:
+        output_path = work_dir / f"{uuid4().hex}_comfy_mask.png"
         try:
             with Image.open(path) as image:
                 if image.mode == "RGBA":
@@ -5319,7 +5408,9 @@ class ComfyGenerationRuntime:
                     mask = mask.filter(ImageFilter.GaussianBlur(radius=blur_radius))
                 rgba = Image.new("RGBA", image.size, (255, 255, 255, 0))
                 rgba.putalpha(ImageOps.invert(mask))
-                rgba.save(output_path)
+                work_dir.mkdir(parents=True, exist_ok=True)
+                with output_path.open("xb") as output:
+                    rgba.save(output, format="PNG")
         except OSError as exc:
             raise RuntimeErrorResponse(f"Failed to prepare inpaint mask: {path}") from exc
         return output_path
@@ -5358,7 +5449,8 @@ class ComfyGenerationRuntime:
                 path = saved
             preprocessor = str(unit.get("preprocessor") or "none").lower()
             node_class = COMFY_CONTROLNET_PREPROCESSOR_NODES.get(preprocessor)
-            if preprocessor != "none" and node_class and node_class in available_preprocessor_nodes:
+            if node_class and (node_class in (available_preprocessor_nodes or ())
+                               or (preprocessor == "openpose" and available_preprocessor_nodes is None)):
                 processed_path = path
                 unit["preprocessor_runtime"] = "comfy_node"
                 unit["preprocessor_node_class"] = node_class
@@ -5367,6 +5459,8 @@ class ComfyGenerationRuntime:
                     raise RuntimeErrorResponse('Depth estimation is unavailable. Use a prepared depth map or install the depth preprocessor.')
                 try:
                     processed_path = preprocess_control_image(path, preprocessor, output_dir)
+                except PoseDetectorUnavailable as exc:
+                    raise RuntimePoseDetectorUnavailable(str(exc)) from exc
                 except ControlNetPreprocessorError as exc:
                     raise RuntimeErrorResponse(str(exc)) from exc
                 unit["preprocessor_runtime"] = "none" if preprocessor == "none" else "local_fallback"
@@ -5383,13 +5477,13 @@ class ComfyGenerationRuntime:
             unit["image_path"] = self.client.upload_image(processed_path)
             unit["uploaded_image_name"] = unit["image_path"]
 
-    def _available_controlnet_preprocessor_nodes(self) -> set[str]:
+    def _available_controlnet_preprocessor_nodes(self) -> set[str] | None:
         try:
             object_info = self.client.object_info()
         except (AttributeError, RuntimeErrorResponse):
-            return set()
+            return None
         if not isinstance(object_info, dict):
-            return set()
+            return None
         return set(object_info.keys())
 
     def _prepare_controlnet_resize(self, path: Path, unit: dict, settings: dict, output_dir: Path,

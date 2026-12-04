@@ -8,6 +8,7 @@ import re
 from typing import Callable
 
 from app.schemas.prompt_choices import PromptChoicePins
+from app.services.prompt_syntax import inner_separator_positions
 
 
 EXPLICIT_WILDCARD_PATTERN = re.compile(r'__([A-Za-z0-9_./-]+)__')
@@ -86,6 +87,31 @@ class ChoiceExpansion:
     prompt_hash: str
 
 
+def _choice_parts(source: _Text, origins: dict[str, str]) -> tuple[list[str], list[str]]:
+    """Use separators in the originating braces, not pipes introduced by a wildcard."""
+    first, last = source.pieces[0], source.pieces[-1]
+    expanded = source.text[1:-1]
+    same_origin = first.origin == last.origin
+    raw = origins[first.origin][first.offset + 1:last.offset + len(last.text) - 1] if same_origin else expanded
+    separators = inner_separator_positions(raw, '|')
+
+    def parts(text, offsets):
+        return [text[left + 1:right] for left, right in zip([-1, *offsets], [*offsets, len(text)])]
+
+    declared = parts(raw, separators)
+    if not same_origin or len(source.pieces) == 1:
+        return declared, declared
+    wanted = {first.offset + 1 + pos for pos in separators}
+    mapped = []
+    cursor = -1  # skip the opening brace
+    for piece in source.pieces:
+        if piece.origin == first.origin:
+            mapped.extend(cursor + m.start() for m in re.finditer(r'\|', piece.text)
+                          if piece.offset + m.start() in wanted)
+        cursor += len(piece.text)
+    return parts(expanded, mapped), declared
+
+
 def expand_choices(
     prompt: str,
     seed: int | None,
@@ -103,15 +129,14 @@ def expand_choices(
     selections: list[str] = []
     option_cache: dict[str, list[str]] = {}
 
-    def choose(kind: str, source: _Text, options: list[str]) -> PromptChoice:
+    def choose(kind: str, source: _Text, options: list[str], *, declared: list[str] | None = None) -> PromptChoice:
         # Every selection consumes the same draw, including when it is pinned.
         index = rng.randrange(len(options))
         first, last = source.pieces[0], source.pieces[-1]
         token = (origins[first.origin][first.offset:last.offset + len(last.text)]
                  if first.origin == last.origin else source.text)
         choice_id = fingerprint([first.origin, first.offset, kind])
-        candidates = [part.strip() for part in token[1:-1].split('|')] if kind == 'choice' else options
-        options_hash = fingerprint(candidates)
+        options_hash = fingerprint(options if declared is None else declared)
         pin = pinned.get(choice_id)
         if pin:
             if pin.options_hash != options_hash or pin.option_index >= len(options):
@@ -149,9 +174,9 @@ def expand_choices(
     text = wildcards(_Text([_Piece(prompt, 'root', 0)]))
 
     def replace_choice(match, source):
-        raw_options = match.group(1).split('|')
+        raw_options, declared = _choice_parts(source, origins)
         options = [part.strip() for part in raw_options]
-        record = choose('choice', source, options)
+        record = choose('choice', source, options, declared=[part.strip() for part in declared])
         selections.append(record.selected_value)
         start = 1 + sum(len(part) + 1 for part in raw_options[:record.option_index])
         part = raw_options[record.option_index]

@@ -11,8 +11,13 @@ import time
 from typing import Callable, Literal
 from uuid import uuid4
 
+from app.services.atomic_json import json_update_lock
 from app.services.model_fingerprints import ModelFingerprintService
 from app.services.model_library import MODEL_TYPE_EXTENSIONS
+
+
+# Reserved virtual catalog component, not a directory in the user's library.
+MAPPED_CHECKPOINT = "@mapped:"
 
 
 ROOT_LAYOUTS: dict[str, dict[str, tuple[str, ...]]] = {
@@ -229,26 +234,27 @@ class ExternalModelLibraryService:
         priority: int = 0,
         root_id: str | None = None,
     ) -> ExternalModelRoot:
-        roots = self.repository.list()
-        canonical = self._validate_new_binding(path, roots)
-        normalized_mappings = self._normalize_mappings(layout, mappings)
-        now = datetime.now(UTC).isoformat()
-        root = ExternalModelRoot(
-            root_id=root_id or uuid4().hex,
-            display_name=self._display_name(display_name),
-            path=str(canonical),
-            layout=layout,
-            mappings=normalized_mappings,
-            priority=int(priority),
-            enabled=True,
-            revision=1,
-            created_at=now,
-            updated_at=now,
-        )
-        if any(existing.root_id == root.root_id for existing in roots):
-            raise ExternalModelLibraryError("root_id_conflict")
-        self.repository.save_all([*roots, root])
-        return root
+        with json_update_lock(self.repository.path):
+            roots = self.repository.list()
+            canonical = self._validate_new_binding(path, roots)
+            normalized_mappings = self._normalize_mappings(layout, mappings)
+            now = datetime.now(UTC).isoformat()
+            root = ExternalModelRoot(
+                root_id=root_id or uuid4().hex,
+                display_name=self._display_name(display_name),
+                path=str(canonical),
+                layout=layout,
+                mappings=normalized_mappings,
+                priority=int(priority),
+                enabled=True,
+                revision=1,
+                created_at=now,
+                updated_at=now,
+            )
+            if any(existing.root_id == root.root_id for existing in roots):
+                raise ExternalModelLibraryError("root_id_conflict")
+            self.repository.save_all([*roots, root])
+            return root
 
     def preview_root(
         self,
@@ -332,48 +338,57 @@ class ExternalModelLibraryService:
         layout: str | None = None,
         mappings: dict[str, list[str] | tuple[str, ...]] | None = None,
     ) -> ExternalModelRoot:
-        roots = self.repository.list()
-        current = self._require_root(roots, root_id)
-        if enabled is False and current.enabled:
-            self._ensure_idle(root_id)
-        next_layout = layout or current.layout
-        next_mappings = (
-            self._normalize_mappings(next_layout, mappings)
-            if layout is not None or mappings is not None
-            else current.mappings
-        )
-        updated = replace(
-            current,
-            display_name=self._display_name(display_name) if display_name is not None else current.display_name,
-            enabled=current.enabled if enabled is None else enabled,
-            priority=current.priority if priority is None else int(priority),
-            layout=next_layout,
-            mappings=next_mappings,
-            revision=current.revision + 1,
-            updated_at=datetime.now(UTC).isoformat(),
-        )
-        self.repository.save_all([updated if root.root_id == root_id else root for root in roots])
-        return updated
+        with json_update_lock(self.repository.path):
+            roots = self.repository.list()
+            current = self._require_root(roots, root_id)
+            if enabled is False and current.enabled:
+                self._ensure_idle(root_id)
+            next_layout = layout or current.layout
+            next_mappings = (
+                self._normalize_mappings(next_layout, mappings)
+                if layout is not None or mappings is not None
+                else current.mappings
+            )
+            updated = replace(
+                current,
+                display_name=self._display_name(display_name) if display_name is not None else current.display_name,
+                enabled=current.enabled if enabled is None else enabled,
+                priority=current.priority if priority is None else int(priority),
+                layout=next_layout,
+                mappings=next_mappings,
+                revision=current.revision + 1,
+                updated_at=datetime.now(UTC).isoformat(),
+            )
+            self.repository.save_all([updated if root.root_id == root_id else root for root in roots])
+            return updated
 
-    def rebind_root(self, root_id: str, path: Path) -> ExternalModelRoot:
-        self._ensure_idle(root_id)
-        roots = self.repository.list()
-        current = self._require_root(roots, root_id)
-        canonical = self._validate_new_binding(path, [root for root in roots if root.root_id != root_id])
-        updated = replace(
-            current,
-            path=str(canonical),
-            revision=current.revision + 1,
-            updated_at=datetime.now(UTC).isoformat(),
-        )
-        self.repository.save_all([updated if root.root_id == root_id else root for root in roots])
-        return updated
+    def rebind_root(self, root_id: str, path: Path, *, layout: str | None = None,
+                    mappings: dict[str, list[str]] | None = None) -> ExternalModelRoot:
+        with json_update_lock(self.repository.path):
+            self._ensure_idle(root_id)
+            roots = self.repository.list()
+            current = self._require_root(roots, root_id)
+            canonical = self._validate_new_binding(path, [root for root in roots if root.root_id != root_id])
+            next_layout = layout or current.layout
+            next_mappings = (self._normalize_mappings(next_layout, mappings)
+                             if next_layout != current.layout or mappings is not None else current.mappings)
+            updated = replace(
+                current,
+                path=str(canonical),
+                layout=next_layout,
+                mappings=next_mappings,
+                revision=current.revision + 1,
+                updated_at=datetime.now(UTC).isoformat(),
+            )
+            self.repository.save_all([updated if root.root_id == root_id else root for root in roots])
+            return updated
 
     def remove_root(self, root_id: str) -> None:
-        self._ensure_idle(root_id)
-        roots = self.repository.list()
-        self._require_root(roots, root_id)
-        self.repository.save_all([root for root in roots if root.root_id != root_id])
+        with json_update_lock(self.repository.path):
+            self._ensure_idle(root_id)
+            roots = self.repository.list()
+            self._require_root(roots, root_id)
+            self.repository.save_all([root for root in roots if root.root_id != root_id])
 
     def create_owned_link(
         self,
@@ -474,40 +489,41 @@ class ExternalModelLibraryService:
         }
 
     def import_registry(self, payload: dict[str, object]) -> list[ExternalModelRoot]:
-        imported: list[ExternalModelRoot] = []
-        existing_roots = self.repository.list()
-        now = datetime.now(UTC).isoformat()
-        for value in payload.get("roots", []):
-            if not isinstance(value, dict):
-                continue
-            layout = str(value.get("layout", "custom"))
-            path: str | None = None
-            raw_path = value.get("path")
-            if value.get("bound") is True and isinstance(raw_path, str) and raw_path.strip():
-                canonical = self._validate_new_binding(
-                    Path(raw_path),
-                    [*existing_roots, *imported],
+        with json_update_lock(self.repository.path):
+            imported: list[ExternalModelRoot] = []
+            existing_roots = self.repository.list()
+            now = datetime.now(UTC).isoformat()
+            for value in payload.get("roots", []):
+                if not isinstance(value, dict):
+                    continue
+                layout = str(value.get("layout", "custom"))
+                path: str | None = None
+                raw_path = value.get("path")
+                if value.get("bound") is True and isinstance(raw_path, str) and raw_path.strip():
+                    canonical = self._validate_new_binding(
+                        Path(raw_path),
+                        [*existing_roots, *imported],
+                    )
+                    path = str(canonical)
+                imported.append(
+                    ExternalModelRoot(
+                        root_id=str(value.get("root_id") or uuid4().hex),
+                        display_name=self._display_name(str(value.get("display_name", "External models"))),
+                        path=path,
+                        layout=layout,
+                        mappings=self._normalize_mappings(layout, value.get("mappings")),
+                        priority=int(value.get("priority", 0)),
+                        enabled=bool(value.get("enabled", True)),
+                        revision=1,
+                        created_at=now,
+                        updated_at=now,
+                    )
                 )
-                path = str(canonical)
-            imported.append(
-                ExternalModelRoot(
-                    root_id=str(value.get("root_id") or uuid4().hex),
-                    display_name=self._display_name(str(value.get("display_name", "External models"))),
-                    path=path,
-                    layout=layout,
-                    mappings=self._normalize_mappings(layout, value.get("mappings")),
-                    priority=int(value.get("priority", 0)),
-                    enabled=bool(value.get("enabled", True)),
-                    revision=1,
-                    created_at=now,
-                    updated_at=now,
-                )
-            )
-        existing = {root.root_id: root for root in existing_roots}
-        for root in imported:
-            existing.setdefault(root.root_id, root)
-        self.repository.save_all(list(existing.values()))
-        return imported
+            existing = {root.root_id: root for root in existing_roots}
+            for root in imported:
+                existing.setdefault(root.root_id, root)
+            self.repository.save_all(list(existing.values()))
+            return imported
 
     def scan(
         self,
@@ -519,7 +535,8 @@ class ExternalModelLibraryService:
         started = time.monotonic()
         statuses: dict[str, str] = {}
         candidates: dict[tuple[str, str], list[ExternalModelItem]] = {}
-        for root in self.repository.list():
+        roots = self.repository.list()
+        for root in roots:
             self._check_scan_boundary(started, timeout_seconds, cancel_event)
             if not root.enabled:
                 statuses[root.root_id] = "disabled"
@@ -566,45 +583,55 @@ class ExternalModelLibraryService:
                             if identity in seen:
                                 continue
                             seen.add(identity)
+                            group = candidates.setdefault((model_type, relative.casefold()), [])
+                            scoped = relative
+                            if model_type == "checkpoint" and group and group[-1].root_id == root.root_id:
+                                scoped = f"{MAPPED_CHECKPOINT}/{directory}/{relative}"
                             fingerprint = self.fingerprints.fast_fingerprint(
                                 resolved,
                                 root_id=root.root_id,
                                 model_type=model_type,
-                                relative_path=relative,
+                                relative_path=scoped,
                             )
                             item = ExternalModelItem(
                                 stable_model_id=self.fingerprints.stable_model_id(
                                     root_id=root.root_id,
                                     model_type=model_type,
-                                    relative_path=relative,
+                                    relative_path=scoped,
                                 ),
                                 root_id=root.root_id,
                                 model_type=model_type,
                                 logical_name=relative,
-                                normalized_relative_path=relative,
+                                normalized_relative_path=scoped,
                                 execution_path=resolved,
                                 size_bytes=details.st_size,
                                 fingerprint_algorithm=fingerprint.algorithm,
                                 fingerprint_version=fingerprint.version,
                                 fingerprint_value=fingerprint.value,
                             )
-                            candidates.setdefault((model_type, relative.casefold()), []).append(item)
+                            group.append(item)
                     except OSError:
                         statuses[root.root_id] = "offline"
 
-        ordered_roots = {root.root_id: index for index, root in enumerate(self.repository.list())}
+        ordered_roots = {root.root_id: index for index, root in enumerate(roots)}
         winners: list[ExternalModelItem] = []
         collisions: list[ExternalModelCollision] = []
         for key in sorted(candidates):
             values = sorted(candidates[key], key=lambda item: ordered_roots[item.root_id])
             winners.append(values[0])
-            if len(values) > 1:
+            shadowed = []
+            for item in values[1:]:
+                if item.model_type == "checkpoint" and item.root_id == values[0].root_id:
+                    winners.append(item)
+                else:
+                    shadowed.append(item.root_id)
+            if shadowed:
                 collisions.append(
                     ExternalModelCollision(
                         model_type=values[0].model_type,
                         logical_name=values[0].logical_name,
                         winner_root_id=values[0].root_id,
-                        shadowed_root_ids=tuple(item.root_id for item in values[1:]),
+                        shadowed_root_ids=tuple(dict.fromkeys(shadowed)),
                     )
                 )
                 for item in values:

@@ -41,6 +41,17 @@ AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音
 
 最初の設定とそのまま使える依頼例は、[AIチャット・MCP・LAN接続の使い方](guides/ASSISTANT_MCP_LAN.md)を参照してください。
 
+### V1.2.3の主な不具合修正
+
+- **生成履歴・ZIP：** 画像の保存後に履歴への登録だけが失敗した場合は、再起動後に同じ履歴へ戻ります。再生成せずに、元の画像と設定のJSONをZIPに書き出せます。
+- **履歴からの設定復元：** 生成済みの画像がなくても、履歴のプロンプト・Seed・サイズを再利用できます。元のモデルが見つからない場合は、別の同名モデルに置き換えず、復元前の選択を保って知らせます。
+- **画像編集・ControlNet：** 別々のフォルダーから同じ名前の制御画像やマスクを読み込んでも、取り違えなくなりました。inpaintで元の画像に合成できなかった場合は、未合成の画像を完成品と区別します。
+- **Merge Studio：** Merge XYZに現在の生成設定や履歴を使ったときも、FreeU・SAGの指定を引き継ぎます。比較軸を変えると候補名も軸に合わせて変わり、自分で入力した名前はそのまま残ります。
+- **Media Library：** 501件以上をまとめて選んでも、評価やフォルダー移動の対象が途中で切れなくなりました。一部だけ失敗したときは、どこまで反映されたかを確認できます。
+- **LoRA学習：** 学習が終わった直後に停止を押しても、完了した履歴が「中止」に変わることはありません。データセットのキャプションを保存しても、編集中の書き出し設定は残ります。
+- **動画・音楽：** Libraryの「Videoで使う」で選んだ画像を正しく渡します。音楽を履歴から再生成したときは、手動で選んだモデルや、0に設定した値を引き継ぎます。
+- **Discord：** `/generate` で別のモデルを選んでも、公開時の既定モデルが使われる問題を修正しました。添付用のPNGを作る際に、パレット画像の色や透明度が失われる問題も修正しました。
+
 ### V1.2.2.2の修正
 
 - 設定の「参照」で、Windows標準の選択画面を開きます。開けなかった場合は設定画面に案内を表示し、Asteria独自の選択画面には切り替えません。
@@ -425,6 +436,17 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 Assistant and MCP support image generation and editing, video and music generation, and retrieving saved work. Use the ordinary PC or LAN interface for LoRA training and model merging. In Merge, Run merge now uses the settings on screen without requiring you to save a recipe first.
 
 See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for setup and sample requests.
+
+### Notable fixes in V1.2.3
+
+- **Generation history and ZIP export:** If an image is saved but its history entry cannot be finalized, restarting Asteria restores the same entry. You can export the original image and its settings JSON without generating it again.
+- **Restoring settings:** You can reuse the prompt, seed and dimensions even if the output image is gone. If the original model is missing, Asteria tells you and keeps your current selection rather than substituting a different model with the same name.
+- **Image Edit and ControlNet:** Control images and masks with the same filename in different folders are no longer mixed up. If inpainting cannot composite the result onto the original image, Asteria distinguishes the uncomposited output from a finished image.
+- **Merge Studio:** Merge XYZ keeps FreeU and SAG when using current settings or generation history. Changing a comparison axis updates the default candidate label without replacing a label you typed.
+- **Media Library:** Ratings and folder moves apply to selections of 501 or more items without truncation. If only part of a selection succeeds, the result shows how many items were updated.
+- **LoRA Training:** A stop request arriving just after training finishes no longer marks the completed run as cancelled. Saving a dataset caption also leaves your in-progress export settings intact.
+- **Video and music:** The Library's “Use in Video” action passes the selected image. Regenerating music from history preserves manually selected models and settings set to zero.
+- **Discord:** Choosing a model in `/generate` now overrides the published default. Preparing an attachment no longer loses the colors or transparency of an indexed PNG.
 
 ### V1.2.2.2 fixes
 

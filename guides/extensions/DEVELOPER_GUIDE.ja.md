@@ -142,6 +142,8 @@ export const asteriaStandardExtension = {
 }
 ```
 
+例えば、AIチャットを開くには `await bridge.request('navigate', { target: 'assistant' })` を使います。音楽には `music`、動画には `video` を指定します。拡張機能の管理画面を開くには、`navigate` ではなく `await bridge.request('command', { commandId: 'open-manager' })` を使います。
+
 V1.2の仲介機能は、`navigate`、`command`、`prompt.read`、`network.fetch`に対応します。`prompt.read`にはマニフェストの同名権限が必要です。`network.fetch`は`GET`と`POST`だけを受け付け、マニフェストに記載したHTTPSオリジンまたはlocalhostのホスト名・ポートと完全に一致する場合だけ通信します。リダイレクト、資格情報を含むURL、未申告の接続先、外部ホストからプライベートIPへの解決は拒否されます。同時に処理できる通信は4件までです。上限を超えた場合は、処理中の通信が終わってから再試行してください。
 
 Asteria本体とComfyUIが使う3000、3001、5173、8000、8188番ポートは、標準拡張の接続先に指定できません。標準拡張から既存のローカルサービスへ接続する場合は、これらと重ならないポートを使ってください。Asteriaの内部APIやComfyUIを直接操作する必要がある機能は、フルアクセス拡張として実装します。

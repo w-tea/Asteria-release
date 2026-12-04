@@ -4,6 +4,7 @@ import sqlite3
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from app.api.integration_image_source import integration_image_source
 from app.core.config import AppConfig
 from app.services.history import HistoryRepository
 from app.services.eagle import (
@@ -22,7 +23,6 @@ from app.services.api_errors import (
     EAGLE_IMPORT_FAILED,
     EAGLE_FOLDER_LIST_FAILED,
     EXTERNAL_SETTINGS_SAVE_FAILED,
-    INVALID_OUTPUT_IMAGE,
     OUTPUT_IMAGE_NOT_FOUND,
     OUTPUT_IMAGE_UNREADABLE,
 )
@@ -155,35 +155,6 @@ def _status_for_base_url(base_url: str) -> EagleStatusResponse:
     return EagleStatusResponse(base_url=base_url, connected=True, info=_public_eagle_info(info))
 
 
-def _path_exists_safely(path: Path) -> bool:
-    try:
-        return path.exists()
-    except _PATH_ACCESS_ERRORS:
-        return False
-
-
-def _path_is_file_safely(path: Path) -> bool:
-    try:
-        return path.is_file()
-    except _PATH_ACCESS_ERRORS:
-        return False
-
-
-def _first_safe_output_match(output_dir: Path, filename: str) -> Path | None:
-    try:
-        matches = list(output_dir.rglob(Path(filename).name))
-    except _PATH_ACCESS_ERRORS:
-        return None
-    for match in matches:
-        try:
-            candidate = match.resolve()
-        except _PATH_ACCESS_ERRORS:
-            continue
-        if _path_exists_safely(candidate) and _path_is_file_safely(candidate):
-            return candidate
-    return None
-
-
 def _append_history_event_safely(data_dir: Path, generation_id: int, event: dict[str, Any]) -> None:
     try:
         HistoryRepository(data_dir / "asteria.db").append_external_event(generation_id, event)
@@ -195,37 +166,10 @@ def _output_path(filename: str, generation_id: int | None = None) -> Path:
     config = AppConfig()
     settings = UserSettingsRepository(config.data_dir / "user-settings.json").load().output
     try:
-        output_dir = resolve_output_root(config.data_dir, settings).resolve()
-        if not Path(filename).is_absolute():
-            path = (output_dir / Path(filename)).resolve()
-        else:
-            path = Path(filename).resolve()
+        output_dir = resolve_output_root(config.data_dir, settings)
     except _PATH_ACCESS_ERRORS as exc:
         raise HTTPException(status_code=404, detail={"code": OUTPUT_IMAGE_NOT_FOUND}) from exc
-    if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
-        raise HTTPException(status_code=400, detail={"code": INVALID_OUTPUT_IMAGE})
-    if output_dir not in path.parents and path != output_dir:
-        if generation_id is None:
-            raise HTTPException(status_code=400, detail={"code": INVALID_OUTPUT_IMAGE})
-        item = HistoryRepository(config.data_dir / "asteria.db").get(generation_id)
-        referenced = False
-        if item:
-            for output_path in item["output_paths"]:
-                try:
-                    if Path(output_path).resolve() == path:
-                        referenced = True
-                        break
-                except _PATH_ACCESS_ERRORS:
-                    continue
-        if not referenced:
-            raise HTTPException(status_code=400, detail={"code": INVALID_OUTPUT_IMAGE})
-    if not _path_exists_safely(path):
-        match = _first_safe_output_match(output_dir, filename)
-        if match is not None:
-            path = match
-    if not _path_exists_safely(path) or not _path_is_file_safely(path):
-        raise HTTPException(status_code=404, detail={"code": OUTPUT_IMAGE_NOT_FOUND})
-    return path
+    return integration_image_source(filename, output_dir, config.data_dir / "asteria.db", generation_id)
 
 
 @router.get("/status", response_model=EagleStatusResponse)

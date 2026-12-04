@@ -119,6 +119,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     history.recover_interrupted_media_generations()
     history.recover_interrupted_upscale_inputs()
     recover_image_publications(history)
+    from app.services.image_history_registration import recover_image_history
+    recover_image_history(history)
     if video_service is not None:
         video_service.cleanup_working_artifacts()
     sequence_service.sequences.interrupt_active_sequences()

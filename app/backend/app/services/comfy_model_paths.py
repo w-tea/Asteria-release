@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
 from typing import Iterable
 
-from app.services.external_model_libraries import ExternalModelRoot
+from app.services.external_model_libraries import ExternalModelRoot, MAPPED_CHECKPOINT
 from app.services.model_library import MODEL_TYPE_DIRECTORIES
 
 
@@ -130,10 +131,12 @@ def comfy_model_name(
     external_roots: Iterable[ExternalModelRoot] = (),
 ) -> str:
     normalized = value.replace("\\", "/")
+    external_roots = tuple(external_roots)
     external_virtual_name = _relative_to_external_virtual_name(
         normalized,
         model_dir_name,
         external_roots,
+        model_root,
     )
     if external_virtual_name is not None:
         return external_virtual_name.replace("/", "\\")
@@ -151,6 +154,7 @@ def comfy_model_name(
                 normalized,
                 model_dir_name,
                 external_roots,
+                model_root,
             )
             if external_name is not None:
                 return external_name.replace("/", "\\")
@@ -159,6 +163,8 @@ def comfy_model_name(
                 return anchored.replace("/", "\\")
             return normalized.replace("/", "\\")
         stripped = _strip_leading_alias(relative, aliases)
+        if stripped != relative and external_roots and model_dir_name in _EXTERNAL_COMFY_KEYS["checkpoint"]:
+            stripped = _selected_checkpoint_name(Path(normalized), stripped, model_root, external_roots)
         return stripped.replace("/", "\\")
 
     # Backward compatibility for relative names and callers that have not
@@ -179,6 +185,7 @@ def _relative_to_external_model_root(
     normalized_value: str,
     model_dir_name: str,
     external_roots: Iterable[ExternalModelRoot],
+    model_root: str | os.PathLike[str] | None,
 ) -> str | None:
     model_types = tuple(
         model_type
@@ -202,14 +209,40 @@ def _relative_to_external_model_root(
         )
         stripped = _strip_leading_alias(relative, directories)
         if stripped != relative:
+            if model_dir_name in _EXTERNAL_COMFY_KEYS["checkpoint"]:
+                return _selected_checkpoint_name(Path(normalized_value), stripped, model_root, external_roots)
             return stripped
     return None
+
+
+def _selected_checkpoint_name(file, short, model_root, external_roots):
+    # A removed explicit file must not fall through to a surviving namesake.
+    if any(part in {"", ".", ".."} or ":" in part or "\x00" in part for part in short.split("/")):
+        return short
+    search = [Path(model_root) / d for d in _CHECKPOINT_DIRECTORIES] if model_root else []
+    search.extend(Path(r.path) / d for r in external_roots if r.enabled and r.path
+                  for d in r.mappings.get("checkpoint", ()))
+    for directory in search:
+        candidate = directory / short
+        if candidate == file or not candidate.is_file():
+            continue
+        try:
+            if file.samefile(candidate):
+                continue
+        except FileNotFoundError:
+            pass
+        canonical = os.path.realpath(file)
+        identity = os.path.normcase(canonical)
+        token = hashlib.sha256(os.fsencode(identity)).hexdigest()
+        return f"@asteria:{token}/{Path(canonical).name}"
+    return short
 
 
 def _relative_to_external_virtual_name(
     normalized_value: str,
     model_dir_name: str,
     external_roots: Iterable[ExternalModelRoot],
+    model_root: str | os.PathLike[str] | None,
 ) -> str | None:
     parts = normalized_value.strip("/").split("/")
     if len(parts) < 4 or parts[0].casefold() != "external":
@@ -230,7 +263,27 @@ def _relative_to_external_virtual_name(
             and root.root_id == root_id
             and root.mappings.get(model_type)
         ):
-            return "/".join(parts[3:])
+            short = "/".join(parts[3:])
+            if model_type == "checkpoint" and root.path:
+                components = parts[4:] if parts[3] == MAPPED_CHECKPOINT else parts[3:]
+                if not components or any(":" in p or "\x00" in p for p in components):
+                    return normalized_value
+                if parts[3] == MAPPED_CHECKPOINT:
+                    mapped = "/".join(parts[4:])
+                    for d in sorted(root.mappings[model_type], key=len, reverse=True):
+                        if mapped.casefold().startswith(d.casefold() + "/"):
+                            return _selected_checkpoint_name(Path(root.path) / mapped, mapped[len(d) + 1:],
+                                                             model_root, external_roots)
+                    return short  # no registered mapping, so the native loader rejects this key
+                for d in root.mappings[model_type]:
+                    candidate = Path(root.path) / d / short
+                    if candidate.is_file():
+                        return _selected_checkpoint_name(candidate, short, model_root, external_roots)
+                # The explicitly named library is offline/missing this file.
+                # Do not fall back to a short name belonging to another library.
+                return _selected_checkpoint_name(Path(root.path) / root.mappings[model_type][0] / short,
+                                                 short, model_root, external_roots)
+            return short
     return None
 
 

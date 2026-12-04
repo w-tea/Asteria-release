@@ -19,7 +19,7 @@ from app.schemas.extensions import (
     ExtensionSourceState,
     ExtensionState,
 )
-from app.services.extension_manifest import ExtensionManifestError, load_extension_manifest
+from app.services.extension_manifest import ASTERIA_VERSION, ExtensionManifestError, load_extension_manifest
 from app.services.extension_package import ExtensionPackageError, extract_extension_zip
 from app.services.extension_repository import ExtensionRepository, ExtensionRepositoryError
 from app.services.extension_sources import (
@@ -623,7 +623,7 @@ def configure_extension_operation_coordinator(
     coordinator: Any,
     *,
     extension_root: Path,
-    asteria_version: str = "1.2.2",
+    asteria_version: str = ASTERIA_VERSION,
 ) -> None:
     register_extension_operations(
         coordinator,

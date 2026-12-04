@@ -165,8 +165,7 @@ class ManagedArtifactService:
         resume_path = self.resume_receipt_path_for(spec)
         effective_spec = spec
         try:
-            downloaded_bytes = self._download(spec, part_path, resume_path)
-            actual_hash = self._validate_download(spec, part_path)
+            downloaded_bytes, actual_hash = self._stage_payload(spec, part_path, resume_path)
             if spec.checksum_sha256 is None or spec.expected_size is None:
                 effective_spec = replace(
                     spec,
@@ -193,7 +192,9 @@ class ManagedArtifactService:
             raise
         except (OSError, zipfile.BadZipFile) as exc:
             raise ManagedArtifactError(f"managed artifact publish failed: {exc}") from exc
-        finally:
+        else:
+            # An older receipt can still match during a failed deep repair.
+            # Only this attempt's successful publication may consume its staging files.
             if self._installed_receipt_matches(effective_spec, destination, receipt_path):
                 self._remove_file_safely(part_path)
                 self._remove_file_safely(resume_path)
@@ -233,7 +234,7 @@ class ManagedArtifactService:
         ) > 0
 
     def valid_partial_size(self, spec: ManagedArtifactSpec) -> int:
-        """Inspect resumable state without deleting it."""
+        """Inspect staged bytes without deleting or hashing them during a status read."""
         part_path = self.part_path_for(spec)
         resume_path = self.resume_receipt_path_for(spec)
         self._validate_managed_write_path(part_path)
@@ -245,9 +246,11 @@ class ManagedArtifactService:
             receipt_age = max(0.0, self.clock() - resume_path.stat().st_mtime)
         except OSError:
             return 0
+        limit = spec.expected_size or spec.size_limit
         if (
             size <= 0
-            or size >= spec.size_limit
+            or size > limit
+            or (size == limit and not self._complete_archive_candidate(spec, size))
             or receipt_age > self.resume_ttl_seconds
             or self._read_json(resume_path) != self._resume_receipt(spec)
         ):
@@ -347,7 +350,30 @@ class ManagedArtifactService:
         self._validate_managed_write_path(receipt_path)
         self._write_json_atomic(receipt_path, completed)
 
-    def _download(self, spec: ManagedArtifactSpec, part_path: Path, resume_path: Path) -> int:
+    @staticmethod
+    def _complete_archive_candidate(spec: ManagedArtifactSpec, size: int) -> bool:
+        return spec.kind == "zip" and spec.checksum_sha256 is not None and size == spec.expected_size
+
+    def _stage_payload(self, spec: ManagedArtifactSpec, part_path: Path, resume_path: Path) -> tuple[int, str]:
+        offset = self._resume_offset(spec, part_path, resume_path)
+        if offset and self._complete_archive_candidate(spec, offset):
+            if self.cancel_requested():
+                raise ManagedArtifactCancelled("managed artifact download cancelled")
+            try:
+                actual_hash = self._sha256(part_path)
+            except OSError as exc:
+                raise ManagedArtifactError(f"managed artifact checksum failed: {exc}") from exc
+            if actual_hash == spec.checksum_sha256:
+                self._report_progress(spec, offset)
+                if self.cancel_requested():
+                    raise ManagedArtifactCancelled("managed artifact download cancelled")
+                return 0, actual_hash
+            self.discard_partial(spec)
+            offset = 0
+        received = self._download(spec, part_path, resume_path, offset)
+        return received, self._validate_download(spec, part_path)
+
+    def _download(self, spec: ManagedArtifactSpec, part_path: Path, resume_path: Path, offset: int) -> int:
         self._validate_managed_write_path(part_path)
         self._validate_managed_write_path(resume_path)
         try:
@@ -355,7 +381,6 @@ class ManagedArtifactService:
         except OSError as exc:
             raise ManagedArtifactError(f"managed artifact download directory failed: {exc}") from exc
 
-        offset = self._resume_offset(spec, part_path, resume_path)
         self._write_json_atomic(resume_path, self._resume_receipt(spec))
         headers = {"User-Agent": "Asteria/1.0"}
         if offset:

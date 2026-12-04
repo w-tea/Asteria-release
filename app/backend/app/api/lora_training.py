@@ -431,6 +431,7 @@ class LoRATrainingDatasetMaterializeRequest(BaseModel):
 
 
 class LoRATrainingRunPrepareRequest(LoRATrainingDatasetMaterializeRequest):
+    preset_id: str | None = None
     working_dir: str = ""
     accelerate_command: str = "accelerate"
 
@@ -2274,6 +2275,7 @@ def prepare_training_run(
             TrainingRunPrepareRequestData(
                 data_dir=config.data_dir,
                 project_root=config.root_dir,
+                preset_id=request.preset_id,
                 output_dir=request.output_dir,
                 output_name=request.output_name,
                 pretrained_model_name_or_path=request.pretrained_model_name_or_path,

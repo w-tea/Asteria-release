@@ -20,6 +20,7 @@ from app.schemas.generation_working_artifact import (
 )
 from app.schemas.video import VideoReference, VideoRequest
 from app.services.history import HistoryRepository
+from app.services.media_output_file import publish_media_bytes
 from app.services.generation_working_artifacts import (
     GenerationWorkingArtifactError,
     GenerationWorkingArtifactRegistry,
@@ -198,7 +199,7 @@ class HistoryVideoSourceResolver:
                 for artifact in item.get("artifacts", [])
             ):
                 continue
-            matches.append((item, self.accepted_roots(item)))
+            matches.append((item, self.accepted_roots(item, artifact_id)))
         if len(matches) != 1:
             raise VideoLocalAdapterError("video_source_artifact_not_found")
         item, roots = matches[0]
@@ -213,8 +214,12 @@ class HistoryVideoSourceResolver:
             raise VideoLocalAdapterError("video_source_artifact_not_found") from error
         return path
 
-    def accepted_roots(self, item: dict) -> set[Path]:
+    def accepted_roots(self, item: dict, artifact_id: str | None = None) -> set[Path]:
+        from app.services.saved_output_roots import derived_image_read_roots
+
         roots = {self.config.data_dir / "outputs"}
+        if artifact_id is not None:
+            roots.update(derived_image_read_roots(item, artifact_id))
         settings = UserSettingsRepository(self.config.data_dir / "user-settings.json").load().output
         roots.add(resolve_output_root(self.config.data_dir, settings))
         item_settings = item.get("settings")
@@ -376,7 +381,7 @@ class LocalH3VideoExecutionAdapter:
                 path = destination / filename
                 payload = self.client.download_output(output)
                 self._raise_if_cancelled(cancel_requested, prompt_id)
-                path.write_bytes(payload)
+                publish_media_bytes(path, payload)
                 written.append(path)
                 self._raise_if_cancelled(cancel_requested, prompt_id)
             for output in staged_working:

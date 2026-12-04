@@ -9,7 +9,7 @@ from uuid import uuid4
 from app.schemas.prompt_input import PromptInput
 from app.schemas.prompt_choices import PromptChoicePins
 from app.schemas.prompt_layout import PromptLayout
-from app.services.atomic_json import write_json_atomic
+from app.services.atomic_json import json_update_lock, write_json_atomic
 from app.services.spatial_prompt_contract import (
     SpatialPromptRecoveryStatus,
     recover_saved_spatial_prompt_contract,
@@ -59,28 +59,30 @@ class PromptPresetRepository:
             prompt_layout,
             "txt2img",
         )
-        items = self._read(strict=True)
-        item = PromptPreset(
-            id=uuid4().hex,
-            name=name.strip() or "Untitled preset",
-            prompt=prompt,
-            negative_prompt=negative_prompt,
-            tags=tuple(self._normalize_tags(tags or [])),
-            prompt_input=prompt_input,
-            prompt_layout=prompt_layout,
-            prompt_pins=prompt_pins,
-        )
-        items.insert(0, item)
-        self._write(items)
-        return item
+        with json_update_lock(self.path):
+            items = self._read(strict=True)
+            item = PromptPreset(
+                id=uuid4().hex,
+                name=name.strip() or "Untitled preset",
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                tags=tuple(self._normalize_tags(tags or [])),
+                prompt_input=prompt_input,
+                prompt_layout=prompt_layout,
+                prompt_pins=prompt_pins,
+            )
+            items.insert(0, item)
+            self._write(items)
+            return item
 
     def delete(self, preset_id: str) -> bool:
-        items = self._read(strict=True)
-        next_items = [item for item in items if item.id != preset_id]
-        if len(next_items) == len(items):
-            return False
-        self._write(next_items)
-        return True
+        with json_update_lock(self.path):
+            items = self._read(strict=True)
+            next_items = [item for item in items if item.id != preset_id]
+            if len(next_items) == len(items):
+                return False
+            self._write(next_items)
+            return True
 
     def _read(self, *, strict: bool = False) -> list[PromptPreset]:
         try:

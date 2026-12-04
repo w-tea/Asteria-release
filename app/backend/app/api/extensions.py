@@ -136,6 +136,7 @@ class ExtensionStatusResponse(_StrictRequest):
     safe_mode: bool
     previous_incomplete: bool
     journal_error: bool
+    snapshot_save_failed: bool
     items: list[ExtensionStatusItem]
 
 
@@ -168,7 +169,14 @@ def extension_status(request: Request) -> dict:
         for record in startup.records
     }
     items = []
-    for record in ExtensionRegistry(repository).scan():
+    registry = ExtensionRegistry(repository)
+    records = registry.read_records()
+    snapshot_save_failed = False
+    try:
+        registry.snapshot_repository.write(records)
+    except OSError:
+        snapshot_save_failed = True
+    for record in records:
         state = record.state
         if state is None:
             items.append(
@@ -270,6 +278,7 @@ def extension_status(request: Request) -> dict:
         "safe_mode": startup.safe_mode,
         "previous_incomplete": startup.previous_incomplete,
         "journal_error": startup.journal_error,
+        "snapshot_save_failed": snapshot_save_failed,
         "items": items,
     }
 

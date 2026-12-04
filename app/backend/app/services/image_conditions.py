@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
-from app.adapters.image_check_image import prepare_image_check_image
+from app.adapters.image_check_image import prepare_image_check_image, saved_image_source_sha256
 from app.schemas.image_conditions import ConditionAssessment, ConditionCorrection, ConditionRequest
 
 
@@ -20,11 +20,21 @@ def registered_output_path(item: dict | None, output_path: str) -> str:
     raise ValueError('condition_image_unavailable')
 
 
-def prepare_registered_image(item: dict | None, output_path: str, current_root: Path):
+def _registered_source(item: dict | None, output_path: str, current_root: Path) -> tuple[str, Path]:
     path = registered_output_path(item, output_path)
     settings = item.get('settings', {})
     root = Path(settings.get('output_root') or settings.get('output_directory') or current_root)
+    return path, root
+
+
+def prepare_registered_image(item: dict | None, output_path: str, current_root: Path):
+    path, root = _registered_source(item, output_path, current_root)
     return prepare_image_check_image(path, output_root=root)
+
+
+def registered_image_sha256(item: dict | None, output_path: str, current_root: Path) -> str:
+    path, root = _registered_source(item, output_path, current_root)
+    return saved_image_source_sha256(path, output_root=root)
 
 
 def validate_assessment(request: ConditionRequest, assessment: ConditionAssessment) -> ConditionAssessment:

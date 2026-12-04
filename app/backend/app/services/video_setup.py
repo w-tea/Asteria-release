@@ -221,12 +221,8 @@ class VideoSetupService:
                 size_bytes=spec.expected_size or spec.size_limit,
                 remaining_bytes=0,
             )
-        part_path = self._managed.part_path_for(spec)
-        if self._managed.has_valid_partial(spec):
-            try:
-                partial_size = part_path.stat().st_size
-            except OSError:
-                partial_size = 0
+        partial_size = self._managed.valid_partial_size(spec)
+        if partial_size:
             total = spec.expected_size or spec.size_limit
             return SetupArtifactState(
                 id=spec.component_id,
@@ -234,9 +230,6 @@ class VideoSetupService:
                 size_bytes=total,
                 remaining_bytes=max(0, total - partial_size),
             )
-        resume_path = self._managed.resume_receipt_path_for(spec)
-        if part_path.exists() or resume_path.exists():
-            self._managed.discard_partial(spec)
         size = spec.expected_size or spec.size_limit
         return SetupArtifactState(
             id=spec.component_id,

@@ -11,6 +11,7 @@ from app.schemas.lora_practical_test import PracticalTestRequest
 from app.schemas.prompt_comparison import PromptComparisonChange, PromptComparisonRequest
 from app.services.prompt_comparison import prepare_comparison
 from app.services.prompt_pipeline import extract_loras
+from app.services.training_sidecar_paths import is_caption_file_suffix
 
 _IMAGES = {'.png', '.jpg', '.jpeg', '.webp', '.bmp'}
 
@@ -50,7 +51,7 @@ def training_snapshot(run, project_root: Path) -> dict:
                 if _path(subset.get('image_dir', ''), project_root) == image_dir:
                     extension = subset.get('caption_extension', dataset.get('caption_extension', general.get('caption_extension', '.txt')))
                     fallback = subset.get('class_tokens', '')
-    if not re.fullmatch(r'\.[a-zA-Z0-9]+', extension):
+    if not is_caption_file_suffix(extension):
         raise ValueError('practical_training_unavailable')
     files = sorted((p for p in image_dir.iterdir() if p.is_file() and p.suffix.lower() in _IMAGES), key=lambda p: p.name)
     if not files or len(files) > 512:

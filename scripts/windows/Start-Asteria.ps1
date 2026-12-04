@@ -50,6 +50,9 @@ $maintenanceJournalPath = [System.IO.Path]::Combine("$resolvedAppRoot.maintenanc
 if (Test-Path -LiteralPath $maintenanceJournalPath -PathType Leaf) {
     try {
         $maintenanceRecovery = Repair-AsteriaMaintenanceTransaction -JournalPath $maintenanceJournalPath -ExpectedAppRoot $resolvedAppRoot
+        if ($maintenanceRecovery.status -eq "busy") {
+            Complete-Start "blocked" "launcher_maintenance_busy" 75 "An update or repair is still running. Try again after it finishes."
+        }
         if ($maintenanceRecovery.status -eq "recovery_required") {
             Complete-Start "blocked" "launcher_maintenance_recovery_required" 75 "The previous update could not be recovered automatically. Run Repair-Asteria.cmd."
         }

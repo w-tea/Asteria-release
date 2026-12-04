@@ -166,9 +166,9 @@ class ImageMetadataSource(StrictModel):
 
 
 class ImageMetadataPreview(StrictModel):
-    preview_token: str = Field(min_length=16)
-    expires_at: datetime
-    source: ImageMetadataSource
+    preview_token: str | None = Field(min_length=16)
+    expires_at: datetime | None
+    source: ImageMetadataSource | None
     source_family: Literal["asteria", "a1111_forge", "comfyui", "unknown"]
     status: Literal["complete", "partial", "unsupported"]
     positive_prompt: MetadataTextValue

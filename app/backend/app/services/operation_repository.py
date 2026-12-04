@@ -119,6 +119,9 @@ def create_operation_tables(connection: sqlite3.Connection) -> None:
         "create index if not exists operations_parent_idx on operations(parent_operation_id)"
     )
     connection.execute(
+        "create index if not exists operations_kind_updated_idx on operations(kind, updated_at desc)"
+    )
+    connection.execute(
         "create index if not exists operation_artifact_ref_idx "
         "on operation_artifact_refs(artifact_ref)"
     )
@@ -471,6 +474,17 @@ class OperationRepository:
                 where a.artifact_ref = ? and o.kind = ?''', (artifact_ref, kind)).fetchall()
         # The index includes child summaries as well as a job's own results.
         return [record for row in rows if artifact_ref in (record := self._row_to_record(row)).artifact_refs]
+
+    def latest_visible(self, kind: str) -> OperationRecord | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                """select * from operations where kind = ? and dismissed_at is null
+                   order by updated_at desc,
+                   case when status in ('queued', 'preparing', 'running', 'cancelling') then 0 else 1 end,
+                   rowid desc limit 1""",
+                (kind,),
+            ).fetchone()
+        return self._row_to_record(row) if row is not None else None
 
     def list(
         self,

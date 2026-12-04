@@ -1,6 +1,9 @@
 from .music_graph_safety import install_runtime
+from .model_paths import install as install_model_paths
+import folder_paths
 
 install_runtime()
+install_model_paths(folder_paths)
 
 from .nodes import NODE_CLASS_MAPPINGS
 from .sampling import NODE_CLASS_MAPPINGS as SAMPLING_NODES

@@ -185,7 +185,7 @@ def rebind_external_model_library(
     request: ExternalModelRootRebind,
 ) -> ExternalModelRootResponse:
     try:
-        root = _service().rebind_root(root_id, Path(request.path))
+        root = _service().rebind_root(root_id, Path(request.path), layout=request.layout, mappings=request.mappings)
     except ExternalModelLibraryError as exc:
         raise _error(exc) from exc
     clear_model_library_cache()

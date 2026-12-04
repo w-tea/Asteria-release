@@ -76,7 +76,7 @@ class AssistantTurnRunner:
                     name, result = event.payload['name'], event.payload['result']
                     prefix = 'Asteria result: '
                     if previous.status != 'completed':
-                        if (previous.status not in {'failed', 'cancelled'} or event.payload.get('replayed')
+                        if (previous.status not in {'failed', 'cancelled', 'interrupted'} or event.payload.get('replayed')
                                 or 'status_code' in result or not isinstance(result.get('data'), dict)):
                             continue
                         if write_actions is None:
@@ -140,10 +140,10 @@ class AssistantTurnRunner:
     async def run(self, turn_id: str, llm) -> None:
         if not self.running(turn_id):
             return
-        tools = self.dispatcher.catalog()
-        messages = self.context(turn_id, tools=tools)
-        seen: dict[str, tuple[str, dict[str, Any]]] = {}
         try:
+            tools = self.dispatcher.catalog()
+            messages = self.context(turn_id, tools=tools)
+            seen: dict[str, tuple[str, dict[str, Any]]] = {}
             for _ in range(self.max_rounds):
                 if not self.running(turn_id):
                     return

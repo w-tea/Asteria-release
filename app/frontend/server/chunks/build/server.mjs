@@ -2389,6 +2389,13 @@ const messages = {
   "reproduction.same": { en: "Same content", ja: "内容が一致" },
   "reproduction.changed": { en: "Content changed", ja: "内容が変わっています" },
   "reproduction.missing": { en: "File not found", ja: "ファイルが見つかりません" },
+  "reproduction.modelSelectionKept": { en: "Some model selections were kept unchanged.", ja: "次のモデルは選択を変更していません。" },
+  "reproduction.modelProfileKept": { en: "Kept your current model profile and its model selections.", ja: "モデルプロファイルは切り替えず、現在のモデルを残しました。" },
+  "reproduction.slot.missing": { en: "File not found: {name}", ja: "ファイルが見つかりません：{name}" },
+  "reproduction.slot.notListed": { en: "Not found in the current model library: {name}", ja: "現在のモデル一覧に見つかりません：{name}" },
+  "reproduction.slot.ambiguous": { en: "More than one file matches: {name}", ja: "同名のファイルがあり、特定できません：{name}" },
+  "reproduction.slot.changed": { en: "The file differs from the one in history: {name}", ja: "履歴に記録されたファイルと一致しません：{name}" },
+  "reproduction.slot.unverified": { en: "Could not identify the saved model: {name}", ja: "履歴のモデルを確認できません：{name}" },
   "reproduction.ambiguous": { en: "Multiple matching names", ja: "同名の候補が複数あります" },
   "reproduction.unknown": { en: "No saved comparison", ja: "保存時の内容は不明" },
   "reproduction.saved": { en: "At generation", ja: "生成時" },
@@ -2522,6 +2529,7 @@ const messages = {
   "common.undo": { en: "Undo", ja: "元に戻す" },
   "imageMetadata.eyebrow": { en: "Image metadata", ja: "画像メタデータ" },
   "imageMetadata.title": { en: "Reuse settings from this image", ja: "この画像の設定を再利用" },
+  "imageMetadata.historyTitle": { en: "Reuse settings from history", ja: "履歴の生成設定を再利用" },
   "imageMetadata.close": { en: "Close", ja: "閉じる" },
   "imageMetadata.chooseImage": { en: "Reuse from image…", ja: "画像から再利用…" },
   "imageMetadata.openingPicker": { en: "Opening the image picker…", ja: "画像の選択画面を開いています…" },
@@ -2556,7 +2564,7 @@ const messages = {
   "imageMetadata.settings": { en: "Generation settings", ja: "生成設定" },
   "imageMetadata.settingsHelp": { en: "Only settings Asteria can safely understand are shown.", ja: "Asteriaが安全に読み取れる設定だけを表示しています。" },
   "imageMetadata.noSettings": { en: "No compatible generation settings were found.", ja: "再利用できる生成設定は見つかりませんでした。" },
-  "imageMetadata.foundSeed": { en: "Seed stored in image", ja: "画像に保存されたSeed" },
+  "imageMetadata.foundSeed": { en: "Recorded seed", ja: "記録されたSeed" },
   "imageMetadata.seedPreservedHelp": { en: "Full settings reuse keeps your current Seed.", ja: "設定をまとめて再利用しても現在のSeedは変わりません。" },
   "imageMetadata.resources": { en: "Models and related items", ja: "モデルと関連項目" },
   "imageMetadata.resourcesHelp": { en: "Unavailable items are never replaced automatically.", ja: "見つからない項目を別のものへ勝手に置き換えることはありません。" },
@@ -2618,6 +2626,7 @@ const messages = {
   "imageMetadata.error.invalidFile": { en: "This file is not a readable image. Choose another image.", ja: "このファイルは画像として読み取れません。別の画像を選んでください。" },
   "imageMetadata.error.unavailableFile": { en: "The selected image is no longer available. Choose it again.", ja: "選択した画像を利用できません。もう一度選んでください。" },
   "imageMetadata.error.libraryOutputMissing": { en: "This Library image is no longer available. Refresh the Library.", ja: "このライブラリ画像を利用できません。ライブラリを更新してください。" },
+  "imageMetadata.historyOnly": { en: "The image file was not found. You can still reuse the settings saved in history.", ja: "画像ファイルが見つかりません。履歴に保存された生成設定は再利用できます。" },
   "imageMetadata.error.previewExpired": { en: "This preview expired. Choose the image again.", ja: "確認の有効期限が切れました。もう一度画像を選んでください。" },
   "imageMetadata.error.previewUsed": { en: "This preview was already used. Choose the image again.", ja: "この確認結果はすでに使用済みです。もう一度画像を選んでください。" },
   "imageMetadata.error.fileChanged": { en: "The image changed after it was checked. Choose it again.", ja: "確認後に画像が変更されました。もう一度選んでください。" },
@@ -3059,6 +3068,7 @@ const messages = {
   "video.upscale.source.audioIncluded": { en: "Audio included", ja: "音声あり" },
   "video.upscale.source.noAudio": { en: "No audio", ja: "音声なし" },
   "video.upscale.source.loading": { en: "Checking whether this preview can be upscaled…", ja: "この動画をアップスケールできるか確認しています…" },
+  "video.upscale.source.settingsUnavailable": { en: "The saved upscale settings could not be restored.", ja: "前回のアップスケール設定を復元できませんでした。" },
   "video.upscale.source.unavailable": { en: "This result has no usable H3 latent bundle. Existing MP4 files cannot use latent upscale.", ja: "この動画で使えるH3 latentがありません。latentを持たない既存MP4は、この方式ではアップスケールできません。" },
   "video.upscale.source.setupRequired": { en: "The optional H3 upscale runtime is not ready. Complete the managed setup, then try again.", ja: "H3アップスケール用の追加機能が準備されていません。セットアップを完了してから再試行してください。" },
   "video.upscale.target.title": { en: "Output size", ja: "出力サイズ" },
@@ -3339,7 +3349,8 @@ const messages = {
   "common.error.topazProcess": { en: "Topaz processing failed. Check the Topaz path, source image, and selected settings, then try again.", ja: "Topaz処理に失敗しました。Topazのパス、元画像、選択中の設定を確認してから再試行してください。" },
   "common.error.eagleImport": { en: "Could not send the image to Eagle. Check Eagle connection and the selected image, then try again.", ja: "画像をEagleへ送れませんでした。Eagleの接続と選択中の画像を確認してから再試行してください。" },
   "common.error.eagleFolders": { en: "Could not load Eagle folders. Check the Eagle connection, then refresh the folder list.", ja: "Eagleのフォルダを読み込めませんでした。Eagleの接続を確認して、フォルダ一覧を更新してください。" },
-  "common.error.outputImageNotFound": { en: "Could not find that output image. Refresh the Library or choose another image.", ja: "その出力画像が見つかりません。画像管理を更新するか別の画像を選んでください。" },
+  "common.error.outputImageNotFound": { en: "The selected output image was not found. Put the image back in its original folder or select another image.", ja: "指定した出力画像が見つかりません。画像を元の場所に戻すか、別の画像を選んでください。" },
+  "common.error.outputImageAmbiguous": { en: "Several images have this name. Specify the file path to choose the one to use.", ja: "同じ名前の画像が複数あります。使用する画像のファイルパスを指定してください。" },
   "common.error.invalidOutputImage": { en: "Choose a supported output image file and try again.", ja: "対応している出力画像ファイルを選んでから再試行してください。" },
   "common.error.managedDownloadDestination": { en: "Choose an Asteria-managed download destination and try again.", ja: "Asteriaが管理するダウンロード先を選んでから再試行してください。" },
   "common.error.outputImageUnreadable": { en: "Could not read that output image. Check the file and try again.", ja: "その出力画像を読み込めませんでした。ファイルを確認してから再試行してください。" },
@@ -3443,6 +3454,8 @@ const messages = {
   "lora.message.trainedModelsRegistered": { en: "Registered {count} trained LoRA{plural} into the model library. LoRA library count: {libraryCount}.", ja: "学習済みLoRAを {count} 件モデルライブラリへ登録しました。LoRAライブラリ件数: {libraryCount}。" },
   "lora.message.samplesScored": { en: "Scored {count} LoRA sample image{plural}.", ja: "LoRAサンプル画像を {count} 件採点しました。" },
   "lora.message.trainingRunCancelled": { en: "Training run cancelled for {name}.", ja: "{name} の学習をキャンセルしました。" },
+  "lora.message.trainingAlreadyCompleted": { en: "Training for {name} finished before it could be cancelled.", ja: "{name} の学習は、停止する前に完了しました。" },
+  "lora.message.trainingAlreadyFailed": { en: "Training for {name} had already failed before the cancellation request.", ja: "{name} の学習は、停止を受け付けた時点ですでに失敗していました。" },
   "lora.message.datasetImagesAdded": { en: "Added {count} image{plural} to {name}.", ja: "{name} に画像を {count} 件追加しました。" },
   "lora.message.datasetFolderImported": { en: "Imported {imported} image{plural} from folder. Skipped {skipped}, duplicates {duplicates}, sidecar captions {sidecars}.", ja: "フォルダから画像を {imported} 件取り込みました。スキップ {skipped} 件、重複 {duplicates} 件、サイドカーのキャプション {sidecars} 件。" },
   "lora.message.captionSourcesImported": { en: "Imported {count} {sourceType} source{plural}. Missing {missing}, skipped {skipped}, scanned {scanned}.", ja: "{sourceType} の証跡を {count} 件取り込みました。未検出 {missing} 件、スキップ {skipped} 件、走査 {scanned} 件。" },
@@ -3511,6 +3524,7 @@ const messages = {
   "extensions.tab.install": { en: "Install", ja: "直接導入" },
   "extensions.tab.developer": { en: "Developer", ja: "開発者向け" },
   "extensions.action.refresh": { en: "Refresh", ja: "更新" },
+  "extensions.status.snapshotSaveFailed": { en: "The list could not be saved. You are viewing the current status. Select Refresh to try saving it again.", ja: "拡張機能の一覧を保存できませんでした。現在の状態を表示しています。「更新」を押すと保存を再試行します。" },
   "extensions.action.refreshing": { en: "Refreshing…", ja: "更新中…" },
   "extensions.action.install": { en: "Install", ja: "導入" },
   "extensions.action.installed": { en: "Installed", ja: "導入済み" },
@@ -3753,10 +3767,14 @@ const messages = {
   "generation.error.inpaintMaskUnavailable": { en: "The mask image could not be read. Re-create or re-upload the mask and try again.", ja: "マスク画像を読み込めませんでした。マスクを作り直すか再アップロードしてから再試行してください。" },
   "generation.error.inpaintSizeMismatch": { en: "The source image and mask must have the same dimensions.", ja: "元画像とマスク画像のサイズを同じにしてください。" },
   "generation.error.inpaintEmptyMask": { en: "The mask is empty. Paint the area to change and try again.", ja: "マスクが空です。変更する範囲を塗ってから再試行してください。" },
-  "generation.error.inpaintGeometryInvalid": { en: "The masked area could not be prepared. Use an image between 256 and 4096 pixels and try again.", ja: "マスク範囲を準備できませんでした。256～4096pxの画像を使用して再試行してください。" },
+  "generation.error.inpaintGeometryInvalid": { en: "The masked area could not be processed. Check the source image and the area covered by the mask.", ja: "マスク部分を処理できませんでした。元画像と、マスクで塗った範囲を確認してください。" },
+  "generation.error.inpaintSourceTooSmall": { en: "The source image is too small to process the masked area with this model. Enlarge the image and its mask to the same dimensions.", ja: "元画像の幅か高さが小さく、このモデルではマスク部分を処理できません。元画像とマスクを同じ寸法に拡大してください。" },
+  "generation.error.inpaintCompositeBounds": { en: "The generated region does not fit its placement in the source image or does not match the mask. Reload the source image and mask, then try again.", ja: "合成範囲が元画像に収まらないか、マスクと一致しません。元画像とマスクを読み直して再試行してください。" },
+  "generation.error.inpaintCompositeIO": { en: "Could not read the images or write the composite. Check that the source image and mask are available and the output folder is writable.", ja: "画像の読み込み、または合成結果の保存に失敗しました。元画像とマスクを開けるか、出力先に保存できるかを確認してください。" },
   "generation.error.missingRuntimeModel": { en: "A selected model is not available in the current generation setup. Refresh generation assets or choose another model, then try again.", ja: "選択中のモデルを現在の生成環境で使えません。生成アセットを更新するか、別のモデルを選んでから再試行してください。" },
   "generation.error.missingGenerationImageInput": { en: "Choose an input image for this image mode, then try again.", ja: "この画像モードで使う入力画像を選んでから再試行してください。" },
   "generation.error.missingControlNetImage": { en: "Choose a ControlNet image or turn off the ControlNet unit, then try again.", ja: "ControlNet画像を選ぶか、ControlNetユニットをオフにしてから再試行してください。" },
+  "generation.error.missingPoseDetector": { en: "Pose detection (DWPose) is unavailable. To use a pose map you already have, select it as the ControlNet image and set the preprocessor to “none”.", ja: "姿勢検出（DWPose）が使えません。用意した姿勢マップを使う場合は、その画像をControlNetで選び、前処理を「none」にしてください。" },
   "generation.error.missingControlNetModel": { en: "Choose an installed ControlNet model or refresh generation assets, then try again.", ja: "インストール済みのControlNetモデルを選ぶか、生成アセットを更新してから再試行してください。" },
   "generation.error.unsupportedControlNetPreprocessor": { en: "The selected ControlNet preprocessor is not available. Choose another preprocessor and try again.", ja: "選択中のControlNet前処理は使えません。別の前処理を選んで再試行してください。" },
   "generation.error.missingAnimaLLLiteRuntime": { en: "Install the Anima LLLite runtime node, restart the generation setup, then try again.", ja: "Anima LLLiteの実行ノードをインストールし、生成環境を再起動してから再試行してください。" },
@@ -4193,6 +4211,12 @@ const messages = {
   "resultPane.jobCount": { en: "{current} of {total}", ja: "{current} / {total}" },
   "resultPane.cancelling": { en: "Cancelling", ja: "停止処理中" },
   "resultPane.completed": { en: "Completed", ja: "完了" },
+  "resultPane.registrationPending": { en: "Image saved · history pending", ja: "画像は保存済み・履歴登録は保留中" },
+  "inpaint.recoveryFailed": { en: "The generated image could not be combined with the original.", ja: "生成した画像を元画像に合成できませんでした。" },
+  "inpaint.recoveryEmpty": { en: "No uncomposited image is available.", ja: "取り出せる未合成画像はありません。" },
+  "inpaint.recoveryDownload": { en: "Download the uncomposited image", ja: "未合成の画像をダウンロード" },
+  "inpaint.recoveryDownloadNumber": { en: "Download uncomposited image {n}", ja: "未合成の画像{n}をダウンロード" },
+  "resultPane.registrationRecovery": { en: "Asteria will retry history registration at the next start. You do not need to generate the image again.", ja: "次回の起動時に履歴への登録を再試行します。画像を生成し直す必要はありません。" },
   "resultPane.failed": { en: "Failed", ja: "失敗" },
   "resultPane.cancelled": { en: "Cancelled", ja: "停止済み" },
   "resultPane.noGenerationYet": { en: "No generation yet", ja: "まだ生成結果はありません" },
@@ -5028,7 +5052,13 @@ const messages = {
   "library.bulkCurationConflict": { en: "Remove tags from either Add or Remove: {tags}", ja: "追加と削除の両方にあるタグを片方から外してください: {tags}" },
   "library.bulkCurationOperationLimit": { en: "Add or remove up to 100 tags at a time. Reduce the entries.", ja: "一度に追加または削除できるタグはそれぞれ100件までです。入力を減らしてください。" },
   "library.bulkCurationTagLimit": { en: "An image can have up to 160 tags. Remove tags or reduce the additions.", ja: "1枚に設定できるタグは160件までです。削除するタグを増やすか、追加数を減らしてください。" },
-  "library.bulkCurationSelectionLimit": { en: "Edit up to 500 images at once. Reduce the selection.", ja: "一度に編集できるのは500枚までです。選択を減らしてください。" },
+  "library.bulkCurationSelectionLimit": { en: "To change favorites or tags, select up to 500 items.", ja: "お気に入りやタグを変更する場合は、500件以内で選択してください。" },
+  "library.organizationRating": { en: "Rating: {rating}", ja: "評価：{rating}" },
+  "library.organizationMove": { en: "Move to {folder}", ja: "移動先：{folder}" },
+  "library.organizationSaved": { en: "{action} — {saved} saved.", ja: "{action}（{saved}件保存済み）" },
+  "library.organizationPartial": { en: "{action} — {saved} saved, {failed} not confirmed, {pending} not attempted.", ja: "{action}（保存済み：{saved}件、保存を確認できず：{failed}件、未処理：{pending}件）" },
+  "library.organizationRetry": { en: "Retry remaining {count}", ja: "残り{count}件を再試行" },
+  "library.organizationMissing": { en: "Some selected items were not in the save result.", ja: "一部の項目が保存結果に含まれていません。" },
   "library.bulkDelete": { en: "Delete selected", ja: "選択項目を削除" },
   "library.bulkDeleteSelected": { en: "{count} items selected", ja: "{count} 件を選択中" },
   "library.bulkDeleteDescription": { en: "Remove the selected generation records from Media Library. This cannot be undone. Choose whether Asteria-owned files should also be deleted.", ja: "選択した生成履歴をメディアライブラリから削除します。この操作は取り消せません。Asteriaが管理する関連ファイルも削除するか選択してください。" },
@@ -5090,6 +5120,7 @@ const messages = {
   "library.reuseDetailHelp": { en: "Send this result into the next creation step.", ja: "この結果を次の制作ステップへ送ります。" },
   "library.useAsImg2Img": { en: "Use as img2img", ja: "img2imgに使う" },
   "library.useInVideo": { en: "Use in Video", ja: "Videoで使う" },
+  "library.videoSourceUnavailable": { en: "The selected image has no matching history entry for use in Video. Select another image.", ja: "選んだ画像は動画の素材として履歴から特定できません。別の画像を選んでください。" },
   "library.imageToolsUnavailableForMedia": { en: "Image Edit, img2img, Eagle, Topaz, and image comparison are available only for images.", ja: "画像編集、img2img、Eagle、Topaz、画像比較は画像でのみ利用できます。" },
   "library.openInImage": { en: "Open in Image", ja: "画像編集で開く" },
   "library.expand": { en: "Expand", ja: "拡大" },
@@ -5149,15 +5180,16 @@ const messages = {
   "library.musicExecutionProfile": { en: "Memory profile", ja: "メモリ使用方式" },
   "library.sequence.details": { en: "Video Sequence", ja: "連続動画" },
   "library.sequence.continueEdit": { en: "Continue / Edit Sequence", ja: "連続動画を続ける・編集" },
-  "library.sequence.chainRevision": { en: "Current chain revision {revision}", ja: "現在のチェーン改訂 {revision}" },
+  "library.sequence.chainRevision": { en: "Clip selection revision {revision}", ja: "クリップの採用履歴：第{revision}版" },
   "library.sequence.assemblyRevision": { en: "Assembly {revision}", ja: "連結 {revision}" },
-  "library.sequence.clipCount": { en: "{count} accepted clips", ja: "採用クリップ {count}本" },
+  "library.sequence.clipCount": { en: "Accepted clips: {count}", ja: "採用クリップ {count}本" },
   "library.sequence.acceptedClips": { en: "Accepted clips", ja: "採用クリップ" },
   "library.sequence.clip": { en: "Clip {number}", ja: "クリップ {number}" },
   "library.sequence.clipPlayer": { en: "Accepted clip {number}", ja: "採用クリップ {number}" },
   "library.sequence.artifactMissing": { en: "Source file unavailable", ja: "元ファイルを利用できません" },
   "library.sequence.noPlayableClip": { en: "No accepted clip is currently playable.", ja: "現在再生できる採用クリップはありません。" },
-  "library.sequence.history": { en: "Previous and invalidated clips ({count})", ja: "過去・無効化クリップ（{count}）" },
+  "library.sequence.unrecordedClips": { en: "This history entry does not identify the clips used in the finished video.", ja: "この履歴では、完成時に採用したクリップを特定できません。" },
+  "library.sequence.history": { en: "Other candidates in the edit history ({count})", ja: "編集履歴の他の候補（{count}）" },
   "library.sequence.historyState.history": { en: "Previous candidate", ja: "過去の候補" },
   "library.sequence.historyState.invalidated": { en: "Needs regeneration", ja: "再生成が必要" },
   "library.sequence.context.initial": { en: "First clip", ja: "最初のクリップ" },
@@ -5386,6 +5418,7 @@ const messages = {
   "lora.training.preparedFilesAria": { en: "Prepared LoRA training files", ja: "準備済みLoRA学習ファイル" },
   "lora.training.preparedFiles": { en: "Prepared Files", ja: "準備済みファイル" },
   "lora.training.preparedFilesSummary": { en: "{count} images / {skipped} skipped", ja: "{count} 枚 / {skipped} 件スキップ" },
+  "lora.training.preparedCountNotRecorded": { en: "The image count was not recorded when this run was prepared.", ja: "この学習記録には準備時の画像数が記録されていません。" },
   "lora.training.root": { en: "Root", ja: "ルート" },
   "lora.training.images": { en: "Images", ja: "画像" },
   "lora.training.datasetConfig": { en: "Dataset settings", ja: "学習データの設定" },
@@ -5924,6 +5957,8 @@ const messages = {
   "lora.caption.warningCaptionTxtSkipped": { en: "Caption text files were skipped because metadata-only output is selected.", ja: "メタデータのみの出力設定のため、キャプションtxtは作成しませんでした。" },
   "lora.caption.warningImageSkipped": { en: "Some images were skipped; check the image paths and supported formats.", ja: "一部の画像をスキップしました。画像パスと対応形式を確認してください。" },
   "lora.caption.warningCaptionSourceNeedsReview": { en: "Some caption evidence could not be read; review the source files.", ja: "一部のキャプション根拠を読み取れませんでした。根拠ファイルを確認してください。" },
+  "lora.caption.warningSourceAmbiguous": { en: "No caption was imported for “{path}”: more than one match is possible. Match the image folder structure and enable Recursive.", ja: "「{path}」に対応する説明ファイルを特定できなかったため、読み込みを見送りました。画像と同じフォルダー構成にして「サブフォルダも含める」を選んでください。" },
+  "lora.caption.invalidExtension": { en: "Choose a caption file extension such as .txt that is valid and differs from the image extension.", ja: "キャプションの拡張子には、.txt など、画像とは異なる有効な拡張子を指定してください。" },
   "lora.caption.warningRonExportNeedsReview": { en: "RON sidecar export needs review; check the selected sidecar files.", ja: "RONサイドカーを書き出す前に確認が必要です。対象ファイルを確認してください。" },
   "lora.caption.warningSampleLowResolution": { en: "Check low-resolution sample images before using this run.", ja: "この実行を使う前に低解像度のサンプル画像を確認してください。" },
   "lora.caption.warningSampleMediumResolution": { en: "Check medium-resolution sample images before using this run.", ja: "この実行を使う前に中解像度のサンプル画像を確認してください。" },
@@ -6669,8 +6704,8 @@ const messages = {
   "settings.modelRootState.saving": { en: "Saving", ja: "保存中" },
   "settings.modelRootState.save-error": { en: "Save error", ja: "保存エラー" },
   "settings.modelRootState.saved-needs-review": { en: "Saved — review needed", ja: "保存済み・確認が必要" },
-  "settings.refreshDialog.title": { en: "Unsaved settings changed", ja: "保存されていない設定が変更されています" },
-  "settings.refreshDialog.detail": { en: "Discarding reloads the latest saved settings and replaces the unsaved sections listed below.", ja: "破棄して更新すると、以下の未保存セクションは最新の保存済み設定で置き換わります。" },
+  "settings.refreshDialog.title": { en: "You have unsaved changes", ja: "未保存の変更があります" },
+  "settings.refreshDialog.detail": { en: "If you discard your changes, the following settings will return to their saved values.", ja: "変更を破棄して更新すると、次の設定が保存済みの値に戻ります。" },
   "settings.refreshDialog.changedLabel": { en: "Changed sections", ja: "変更されたセクション" },
   "settings.refreshDialog.keepEditing": { en: "Keep editing", ja: "編集を続ける" },
   "settings.refreshDialog.discardAndRefresh": { en: "Discard changes & refresh", ja: "変更を破棄して更新" },
@@ -6707,6 +6742,7 @@ const messages = {
   "settings.diagnostics.readiness.degraded": { en: "Needs attention", ja: "確認が必要" },
   "settings.diagnostics.readiness.action_required": { en: "Action required", ja: "対応が必要" },
   "settings.diagnostics.issue.runtime_unavailable": { en: "The generation runtime is stopped.", ja: "生成ランタイムが停止しています。" },
+  "settings.diagnostics.issue.runtime_status_unknown": { en: "Asteria could not check the generation runtime’s status. Select Refresh to try again.", ja: "生成ランタイムの状態を確認できませんでした。「更新」を押してもう一度確認してください。" },
   "settings.diagnostics.issue.runtime_unhealthy": { en: "The generation runtime is not responding normally.", ja: "生成ランタイムが正常に応答していません。" },
   "settings.diagnostics.issue.runtime_ownership_unverified": { en: "Asteria cannot safely verify ownership of the running runtime.", ja: "実行中ランタイムの所有権を安全に確認できません。" },
   "settings.diagnostics.issue.runtime_cleanup_pending": { en: "Runtime cleanup must finish before the next operation.", ja: "次の処理を始める前にランタイムの後処理が必要です。" },
@@ -7554,12 +7590,14 @@ const useAsteriaI18n = () => {
   function setLocale(nextLocale) {
     locale.value = nextLocale === "ja" ? "ja" : "en";
   }
-  function t(key, replacements = {}) {
+  function t(key, replacements) {
     const entry2 = messages[key];
     const baseText = entry2 ? entry2[locale.value] : key;
-    return Object.entries(replacements).reduce((text, [name, value]) => {
-      return text.replaceAll(`{${name}}`, String(value));
-    }, baseText);
+    if (!replacements) return baseText;
+    return baseText.replace(
+      /\{([^{}]+)\}/g,
+      (slot, name) => Object.prototype.hasOwnProperty.call(replacements, name) ? String(replacements[name]) : slot
+    );
   }
   function vocabularyTerm(key) {
     const entry2 = vocabulary[key];
@@ -7581,7 +7619,7 @@ const useAsteriaI18n = () => {
     vocabularyTerm
   };
 };
-const _sfc_main$2Q = /* @__PURE__ */ defineComponent({
+const _sfc_main$2R = /* @__PURE__ */ defineComponent({
   __name: "AssetRefreshIndicator",
   __ssrInlineRender: true,
   props: {
@@ -7639,14 +7677,14 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _sfc_setup$2Q = _sfc_main$2Q.setup;
-_sfc_main$2Q.setup = (props, ctx) => {
+const _sfc_setup$2R = _sfc_main$2R.setup;
+_sfc_main$2R.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/AssetRefreshIndicator.vue");
-  return _sfc_setup$2Q ? _sfc_setup$2Q(props, ctx) : void 0;
+  return _sfc_setup$2R ? _sfc_setup$2R(props, ctx) : void 0;
 };
-const AssetRefreshIndicator = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2Q, [["__scopeId", "data-v-580e201b"]]), { __name: "StudioAssetRefreshIndicator" });
-const _sfc_main$2P = /* @__PURE__ */ defineComponent({
+const AssetRefreshIndicator = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2R, [["__scopeId", "data-v-580e201b"]]), { __name: "StudioAssetRefreshIndicator" });
+const _sfc_main$2Q = /* @__PURE__ */ defineComponent({
   __name: "GenerateActionStrip",
   __ssrInlineRender: true,
   props: {
@@ -7748,13 +7786,13 @@ const _sfc_main$2P = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2P = _sfc_main$2P.setup;
-_sfc_main$2P.setup = (props, ctx) => {
+const _sfc_setup$2Q = _sfc_main$2Q.setup;
+_sfc_main$2Q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/GenerateActionStrip.vue");
-  return _sfc_setup$2P ? _sfc_setup$2P(props, ctx) : void 0;
+  return _sfc_setup$2Q ? _sfc_setup$2Q(props, ctx) : void 0;
 };
-const GenerateActionStrip = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2P, [["__scopeId", "data-v-8d0aef49"]]), { __name: "StudioGenerateActionStrip" });
+const GenerateActionStrip = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2Q, [["__scopeId", "data-v-8d0aef49"]]), { __name: "StudioGenerateActionStrip" });
 const adjustmentDefaults = {
   flux_true_cfg: 1,
   freeu_enabled: false,
@@ -7911,6 +7949,7 @@ function imageCheckReasonKey(reason) {
   ].includes(reason)) return "imageCheck.settingsRequired";
   return "imageCheck.unknown";
 }
+const hasFailedComposition = (item) => item?.status === "failed" && item.settings?.failure_code === "inpaint_composite_failed";
 const fourCC = (bytes, offset) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
 const heicBrands = /* @__PURE__ */ new Set(["heic", "heix", "hevc", "hevx", "heim", "heis", "hevm", "hevs"]);
 const sourcePhotoMimeType = (data) => {
@@ -8129,7 +8168,7 @@ const removeExactPromptFragments = (prompt, fragments) => {
       const startsAtFragmentBoundary = index === 0 || before2.endsWith(",\n");
       const endsAtFragmentBoundary = after2.length === 0 || after2.startsWith(",\n") || fragment.endsWith(",") && after2.startsWith("\n");
       if (startsAtFragmentBoundary && endsAtFragmentBoundary) break;
-      index = next.lastIndexOf(fragment, index - 1);
+      index = index === 0 ? -1 : next.lastIndexOf(fragment, index - 1);
     }
     if (index < 0) continue;
     const before = next.slice(0, index);
@@ -8156,16 +8195,17 @@ const promptInputV2EditorSections = (sections) => sections.map((section) => ({
   order: section.order,
   text: section.content.mode === "global" ? section.content.text : [...section.content.targets].sort((left, right) => left.order - right.order)[0]?.text ?? ""
 }));
-const cloneTransition = (transition) => transition ? {
+const clonePromptTransition = (transition) => transition ? {
   sections: clonePromptSections(transition.sections),
   sourceCombinedPrompt: transition.sourceCombinedPrompt,
-  revision: transition.revision
+  revision: transition.revision,
+  ...transition.placementTargetTexts && { placementTargetTexts: [...transition.placementTargetTexts] }
 } : null;
 const cloneEditorState = (state) => ({
   mode: state.mode,
   prompt: state.prompt,
   sections: clonePromptSections(state.sections),
-  transition: cloneTransition(state.transition),
+  transition: clonePromptTransition(state.transition),
   transitionRevision: state.transitionRevision,
   notice: state.notice
 });
@@ -8287,6 +8327,12 @@ const parsePromptInput = (value) => {
     sections: clonePromptSections(parsedSections)
   };
 };
+const ordinaryPromptSections = (sections) => sections.map((section) => ({
+  id: section.id,
+  label: section.label,
+  order: section.order,
+  text: promptSectionV2Text(section)
+}));
 const releasePromptInput = (value) => {
   const input = parsePromptInput(value);
   if (!input || input.schema_version === PROMPT_INPUT_V1_SCHEMA_VERSION) return value;
@@ -8296,12 +8342,7 @@ const releasePromptInput = (value) => {
   return {
     schema_version: PROMPT_INPUT_V1_SCHEMA_VERSION,
     mode: "sections",
-    sections: input.sections?.map((section) => ({
-      id: section.id,
-      label: section.label,
-      order: section.order,
-      text: promptSectionV2Text(section)
-    }))
+    sections: ordinaryPromptSections(input.sections ?? [])
   };
 };
 const combinePromptSections = (sections) => joinPromptFragments([...sections].sort((left, right) => left.order - right.order).map((section) => normalizePromptSectionText(section.text)).filter(Boolean));
@@ -8427,9 +8468,10 @@ const restorePromptInputState = (prompt, rawPromptInput, transitionRevision = 0)
   if (promptInput.mode === "single") {
     return fallback("");
   }
-  const editorSections = promptInput.schema_version === PROMPT_INPUT_V2_SCHEMA_VERSION ? promptInputV2EditorSections(promptInput.sections ?? []) : clonePromptSections(promptInput.sections ?? []);
+  const editorSections = promptInput.schema_version === PROMPT_INPUT_V2_SCHEMA_VERSION ? ordinaryPromptSections(promptInput.sections ?? []) : clonePromptSections(promptInput.sections ?? []);
   if (combinePromptSections(editorSections) !== prompt) {
-    return fallback("prompt_input_mismatch_fallback");
+    const legacy = [...editorSections].sort((a, b) => a.order - b.order).map((section) => normalizePromptSectionText(section.text)).filter(Boolean).join("\n");
+    if (legacy !== prompt) return fallback("prompt_input_mismatch_fallback");
   }
   return {
     mode: "sections",
@@ -8596,7 +8638,7 @@ class GenerationRepeatClient {
     if (this.stopped) await this.stop(this.stopCurrent);
     return accepted.data;
   }
-  async restore() {
+  async restore(isCurrent = () => true) {
     let saved = null;
     try {
       saved = JSON.parse(this.hooks.storage?.getItem(REPEAT_SESSION_KEY) || "null");
@@ -8606,6 +8648,7 @@ class GenerationRepeatClient {
     if (!saved?.request_id || saved.id != null && typeof saved.id !== "string") return null;
     this.session = saved;
     const record = await this.hooks.request(saved.id ? `/api/generations/repeats/${encodeURIComponent(saved.id)}` : `/api/generations/repeats/by-request/${encodeURIComponent(saved.request_id)}`);
+    if (!isCurrent()) return null;
     this.save({ ...saved, id: record.id });
     this.adopt(record);
     return record;
@@ -8961,10 +9004,6 @@ const compatibleSettingBindings = {
   topaz_png_compression: "topazPngCompression"
 };
 const cloneValue$2 = (value) => structuredClone(value);
-const clonePromptTransition = (transition) => transition ? {
-  ...transition,
-  sections: transition.sections.map((section) => ({ ...section }))
-} : null;
 const applyImportedPromptState = (current, preview) => {
   const negativePrompt = preview.negative_prompt.presence === "present" ? preview.negative_prompt.value : current.negativePrompt;
   if (preview.positive_prompt.presence === "absent") {
@@ -9670,6 +9709,7 @@ const reusableGenerationSeed = (output) => {
   const seed = Number(output?.seed);
   return Number.isSafeInteger(seed) && seed >= 0 ? seed : null;
 };
+const isLanBrowserOrigin = (pageOrigin) => Boolean(pageOrigin && !["127.0.0.1", "localhost", "[::1]"].includes(new URL(pageOrigin).hostname));
 const apiBaseForBrowser = (configured, pageOrigin, override) => {
   return (override || configured).replace(/\/$/, "");
 };
@@ -9750,6 +9790,7 @@ const knownErrorCodeKeys = {
   missing_controlnet_mode_runtime_nodes: "generation.error.controlNetModeUnavailable",
   missing_controlnet_image: "generation.error.missingControlNetImage",
   missing_controlnet_model: "generation.error.missingControlNetModel",
+  missing_controlnet_pose_detector: "generation.error.missingPoseDetector",
   unsupported_controlnet_preprocessor: "generation.error.unsupportedControlNetPreprocessor",
   missing_anima_lllite_runtime_nodes: "generation.error.missingAnimaLLLiteRuntime",
   missing_anima_regional_runtime_nodes: "generation.error.missingAnimaRegionalRuntime",
@@ -9826,6 +9867,9 @@ const knownErrorCodeKeys = {
   inpaint_only_masked_size_mismatch: "generation.error.inpaintSizeMismatch",
   inpaint_only_masked_empty_mask: "generation.error.inpaintEmptyMask",
   inpaint_only_masked_geometry_invalid: "generation.error.inpaintGeometryInvalid",
+  inpaint_only_masked_source_too_small: "generation.error.inpaintSourceTooSmall",
+  inpaint_only_masked_composite_bounds_invalid: "generation.error.inpaintCompositeBounds",
+  inpaint_only_masked_composite_io_failed: "generation.error.inpaintCompositeIO",
   model_profile_not_found: "generation.error.profileUnavailable",
   generation_schema_load_failed: "generation.error.schemaUnavailable",
   generation_schema_not_found: "generation.error.schemaUnavailable",
@@ -9840,6 +9884,7 @@ const knownErrorCodeKeys = {
   remaster_primary_output_invalid: "generation.error.remasterOutputInvalid",
   remaster_cancelled: "generation.error.remasterCancelled",
   metadata_export_failed: "library.error.metadataExport",
+  image_history_registration_pending: "resultPane.registrationRecovery",
   library_export_not_found: "assistant.bundleNotFound",
   advanced_styles_persistence_failed: "common.error.advancedStyles",
   advanced_styles_thumbnail_identity_conflict: "common.error.styleThumbnailIdentityConflict",
@@ -9962,6 +10007,7 @@ const knownErrorCodeKeys = {
   lora_training_trainer_config_conflict: "lora.error.trainerConfigConflict",
   lora_training_run_active: "lora.error.runActive",
   lora_training_dataset_not_found: "common.error.notFound",
+  lora_training_caption_extension_invalid: "lora.caption.invalidExtension",
   lora_caption_assist_provider_endpoint_invalid: "common.error.invalidProviderEndpoint",
   lora_caption_assist_provider_api_key_required: "common.error.providerApiKeyRequired",
   filename_template_empty: "settings.validation.filename_template_empty",
@@ -9976,6 +10022,7 @@ const knownErrorCodeKeys = {
   eagle_import_failed: "common.error.eagleImport",
   eagle_folder_list_failed: "common.error.eagleFolders",
   output_image_not_found: "common.error.outputImageNotFound",
+  output_image_ambiguous: "common.error.outputImageAmbiguous",
   invalid_output_image: "common.error.invalidOutputImage",
   output_image_unreadable: "common.error.outputImageUnreadable",
   output_image_not_registered: "common.error.outputImageNotRegistered",
@@ -11415,6 +11462,10 @@ const useGenerationStore = defineStore("generation", {
     schemaLoading: false,
     schemaRequestId: 0,
     restoringHistory: false,
+    historySelectionRevision: 0,
+    historyModelRestoreIssues: [],
+    historyModelRestoreId: null,
+    historyModelProfileKept: false,
     runtime: "comfy_workflow",
     remaster: createRemasterState("sdxl"),
     remasterResult: null,
@@ -11432,10 +11483,7 @@ const useGenerationStore = defineStore("generation", {
         mode: this.promptInputMode,
         prompt: this.prompt,
         sections: this.promptSections.map((section) => ({ ...section })),
-        transition: this.promptTransition ? {
-          ...this.promptTransition,
-          sections: this.promptTransition.sections.map((section) => ({ ...section }))
-        } : null,
+        transition: clonePromptTransition(this.promptTransition),
         transitionRevision: this.promptTransitionRevision,
         notice: this.promptInputNotice
       };
@@ -11444,10 +11492,7 @@ const useGenerationStore = defineStore("generation", {
       this.promptInputMode = state.mode;
       this.prompt = state.prompt;
       this.promptSections = state.sections.map((section) => ({ ...section }));
-      this.promptTransition = state.transition ? {
-        ...state.transition,
-        sections: state.transition.sections.map((section) => ({ ...section }))
-      } : null;
+      this.promptTransition = clonePromptTransition(state.transition);
       this.promptTransitionRevision = state.transitionRevision;
       this.promptInputNotice = state.notice;
     },
@@ -11492,6 +11537,7 @@ const useGenerationStore = defineStore("generation", {
         if (next2.transition) {
           next2.transition.sections = transitionSections.map((section) => ({ ...section }));
           next2.transition.sourceCombinedPrompt = prompt;
+          next2.transition.placementTargetTexts = spatialSections.flatMap((section) => section.content.mode === "targets" ? section.content.targets.map((target) => target.text) : []);
         }
         this.applyPromptEditorState(next2);
         this.spatialPromptInput = null;
@@ -11502,8 +11548,8 @@ const useGenerationStore = defineStore("generation", {
       }
       const current = this.promptEditorState();
       const next = mode === "sections" ? enterSectionsMode(current) : enterSingleMode(current);
-      if (mode === "sections" && next.notice) {
-        const previousTargetTexts = this.spatialPromptInput?.sections ? this.spatialPromptInput.sections.flatMap((section) => section.content.mode === "targets" ? [...section.content.targets].sort((left, right) => left.order - right.order).map((target) => target.text) : []) : current.transition?.sections.filter((section) => section.id !== "base").map((section) => section.text) ?? [];
+      const previousTargetTexts = current.transition?.placementTargetTexts;
+      if (mode === "sections" && next.notice && previousTargetTexts?.length) {
         const base = next.sections.find((section) => section.id === "base");
         if (base) {
           base.text = removeExactPromptFragments(base.text, previousTargetTexts);
@@ -11923,9 +11969,12 @@ const useGenerationStore = defineStore("generation", {
     async restoreRepeatSession() {
       if (this.repeatFollowing || this.autoRepeatActive || this.loading) return;
       const client = this.createRepeatClient();
+      const isCurrent = () => repeatClients.get(this) === client;
+      let ownsLoading = false;
       try {
-        const record = await client.restore();
-        if (!record) return;
+        const record = await client.restore(isCurrent);
+        if (!record || !isCurrent()) return;
+        ownsLoading = true;
         this.loading = true;
         this.restoringHistory = true;
         try {
@@ -11948,9 +11997,9 @@ const useGenerationStore = defineStore("generation", {
         }
         await this.followCoreRepeat(client);
       } catch (error) {
-        this.error = `${useAsteriaI18n().t("generation.repeatConnectionLost")} ${errorMessage$3(error)}`;
+        if (isCurrent()) this.error = `${useAsteriaI18n().t("generation.repeatConnectionLost")} ${errorMessage$3(error)}`;
       } finally {
-        this.loading = false;
+        if (ownsLoading && isCurrent()) this.loading = false;
       }
     },
     async generateFromBranch(id, changes) {
@@ -11984,128 +12033,15 @@ const useGenerationStore = defineStore("generation", {
       this.error = "";
       this.result = null;
       try {
-        const activeInputs = generationProfileFieldValues(this, useRuntimeStore());
-        assertExactSeedInputs(activeInputs);
-        assertControlNetModeSubmission(generationModuleUnits(this.profile, "controlnet", this.controlNetUnits), this.profile);
-        assertSeedResizeSubmission(activeInputs);
-        const promptSnapshot = this.promptRequestSnapshot();
-        const schedulers = normalizeGenerationSchedulers(this.profile, this.scheduler, this.hiresScheduler);
         const endpoint = this.mode === "img2img" ? "/api/generations/jobs/img2img" : this.mode === "inpaint" ? "/api/generations/jobs/inpaint" : "/api/generations/jobs/txt2img";
-        const modelSlotOverrides = modelSlotOverridesForRequest(this.profile);
         const response = await $fetch(endpoint, {
           baseURL: useApiBase(),
           method: "POST",
           body: {
-            ...promptSnapshot,
-            runtime: this.runtime,
-            ...generationModeFields(this.mode, {
-              initImagePath: this.initImagePath,
-              maskImagePath: this.maskImagePath,
-              denoisingStrength: this.img2imgDenoisingStrength,
-              maskBlur: this.inpaintMaskBlur,
-              maskedContent: this.inpaintMaskedContent,
-              inpaintArea: activeInputs.inpaintArea,
-              imageEditLineage: this.imageEditLineage
-            }),
-            negative_prompt: activeInputs.negativePrompt,
-            image_check_enabled: this.imageCheckEnabled,
-            steps: this.steps,
-            cfg_scale: this.cfgScale,
-            distilled_cfg_scale: this.distilledCfgScale,
-            anima_qwen35_adapter_strength: this.animaQwen35AdapterStrength,
-            anima_qwen35_negative_adapter_strength: this.animaQwen35NegativeAdapterStrength,
-            seed: this.seed,
-            subseed: activeInputs.subseed,
-            subseed_strength: activeInputs.subseedStrength,
-            seed_resize_from_w: activeInputs.seedResizeFromW,
-            seed_resize_from_h: activeInputs.seedResizeFromH,
-            width: this.width,
-            height: this.height,
+            ...this.generationRequestBody(),
             batch_size: batch?.batchSize ?? this.batchSize,
             batch_count: batch?.batchCount ?? this.batchCount,
-            sampler: this.sampler,
-            scheduler: schedulers.scheduler,
-            restore_faces: activeInputs.restoreFaces,
-            tiling: activeInputs.tiling,
-            vae: this.vae,
-            clip_skip: activeInputs.clipSkip,
-            ...adjustmentRequest(this.profile, this),
-            refiner_enabled: activeInputs.refinerEnabled,
-            refiner_checkpoint: activeInputs.refinerCheckpoint,
-            refiner_switch_at: this.refinerSwitchAt,
-            hires_enabled: requestHiresEnabled(this.mode, activeInputs.hiresEnabled),
-            hires_denoising_strength: this.hiresDenoisingStrength,
-            hires_scale: this.hiresScale,
-            hires_steps: this.hiresSteps,
-            hires_resize_width: this.hiresResizeWidth,
-            hires_resize_height: this.hiresResizeHeight,
-            hires_upscaler: this.hiresUpscaler,
-            hires_checkpoint: activeInputs.hiresCheckpoint,
-            hires_sampler: this.hiresSampler,
-            hires_scheduler: schedulers.hiresScheduler,
-            hires_prompt: activeInputs.hiresPrompt,
-            hires_negative_prompt: activeInputs.hiresNegativePrompt,
-            hires_cfg_scale: this.hiresCfgScale,
-            hires_distilled_cfg_scale: this.hiresDistilledCfgScale,
-            hires_keep_first_pass: this.hiresKeepFirstPass,
-            record_enhancement_stages: this.recordEnhancementStages,
-            record_making_video: this.recordMakingVideo,
-            record_word_masks: this.recordWordMasks,
-            record_branch_step: this.recordBranchStep > 0 ? this.recordBranchStep : null,
-            topaz_enabled: this.topazEnabled,
-            topaz_lighting: this.topazLighting,
-            topaz_color: this.topazColor,
-            topaz_sharpen: this.topazSharpen,
-            topaz_denoise: this.topazDenoise,
-            topaz_override: this.topazOverride,
-            topaz_show_settings: this.topazShowSettings,
-            topaz_png_compression: this.topazPngCompression,
-            advanced_styles: this.advancedStyles,
-            loras: serializeLoraSelections(this.loras, this.profile),
-            controlnet_units: generationModuleUnits(this.profile, "controlnet", this.controlNetUnits).map((unit) => ({
-              enabled: unit.enabled,
-              model: unit.model,
-              control_type: unit.controlType,
-              preprocessor: unit.preprocessor,
-              image_path: unit.imagePath,
-              weight: unit.weight,
-              guidance_start: unit.guidanceStart,
-              guidance_end: unit.guidanceEnd,
-              control_mode: unit.controlMode,
-              resize_mode: unit.resizeMode,
-              pixel_perfect: unit.pixelPerfect
-            })),
-            anima_lllite_units: generationModuleUnits(this.profile, "anima", this.animaLLLiteUnits).map((unit) => ({
-              enabled: unit.enabled,
-              model: unit.model,
-              image_path: unit.imagePath,
-              mask_image_path: unit.maskImagePath,
-              strength: unit.strength,
-              guidance_start: unit.guidanceStart,
-              guidance_end: unit.guidanceEnd,
-              preserve_wrapper: unit.preserveWrapper
-            })),
-            detailer_units: generationModuleUnits(this.profile, "detailer", this.detailerUnits).map((unit) => ({
-              enabled: unit.enabled,
-              detector: unit.detector,
-              prompt: unit.prompt,
-              negative_prompt: unit.negativePrompt,
-              confidence: unit.confidence,
-              mask_blur: unit.maskBlur,
-              denoising_strength: unit.denoisingStrength,
-              inpaint_only_masked: unit.inpaintOnlyMasked,
-              guide_size: unit.guideSize,
-              max_size: unit.maxSize,
-              bbox_dilation: unit.bboxDilation,
-              bbox_crop_factor: unit.bboxCropFactor,
-              steps: unit.steps,
-              cfg_scale: unit.cfgScale,
-              sampler: unit.sampler,
-              scheduler: unit.scheduler
-            })),
-            profile: this.profile,
-            ...modelSlotOverrides ? { model_slot_overrides: modelSlotOverrides } : {},
-            remaster: remasterSettingsPayload(this.remaster)
+            image_check_enabled: this.imageCheckEnabled
           }
         });
         this.currentJob = response;
@@ -12312,11 +12248,22 @@ const useGenerationStore = defineStore("generation", {
         this.applyImageCheckOutcome();
         this.currentJob.preview_path = firstImageOutput(this.result.output_paths);
         void useGenerationHistoryStore().fetchHistory();
-      } else if (this.restoreCancelledGeneration()) {
+      } else if (this.restoreCancelledGeneration() || this.restoreFailedInpaint()) {
         return;
       } else if (this.currentJob) {
         this.error = userFacingErrorMessage(this.currentJob.error || "generation_result_missing", "generation.error.generic");
       }
+    },
+    restoreFailedInpaint() {
+      const job = this.currentJob;
+      if (job?.status !== "failed" || !job.generation || !hasFailedComposition(job.generation)) return false;
+      this.result = job.generation;
+      job.preview_path = "";
+      job.preview_paths = [];
+      this.stopRepeatRequested = true;
+      this.error = "";
+      void useGenerationHistoryStore().fetchHistory();
+      return true;
     },
     restoreCancelledGeneration() {
       if (this.currentJob?.status !== "cancelled") return false;
@@ -12376,7 +12323,7 @@ const useGenerationStore = defineStore("generation", {
             socket.close();
             void useGenerationHistoryStore().fetchHistory();
           } else if (["failed", "cancelled", "interrupted"].includes(this.currentJob.status)) {
-            if (!this.restoreCancelledGeneration()) {
+            if (!this.restoreCancelledGeneration() && !this.restoreFailedInpaint()) {
               this.error = userFacingErrorMessage(this.currentJob.error, "generation.error.generic");
             }
             finish(true);
@@ -13455,9 +13402,47 @@ const useGenerationStore = defineStore("generation", {
         this.restoringHistory = false;
       }
     },
-    selectHistoryItem(item) {
+    async restoreHistorySelection(item) {
+      const revision = ++this.historySelectionRevision;
+      const initialProfile = this.profile;
+      const models = useModelDependenciesStore();
+      this.restoringHistory = true;
+      try {
+        const entries = Object.entries(item.model_slots ?? {});
+        let resolution = { slots: {}, issues: [] };
+        if (entries.length) {
+          try {
+            resolution = await $fetch(`/api/generations/history/${item.id}/model-slots`, {
+              baseURL: useApiBase(),
+              retry: 0,
+              timeout: 3e4
+            });
+          } catch {
+            resolution.issues = entries.map(([slot, reference]) => ({ slot, reference, reason: "unverified" }));
+          }
+        }
+        if (revision !== this.historySelectionRevision || this.profile !== initialProfile) return false;
+        const primaryUnavailable = resolution.issues.some((i) => i.slot === "checkpoint" || i.slot === "diffusion_model");
+        const profile = primaryUnavailable ? initialProfile : item.profile;
+        this.profile = profile;
+        await Promise.all([models.refresh(profile), this.applyProfileSchema(profile)]);
+        if (revision !== this.historySelectionRevision || this.profile !== profile) return false;
+        this.selectHistoryItem(item, profile);
+        if (profile === item.profile && Object.keys(resolution.slots).length) {
+          const current = models.selectionProfile === profile ? models.selections : {};
+          models.setSessionModelSlotOverrides(profile, { ...current, ...resolution.slots });
+        }
+        this.historyModelRestoreIssues = resolution.issues;
+        this.historyModelRestoreId = item.id;
+        this.historyModelProfileKept = profile !== item.profile;
+        return true;
+      } finally {
+        if (revision === this.historySelectionRevision) this.restoringHistory = false;
+      }
+    },
+    selectHistoryItem(item, profile = item.profile) {
       this.result = item;
-      this.profile = item.profile;
+      this.profile = profile;
       const xyzInput = xyzLoraHistoryInput(item, "original");
       this.applyPromptState(
         xyzInput?.prompt ?? item.prompt,
@@ -13476,7 +13461,7 @@ const useGenerationStore = defineStore("generation", {
         hierarchyMode: lora.hierarchyMode ?? lora.hierarchy_mode ?? "chain"
       }));
       Object.assign(this, adjustmentDefaults);
-      this.applySettings(item.settings);
+      this.applySettings({ ...item.settings, profile });
       if (xyzInput) {
         this.promptPins = null;
         this.advancedStyles = [];
@@ -13495,7 +13480,7 @@ const useGenerationStore = defineStore("generation", {
     }
   }
 });
-const _sfc_main$2O = /* @__PURE__ */ defineComponent({
+const _sfc_main$2P = /* @__PURE__ */ defineComponent({
   __name: "PromptChoicesPreview",
   __ssrInlineRender: true,
   setup(__props) {
@@ -13550,13 +13535,13 @@ const _sfc_main$2O = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2O = _sfc_main$2O.setup;
-_sfc_main$2O.setup = (props, ctx) => {
+const _sfc_setup$2P = _sfc_main$2P.setup;
+_sfc_main$2P.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/PromptChoicesPreview.vue");
-  return _sfc_setup$2O ? _sfc_setup$2O(props, ctx) : void 0;
+  return _sfc_setup$2P ? _sfc_setup$2P(props, ctx) : void 0;
 };
-const PromptChoicesPreview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2O, [["__scopeId", "data-v-848bf7df"]]), { __name: "StudioPromptChoicesPreview" });
+const PromptChoicesPreview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2P, [["__scopeId", "data-v-848bf7df"]]), { __name: "StudioPromptChoicesPreview" });
 async function sha256Hex(bytes) {
   const subtle = globalThis.crypto?.subtle;
   const digest = subtle ? new Uint8Array(await subtle.digest("SHA-256", bytes)) : (await import('@noble/hashes/sha2.js')).sha256(
@@ -13896,7 +13881,7 @@ const adjustPromptWeight = (value, selectionStart, selectionEnd, direction) => {
   }
   return replacePromptSelection(value, span.start, span.end, replacement);
 };
-const _sfc_main$2N = /* @__PURE__ */ defineComponent({
+const _sfc_main$2O = /* @__PURE__ */ defineComponent({
   __name: "ProgressiveResourceList",
   __ssrInlineRender: true,
   props: {
@@ -13939,14 +13924,14 @@ const _sfc_main$2N = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2N = _sfc_main$2N.setup;
-_sfc_main$2N.setup = (props, ctx) => {
+const _sfc_setup$2O = _sfc_main$2O.setup;
+_sfc_main$2O.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ProgressiveResourceList.vue");
-  return _sfc_setup$2N ? _sfc_setup$2N(props, ctx) : void 0;
+  return _sfc_setup$2O ? _sfc_setup$2O(props, ctx) : void 0;
 };
-const ProgressiveResourceList = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2N, [["__scopeId", "data-v-83df5fe9"]]), { __name: "StudioGenerateProgressiveResourceList" });
-const _sfc_main$2M = /* @__PURE__ */ defineComponent({
+const ProgressiveResourceList = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2O, [["__scopeId", "data-v-83df5fe9"]]), { __name: "StudioGenerateProgressiveResourceList" });
+const _sfc_main$2N = /* @__PURE__ */ defineComponent({
   __name: "StyleChain",
   __ssrInlineRender: true,
   props: {
@@ -14131,14 +14116,14 @@ const _sfc_main$2M = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2M = _sfc_main$2M.setup;
-_sfc_main$2M.setup = (props, ctx) => {
+const _sfc_setup$2N = _sfc_main$2N.setup;
+_sfc_main$2N.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/StyleChain.vue");
-  return _sfc_setup$2M ? _sfc_setup$2M(props, ctx) : void 0;
+  return _sfc_setup$2N ? _sfc_setup$2N(props, ctx) : void 0;
 };
-const StyleChain = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2M, [["__scopeId", "data-v-67132c72"]]), { __name: "StudioStyleChain" });
-const _sfc_main$2L = /* @__PURE__ */ defineComponent({
+const StyleChain = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2N, [["__scopeId", "data-v-67132c72"]]), { __name: "StudioStyleChain" });
+const _sfc_main$2M = /* @__PURE__ */ defineComponent({
   __name: "AdvancedStylesPanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -14227,13 +14212,13 @@ const _sfc_main$2L = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2L = _sfc_main$2L.setup;
-_sfc_main$2L.setup = (props, ctx) => {
+const _sfc_setup$2M = _sfc_main$2M.setup;
+_sfc_main$2M.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/AdvancedStylesPanel.vue");
-  return _sfc_setup$2L ? _sfc_setup$2L(props, ctx) : void 0;
+  return _sfc_setup$2M ? _sfc_setup$2M(props, ctx) : void 0;
 };
-const AdvancedStylesPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2L, [["__scopeId", "data-v-c7e97ed2"]]), { __name: "StudioAdvancedStylesPanel" });
+const AdvancedStylesPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2M, [["__scopeId", "data-v-c7e97ed2"]]), { __name: "StudioAdvancedStylesPanel" });
 function useGenerationLoraSettings() {
   const generation = useGenerationStore();
   const models = useModelDependenciesStore();
@@ -14338,7 +14323,7 @@ function useGenerationLoraSettings() {
   };
   return { rows, find, appendPrompt, setWeight, setBlock, setHierarchy, setEnabled, remove };
 }
-const _sfc_main$2K = /* @__PURE__ */ defineComponent({
+const _sfc_main$2L = /* @__PURE__ */ defineComponent({
   __name: "SelectedLoRAStack",
   __ssrInlineRender: true,
   props: {
@@ -14631,14 +14616,14 @@ const _sfc_main$2K = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2K = _sfc_main$2K.setup;
-_sfc_main$2K.setup = (props, ctx) => {
+const _sfc_setup$2L = _sfc_main$2L.setup;
+_sfc_main$2L.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/SelectedLoRAStack.vue");
-  return _sfc_setup$2K ? _sfc_setup$2K(props, ctx) : void 0;
+  return _sfc_setup$2L ? _sfc_setup$2L(props, ctx) : void 0;
 };
-const SelectedLoRAStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2K, [["__scopeId", "data-v-b2756315"]]), { __name: "StudioSelectedLoRAStack" });
-const _sfc_main$2J = /* @__PURE__ */ defineComponent({
+const SelectedLoRAStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2L, [["__scopeId", "data-v-b2756315"]]), { __name: "StudioSelectedLoRAStack" });
+const _sfc_main$2K = /* @__PURE__ */ defineComponent({
   __name: "LoRABrowser",
   __ssrInlineRender: true,
   props: {
@@ -14773,14 +14758,14 @@ const _sfc_main$2J = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2J = _sfc_main$2J.setup;
-_sfc_main$2J.setup = (props, ctx) => {
+const _sfc_setup$2K = _sfc_main$2K.setup;
+_sfc_main$2K.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/LoRABrowser.vue");
-  return _sfc_setup$2J ? _sfc_setup$2J(props, ctx) : void 0;
+  return _sfc_setup$2K ? _sfc_setup$2K(props, ctx) : void 0;
 };
-const LoRABrowser = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2J, [["__scopeId", "data-v-d60b04bc"]]), { __name: "StudioLoRABrowser" });
-const _sfc_main$2I = /* @__PURE__ */ defineComponent({
+const LoRABrowser = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2K, [["__scopeId", "data-v-d60b04bc"]]), { __name: "StudioLoRABrowser" });
+const _sfc_main$2J = /* @__PURE__ */ defineComponent({
   __name: "PromptAssetsDrawer",
   __ssrInlineRender: true,
   props: {
@@ -14834,14 +14819,14 @@ const _sfc_main$2I = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2I = _sfc_main$2I.setup;
-_sfc_main$2I.setup = (props, ctx) => {
+const _sfc_setup$2J = _sfc_main$2J.setup;
+_sfc_main$2J.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptAssetsDrawer.vue");
-  return _sfc_setup$2I ? _sfc_setup$2I(props, ctx) : void 0;
+  return _sfc_setup$2J ? _sfc_setup$2J(props, ctx) : void 0;
 };
-const PromptAssetsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2I, [["__scopeId", "data-v-af30c1ba"]]), { __name: "StudioGeneratePromptAssetsDrawer" });
-const _sfc_main$2H = /* @__PURE__ */ defineComponent({
+const PromptAssetsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2J, [["__scopeId", "data-v-af30c1ba"]]), { __name: "StudioGeneratePromptAssetsDrawer" });
+const _sfc_main$2I = /* @__PURE__ */ defineComponent({
   __name: "PromptSectionsEditor",
   __ssrInlineRender: true,
   props: {
@@ -14883,13 +14868,367 @@ const _sfc_main$2H = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2H = _sfc_main$2H.setup;
-_sfc_main$2H.setup = (props, ctx) => {
+const _sfc_setup$2I = _sfc_main$2I.setup;
+_sfc_main$2I.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptSectionsEditor.vue");
-  return _sfc_setup$2H ? _sfc_setup$2H(props, ctx) : void 0;
+  return _sfc_setup$2I ? _sfc_setup$2I(props, ctx) : void 0;
 };
-const PromptSectionsEditor = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2H, [["__scopeId", "data-v-b5d45062"]]), { __name: "StudioGeneratePromptSectionsEditor" });
+const PromptSectionsEditor = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2I, [["__scopeId", "data-v-b5d45062"]]), { __name: "StudioGeneratePromptSectionsEditor" });
+const defaultImageCheckSettings = () => ({
+  enabled: false,
+  method: "llm",
+  provider_id: "",
+  save_rejected: false,
+  codex_model: "gpt-6.1-sol",
+  codex_timeout_seconds: 120
+});
+const projectSettingsRefreshIntent = ({
+  hasDirtySections,
+  requestType
+}) => {
+  if (requestType === "confirm") {
+    return "refresh";
+  }
+  if (requestType === "request") {
+    return hasDirtySections ? "confirm" : "refresh";
+  }
+  if (requestType === "keep" || requestType === "escape" || requestType === "cancel") {
+    return "stay";
+  }
+  return "stay";
+};
+const normalizeFilenameField = (field) => field.split(/[!:]/, 1)[0]?.split(".", 1)[0]?.split("[", 1)[0] ?? "";
+const projectSettingsFilenameState = (template, allowedFields) => {
+  const value = template.trim();
+  if (!value) {
+    return Object.freeze({ state: "empty", unknownFields: Object.freeze([]), canSave: false });
+  }
+  const fields = [];
+  for (let index = 0; index < value.length; index += 1) {
+    const character = value[index];
+    if (character === "{") {
+      if (value[index + 1] === "{") {
+        index += 1;
+        continue;
+      }
+      const closingIndex = value.indexOf("}", index + 1);
+      if (closingIndex < 0) {
+        return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
+      }
+      const expression = value.slice(index + 1, closingIndex);
+      if (!expression || expression.includes("{")) {
+        return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
+      }
+      const field = normalizeFilenameField(expression);
+      if (!field) {
+        return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
+      }
+      fields.push(field);
+      index = closingIndex;
+      continue;
+    }
+    if (character === "}") {
+      if (value[index + 1] === "}") {
+        index += 1;
+        continue;
+      }
+      return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
+    }
+  }
+  const allowed = new Set(allowedFields);
+  const unknownFields = Array.from(new Set(fields.filter((field) => !allowed.has(field)))).sort();
+  if (unknownFields.length) {
+    return Object.freeze({
+      state: "unknown-field",
+      unknownFields: Object.freeze(unknownFields),
+      canSave: false
+    });
+  }
+  return Object.freeze({ state: "valid", unknownFields: Object.freeze([]), canSave: true });
+};
+const projectSettingsImageMetadataState = (imageFormat) => imageFormat.toLowerCase() === "png" ? "embedded-and-sidecar" : "sidecar-only";
+const projectSettingsWritablePathState = ({
+  code,
+  operationStatus
+}) => {
+  if (operationStatus === "saving") {
+    return "saving";
+  }
+  if (operationStatus === "save-error") {
+    return "save-error";
+  }
+  if (operationStatus === "saved-needs-review") {
+    return "saved-needs-review";
+  }
+  if (operationStatus === "dirty" || operationStatus === "stale-validation" || operationStatus === "saving-stale") {
+    return "unchecked";
+  }
+  if (code === "directory_writable") {
+    return "writable";
+  }
+  if (code === "directory_missing") {
+    return "missing";
+  }
+  if (code === "not_directory") {
+    return "not-directory";
+  }
+  if (code === "directory_not_writable") {
+    return "not-writable";
+  }
+  return "unchecked";
+};
+const projectSettingsModelRootState = ({
+  exists,
+  operationStatus
+}) => {
+  if (operationStatus === "saving") {
+    return "saving";
+  }
+  if (operationStatus === "save-error") {
+    return "save-error";
+  }
+  if (operationStatus === "saved-needs-review") {
+    return "saved-needs-review";
+  }
+  if (operationStatus === "dirty" || operationStatus === "stale-validation" || operationStatus === "saving-stale") {
+    return "unchecked";
+  }
+  return exists ? "exists" : "missing";
+};
+const isWindowsDrivePath = (path) => /^[a-zA-Z]:[\\/]/.test(path);
+const isWindowsUncPath = (path) => /^(?:\\\\|\/\/)[^\\/]+[\\/][^\\/]+/.test(path);
+const isWindowsAbsolutePath = (path) => isWindowsDrivePath(path) || isWindowsUncPath(path);
+const isPosixAbsolutePath = (path) => path === "/" || /^\/[^/]/.test(path);
+const normalizeSettingsAbsolutePath = (path) => {
+  const trimmed = path.trim();
+  if (!trimmed) {
+    return "";
+  }
+  if (isWindowsDrivePath(trimmed)) {
+    const withBackslash = trimmed.replaceAll("/", "\\");
+    const normalized2 = withBackslash.replace(/^([a-zA-Z]:)\\+/, "$1\\").replace(/\\+/g, "\\");
+    return normalized2.length > 3 ? normalized2.replace(/\\+$/, "") : normalized2;
+  }
+  if (isWindowsUncPath(trimmed)) {
+    const withBackslash = trimmed.replaceAll("/", "\\");
+    const segments = withBackslash.replace(/^\\+/, "").split(/\\+/).filter(Boolean);
+    return segments.length >= 2 ? `\\\\${segments.join("\\")}` : "";
+  }
+  if (!isPosixAbsolutePath(trimmed)) {
+    return "";
+  }
+  const normalized = trimmed.replace(/\/+/g, "/");
+  return normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
+};
+const projectSettingsPathCandidates = (candidates) => {
+  const seen = /* @__PURE__ */ new Set();
+  const projected = [];
+  for (const candidate of candidates) {
+    const normalizedPath2 = normalizeSettingsAbsolutePath(candidate.path);
+    if (!normalizedPath2) {
+      continue;
+    }
+    const dedupeKey = isWindowsAbsolutePath(normalizedPath2) ? normalizedPath2.toLowerCase() : normalizedPath2;
+    if (seen.has(dedupeKey)) {
+      continue;
+    }
+    seen.add(dedupeKey);
+    projected.push(Object.freeze({
+      label: candidate.label,
+      path: normalizedPath2,
+      note: candidate.note
+    }));
+  }
+  return Object.freeze(projected);
+};
+const projectSettingsPathSelectionIntent = (input) => {
+  const normalizedPath2 = normalizeSettingsAbsolutePath(input.path);
+  if (!normalizedPath2) {
+    return null;
+  }
+  return Object.freeze({
+    kind: "draft-only",
+    target: input.target,
+    path: normalizedPath2
+  });
+};
+const clonePlainValue$1 = (value) => {
+  if (value === null || typeof value !== "object") {
+    return value;
+  }
+  return JSON.parse(JSON.stringify(value));
+};
+const deepFreeze$3 = (value) => {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) {
+      deepFreeze$3(child);
+    }
+    Object.freeze(value);
+  }
+  return value;
+};
+const freezeSection = (value) => deepFreeze$3(clonePlainValue$1(value));
+const captureSettingsSnapshot = (input) => {
+  const result = {
+    output: freezeSection({
+      root: input.outputRoot ?? "",
+      filename_template: input.filenameTemplate ?? "",
+      organize_by_date: Boolean(input.organizeByDate),
+      image_format: input.imageFormat ?? "png"
+    }),
+    storage: freezeSection({
+      merge_preset_dir: input.mergePresetDir ?? ""
+    }),
+    modelRoot: freezeSection({
+      path: input.modelRoot ?? ""
+    }),
+    topaz: freezeSection({
+      executable_path: input.topazExecutablePath ?? ""
+    }),
+    eagle: freezeSection({
+      base_url: input.eagleBaseUrl ?? "",
+      folder_id: input.eagleFolderId ?? "",
+      auto_send: Boolean(input.eagleAutoSend)
+    }),
+    ai: freezeSection({
+      default_caption_provider_id: input.defaultCaptionProviderId ?? "",
+      providers: (input.aiProviders ?? []).map((provider) => freezeSection(provider))
+    }),
+    launcher: freezeSection(input.launcher ?? { runtime_monitor_on_start: false, disable_pinned_memory: false }),
+    image_check: freezeSection(input.image_check ?? defaultImageCheckSettings())
+  };
+  return deepFreeze$3(result);
+};
+const settingsSectionsEqual = (lhs, rhs) => JSON.stringify(clonePlainValue$1(lhs)) === JSON.stringify(clonePlainValue$1(rhs));
+const applySettingsSectionSaveCompletion = (input) => {
+  if (!input.saveSucceeded) {
+    return input.persistedSnapshot;
+  }
+  const authoritativeSection = input.responseSection;
+  if (!authoritativeSection) {
+    return input.persistedSnapshot;
+  }
+  const updated = {
+    ...input.persistedSnapshot,
+    [input.section]: freezeSection(authoritativeSection)
+  };
+  return deepFreeze$3(updated);
+};
+const projectSettingsSectionState = (section, persistedSnapshot, draftSnapshot, operation, validation) => {
+  const persistedSection = persistedSnapshot[section];
+  const draftSection = draftSnapshot[section];
+  const validationEvidence = validation ?? {
+    code: "",
+    message: "",
+    stale: false,
+    needsReview: false
+  };
+  const activeOperation = operation ?? {
+    phase: "idle",
+    submittedSection: null,
+    error: ""
+  };
+  const dirty = !settingsSectionsEqual(persistedSection, draftSection);
+  const newerEditWhileSaving = activeOperation.phase === "saving" ? activeOperation.submittedSection !== null && !settingsSectionsEqual(activeOperation.submittedSection, draftSection) : false;
+  let status = "clean";
+  let persistence = dirty ? "dirty" : "clean";
+  if (activeOperation.phase === "error" && activeOperation.error) {
+    status = "save-error";
+    persistence = dirty ? "dirty" : "clean";
+  } else if (activeOperation.phase === "saving") {
+    status = newerEditWhileSaving ? "saving-stale" : "saving";
+    persistence = "saving";
+  } else if (validationEvidence.stale) {
+    status = "stale-validation";
+    persistence = dirty ? "dirty" : "clean";
+  } else if (activeOperation.phase === "saved") {
+    status = dirty ? "dirty" : validationEvidence.needsReview ? "saved-needs-review" : "saved";
+    persistence = dirty ? "dirty" : "saved";
+  } else if (dirty) {
+    status = "dirty";
+    persistence = "dirty";
+  } else {
+    status = "clean";
+    persistence = "clean";
+  }
+  return deepFreeze$3({
+    section,
+    status,
+    dirty,
+    persistence,
+    validation: validationEvidence,
+    operation: {
+      phase: activeOperation.phase,
+      submittedSection: activeOperation.submittedSection === null ? null : deepFreeze$3(clonePlainValue$1(activeOperation.submittedSection)),
+      error: activeOperation.error,
+      newerEditWhileSaving
+    },
+    persistenceEvidence: {
+      persisted: persistedSection,
+      draft: draftSection
+    }
+  });
+};
+const projectSettingsDraftState = ({
+  persistedSnapshot,
+  draftSnapshot,
+  operation,
+  validation
+}) => {
+  const sections = {
+    output: projectSettingsSectionState(
+      "output",
+      persistedSnapshot,
+      draftSnapshot,
+      operation?.output ?? null,
+      validation.output
+    ),
+    storage: projectSettingsSectionState(
+      "storage",
+      persistedSnapshot,
+      draftSnapshot,
+      operation?.storage ?? null,
+      validation.storage
+    ),
+    modelRoot: projectSettingsSectionState(
+      "modelRoot",
+      persistedSnapshot,
+      draftSnapshot,
+      operation?.modelRoot ?? null,
+      validation.modelRoot
+    ),
+    topaz: projectSettingsSectionState(
+      "topaz",
+      persistedSnapshot,
+      draftSnapshot,
+      operation?.topaz ?? null,
+      validation.topaz
+    ),
+    eagle: projectSettingsSectionState(
+      "eagle",
+      persistedSnapshot,
+      draftSnapshot,
+      operation?.eagle ?? null,
+      validation.eagle
+    ),
+    ai: projectSettingsSectionState(
+      "ai",
+      persistedSnapshot,
+      draftSnapshot,
+      operation?.ai ?? null,
+      validation.ai
+    ),
+    launcher: projectSettingsSectionState("launcher", persistedSnapshot, draftSnapshot, operation.launcher, validation.launcher),
+    image_check: projectSettingsSectionState("image_check", persistedSnapshot, draftSnapshot, operation.image_check, validation.image_check)
+  };
+  const dirtySections = Object.entries(sections).filter(([, state]) => state.dirty).map(([id]) => id);
+  return deepFreeze$3({
+    sections,
+    dirtySections,
+    isDirty: dirtySections.length > 0
+  });
+};
 const useAppSettingsStore = defineStore("appSettings", {
   state: () => ({
     outputRoot: "",
@@ -14899,13 +15238,10 @@ const useAppSettingsStore = defineStore("appSettings", {
     mergePresetDir: "",
     defaultCaptionProviderId: "",
     aiProviders: [],
-    imageCheck: {
-      enabled: false,
-      method: "llm",
-      provider_id: "",
-      save_rejected: false,
-      codex_model: "gpt-6.1-sol",
-      codex_timeout_seconds: 120
+    imageCheck: defaultImageCheckSettings(),
+    confirmedFormSections: {
+      launcher: { runtime_monitor_on_start: false, disable_pinned_memory: false },
+      image_check: defaultImageCheckSettings()
     },
     savedLibraryFilters: [],
     themePreference: "system",
@@ -14929,19 +15265,28 @@ const useAppSettingsStore = defineStore("appSettings", {
     pendingSaveCount: 0,
     error: ""
   }),
+  getters: {
+    launcherForm: (state) => ({
+      runtime_monitor_on_start: state.runtimeMonitorOnStart,
+      disable_pinned_memory: state.disablePinnedMemory
+    })
+  },
   actions: {
-    applyResponse(response, section = "all") {
+    applyResponse(response, section = "all", keep = {}) {
       if (section === "all" || section === "image_check") {
-        this.imageCheck = {
-          enabled: false,
-          method: "llm",
-          provider_id: "",
-          save_rejected: false,
-          codex_model: "gpt-6.1-sol",
-          codex_timeout_seconds: 120,
-          ...response.image_check
-        };
+        const saved = { ...defaultImageCheckSettings(), ...response.image_check };
+        this.confirmedFormSections.image_check = saved;
+        if (!keep.all && !keep.image_check) this.imageCheck = { ...saved };
       }
+      if (section === "all" || section === "launcher") {
+        const saved = { runtime_monitor_on_start: Boolean(response.launcher?.runtime_monitor_on_start), disable_pinned_memory: response.launcher?.disable_pinned_memory === true };
+        this.confirmedFormSections.launcher = saved;
+        if (!keep.all && !keep.launcher) {
+          this.runtimeMonitorOnStart = saved.runtime_monitor_on_start;
+          this.disablePinnedMemory = saved.disable_pinned_memory;
+        }
+      }
+      if (keep.all || keep[section]) return;
       if (section === "all" || section === "output") {
         this.outputRoot = response.output.root;
         this.filenameTemplate = response.output.filename_template;
@@ -14976,10 +15321,6 @@ const useAppSettingsStore = defineStore("appSettings", {
       if (section === "all" || section === "appearance") {
         this.themePreference = response.appearance?.theme ?? "system";
       }
-      if (section === "all" || section === "launcher") {
-        this.runtimeMonitorOnStart = Boolean(response.launcher?.runtime_monitor_on_start);
-        this.disablePinnedMemory = response.launcher?.disable_pinned_memory === true;
-      }
     },
     beginSave() {
       this.pendingSaveCount += 1;
@@ -14994,12 +15335,16 @@ const useAppSettingsStore = defineStore("appSettings", {
     },
     async fetch() {
       const requestId = ++this.fetchRequestId;
+      const launcher = this.launcherForm, imageCheck = { ...this.imageCheck };
       this.loading = true;
       this.error = "";
       try {
         const response = await $fetch("/api/settings", { baseURL: useApiBase() });
         if (requestId !== this.fetchRequestId || this.pendingSaveCount > 0) return;
-        this.applyResponse(response);
+        this.applyResponse(response, "all", {
+          launcher: JSON.stringify(launcher) !== JSON.stringify(this.launcherForm),
+          image_check: JSON.stringify(imageCheck) !== JSON.stringify(this.imageCheck)
+        });
         this.settingsLoaded = true;
       } catch (error) {
         if (requestId === this.fetchRequestId && this.pendingSaveCount === 0) {
@@ -15033,10 +15378,7 @@ const useAppSettingsStore = defineStore("appSettings", {
           appearance: {
             theme: this.themePreference
           },
-          launcher: {
-            runtime_monitor_on_start: this.runtimeMonitorOnStart,
-            disable_pinned_memory: this.disablePinnedMemory
-          }
+          launcher: this.launcherForm
         });
         const sections = JSON.parse(JSON.stringify(currentSections()));
         const submitted = section === "all" ? sections : sections[section];
@@ -15047,9 +15389,7 @@ const useAppSettingsStore = defineStore("appSettings", {
         });
         const current = currentSections();
         const stillMatchesSubmission = JSON.stringify(section === "all" ? current : current[section]) === JSON.stringify(submitted);
-        if (stillMatchesSubmission) {
-          this.applyResponse(response, section);
-        }
+        this.applyResponse(response, section, { [section]: !stillMatchesSubmission });
       } catch (error) {
         this.error = userFacingErrorMessage(error, "common.error.settingsSave");
       } finally {
@@ -15099,7 +15439,7 @@ const usePromptMaterialsStore = defineStore("prompt-materials", {
     }
   }
 });
-const _sfc_main$2G = /* @__PURE__ */ defineComponent({
+const _sfc_main$2H = /* @__PURE__ */ defineComponent({
   __name: "PromptWorkshopPanel",
   __ssrInlineRender: true,
   props: {
@@ -15243,14 +15583,14 @@ const _sfc_main$2G = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2G = _sfc_main$2G.setup;
-_sfc_main$2G.setup = (props, ctx) => {
+const _sfc_setup$2H = _sfc_main$2H.setup;
+_sfc_main$2H.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptWorkshopPanel.vue");
-  return _sfc_setup$2G ? _sfc_setup$2G(props, ctx) : void 0;
+  return _sfc_setup$2H ? _sfc_setup$2H(props, ctx) : void 0;
 };
-const PromptWorkshopPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2G, [["__scopeId", "data-v-d9dd8e6e"]]), { __name: "StudioGeneratePromptWorkshopPanel" });
-const _sfc_main$2F = /* @__PURE__ */ defineComponent({
+const PromptWorkshopPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2H, [["__scopeId", "data-v-d9dd8e6e"]]), { __name: "StudioGeneratePromptWorkshopPanel" });
+const _sfc_main$2G = /* @__PURE__ */ defineComponent({
   __name: "PromptMaterialsPanel",
   __ssrInlineRender: true,
   emits: ["scene"],
@@ -15423,13 +15763,13 @@ const _sfc_main$2F = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2F = _sfc_main$2F.setup;
-_sfc_main$2F.setup = (props, ctx) => {
+const _sfc_setup$2G = _sfc_main$2G.setup;
+_sfc_main$2G.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptMaterialsPanel.vue");
-  return _sfc_setup$2F ? _sfc_setup$2F(props, ctx) : void 0;
+  return _sfc_setup$2G ? _sfc_setup$2G(props, ctx) : void 0;
 };
-const PromptMaterialsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2F, [["__scopeId", "data-v-14403795"]]), { __name: "StudioGeneratePromptMaterialsPanel" });
+const PromptMaterialsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2G, [["__scopeId", "data-v-14403795"]]), { __name: "StudioGeneratePromptMaterialsPanel" });
 const modeSourceState = (mode, initImagePath, maskImagePath) => {
   if (mode === "txt2img") {
     return "not-required";
@@ -15453,7 +15793,7 @@ const modeSourceSummaryKey = (state) => ({
   "mask-ready": "modeSource.maskReady"
 })[state];
 const modeSourceSummary = (mode, initImagePath, maskImagePath, translate) => `${mode} · ${translate(modeSourceSummaryKey(modeSourceState(mode, initImagePath, maskImagePath)))}`;
-const _sfc_main$2E = /* @__PURE__ */ defineComponent({
+const _sfc_main$2F = /* @__PURE__ */ defineComponent({
   __name: "AppliedGenerationSummary",
   __ssrInlineRender: true,
   setup(__props) {
@@ -15496,14 +15836,14 @@ const _sfc_main$2E = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2E = _sfc_main$2E.setup;
-_sfc_main$2E.setup = (props, ctx) => {
+const _sfc_setup$2F = _sfc_main$2F.setup;
+_sfc_main$2F.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/AppliedGenerationSummary.vue");
-  return _sfc_setup$2E ? _sfc_setup$2E(props, ctx) : void 0;
+  return _sfc_setup$2F ? _sfc_setup$2F(props, ctx) : void 0;
 };
-const AppliedGenerationSummary = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2E, [["__scopeId", "data-v-c3dcf6c2"]]), { __name: "StudioGenerateAppliedGenerationSummary" });
-const _sfc_main$2D = /* @__PURE__ */ defineComponent({
+const AppliedGenerationSummary = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2F, [["__scopeId", "data-v-c3dcf6c2"]]), { __name: "StudioGenerateAppliedGenerationSummary" });
+const _sfc_main$2E = /* @__PURE__ */ defineComponent({
   __name: "GenerationPresetBar",
   __ssrInlineRender: true,
   props: {
@@ -15567,14 +15907,14 @@ const _sfc_main$2D = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2D = _sfc_main$2D.setup;
-_sfc_main$2D.setup = (props, ctx) => {
+const _sfc_setup$2E = _sfc_main$2E.setup;
+_sfc_main$2E.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/GenerationPresetBar.vue");
-  return _sfc_setup$2D ? _sfc_setup$2D(props, ctx) : void 0;
+  return _sfc_setup$2E ? _sfc_setup$2E(props, ctx) : void 0;
 };
-const GenerationPresetBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2D, [["__scopeId", "data-v-63133139"]]), { __name: "StudioGenerateGenerationPresetBar" });
-const _sfc_main$2C = /* @__PURE__ */ defineComponent({
+const GenerationPresetBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2E, [["__scopeId", "data-v-63133139"]]), { __name: "StudioGenerateGenerationPresetBar" });
+const _sfc_main$2D = /* @__PURE__ */ defineComponent({
   __name: "PromptPane",
   __ssrInlineRender: true,
   props: {
@@ -15819,9 +16159,6 @@ ${generation.negativePrompt}`;
         if (pattern.test(text)) {
           names.add(name);
         }
-      }
-      if (selectedEmbeddingPath.value) {
-        names.add(outputFilename(selectedEmbeddingPath.value).replace(/\.[^.]+$/, ""));
       }
       return Array.from(names);
     });
@@ -16097,30 +16434,30 @@ ${generation.negativePrompt}`;
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "pane pane-left prompt-composer",
         "aria-label": unref(t)("prompt.editorAria")
-      }, _attrs))} data-v-ac7da456>`);
+      }, _attrs))} data-v-53d0a9af>`);
       _push(ssrRenderComponent(GenerationPresetBar, { compact: "" }, null, _parent));
-      _push(`<div class="prompt-input-mode" role="group"${ssrRenderAttr("aria-label", unref(t)("prompt.inputMode.label"))} data-v-ac7da456><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "single" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "single")} data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.inputMode.single"))}</button><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "sections" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "sections")} data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.inputMode.sections"))}</button></div>`);
+      _push(`<div class="prompt-input-mode" role="group"${ssrRenderAttr("aria-label", unref(t)("prompt.inputMode.label"))} data-v-53d0a9af><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "single" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "single")} data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.inputMode.single"))}</button><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "sections" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "sections")} data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.inputMode.sections"))}</button></div>`);
       if (unref(promptInputNoticeText)) {
-        _push(`<small class="prompt-input-notice" aria-live="polite" data-v-ac7da456>${ssrInterpolate(unref(promptInputNoticeText))}</small>`);
+        _push(`<small class="prompt-input-notice" aria-live="polite" data-v-53d0a9af>${ssrInterpolate(unref(promptInputNoticeText))}</small>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="prompt-positive-editor" data-v-ac7da456><div class="prompt-editor-heading" data-v-ac7da456>`);
+      _push(`<div class="prompt-positive-editor" data-v-53d0a9af><div class="prompt-editor-heading" data-v-53d0a9af>`);
       if (unref(generation).promptInputMode === "single") {
-        _push(`<label for="generation-prompt" data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.prompt"))}</label>`);
+        _push(`<label for="generation-prompt" data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.prompt"))}</label>`);
       } else {
-        _push(`<span data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.prompt"))}</span>`);
+        _push(`<span data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.prompt"))}</span>`);
       }
-      _push(`<div class="prompt-editor-heading__actions" data-v-ac7da456><button data-image-metadata-picker type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("imageMetadata.chooseImage"))}</button><button type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div></div>`);
+      _push(`<div class="prompt-editor-heading__actions" data-v-53d0a9af><button data-image-metadata-picker type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("imageMetadata.chooseImage"))}</button><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div></div>`);
       if (unref(generation).promptInputMode === "single") {
-        _push(`<div class="field prompt-primary-editor" data-v-ac7da456><textarea id="generation-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.prompt"))} rows="6" data-v-ac7da456>${ssrInterpolate(unref(generation).prompt)}</textarea></div>`);
+        _push(`<div class="field prompt-primary-editor" data-v-53d0a9af><textarea id="generation-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.prompt"))} rows="6" data-v-53d0a9af>${ssrInterpolate(unref(generation).prompt)}</textarea></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(generation).promptInputMode === "sections") {
-        _push(`<div class="prompt-primary-editor prompt-primary-editor--sections" data-v-ac7da456>`);
+        _push(`<div class="prompt-primary-editor prompt-primary-editor--sections" data-v-53d0a9af>`);
         if (unref(promptSectionsEmptyText)) {
-          _push(`<small class="prompt-input-notice" aria-live="polite" data-v-ac7da456>${ssrInterpolate(unref(promptSectionsEmptyText))}</small>`);
+          _push(`<small class="prompt-input-notice" aria-live="polite" data-v-53d0a9af>${ssrInterpolate(unref(promptSectionsEmptyText))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -16142,18 +16479,18 @@ ${generation.negativePrompt}`;
       }
       _push(`</div>`);
       if (unref(supportsNegativePrompt)) {
-        _push(`<div class="field prompt-negative-editor" data-v-ac7da456><div class="prompt-editor-heading" data-v-ac7da456><label for="generation-negative-prompt" data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.negative"))}</label><button type="button"${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div><textarea id="generation-negative-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.negative"))}${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} rows="4" data-v-ac7da456>${ssrInterpolate(unref(generation).negativePrompt)}</textarea></div>`);
+        _push(`<div class="field prompt-negative-editor" data-v-53d0a9af><div class="prompt-editor-heading" data-v-53d0a9af><label for="generation-negative-prompt" data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.negative"))}</label><button type="button"${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div><textarea id="generation-negative-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.negative"))}${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} rows="4" data-v-53d0a9af>${ssrInterpolate(unref(generation).negativePrompt)}</textarea></div>`);
       } else {
-        _push(`<small class="field-hint" data-v-ac7da456>${ssrInterpolate(unref(t)(unref(generation).profile === "krea2" ? "prompt.negativeKreaGuidance" : "prompt.negativeFluxGuidance"))}</small>`);
+        _push(`<small class="field-hint" data-v-53d0a9af>${ssrInterpolate(unref(t)(unref(generation).profile === "krea2" ? "prompt.negativeKreaGuidance" : "prompt.negativeFluxGuidance"))}</small>`);
       }
       if (unref(notationMenuTarget)) {
-        _push(`<section class="prompt-notation-menu"${ssrRenderAttr("aria-label", unref(t)("prompt.notation.menuAria"))} data-v-ac7da456><div class="prompt-notation-menu__header" data-v-ac7da456><strong data-v-ac7da456>${ssrInterpolate(editorTargetLabel(unref(notationMenuTarget)))}</strong><button type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("common.close"))}</button></div><div class="prompt-notation-menu__actions" data-v-ac7da456><!--[-->`);
+        _push(`<section class="prompt-notation-menu"${ssrRenderAttr("aria-label", unref(t)("prompt.notation.menuAria"))} data-v-53d0a9af><div class="prompt-notation-menu__header" data-v-53d0a9af><strong data-v-53d0a9af>${ssrInterpolate(editorTargetLabel(unref(notationMenuTarget)))}</strong><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("common.close"))}</button></div><div class="prompt-notation-menu__actions" data-v-53d0a9af><!--[-->`);
         ssrRenderList(unref(notationActions), (action) => {
-          _push(`<button type="button" data-v-ac7da456>${ssrInterpolate(action.label)}</button>`);
+          _push(`<button type="button" data-v-53d0a9af>${ssrInterpolate(action.label)}</button>`);
         });
-        _push(`<!--]--></div><small data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.notation.shortcut"))}</small>`);
+        _push(`<!--]--></div><small data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.shortcut"))}</small>`);
         if (unref(notationMessage)) {
-          _push(`<small class="prompt-notation-menu__message" aria-live="polite" data-v-ac7da456>${ssrInterpolate(unref(notationMessage))}</small>`);
+          _push(`<small class="prompt-notation-menu__message" aria-live="polite" data-v-53d0a9af>${ssrInterpolate(unref(notationMessage))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -16162,34 +16499,34 @@ ${generation.negativePrompt}`;
         _push(`<!---->`);
       }
       if (unref(notationDialog)) {
-        _push(`<div class="prompt-notation-dialog-backdrop" role="presentation" data-v-ac7da456><section class="prompt-notation-dialog" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)(`prompt.notation.${unref(notationDialog)}`))} data-v-ac7da456><strong data-v-ac7da456>${ssrInterpolate(unref(t)(`prompt.notation.${unref(notationDialog)}`))}</strong>`);
+        _push(`<div class="prompt-notation-dialog-backdrop" role="presentation" data-v-53d0a9af><section class="prompt-notation-dialog" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)(`prompt.notation.${unref(notationDialog)}`))} data-v-53d0a9af><strong data-v-53d0a9af>${ssrInterpolate(unref(t)(`prompt.notation.${unref(notationDialog)}`))}</strong>`);
         if (unref(notationDialog) === "weight") {
-          _push(`<label class="field" data-v-ac7da456><span data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.notation.targetText"))}</span><input${ssrRenderAttr("value", unref(notationDraft).text)} data-v-ac7da456></label>`);
+          _push(`<label class="field" data-v-53d0a9af><span data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.targetText"))}</span><input${ssrRenderAttr("value", unref(notationDraft).text)} data-v-53d0a9af></label>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(notationDialog) === "weight") {
-          _push(`<label class="field" data-v-ac7da456><span data-v-ac7da456>${ssrInterpolate(unref(t)("prompt.notation.weightValue"))}</span><input${ssrRenderAttr("value", unref(notationDraft).value)} type="number" step="any" data-v-ac7da456></label>`);
+          _push(`<label class="field" data-v-53d0a9af><span data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.weightValue"))}</span><input${ssrRenderAttr("value", unref(notationDraft).value)} type="number" step="any" data-v-53d0a9af></label>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="prompt-notation-dialog__actions" data-v-ac7da456><button type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("common.cancel"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(notationDraftValid)) ? " disabled" : ""} data-v-ac7da456>${ssrInterpolate(unref(t)("common.apply"))}</button></div></section></div>`);
+        _push(`<div class="prompt-notation-dialog__actions" data-v-53d0a9af><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("common.cancel"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(notationDraftValid)) ? " disabled" : ""} data-v-53d0a9af>${ssrInterpolate(unref(t)("common.apply"))}</button></div></section></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<section class="${ssrRenderClass([{ "prompt-asset-summary--empty": unref(selectedLoraRows).length === 0 }, "prompt-asset-summary prompt-asset-summary--lora"])}"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.aria"))} data-v-ac7da456><div class="asset-panel__header" data-v-ac7da456><span data-v-ac7da456>LoRA <small data-v-ac7da456>${ssrInterpolate(unref(t)("generationOverview.appliedCount", { enabled: unref(selectedLoraRows).filter((lora) => lora.enabled !== false).length, total: unref(selectedLoraRows).length }))}</small></span><button type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("promptAssets.openLoraBrowser"))}</button></div>`);
+      _push(`<section class="${ssrRenderClass([{ "prompt-asset-summary--empty": unref(selectedLoraRows).length === 0 }, "prompt-asset-summary prompt-asset-summary--lora"])}"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.aria"))} data-v-53d0a9af><div class="asset-panel__header" data-v-53d0a9af><span data-v-53d0a9af>LoRA <small data-v-53d0a9af>${ssrInterpolate(unref(t)("generationOverview.appliedCount", { enabled: unref(selectedLoraRows).filter((lora) => lora.enabled !== false).length, total: unref(selectedLoraRows).length }))}</small></span><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("promptAssets.openLoraBrowser"))}</button></div>`);
       _push(ssrRenderComponent(SelectedLoRAStack, {
         style: unref(selectedLoraRows).length ? null : { display: "none" },
         compact: ""
       }, null, _parent));
-      _push(`</section><section class="prompt-asset-summary prompt-asset-summary--styles"${ssrRenderAttr("aria-label", unref(t)("advancedStyles.aria"))} data-v-ac7da456><div class="asset-panel__header" data-v-ac7da456><span data-v-ac7da456>${ssrInterpolate(unref(t)("advancedStyles.title"))} <small data-v-ac7da456>${ssrInterpolate(unref(advancedStyles).activeChain.length)}</small></span><button type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("promptAssets.openStyleGallery"))}</button></div>`);
+      _push(`</section><section class="prompt-asset-summary prompt-asset-summary--styles"${ssrRenderAttr("aria-label", unref(t)("advancedStyles.aria"))} data-v-53d0a9af><div class="asset-panel__header" data-v-53d0a9af><span data-v-53d0a9af>${ssrInterpolate(unref(t)("advancedStyles.title"))} <small data-v-53d0a9af>${ssrInterpolate(unref(advancedStyles).activeChain.length)}</small></span><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("promptAssets.openStyleGallery"))}</button></div>`);
       _push(ssrRenderComponent(StyleChain, {
         compact: "",
         onOpenDetails: ($event) => openPromptAssets("advanced-styles")
       }, null, _parent));
       _push(`</section>`);
       _push(ssrRenderComponent(AppliedGenerationSummary, null, null, _parent));
-      _push(`<div class="prompt-composer__tools" data-v-ac7da456><button type="button"${ssrRenderAttr("aria-expanded", __props.settingsOpen)} data-v-ac7da456>${ssrInterpolate(__props.settingsOpen ? unref(t)("generationOverview.closeSettings") : unref(t)("generationOverview.openSettings"))}</button><button type="button" data-v-ac7da456>${ssrInterpolate(unref(t)("promptAssets.drawerTitle"))}</button></div>`);
+      _push(`<div class="prompt-composer__tools" data-v-53d0a9af><button type="button"${ssrRenderAttr("aria-expanded", __props.settingsOpen)} data-v-53d0a9af>${ssrInterpolate(__props.settingsOpen ? unref(t)("generationOverview.closeSettings") : unref(t)("generationOverview.openSettings"))}</button><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("promptAssets.drawerTitle"))}</button></div>`);
       _push(ssrRenderComponent(PromptAssetsDrawer, {
         open: unref(promptAssetsOpen),
         "active-tab": unref(promptAssetsTab),
@@ -16229,58 +16566,58 @@ ${generation.negativePrompt}`;
         }),
         "prompt-assist": withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="asset-panel prompt-assist-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.assist.title"))} data-v-ac7da456${_scopeId}><div class="asset-panel__header" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.title"))}</span><div class="prompt-assist-header-actions" data-v-ac7da456${_scopeId}><small data-v-ac7da456${_scopeId}>${ssrInterpolate(promptAssistTargetLabel(unref(promptAssist)?.target ?? unref(promptAssistTarget)))}</small><button class="prompt-assist-guide-link" type="button" data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.guide"))}</button></div></div><div class="prompt-assist-provider-draft" data-v-ac7da456${_scopeId}><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.purpose"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.purpose"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider)) ? " disabled" : ""} data-v-ac7da456${_scopeId}><!--[-->`);
+            _push2(`<section class="asset-panel prompt-assist-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.assist.title"))} data-v-53d0a9af${_scopeId}><div class="asset-panel__header" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.title"))}</span><div class="prompt-assist-header-actions" data-v-53d0a9af${_scopeId}><small data-v-53d0a9af${_scopeId}>${ssrInterpolate(promptAssistTargetLabel(unref(promptAssist)?.target ?? unref(promptAssistTarget)))}</small><button class="prompt-assist-guide-link" type="button" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.guide"))}</button></div></div><div class="prompt-assist-provider-draft" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.purpose"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.purpose"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistPurposeOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistPurposePreset)) ? ssrLooseContain(unref(promptAssistPurposePreset), option.id) : ssrLooseEqual(unref(promptAssistPurposePreset), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistPurposePreset)) ? ssrLooseContain(unref(promptAssistPurposePreset), option.id) : ssrLooseEqual(unref(promptAssistPurposePreset), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select><small class="field-hint" data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssistPurposeHelp))}</small></label><div class="field-grid" data-v-ac7da456${_scopeId}><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.target"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.target"))} data-v-ac7da456${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select><small class="field-hint" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistPurposeHelp))}</small></label><div class="field-grid" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.target"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.target"))} data-v-53d0a9af${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistTargetOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistTarget)) ? ssrLooseContain(unref(promptAssistTarget), option.id) : ssrLooseEqual(unref(promptAssistTarget), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistTarget)) ? ssrLooseContain(unref(promptAssistTarget), option.id) : ssrLooseEqual(unref(promptAssistTarget), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.language"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.language"))} data-v-ac7da456${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select></label><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.language"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.language"))} data-v-53d0a9af${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistLanguageOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistLanguage)) ? ssrLooseContain(unref(promptAssistLanguage), option.id) : ssrLooseEqual(unref(promptAssistLanguage), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistLanguage)) ? ssrLooseContain(unref(promptAssistLanguage), option.id) : ssrLooseEqual(unref(promptAssistLanguage), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select></label></div><div class="field-grid" data-v-ac7da456${_scopeId}><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.provider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.provider"))} data-v-ac7da456${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select></label></div><div class="field-grid" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.provider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.provider"))} data-v-53d0a9af${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistProviderModeOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderMode)) ? ssrLooseContain(unref(promptAssistProviderMode), option.id) : ssrLooseEqual(unref(promptAssistProviderMode), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderMode)) ? ssrLooseContain(unref(promptAssistProviderMode), option.id) : ssrLooseEqual(unref(promptAssistProviderMode), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="${ssrRenderClass([{ "field--disabled": !unref(promptAssistUsesProvider) }, "field"])}" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.model"))}</span><input${ssrRenderAttr("value", unref(promptAssistModelInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.model"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.modelPlaceholder"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider) || Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-ac7da456${_scopeId}></label></div>`);
+            _push2(`<!--]--></select></label><label class="${ssrRenderClass([{ "field--disabled": !unref(promptAssistUsesProvider) }, "field"])}" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.model"))}</span><input${ssrRenderAttr("value", unref(promptAssistModelInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.model"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.modelPlaceholder"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider) || Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label></div>`);
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<div class="field-grid" data-v-ac7da456${_scopeId}><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.savedProvider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.savedProvider"))} data-v-ac7da456${_scopeId}><option value="" data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), "") : ssrLooseEqual(unref(promptAssistProviderPresetId), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.manualPerRequest"))}</option><!--[-->`);
+              _push2(`<div class="field-grid" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.savedProvider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.savedProvider"))} data-v-53d0a9af${_scopeId}><option value="" data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), "") : ssrLooseEqual(unref(promptAssistProviderPresetId), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.manualPerRequest"))}</option><!--[-->`);
               ssrRenderList(unref(promptAssistProviders), (provider) => {
-                _push2(`<option${ssrRenderAttr("value", provider.id)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), provider.id) : ssrLooseEqual(unref(promptAssistProviderPresetId), provider.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(provider.name)} / ${ssrInterpolate(provider.model)}</option>`);
+                _push2(`<option${ssrRenderAttr("value", provider.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), provider.id) : ssrLooseEqual(unref(promptAssistProviderPresetId), provider.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(provider.name)} / ${ssrInterpolate(provider.model)}</option>`);
               });
-              _push2(`<!--]--></select></label><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKey"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKey))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKey"))} type="password"${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyPlaceholder"))} autocomplete="off" data-v-ac7da456${_scopeId}></label></div>`);
+              _push2(`<!--]--></select></label><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKey"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKey))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKey"))} type="password"${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyPlaceholder"))} autocomplete="off" data-v-53d0a9af${_scopeId}></label></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<div class="field-grid" data-v-ac7da456${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKeyEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVar))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKeyEnvVar"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyEnvVarPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-ac7da456${_scopeId}></label><label class="field field--disabled" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVarValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEnvVar"))} disabled data-v-ac7da456${_scopeId}></label></div>`);
+              _push2(`<div class="field-grid" data-v-53d0a9af${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKeyEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVar))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKeyEnvVar"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyEnvVarPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label><label class="field field--disabled" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVarValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEnvVar"))} disabled data-v-53d0a9af${_scopeId}></label></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<div class="field-grid" data-v-ac7da456${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.endpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpoint))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.endpoint"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.endpointPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-ac7da456${_scopeId}></label><label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.timeout"))}</span><input${ssrRenderAttr("value", unref(promptAssistTimeoutInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.timeout"))} type="number" min="1" max="300"${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-ac7da456${_scopeId}></label></div>`);
+              _push2(`<div class="field-grid" data-v-53d0a9af${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.endpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpoint))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.endpoint"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.endpointPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.timeout"))}</span><input${ssrRenderAttr("value", unref(promptAssistTimeoutInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.timeout"))} type="number" min="1" max="300"${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<label class="field field--disabled" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEndpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpointValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEndpoint"))} disabled data-v-ac7da456${_scopeId}></label>`);
+              _push2(`<label class="field field--disabled" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEndpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpointValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEndpoint"))} disabled data-v-53d0a9af${_scopeId}></label>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<label class="field" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.extraInstruction"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("prompt.assist.extraInstruction"))} rows="2" data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssistInstruction))}</textarea></label></div><div class="asset-actions" data-v-ac7da456${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(promptAssistLoading)) ? " disabled" : ""} data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssistActionLabel))}</button></div>`);
+            _push2(`<label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.extraInstruction"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("prompt.assist.extraInstruction"))} rows="2" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistInstruction))}</textarea></label></div><div class="asset-actions" data-v-53d0a9af${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(promptAssistLoading)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistActionLabel))}</button></div>`);
             if (unref(promptAssist)) {
-              _push2(`<div class="prompt-assist-output" data-v-ac7da456${_scopeId}><div class="runtime-log" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedPrompt"))}</span><pre data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_prompt)}</pre></div><div class="runtime-log" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedNegative"))}</span><pre data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_negative_prompt || unref(t)("prompt.assist.negativeUnavailable"))}</pre></div><div class="tag-suggestion-list" data-v-ac7da456${_scopeId}><!--[-->`);
+              _push2(`<div class="prompt-assist-output" data-v-53d0a9af${_scopeId}><div class="runtime-log" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedPrompt"))}</span><pre data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_prompt)}</pre></div><div class="runtime-log" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedNegative"))}</span><pre data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_negative_prompt || unref(t)("prompt.assist.negativeUnavailable"))}</pre></div><div class="tag-suggestion-list" data-v-53d0a9af${_scopeId}><!--[-->`);
               ssrRenderList(unref(promptAssist).suggested_tags, (tag) => {
-                _push2(`<small data-v-ac7da456${_scopeId}>${ssrInterpolate(tag)}</small>`);
+                _push2(`<small data-v-53d0a9af${_scopeId}>${ssrInterpolate(tag)}</small>`);
               });
               _push2(`<!--]--></div>`);
               if (unref(promptAssistWarningMessages).length) {
-                _push2(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-ac7da456${_scopeId}><!--[-->`);
+                _push2(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-53d0a9af${_scopeId}><!--[-->`);
                 ssrRenderList(unref(promptAssistWarningMessages), (warning) => {
-                  _push2(`<small data-v-ac7da456${_scopeId}>${ssrInterpolate(warning)}</small>`);
+                  _push2(`<small data-v-53d0a9af${_scopeId}>${ssrInterpolate(warning)}</small>`);
                 });
                 _push2(`<!--]--></div>`);
               } else {
@@ -16290,23 +16627,23 @@ ${generation.negativePrompt}`;
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<div class="asset-actions prompt-assist-apply-actions" data-v-ac7da456${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(promptAssistResultState).canApplyPrompt) ? " disabled" : ""} data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyPrompt"))}</button>`);
+            _push2(`<div class="asset-actions prompt-assist-apply-actions" data-v-53d0a9af${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(promptAssistResultState).canApplyPrompt) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyPrompt"))}</button>`);
             if (unref(supportsNegativePrompt)) {
               _push2(`<button${ssrRenderAttrs(mergeProps({
                 type: "button",
                 disabled: !unref(promptAssistResultState).canApplyNegative
-              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(promptAssistResultState).canApplyNegative ? "" : unref(promptAssistStateMessage))))} data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyNegative"))}</button>`);
+              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(promptAssistResultState).canApplyNegative ? "" : unref(promptAssistStateMessage))))} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyNegative"))}</button>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</div><div class="${ssrRenderClass([`prompt-assist-state--${unref(promptAssistResultState).id}`, "prompt-assist-state"])}"${ssrRenderAttr("aria-live", unref(promptAssistError) ? "assertive" : "polite")} data-v-ac7da456${_scopeId}><strong data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssistStateMessage))}</strong>`);
+            _push2(`</div><div class="${ssrRenderClass([`prompt-assist-state--${unref(promptAssistResultState).id}`, "prompt-assist-state"])}"${ssrRenderAttr("aria-live", unref(promptAssistError) ? "assertive" : "polite")} data-v-53d0a9af${_scopeId}><strong data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistStateMessage))}</strong>`);
             if (unref(promptAssistError)) {
-              _push2(`<small class="error" data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(promptAssistError))}</small>`);
+              _push2(`<small class="error" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistError))}</small>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistError) && unref(promptAssistRequestContext)) {
-              _push2(`<small data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.requestContext"))}: ${ssrInterpolate(unref(promptAssistRequestContext))}</small>`);
+              _push2(`<small data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.requestContext"))}: ${ssrInterpolate(unref(promptAssistRequestContext))}</small>`);
             } else {
               _push2(`<!---->`);
             }
@@ -16616,25 +16953,25 @@ ${generation.negativePrompt}`;
         }),
         embeddings: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-ac7da456${_scopeId}><div class="asset-panel__header prompt-asset-embedding__header" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.title"))} <small data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(embeddingOptions).length)}</small></span></div><div class="prompt-asset-embedding__content" data-v-ac7da456${_scopeId}><select${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-ac7da456${_scopeId}><option value="" data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), "") : ssrLooseEqual(unref(selectedEmbeddingPath), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.select"))}</option><!--[-->`);
+            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-53d0a9af${_scopeId}><div class="asset-panel__header prompt-asset-embedding__header" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.title"))} <small data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(embeddingOptions).length)}</small></span></div><div class="prompt-asset-embedding__content" data-v-53d0a9af${_scopeId}><select${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-53d0a9af${_scopeId}><option value="" data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), "") : ssrLooseEqual(unref(selectedEmbeddingPath), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.select"))}</option><!--[-->`);
             ssrRenderList(unref(embeddingOptions), (item) => {
-              _push2(`<option${ssrRenderAttr("value", item.relative_path)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), item.relative_path) : ssrLooseEqual(unref(selectedEmbeddingPath), item.relative_path)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.relative_path)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", item.relative_path)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), item.relative_path) : ssrLooseEqual(unref(selectedEmbeddingPath), item.relative_path)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.relative_path)}</option>`);
             });
-            _push2(`<!--]--></select><div class="embedding-browser"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.browserAria"))} data-v-ac7da456${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select><div class="embedding-browser"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.browserAria"))} data-v-53d0a9af${_scopeId}><!--[-->`);
             ssrRenderList(unref(embeddingOptions), (item) => {
               _push2(`<button${ssrRenderAttrs(mergeProps({
                 key: item.path,
                 class: "embedding-row",
                 type: "button"
-              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.relative_path)))} data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(embeddingToken(String(item.relative_path)))}</span><small data-v-ac7da456${_scopeId}>${ssrInterpolate(item.relative_path)}</small></button>`);
+              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.relative_path)))} data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(embeddingToken(String(item.relative_path)))}</span><small data-v-53d0a9af${_scopeId}>${ssrInterpolate(item.relative_path)}</small></button>`);
             });
-            _push2(`<!--]--></div></div><div class="asset-actions prompt-asset-embedding__actions" data-v-ac7da456${_scopeId}>`);
+            _push2(`<!--]--></div></div><div class="asset-actions prompt-asset-embedding__actions" data-v-53d0a9af${_scopeId}>`);
             if (unref(supportsNegativePrompt)) {
-              _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
+              _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button></div></section>`);
+            _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button></div></section>`);
           } else {
             return [
               createVNode("section", {
@@ -16700,13 +17037,13 @@ ${generation.negativePrompt}`;
         }),
         wildcards: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-ac7da456${_scopeId}><div class="asset-panel__header" data-v-ac7da456${_scopeId}><span data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.title"))}</span></div><select${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-ac7da456${_scopeId}><option value="" data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), "") : ssrLooseEqual(unref(selectedWildcard), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.select"))}</option><!--[-->`);
+            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-53d0a9af${_scopeId}><div class="asset-panel__header" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.title"))}</span></div><select${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-53d0a9af${_scopeId}><option value="" data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), "") : ssrLooseEqual(unref(selectedWildcard), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.select"))}</option><!--[-->`);
             ssrRenderList(unref(wildcards), (item) => {
-              _push2(`<option${ssrRenderAttr("value", item.name)} data-v-ac7da456${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), item.name) : ssrLooseEqual(unref(selectedWildcard), item.name)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.name)} (${ssrInterpolate(item.option_count)}) </option>`);
+              _push2(`<option${ssrRenderAttr("value", item.name)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), item.name) : ssrLooseEqual(unref(selectedWildcard), item.name)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.name)} (${ssrInterpolate(item.option_count)}) </option>`);
             });
-            _push2(`<!--]--></select><div class="asset-actions" data-v-ac7da456${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(selectedWildcard)) ? " disabled" : ""} data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button><button type="button" data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.refresh"))}</button></div>`);
+            _push2(`<!--]--></select><div class="asset-actions" data-v-53d0a9af${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(selectedWildcard)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button><button type="button" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.refresh"))}</button></div>`);
             if (unref(wildcardError)) {
-              _push2(`<small class="error" aria-live="assertive" data-v-ac7da456${_scopeId}>${ssrInterpolate(unref(wildcardError))}</small>`);
+              _push2(`<small class="error" aria-live="assertive" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(wildcardError))}</small>`);
             } else {
               _push2(`<!---->`);
             }
@@ -16762,13 +17099,13 @@ ${generation.negativePrompt}`;
     };
   }
 });
-const _sfc_setup$2C = _sfc_main$2C.setup;
-_sfc_main$2C.setup = (props, ctx) => {
+const _sfc_setup$2D = _sfc_main$2D.setup;
+_sfc_main$2D.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/PromptPane.vue");
-  return _sfc_setup$2C ? _sfc_setup$2C(props, ctx) : void 0;
+  return _sfc_setup$2D ? _sfc_setup$2D(props, ctx) : void 0;
 };
-const PromptPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2C, [["__scopeId", "data-v-ac7da456"]]), { __name: "StudioPromptPane" });
+const PromptPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2D, [["__scopeId", "data-v-53d0a9af"]]), { __name: "StudioPromptPane" });
 const normalizeEagleFolderSelection = (folders, selectedId) => selectedId && folders.some((folder) => folder.id === selectedId) ? selectedId : "";
 const errorMessage$2 = (error) => {
   return userFacingErrorMessage(error, "common.error.external");
@@ -17074,7 +17411,7 @@ const useExternalIntegrationsStore = defineStore("externalIntegrations", {
     }
   }
 });
-const _sfc_main$2B = /* @__PURE__ */ defineComponent({
+const _sfc_main$2C = /* @__PURE__ */ defineComponent({
   __name: "EagleFolderSelect",
   __ssrInlineRender: true,
   props: {
@@ -17186,13 +17523,13 @@ const _sfc_main$2B = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2B = _sfc_main$2B.setup;
-_sfc_main$2B.setup = (props, ctx) => {
+const _sfc_setup$2C = _sfc_main$2C.setup;
+_sfc_main$2C.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/EagleFolderSelect.vue");
-  return _sfc_setup$2B ? _sfc_setup$2B(props, ctx) : void 0;
+  return _sfc_setup$2C ? _sfc_setup$2C(props, ctx) : void 0;
 };
-const __nuxt_component_0$1 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2B, [["__scopeId", "data-v-5f988f5a"]]), { __name: "StudioEagleFolderSelect" });
+const __nuxt_component_0$1 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2C, [["__scopeId", "data-v-5f988f5a"]]), { __name: "StudioEagleFolderSelect" });
 const object$1 = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 const list = (value) => Array.isArray(value) ? value : [];
 const string = (value) => typeof value === "string" ? value : "";
@@ -17242,7 +17579,7 @@ function promptInterpretation(settings) {
   }));
   return { partial: Boolean(settings.prompt_execution_truncated) || records.some((x) => x.status === "partial"), encodings };
 }
-const _sfc_main$2A = /* @__PURE__ */ defineComponent({
+const _sfc_main$2B = /* @__PURE__ */ defineComponent({
   __name: "PromptInterpretation",
   __ssrInlineRender: true,
   props: {
@@ -17367,14 +17704,14 @@ const _sfc_main$2A = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2A = _sfc_main$2A.setup;
-_sfc_main$2A.setup = (props, ctx) => {
+const _sfc_setup$2B = _sfc_main$2B.setup;
+_sfc_main$2B.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/PromptInterpretation.vue");
-  return _sfc_setup$2A ? _sfc_setup$2A(props, ctx) : void 0;
+  return _sfc_setup$2B ? _sfc_setup$2B(props, ctx) : void 0;
 };
-const PromptInterpretation = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2A, [["__scopeId", "data-v-8bdc27f8"]]), { __name: "StudioPromptInterpretation" });
-const _sfc_main$2z = /* @__PURE__ */ defineComponent({
+const PromptInterpretation = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2B, [["__scopeId", "data-v-8bdc27f8"]]), { __name: "StudioPromptInterpretation" });
+const _sfc_main$2A = /* @__PURE__ */ defineComponent({
   __name: "GenerationReproduction",
   __ssrInlineRender: true,
   props: {
@@ -17417,19 +17754,19 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
       return kind ? `${kind} ${Number(index) + 1}` : label === `reproduction.role.${key}` ? t("reproduction.role.model") : label;
     };
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--[--><button type="button" data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.title"))}</button>`);
+      _push(`<!--[--><button type="button" data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.title"))}</button>`);
       ssrRenderTeleport(_push, (_push2) => {
-        _push2(`<dialog class="generation-reproduction"${ssrRenderAttr("aria-label", unref(t)("reproduction.title"))} data-v-e46e885e>`);
+        _push2(`<dialog class="generation-reproduction"${ssrRenderAttr("aria-label", unref(t)("reproduction.title"))} data-v-300aac79>`);
         if (unref(open)) {
-          _push2(`<!--[--><header data-v-e46e885e><h2 data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.title"))} #${ssrInterpolate(__props.item.id)}</h2><button type="button"${ssrRenderAttr("aria-label", unref(t)("promptInterpretation.close"))} data-v-e46e885e>×</button></header><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.help"))}</p><section${ssrRenderAttr("aria-label", unref(t)("reproduction.assets"))} data-v-e46e885e><h3 data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.assets"))}</h3><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.hashHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(loading)) ? " disabled" : ""} data-v-e46e885e>${ssrInterpolate(unref(t)(unref(loading) ? "reproduction.checking" : "reproduction.check"))}</button>`);
+          _push2(`<!--[--><header data-v-300aac79><h2 data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.title"))} #${ssrInterpolate(__props.item.id)}</h2><button type="button"${ssrRenderAttr("aria-label", unref(t)("promptInterpretation.close"))} data-v-300aac79>×</button></header><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.help"))}</p><section${ssrRenderAttr("aria-label", unref(t)("reproduction.assets"))} data-v-300aac79><h3 data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.assets"))}</h3><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.hashHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(loading)) ? " disabled" : ""} data-v-300aac79>${ssrInterpolate(unref(t)(unref(loading) ? "reproduction.checking" : "reproduction.check"))}</button>`);
           if (unref(comparison)?.status === "unrecorded") {
-            _push2(`<p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.unrecorded"))}</p>`);
+            _push2(`<p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.unrecorded"))}</p>`);
           } else if (unref(comparison)) {
-            _push2(`<ul data-v-e46e885e><!--[-->`);
+            _push2(`<ul data-v-300aac79><!--[-->`);
             ssrRenderList(unref(comparison).assets, (asset, index) => {
-              _push2(`<li data-v-e46e885e><strong data-v-e46e885e>${ssrInterpolate(status(asset.status))}</strong> · ${ssrInterpolate(assetRole(asset.role))}<p data-v-e46e885e>${ssrInterpolate(asset.reference)}</p>`);
+              _push2(`<li data-v-300aac79><strong data-v-300aac79>${ssrInterpolate(status(asset.status))}</strong> · ${ssrInterpolate(assetRole(asset.role))}<p data-v-300aac79>${ssrInterpolate(asset.reference)}</p>`);
               if (asset.recorded_sha256 || asset.current_sha256) {
-                _push2(`<details data-v-e46e885e><summary data-v-e46e885e>SHA-256</summary><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.saved"))}: ${ssrInterpolate(asset.recorded_sha256 || "—")}</p><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.current"))}: ${ssrInterpolate(asset.current_sha256 || "—")}</p></details>`);
+                _push2(`<details data-v-300aac79><summary data-v-300aac79>SHA-256</summary><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.saved"))}: ${ssrInterpolate(asset.recorded_sha256 || "—")}</p><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.current"))}: ${ssrInterpolate(asset.current_sha256 || "—")}</p></details>`);
               } else {
                 _push2(`<!---->`);
               }
@@ -17439,19 +17776,19 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
           } else {
             _push2(`<!---->`);
           }
-          _push2(`</section><section${ssrRenderAttr("aria-label", unref(t)("reproduction.input"))} data-v-e46e885e><h3 data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.input"))}</h3><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.expandedHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.expanded"))}</button><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.originalHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.original"))}</button></section><section${ssrRenderAttr("aria-label", unref(t)("reproduction.numbers"))} data-v-e46e885e><h3 data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.numbers"))}</h3><p data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.numbersHelp"))}</p><label class="field" data-v-e46e885e><span data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.other"))}</span><select${ssrIncludeBooleanAttr(unref(loading)) ? " disabled" : ""} data-v-e46e885e><option${ssrRenderAttr("value", 0)} data-v-e46e885e${ssrIncludeBooleanAttr(Array.isArray(unref(other)) ? ssrLooseContain(unref(other), 0) : ssrLooseEqual(unref(other), 0)) ? " selected" : ""}>—</option><!--[-->`);
+          _push2(`</section><section${ssrRenderAttr("aria-label", unref(t)("reproduction.input"))} data-v-300aac79><h3 data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.input"))}</h3><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.expandedHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.expanded"))}</button><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.originalHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.original"))}</button></section><section${ssrRenderAttr("aria-label", unref(t)("reproduction.numbers"))} data-v-300aac79><h3 data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.numbers"))}</h3><p data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.numbersHelp"))}</p><label class="field" data-v-300aac79><span data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.other"))}</span><select${ssrIncludeBooleanAttr(unref(loading)) ? " disabled" : ""} data-v-300aac79><option${ssrRenderAttr("value", 0)} data-v-300aac79${ssrIncludeBooleanAttr(Array.isArray(unref(other)) ? ssrLooseContain(unref(other), 0) : ssrLooseEqual(unref(other), 0)) ? " selected" : ""}>—</option><!--[-->`);
           ssrRenderList(unref(histories), (entry2) => {
-            _push2(`<option${ssrRenderAttr("value", entry2.id)} data-v-e46e885e${ssrIncludeBooleanAttr(Array.isArray(unref(other)) ? ssrLooseContain(unref(other), entry2.id) : ssrLooseEqual(unref(other), entry2.id)) ? " selected" : ""}>#${ssrInterpolate(entry2.id)} · ${ssrInterpolate(entry2.profile)} · ${ssrInterpolate((entry2.expanded_prompt || entry2.prompt || "").slice(0, 65))}</option>`);
+            _push2(`<option${ssrRenderAttr("value", entry2.id)} data-v-300aac79${ssrIncludeBooleanAttr(Array.isArray(unref(other)) ? ssrLooseContain(unref(other), entry2.id) : ssrLooseEqual(unref(other), entry2.id)) ? " selected" : ""}>#${ssrInterpolate(entry2.id)} · ${ssrInterpolate(entry2.profile)} · ${ssrInterpolate((entry2.expanded_prompt || entry2.prompt || "").slice(0, 65))}</option>`);
           });
-          _push2(`<!--]--></select></label><button type="button"${ssrIncludeBooleanAttr(unref(loading) || !unref(other)) ? " disabled" : ""} data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.numbersRun"))}</button>`);
+          _push2(`<!--]--></select></label><button type="button"${ssrIncludeBooleanAttr(unref(loading) || !unref(other)) ? " disabled" : ""} data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.numbersRun"))}</button>`);
           if (unref(numbers)) {
-            _push2(`<!--[--><p role="status" data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.summary", { same: unref(numbers).rows.filter((r) => r.status === "same").length, different: unref(numbers).rows.filter((r) => r.status === "different").length, missing: unref(numbers).rows.filter((r) => r.status === "unrecorded").length }))}</p>`);
+            _push2(`<!--[--><p role="status" data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.summary", { same: unref(numbers).rows.filter((r) => r.status === "same").length, different: unref(numbers).rows.filter((r) => r.status === "different").length, missing: unref(numbers).rows.filter((r) => r.status === "unrecorded").length }))}</p>`);
             if (unref(numbers).sampling_origins) {
               _push2(`<!--[-->`);
               ssrRenderList(["left", "right"], (side) => {
-                _push2(`<p data-v-e46e885e>`);
+                _push2(`<p data-v-300aac79>`);
                 if (unref(numbers).sampling_origins[side].fresh || unref(numbers).sampling_origins[side].reused) {
-                  _push2(`<!--[--><strong data-v-e46e885e>${ssrInterpolate(unref(t)(`reproduction.${side}`))}</strong> · ${ssrInterpolate(unref(t)(unref(numbers).sampling_origins[side].reused ? "reproduction.originReused" : "reproduction.originFresh"))}<!--]-->`);
+                  _push2(`<!--[--><strong data-v-300aac79>${ssrInterpolate(unref(t)(`reproduction.${side}`))}</strong> · ${ssrInterpolate(unref(t)(unref(numbers).sampling_origins[side].reused ? "reproduction.originReused" : "reproduction.originFresh"))}<!--]-->`);
                 } else {
                   _push2(`<!---->`);
                 }
@@ -17461,9 +17798,9 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<details data-v-e46e885e><summary data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.records"))}</summary><dl class="reproduction-numbers" data-v-e46e885e><!--[-->`);
+            _push2(`<details data-v-300aac79><summary data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.records"))}</summary><dl class="reproduction-numbers" data-v-300aac79><!--[-->`);
             ssrRenderList(unref(numbers).rows, (row) => {
-              _push2(`<div data-v-e46e885e><dt data-v-e46e885e>${ssrInterpolate(row.key)} · ${ssrInterpolate(unref(t)(row.status === "unrecorded" ? "reproduction.valueMissing" : `reproduction.${row.status}`))}</dt><dd data-v-e46e885e><strong data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.left"))}</strong><pre data-v-e46e885e>${ssrInterpolate(display(row.left, row.left_recorded))}</pre><strong data-v-e46e885e>${ssrInterpolate(unref(t)("reproduction.right"))}</strong><pre data-v-e46e885e>${ssrInterpolate(display(row.right, row.right_recorded))}</pre></dd></div>`);
+              _push2(`<div data-v-300aac79><dt data-v-300aac79>${ssrInterpolate(row.key)} · ${ssrInterpolate(unref(t)(row.status === "unrecorded" ? "reproduction.valueMissing" : `reproduction.${row.status}`))}</dt><dd data-v-300aac79><strong data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.left"))}</strong><pre data-v-300aac79>${ssrInterpolate(display(row.left, row.left_recorded))}</pre><strong data-v-300aac79>${ssrInterpolate(unref(t)("reproduction.right"))}</strong><pre data-v-300aac79>${ssrInterpolate(display(row.right, row.right_recorded))}</pre></dd></div>`);
             });
             _push2(`<!--]--></dl></details><!--]-->`);
           } else {
@@ -17471,7 +17808,7 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
           }
           _push2(`</section>`);
           if (unref(error)) {
-            _push2(`<p role="alert" data-v-e46e885e>${ssrInterpolate(unref(error))}</p>`);
+            _push2(`<p role="alert" data-v-300aac79>${ssrInterpolate(unref(error))}</p>`);
           } else {
             _push2(`<!---->`);
           }
@@ -17485,13 +17822,55 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
     };
   }
 });
+const _sfc_setup$2A = _sfc_main$2A.setup;
+_sfc_main$2A.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/GenerationReproduction.vue");
+  return _sfc_setup$2A ? _sfc_setup$2A(props, ctx) : void 0;
+};
+const GenerationReproduction = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2A, [["__scopeId", "data-v-300aac79"]]), { __name: "StudioGenerationReproduction" });
+const _sfc_main$2z = /* @__PURE__ */ defineComponent({
+  __name: "InpaintRecovery",
+  __ssrInlineRender: true,
+  props: {
+    item: {}
+  },
+  setup(__props) {
+    const props = __props;
+    const { t } = useAsteriaI18n();
+    const count = computed(() => {
+      const images = props.item?.settings.uncomposited_images;
+      return Array.isArray(images) ? images.length : 0;
+    });
+    return (_ctx, _push, _parent, _attrs) => {
+      if (__props.item && unref(hasFailedComposition)(__props.item)) {
+        _push(`<div${ssrRenderAttrs(mergeProps({
+          class: "inpaint-recovery",
+          role: "status"
+        }, _attrs))} data-v-bebc3857><strong data-v-bebc3857>${ssrInterpolate(unref(t)("inpaint.recoveryFailed"))}</strong>`);
+        if (!unref(count)) {
+          _push(`<span data-v-bebc3857>${ssrInterpolate(unref(t)("inpaint.recoveryEmpty"))}</span>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`<!--[-->`);
+        ssrRenderList(unref(count), (n) => {
+          _push(`<a download${ssrRenderAttr("href", ("useApiUrl" in _ctx ? _ctx.useApiUrl : unref(useApiUrl))(`/api/generations/history/${__props.item.id}/uncomposited/${n - 1}`))} data-v-bebc3857>${ssrInterpolate(unref(count) === 1 ? unref(t)("inpaint.recoveryDownload") : unref(t)("inpaint.recoveryDownloadNumber", { n }))}</a>`);
+        });
+        _push(`<!--]--></div>`);
+      } else {
+        _push(`<!---->`);
+      }
+    };
+  }
+});
 const _sfc_setup$2z = _sfc_main$2z.setup;
 _sfc_main$2z.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
-  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/GenerationReproduction.vue");
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/InpaintRecovery.vue");
   return _sfc_setup$2z ? _sfc_setup$2z(props, ctx) : void 0;
 };
-const GenerationReproduction = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2z, [["__scopeId", "data-v-e46e885e"]]), { __name: "StudioGenerationReproduction" });
+const InpaintRecovery = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2z, [["__scopeId", "data-v-bebc3857"]]), { __name: "StudioInpaintRecovery" });
 const notSent = () => ({ status: "not_sent", createdAt: "", folderId: "" });
 const normalizedArtifactPath = (path) => path.trim().replace(/\\/g, "/").replace(/\/{2,}/g, "/").toLocaleLowerCase();
 const resolveEagleRegistration = (settings, selectedPath, selectedSha256 = "") => {
@@ -17532,7 +17911,6 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
     const generation = useGenerationStore();
     const generationHistory = useGenerationHistoryStore();
     const externalIntegrations = useExternalIntegrationsStore();
-    useModelDependenciesStore();
     const runtime = useRuntimeStore();
     const { t } = useAsteriaI18n();
     const outputFilename = (path) => path.split(/[\\/]/).pop() ?? path;
@@ -17627,51 +18005,52 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "history-panel",
         "aria-label": unref(t)("historyPanel.aria")
-      }, _attrs))} data-v-eaa67783><div class="history-panel__header" data-v-eaa67783><span data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.title"))}</span><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(generationHistory).historyLoading) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.refresh"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(generationHistory).historyLoading) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.reset"))}</button></div>`);
+      }, _attrs))} data-v-4daf8ab1><div class="history-panel__header" data-v-4daf8ab1><span data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.title"))}</span><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(generationHistory).historyLoading) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.refresh"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(generationHistory).historyLoading) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.reset"))}</button></div>`);
       _push(ssrRenderComponent(_component_StudioEagleFolderSelect, { compact: "" }, null, _parent));
       if (unref(generationHistory).error) {
-        _push(`<p class="error" aria-live="assertive" data-v-eaa67783>${ssrInterpolate(unref(generationHistory).error)}</p>`);
+        _push(`<p class="error" aria-live="assertive" data-v-4daf8ab1>${ssrInterpolate(unref(generationHistory).error)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(externalIntegrations).eagleError) {
-        _push(`<p class="error" aria-live="assertive" data-v-eaa67783>${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
+        _push(`<p class="error" aria-live="assertive" data-v-4daf8ab1>${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(eagleHistoryMessage)) {
-        _push(`<small class="history-panel__external-message" aria-live="polite" data-v-eaa67783>${ssrInterpolate(unref(eagleHistoryMessage))}</small>`);
+        _push(`<small class="history-panel__external-message" aria-live="polite" data-v-4daf8ab1>${ssrInterpolate(unref(eagleHistoryMessage))}</small>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="history-filters" data-v-eaa67783><input${ssrRenderAttr("value", unref(generationHistory).historyQuery)}${ssrRenderAttr("aria-label", unref(t)("historyPanel.searchHistory"))}${ssrRenderAttr("placeholder", unref(t)("historyPanel.searchPlaceholder"))} data-v-eaa67783><select${ssrRenderAttr("aria-label", unref(t)("historyPanel.filterProfile"))} data-v-eaa67783><option value="" data-v-eaa67783${ssrIncludeBooleanAttr(Array.isArray(unref(generationHistory).historyProfile) ? ssrLooseContain(unref(generationHistory).historyProfile, "") : ssrLooseEqual(unref(generationHistory).historyProfile, "")) ? " selected" : ""}>${ssrInterpolate(unref(t)("historyPanel.allProfiles"))}</option><!--[-->`);
+      _push(`<div class="history-filters" data-v-4daf8ab1><input${ssrRenderAttr("value", unref(generationHistory).historyQuery)}${ssrRenderAttr("aria-label", unref(t)("historyPanel.searchHistory"))}${ssrRenderAttr("placeholder", unref(t)("historyPanel.searchPlaceholder"))} data-v-4daf8ab1><select${ssrRenderAttr("aria-label", unref(t)("historyPanel.filterProfile"))} data-v-4daf8ab1><option value="" data-v-4daf8ab1${ssrIncludeBooleanAttr(Array.isArray(unref(generationHistory).historyProfile) ? ssrLooseContain(unref(generationHistory).historyProfile, "") : ssrLooseEqual(unref(generationHistory).historyProfile, "")) ? " selected" : ""}>${ssrInterpolate(unref(t)("historyPanel.allProfiles"))}</option><!--[-->`);
       ssrRenderList(unref(imageHistoryProfileOptions), (option) => {
-        _push(`<option${ssrRenderAttr("value", option.id)} data-v-eaa67783${ssrIncludeBooleanAttr(Array.isArray(unref(generationHistory).historyProfile) ? ssrLooseContain(unref(generationHistory).historyProfile, option.id) : ssrLooseEqual(unref(generationHistory).historyProfile, option.id)) ? " selected" : ""}>${ssrInterpolate(option.label)}</option>`);
+        _push(`<option${ssrRenderAttr("value", option.id)} data-v-4daf8ab1${ssrIncludeBooleanAttr(Array.isArray(unref(generationHistory).historyProfile) ? ssrLooseContain(unref(generationHistory).historyProfile, option.id) : ssrLooseEqual(unref(generationHistory).historyProfile, option.id)) ? " selected" : ""}>${ssrInterpolate(option.label)}</option>`);
       });
-      _push(`<!--]--></select><input${ssrRenderAttr("value", unref(generationHistory).historyTag)}${ssrRenderAttr("aria-label", unref(t)("historyPanel.filterTag"))}${ssrRenderAttr("placeholder", unref(t)("historyPanel.tagPlaceholder"))} data-v-eaa67783><label class="check-field history-filter-check" data-v-eaa67783><input${ssrIncludeBooleanAttr(Array.isArray(unref(generationHistory).historyFavoriteOnly) ? ssrLooseContain(unref(generationHistory).historyFavoriteOnly, null) : unref(generationHistory).historyFavoriteOnly) ? " checked" : ""} type="checkbox" data-v-eaa67783><span data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.favorites"))}</span></label></div><!--[-->`);
+      _push(`<!--]--></select><input${ssrRenderAttr("value", unref(generationHistory).historyTag)}${ssrRenderAttr("aria-label", unref(t)("historyPanel.filterTag"))}${ssrRenderAttr("placeholder", unref(t)("historyPanel.tagPlaceholder"))} data-v-4daf8ab1><label class="check-field history-filter-check" data-v-4daf8ab1><input${ssrIncludeBooleanAttr(Array.isArray(unref(generationHistory).historyFavoriteOnly) ? ssrLooseContain(unref(generationHistory).historyFavoriteOnly, null) : unref(generationHistory).historyFavoriteOnly) ? " checked" : ""} type="checkbox" data-v-4daf8ab1><span data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.favorites"))}</span></label></div><!--[-->`);
       ssrRenderList(unref(generationHistory).history, (item) => {
-        _push(`<article class="history-item" data-v-eaa67783>`);
+        _push(`<article class="history-item" data-v-4daf8ab1>`);
         if (displayedImageOutput(item)) {
-          _push(`<img${ssrRenderAttr("src", outputUrl(displayedImageOutput(item)))}${ssrRenderAttr("alt", `Generation ${item.id}`)} data-v-eaa67783>`);
+          _push(`<img${ssrRenderAttr("src", outputUrl(displayedImageOutput(item)))}${ssrRenderAttr("alt", `Generation ${item.id}`)} data-v-4daf8ab1>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<span class="history-item__body" data-v-eaa67783><strong data-v-eaa67783>#${ssrInterpolate(item.id)} ${ssrInterpolate(item.status)}</strong>`);
+        _push(`<span class="history-item__body" data-v-4daf8ab1><strong data-v-4daf8ab1>#${ssrInterpolate(item.id)} ${ssrInterpolate(item.settings?.history_registration_pending ? unref(t)("resultPane.registrationPending") : item.status)}</strong>`);
         if (checkLabel(item)) {
-          _push(`<span data-v-eaa67783>${ssrInterpolate(checkLabel(item))}</span>`);
+          _push(`<span data-v-4daf8ab1>${ssrInterpolate(checkLabel(item))}</span>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<small data-v-eaa67783>${ssrInterpolate(item.profile)} / ${ssrInterpolate(historySizeLabel(item))} / ${ssrInterpolate(unref(t)("historyPanel.seed"))} ${ssrInterpolate(historySeedLabel(item))}</small><small class="${ssrRenderClass({ error: eagleRegistration(item).status === "failed" })}" data-v-eaa67783>${ssrInterpolate(eagleRegistrationLabel(item))}</small><span class="history-prompt-preview" data-v-eaa67783>${ssrInterpolate(item.expanded_prompt)}</span></span><details class="history-item__details" data-v-eaa67783><summary data-v-eaa67783><svg class="ui-quality-arrow" viewBox="0 0 12 12" aria-hidden="true" data-v-eaa67783><path d="m2 4 4 4 4-4" data-v-eaa67783></path></svg>${ssrInterpolate(unref(t)("historyPanel.expand"))}</summary><div class="history-actions" data-v-eaa67783>`);
+        _push(`<small data-v-4daf8ab1>${ssrInterpolate(item.profile)} / ${ssrInterpolate(historySizeLabel(item))} / ${ssrInterpolate(unref(t)("historyPanel.seed"))} ${ssrInterpolate(historySeedLabel(item))}</small><small class="${ssrRenderClass({ error: eagleRegistration(item).status === "failed" })}" data-v-4daf8ab1>${ssrInterpolate(eagleRegistrationLabel(item))}</small><span class="history-prompt-preview" data-v-4daf8ab1>${ssrInterpolate(item.expanded_prompt)}</span></span><details class="history-item__details" data-v-4daf8ab1><summary data-v-4daf8ab1><svg class="ui-quality-arrow" viewBox="0 0 12 12" aria-hidden="true" data-v-4daf8ab1><path d="m2 4 4 4 4-4" data-v-4daf8ab1></path></svg>${ssrInterpolate(unref(t)("historyPanel.expand"))}</summary><div class="history-actions" data-v-4daf8ab1>`);
+        _push(ssrRenderComponent(InpaintRecovery, { item }, null, _parent));
         _push(ssrRenderComponent(PromptInterpretation, { item }, null, _parent));
         _push(ssrRenderComponent(GenerationReproduction, {
           item,
           output: selectedOutput(item)
         }, null, _parent));
         if (selectableOutputs(item).length > 1) {
-          _push(`<label class="history-output-picker" data-v-eaa67783><span data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.output"))}</span><select${ssrRenderAttr("value", unref(selectedOutputPaths)[item.id])}${ssrRenderAttr("aria-label", unref(t)("historyPanel.output"))} data-v-eaa67783><!--[-->`);
+          _push(`<label class="history-output-picker" data-v-4daf8ab1><span data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.output"))}</span><select${ssrRenderAttr("value", unref(selectedOutputPaths)[item.id])}${ssrRenderAttr("aria-label", unref(t)("historyPanel.output"))} data-v-4daf8ab1><!--[-->`);
           ssrRenderList(selectableOutputs(item), (output) => {
-            _push(`<option${ssrRenderAttr("value", output.path)} data-v-eaa67783>${ssrInterpolate(unref(t)(`outputKind.${output.kind}`))} · ${ssrInterpolate(outputFilename(output.path))}</option>`);
+            _push(`<option${ssrRenderAttr("value", output.path)} data-v-4daf8ab1>${ssrInterpolate(unref(t)(`outputKind.${output.kind}`))} · ${ssrInterpolate(outputFilename(output.path))}</option>`);
           });
           _push(`<!--]--></select></label>`);
         } else {
@@ -17681,25 +18060,25 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
           class: "icon-button icon-button--compact",
           type: "button",
           "aria-label": item.favorite ? unref(t)("historyPanel.favorite") : unref(t)("historyPanel.markFavorite")
-        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.favorite ? unref(t)("historyPanel.favorite") : unref(t)("historyPanel.markFavorite"))))} data-v-eaa67783>${ssrInterpolate(item.favorite ? "★" : "☆")}</button><select${ssrRenderAttr("value", item.rating || 0)}${ssrRenderAttr("aria-label", unref(t)("historyPanel.rating"))} data-v-eaa67783><!--[-->`);
+        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.favorite ? unref(t)("historyPanel.favorite") : unref(t)("historyPanel.markFavorite"))))} data-v-4daf8ab1>${ssrInterpolate(item.favorite ? "★" : "☆")}</button><select${ssrRenderAttr("value", item.rating || 0)}${ssrRenderAttr("aria-label", unref(t)("historyPanel.rating"))} data-v-4daf8ab1><!--[-->`);
         ssrRenderList([0, 1, 2, 3, 4, 5], (rating) => {
-          _push(`<option${ssrRenderAttr("value", rating)} data-v-eaa67783>${ssrInterpolate(rating)}</option>`);
+          _push(`<option${ssrRenderAttr("value", rating)} data-v-4daf8ab1>${ssrInterpolate(rating)}</option>`);
         });
-        _push(`<!--]--></select><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(reusableGenerationSeed)(selectedOutput(item)) === null) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(reusableGenerationSeed)(selectedOutput(item)) ?? "—" }))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(item)) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.sendToImg2img"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(item)) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.sendToControlNet"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(item)) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.openInImageEditor"))}</button><button${ssrRenderAttrs(mergeProps({
+        _push(`<!--]--></select><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(reusableGenerationSeed)(selectedOutput(item)) === null) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(reusableGenerationSeed)(selectedOutput(item)) ?? "—" }))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(item)) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.sendToImg2img"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(item)) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.sendToControlNet"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(item)) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.openInImageEditor"))}</button><button${ssrRenderAttrs(mergeProps({
           class: "icon-button",
           type: "button",
           disabled: unref(generation).remasterLoading || !selectedImageOutput(item) || !unref(remasterAnchorAvailable),
           "aria-label": unref(t)("remaster.run")
-        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(t)("remaster.run"))))} data-v-eaa67783>${ssrInterpolate(unref(t)("remaster.run"))}</button><button${ssrRenderAttrs(mergeProps({
+        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(t)("remaster.run"))))} data-v-4daf8ab1>${ssrInterpolate(unref(t)("remaster.run"))}</button><button${ssrRenderAttrs(mergeProps({
           class: "icon-button",
           type: "button",
           disabled: unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected || !selectedImageOutput(item),
           "aria-label": eagleActionLabel(item)
-        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, eagleActionLabel(item))))} data-v-eaa67783>${ssrInterpolate(eagleActionLabel(item))}</button><button class="icon-button history-item__delete" type="button"${ssrIncludeBooleanAttr(unref(generationHistory).historyDeletingId !== null) ? " disabled" : ""} data-v-eaa67783>${ssrInterpolate(unref(t)("historyPanel.delete"))}</button></div><p class="history-prompt-full" data-v-eaa67783>${ssrInterpolate(item.expanded_prompt)}</p><textarea class="history-notes"${ssrRenderAttr("aria-label", unref(t)("historyPanel.notes"))} rows="2"${ssrRenderAttr("placeholder", unref(t)("historyPanel.notesPlaceholder"))} data-v-eaa67783>${ssrInterpolate(item.notes ?? "")}</textarea>`);
+        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, eagleActionLabel(item))))} data-v-4daf8ab1>${ssrInterpolate(eagleActionLabel(item))}</button><button class="icon-button history-item__delete" type="button"${ssrIncludeBooleanAttr(unref(generationHistory).historyDeletingId !== null) ? " disabled" : ""} data-v-4daf8ab1>${ssrInterpolate(unref(t)("historyPanel.delete"))}</button></div><p class="history-prompt-full" data-v-4daf8ab1>${ssrInterpolate(item.expanded_prompt)}</p><textarea class="history-notes"${ssrRenderAttr("aria-label", unref(t)("historyPanel.notes"))} rows="2"${ssrRenderAttr("placeholder", unref(t)("historyPanel.notesPlaceholder"))} data-v-4daf8ab1>${ssrInterpolate(item.notes ?? "")}</textarea>`);
         if (controlNetArtifactImages(item).length) {
-          _push(`<div class="history-artifacts" data-v-eaa67783><!--[-->`);
+          _push(`<div class="history-artifacts" data-v-4daf8ab1><!--[-->`);
           ssrRenderList(controlNetArtifactImages(item), (path) => {
-            _push(`<img${ssrRenderAttr("src", assetUrl(path))}${ssrRenderAttr("alt", outputFilename(path))} data-v-eaa67783>`);
+            _push(`<img${ssrRenderAttr("src", assetUrl(path))}${ssrRenderAttr("alt", outputFilename(path))} data-v-4daf8ab1>`);
           });
           _push(`<!--]--></div>`);
         } else {
@@ -17717,7 +18096,7 @@ _sfc_main$2y.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/HistoryPanel.vue");
   return _sfc_setup$2y ? _sfc_setup$2y(props, ctx) : void 0;
 };
-const HistoryPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2y, [["__scopeId", "data-v-eaa67783"]]), { __name: "StudioHistoryPanel" });
+const HistoryPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2y, [["__scopeId", "data-v-4daf8ab1"]]), { __name: "StudioHistoryPanel" });
 const object = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 function makingVideo(item) {
   const settings = item.settings ?? {};
@@ -18084,6 +18463,7 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
       }
       if (job.status === "cancelling") return t("resultPane.cancelling");
       if (job.status === "completed") {
+        if (generation.result?.settings?.history_registration_pending) return t("resultPane.registrationPending");
         const check = imageCheckSummary(generation.result?.settings);
         if (check?.status === "unknown") return t("imageCheck.paused");
         if (check?.status === "reject") return t("imageCheck.result", { passed: check.passed, rejected: check.rejected });
@@ -18149,7 +18529,7 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
       const result = generation.result;
       if (!result) return [];
       return [
-        [t("resultPane.status"), result.status],
+        [t("resultPane.status"), result.settings?.history_registration_pending ? t("resultPane.registrationPending") : result.status],
         [t("resultPane.profileModel"), `${result.profile} · ${storedGenerationModel(result)}`],
         [t("resultPane.size"), displayedResultSize.value],
         [t("resultPane.seed"), selectedResultOutput.value?.seed ?? resultSetting("seed")],
@@ -18184,6 +18564,7 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
       return status ? t(`remaster.status.${status}`) : "";
     });
     const previewImages = computed(() => {
+      if (hasFailedComposition(generation.result)) return [];
       if (resultImages.value.length) {
         return resultImages.value;
       }
@@ -18192,7 +18573,7 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
     });
     const previewCaption = computed(() => {
       if (resultImages.value.length) {
-        return generation.result?.status ?? "completed";
+        return generation.result?.settings?.history_registration_pending ? t("resultPane.registrationPending") : generation.result?.status ?? "completed";
       }
       if (generation.currentJob?.preview_path) {
         return jobProgressLabel.value;
@@ -18218,11 +18599,11 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "pane pane-center preview-workspace",
         "aria-label": unref(t)("resultPane.aria")
-      }, _attrs))} data-v-83e3ca60><div class="pane-title" data-v-83e3ca60><span data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.title"))}</span><small data-v-83e3ca60>${ssrInterpolate(unref(jobStatusLabel))} · ${ssrInterpolate(unref(jobModeLabel))}</small></div>`);
+      }, _attrs))} data-v-985747cd><div class="pane-title" data-v-985747cd><span data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.title"))}</span><small data-v-985747cd>${ssrInterpolate(unref(jobStatusLabel))} · ${ssrInterpolate(unref(jobModeLabel))}</small></div>`);
       if (unref(showJobProgress)) {
-        _push(`<section class="${ssrRenderClass([{ "generation-status--active": unref(isGenerating) }, "generation-status"])}"${ssrRenderAttr("aria-label", unref(t)("resultPane.statusAria"))} data-v-83e3ca60><div class="generation-status__header" data-v-83e3ca60><strong data-v-83e3ca60>${ssrInterpolate(unref(jobProgressLabel))}</strong><span data-v-83e3ca60>${ssrInterpolate(unref(jobProgressPercent))}%</span></div><div class="generation-status__bar" role="progressbar"${ssrRenderAttr("aria-valuenow", unref(jobProgressPercent))} aria-valuemin="0" aria-valuemax="100" data-v-83e3ca60><span style="${ssrRenderStyle({ width: `${unref(jobProgressPercent)}%` })}" data-v-83e3ca60></span></div><div class="generation-status__meta" data-v-83e3ca60><span data-v-83e3ca60>${ssrInterpolate(unref(generation).currentJob.mode)} / ${ssrInterpolate(unref(t)("resultPane.jobCount", { current: unref(generation).currentJob.current, total: unref(generation).currentJob.total }))}</span>`);
+        _push(`<section class="${ssrRenderClass([{ "generation-status--active": unref(isGenerating) }, "generation-status"])}"${ssrRenderAttr("aria-label", unref(t)("resultPane.statusAria"))} data-v-985747cd><div class="generation-status__header" data-v-985747cd><strong data-v-985747cd>${ssrInterpolate(unref(jobProgressLabel))}</strong><span data-v-985747cd>${ssrInterpolate(unref(jobProgressPercent))}%</span></div><div class="generation-status__bar" role="progressbar"${ssrRenderAttr("aria-valuenow", unref(jobProgressPercent))} aria-valuemin="0" aria-valuemax="100" data-v-985747cd><span style="${ssrRenderStyle({ width: `${unref(jobProgressPercent)}%` })}" data-v-985747cd></span></div><div class="generation-status__meta" data-v-985747cd><span data-v-985747cd>${ssrInterpolate(unref(generation).currentJob.mode)} / ${ssrInterpolate(unref(t)("resultPane.jobCount", { current: unref(generation).currentJob.current, total: unref(generation).currentJob.total }))}</span>`);
         if (unref(jobPreviewStatus)) {
-          _push(`<span data-v-83e3ca60>${ssrInterpolate(unref(jobPreviewStatus))}</span>`);
+          _push(`<span data-v-985747cd>${ssrInterpolate(unref(jobPreviewStatus))}</span>`);
         } else {
           _push(`<!---->`);
         }
@@ -18231,32 +18612,49 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
         _push(`<!---->`);
       }
       if (unref(generation).error) {
-        _push(`<p class="error" aria-live="assertive" data-v-83e3ca60>${ssrInterpolate(unref(generation).error)}</p>`);
+        _push(`<p class="error" aria-live="assertive" data-v-985747cd>${ssrInterpolate(unref(generation).error)}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(ssrRenderComponent(InpaintRecovery, {
+        item: unref(generation).result
+      }, null, _parent));
+      if (unref(generation).result && unref(generation).historyModelRestoreId === unref(generation).result.id && unref(generation).historyModelRestoreIssues.length) {
+        _push(`<div role="status" class="generation-status history-model-notice" data-v-985747cd><strong data-v-985747cd>${ssrInterpolate(unref(t)(unref(generation).historyModelProfileKept ? "reproduction.modelProfileKept" : "reproduction.modelSelectionKept"))}</strong><ul data-v-985747cd><!--[-->`);
+        ssrRenderList(unref(generation).historyModelRestoreIssues, (issue2) => {
+          _push(`<li data-v-985747cd>${ssrInterpolate(unref(t)(`reproduction.slot.${issue2.reason}`, { name: issue2.reference }))}</li>`);
+        });
+        _push(`<!--]--></ul></div>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(generation).result?.settings?.history_registration_pending) {
+        _push(`<p role="status" class="generation-status" data-v-985747cd><strong data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.registrationPending"))}</strong> ${ssrInterpolate(unref(t)("resultPane.registrationRecovery"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(resultImages).length) {
-        _push(`<button class="result-canvas result-canvas--button" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.openPreview"))} data-v-83e3ca60><img${ssrRenderAttr("src", outputUrl(unref(displayedResultPath)))}${ssrRenderAttr("alt", outputFilename(unref(displayedResultPath)))} data-v-83e3ca60><small class="preview-caption" data-v-83e3ca60>${ssrInterpolate(unref(previewCaption))}</small></button>`);
+        _push(`<button class="result-canvas result-canvas--button" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.openPreview"))} data-v-985747cd><img${ssrRenderAttr("src", outputUrl(unref(displayedResultPath)))}${ssrRenderAttr("alt", outputFilename(unref(displayedResultPath)))} data-v-985747cd><small class="preview-caption" data-v-985747cd>${ssrInterpolate(unref(previewCaption))}</small></button>`);
       } else if (unref(previewImages).length) {
-        _push(`<div class="result-canvas result-canvas--live" data-v-83e3ca60><img${ssrRenderAttr("src", outputUrl(unref(previewImages)[0]))}${ssrRenderAttr("alt", outputFilename(unref(previewImages)[0]))} data-v-83e3ca60><small class="preview-caption" data-v-83e3ca60>${ssrInterpolate(unref(previewCaption))}</small></div>`);
+        _push(`<div class="result-canvas result-canvas--live" data-v-985747cd><img${ssrRenderAttr("src", outputUrl(unref(previewImages)[0]))}${ssrRenderAttr("alt", outputFilename(unref(previewImages)[0]))} data-v-985747cd><small class="preview-caption" data-v-985747cd>${ssrInterpolate(unref(previewCaption))}</small></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(resultImages).length > 1) {
-        _push(`<div class="result-output-filmstrip"${ssrRenderAttr("aria-label", unref(t)("resultPane.primaryOutputs"))} data-v-83e3ca60><!--[-->`);
+        _push(`<div class="result-output-filmstrip"${ssrRenderAttr("aria-label", unref(t)("resultPane.primaryOutputs"))} data-v-985747cd><!--[-->`);
         ssrRenderList(unref(resultImages), (path) => {
-          _push(`<button type="button" class="${ssrRenderClass([{ "result-image-button--selected": path === unref(displayedResultPath) }, "result-image-button"])}" data-v-83e3ca60><img${ssrRenderAttr("src", outputUrl(path))}${ssrRenderAttr("alt", outputFilename(path))} data-v-83e3ca60></button>`);
+          _push(`<button type="button" class="${ssrRenderClass([{ "result-image-button--selected": path === unref(displayedResultPath) }, "result-image-button"])}" data-v-985747cd><img${ssrRenderAttr("src", outputUrl(path))}${ssrRenderAttr("alt", outputFilename(path))} data-v-985747cd></button>`);
         });
         _push(`<!--]--></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(generation).result) {
-        _push(`<section class="result-info prepared-panel"${ssrRenderAttr("aria-label", unref(t)("resultPane.resultInfo"))} data-v-83e3ca60><div class="result-info__header" data-v-83e3ca60><strong data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.resultInfo"))}</strong><small class="result-info__summary" data-v-83e3ca60>${ssrInterpolate(unref(displayedResultSize))} · Seed ${ssrInterpolate(unref(selectedResultOutput)?.seed ?? resultSetting("seed"))} · ${ssrInterpolate(formatGenerationDuration(unref(generation).result.settings.generation_duration_seconds))}</small></div>`);
+        _push(`<section class="result-info prepared-panel"${ssrRenderAttr("aria-label", unref(t)("resultPane.resultInfo"))} data-v-985747cd><div class="result-info__header" data-v-985747cd><strong data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.resultInfo"))}</strong><small class="result-info__summary" data-v-985747cd>${ssrInterpolate(unref(displayedResultSize))} · Seed ${ssrInterpolate(unref(selectedResultOutput)?.seed ?? resultSetting("seed"))} · ${ssrInterpolate(formatGenerationDuration(unref(generation).result.settings.generation_duration_seconds))}</small></div>`);
         if (unref(resultImages).length) {
-          _push(`<div class="result-info__actions" data-v-83e3ca60><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput)) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.openInImage"))}</button><details class="result-info__reuse result-info__disclosure" data-v-83e3ca60><summary data-v-83e3ca60><svg class="result-info__arrow" viewBox="0 0 12 12" aria-hidden="true" data-v-83e3ca60><path d="m2 4 4 4 4-4" data-v-83e3ca60></path></svg>${ssrInterpolate(unref(t)("resultPane.reuseActions"))}</summary><div class="result-info__reuse-content" data-v-83e3ca60><button type="button"${ssrIncludeBooleanAttr(unref(selectedResultSeed) === null) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(selectedResultSeed) ?? "—" }))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput)) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.useAsImg2img"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput)) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.useAsControlNet"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput) || unref(remasterActive) || unref(generation).remasterLoading || !unref(remasterAnchorAvailable)) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.run"))}</button></div></details>`);
+          _push(`<div class="result-info__actions" data-v-985747cd><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput)) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.openInImage"))}</button><details class="result-info__reuse result-info__disclosure" data-v-985747cd><summary data-v-985747cd><svg class="result-info__arrow" viewBox="0 0 12 12" aria-hidden="true" data-v-985747cd><path d="m2 4 4 4 4-4" data-v-985747cd></path></svg>${ssrInterpolate(unref(t)("resultPane.reuseActions"))}</summary><div class="result-info__reuse-content" data-v-985747cd><button type="button"${ssrIncludeBooleanAttr(unref(selectedResultSeed) === null) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(selectedResultSeed) ?? "—" }))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput)) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.useAsImg2img"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput)) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.useAsControlNet"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput) || unref(remasterActive) || unref(generation).remasterLoading || !unref(remasterAnchorAvailable)) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(t)("remaster.run"))}</button></div></details>`);
           if (unref(remasterActive) && unref(remasterJobMatchesSelection)) {
-            _push(`<button type="button" data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.cancel"))}</button>`);
+            _push(`<button type="button" data-v-985747cd>${ssrInterpolate(unref(t)("remaster.cancel"))}</button>`);
           } else {
             _push(`<!---->`);
           }
@@ -18264,11 +18662,11 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
         } else {
           _push(`<!---->`);
         }
-        _push(`<details class="result-info__advanced result-info__disclosure" data-v-83e3ca60><summary data-v-83e3ca60><svg class="result-info__arrow" viewBox="0 0 12 12" aria-hidden="true" data-v-83e3ca60><path d="m2 4 4 4 4-4" data-v-83e3ca60></path></svg>${ssrInterpolate(unref(t)("resultPane.infoTools"))}</summary><div class="result-info__advanced-content" data-v-83e3ca60><dl data-v-83e3ca60><!--[-->`);
+        _push(`<details class="result-info__advanced result-info__disclosure" data-v-985747cd><summary data-v-985747cd><svg class="result-info__arrow" viewBox="0 0 12 12" aria-hidden="true" data-v-985747cd><path d="m2 4 4 4 4-4" data-v-985747cd></path></svg>${ssrInterpolate(unref(t)("resultPane.infoTools"))}</summary><div class="result-info__advanced-content" data-v-985747cd><dl data-v-985747cd><!--[-->`);
         ssrRenderList(unref(resultInfo), ([label, value]) => {
-          _push(`<!--[--><dt data-v-83e3ca60>${ssrInterpolate(label)}</dt><dd class="${ssrRenderClass({ "selected-output-position": label === unref(t)("resultPane.outputPosition") })}" data-v-83e3ca60>${ssrInterpolate(value)}</dd><!--]-->`);
+          _push(`<!--[--><dt data-v-985747cd>${ssrInterpolate(label)}</dt><dd class="${ssrRenderClass({ "selected-output-position": label === unref(t)("resultPane.outputPosition") })}" data-v-985747cd>${ssrInterpolate(value)}</dd><!--]-->`);
         });
-        _push(`<!--]--></dl><div class="result-info__tools" data-v-83e3ca60>`);
+        _push(`<!--]--></dl><div class="result-info__tools" data-v-985747cd>`);
         _push(ssrRenderComponent(PromptInterpretation, {
           item: unref(generation).result
         }, null, _parent));
@@ -18287,46 +18685,46 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
           "selected-path": unref(selectedResultOutput)?.path,
           onEdit: ($event) => emit("openImageMask", $event)
         }, null, _parent));
-        _push(`<button type="button" data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.details"))}</button></div></div></details></section>`);
+        _push(`<button type="button" data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.details"))}</button></div></div></details></section>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(generation).remasterError && unref(remasterJobMatchesSelection)) {
-        _push(`<p class="error" aria-live="assertive" data-v-83e3ca60>${ssrInterpolate(unref(generation).remasterError)}</p>`);
+        _push(`<p class="error" aria-live="assertive" data-v-985747cd>${ssrInterpolate(unref(generation).remasterError)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(canRetryLiveRemaster)) {
-        _push(`<button type="button"${ssrIncludeBooleanAttr(unref(generation).remasterLoading) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.retry"))}</button>`);
+        _push(`<button type="button"${ssrIncludeBooleanAttr(unref(generation).remasterLoading) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(t)("remaster.retry"))}</button>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(displayedRemasterResult)) {
-        _push(`<section class="prepared-panel remaster-result"${ssrRenderAttr("aria-label", unref(t)("remaster.result"))} data-v-83e3ca60><strong data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.result"))}</strong><span data-v-83e3ca60>${ssrInterpolate(unref(remasterStatusLabel))}</span>`);
+        _push(`<section class="prepared-panel remaster-result"${ssrRenderAttr("aria-label", unref(t)("remaster.result"))} data-v-985747cd><strong data-v-985747cd>${ssrInterpolate(unref(t)("remaster.result"))}</strong><span data-v-985747cd>${ssrInterpolate(unref(remasterStatusLabel))}</span>`);
         if (unref(displayedRemasterResult).warnings.length) {
-          _push(`<small data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.warningCount", { count: unref(displayedRemasterResult).warnings.length }))}</small>`);
+          _push(`<small data-v-985747cd>${ssrInterpolate(unref(t)("remaster.warningCount", { count: unref(displayedRemasterResult).warnings.length }))}</small>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="remaster-result__images" data-v-83e3ca60><img${ssrRenderAttr("src", assetUrl(unref(displayedRemasterResult).source_image_path))}${ssrRenderAttr("alt", unref(t)("remaster.source"))} data-v-83e3ca60>`);
+        _push(`<div class="remaster-result__images" data-v-985747cd><img${ssrRenderAttr("src", assetUrl(unref(displayedRemasterResult).source_image_path))}${ssrRenderAttr("alt", unref(t)("remaster.source"))} data-v-985747cd>`);
         if (unref(displayedRemasterResult).output_path) {
-          _push(`<img${ssrRenderAttr("src", outputUrl(unref(displayedRemasterResult).output_path))}${ssrRenderAttr("alt", unref(t)("remaster.result"))} data-v-83e3ca60>`);
+          _push(`<img${ssrRenderAttr("src", outputUrl(unref(displayedRemasterResult).output_path))}${ssrRenderAttr("alt", unref(t)("remaster.result"))} data-v-985747cd>`);
         } else {
           _push(`<!---->`);
         }
         _push(`</div>`);
         if (unref(displayedRemasterResult).status === "failed" || unref(displayedRemasterResult).status === "cancelled") {
-          _push(`<button type="button" data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.retry"))}</button>`);
+          _push(`<button type="button" data-v-985747cd>${ssrInterpolate(unref(t)("remaster.retry"))}</button>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(displayedRemasterResult).contact_sheet_path) {
-          _push(`<a class="icon-button"${ssrRenderAttr("href", outputUrl(unref(displayedRemasterResult).contact_sheet_path))} target="_blank" rel="noopener" data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.openComparison"))}</a>`);
+          _push(`<a class="icon-button"${ssrRenderAttr("href", outputUrl(unref(displayedRemasterResult).contact_sheet_path))} target="_blank" rel="noopener" data-v-985747cd>${ssrInterpolate(unref(t)("remaster.openComparison"))}</a>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(displayedRemasterResult).report_path) {
-          _push(`<a class="icon-button"${ssrRenderAttr("href", outputUrl(unref(displayedRemasterResult).report_path))} target="_blank" rel="noopener" data-v-83e3ca60>${ssrInterpolate(unref(t)("remaster.report"))}</a>`);
+          _push(`<a class="icon-button"${ssrRenderAttr("href", outputUrl(unref(displayedRemasterResult).report_path))} target="_blank" rel="noopener" data-v-985747cd>${ssrInterpolate(unref(t)("remaster.report"))}</a>`);
         } else {
           _push(`<!---->`);
         }
@@ -18335,11 +18733,11 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
         _push(`<!---->`);
       }
       if (unref(resultImages).length) {
-        _push(`<section class="result-eagle-tools"${ssrRenderAttr("aria-label", unref(t)("resultPane.eagleExportAria"))} data-v-83e3ca60>`);
+        _push(`<section class="result-eagle-tools"${ssrRenderAttr("aria-label", unref(t)("resultPane.eagleExportAria"))} data-v-985747cd>`);
         _push(ssrRenderComponent(_component_StudioEagleFolderSelect, { compact: "" }, {
           default: withCtx((_, _push2, _parent2, _scopeId) => {
             if (_push2) {
-              _push2(`<small data-v-83e3ca60${_scopeId}>${ssrInterpolate(unref(externalIntegrations).eagleStatus?.connected ? unref(selectedEagleRegistrationLabel) : unref(t)("resultPane.notConnected"))}</small><small data-v-83e3ca60${_scopeId}>${ssrInterpolate(unref(t)("resultPane.duplicateCheck"))}</small>`);
+              _push2(`<small data-v-985747cd${_scopeId}>${ssrInterpolate(unref(externalIntegrations).eagleStatus?.connected ? unref(selectedEagleRegistrationLabel) : unref(t)("resultPane.notConnected"))}</small><small data-v-985747cd${_scopeId}>${ssrInterpolate(unref(t)("resultPane.duplicateCheck"))}</small>`);
             } else {
               return [
                 createVNode("small", null, toDisplayString(unref(externalIntegrations).eagleStatus?.connected ? unref(selectedEagleRegistrationLabel) : unref(t)("resultPane.notConnected")), 1),
@@ -18350,17 +18748,17 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
           _: 1
         }, _parent));
         if (!unref(externalIntegrations).eagleStatus?.connected) {
-          _push(`<button type="button" data-v-83e3ca60>${ssrInterpolate(unref(t)("enhancementInspector.openSettings"))}</button>`);
+          _push(`<button type="button" data-v-985747cd>${ssrInterpolate(unref(t)("enhancementInspector.openSettings"))}</button>`);
         } else {
-          _push(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput) || unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected) ? " disabled" : ""} data-v-83e3ca60>${ssrInterpolate(unref(selectedEagleActionLabel))}</button>`);
+          _push(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedResultOutput) || unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected) ? " disabled" : ""} data-v-985747cd>${ssrInterpolate(unref(selectedEagleActionLabel))}</button>`);
         }
         if (unref(externalIntegrations).eagleError) {
-          _push(`<p class="result-eagle-tools__message error" aria-live="assertive" data-v-83e3ca60>${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
+          _push(`<p class="result-eagle-tools__message error" aria-live="assertive" data-v-985747cd>${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(eagleIntegrationMessage)) {
-          _push(`<small class="result-eagle-tools__message" aria-live="polite" data-v-83e3ca60>${ssrInterpolate(unref(eagleIntegrationMessage))}</small>`);
+          _push(`<small class="result-eagle-tools__message" aria-live="polite" data-v-985747cd>${ssrInterpolate(unref(eagleIntegrationMessage))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -18368,8 +18766,8 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
       } else {
         _push(`<!---->`);
       }
-      if (!unref(previewImages).length) {
-        _push(`<div class="empty" data-v-83e3ca60>${ssrInterpolate(unref(t)("resultPane.noGenerationYet"))}</div>`);
+      if (!unref(previewImages).length && !unref(hasFailedComposition)(unref(generation).result)) {
+        _push(`<div class="empty" data-v-985747cd>${ssrInterpolate(unref(t)("resultPane.noGenerationYet"))}</div>`);
       } else {
         _push(`<!---->`);
       }
@@ -18378,19 +18776,19 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
       }, null, _parent));
       ssrRenderTeleport(_push, (_push2) => {
         if (unref(resultLightboxOpen) && unref(selectedResultOutput)) {
-          _push2(`<div class="result-lightbox" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("resultPane.previewDialog"))} data-v-83e3ca60>`);
+          _push2(`<div class="result-lightbox" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("resultPane.previewDialog"))} data-v-985747cd>`);
           if (unref(resultImages).length > 1) {
-            _push2(`<button class="result-lightbox__nav result-lightbox__nav--previous" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.previousImage"))} data-v-83e3ca60> ‹ </button>`);
+            _push2(`<button class="result-lightbox__nav result-lightbox__nav--previous" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.previousImage"))} data-v-985747cd> ‹ </button>`);
           } else {
             _push2(`<!---->`);
           }
-          _push2(`<img${ssrRenderAttr("src", outputUrl(unref(displayedResultPath)))}${ssrRenderAttr("alt", outputFilename(unref(displayedResultPath)))} data-v-83e3ca60>`);
+          _push2(`<img${ssrRenderAttr("src", outputUrl(unref(displayedResultPath)))}${ssrRenderAttr("alt", outputFilename(unref(displayedResultPath)))} data-v-985747cd>`);
           if (unref(resultImages).length > 1) {
-            _push2(`<button class="result-lightbox__nav result-lightbox__nav--next" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.nextImage"))} data-v-83e3ca60> › </button>`);
+            _push2(`<button class="result-lightbox__nav result-lightbox__nav--next" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.nextImage"))} data-v-985747cd> › </button>`);
           } else {
             _push2(`<!---->`);
           }
-          _push2(`<button class="result-lightbox__close icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.closePreview"))} data-v-83e3ca60> × </button></div>`);
+          _push2(`<button class="result-lightbox__close icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("resultPane.closePreview"))} data-v-985747cd> × </button></div>`);
         } else {
           _push2(`<!---->`);
         }
@@ -18405,7 +18803,7 @@ _sfc_main$2u.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ResultPane.vue");
   return _sfc_setup$2u ? _sfc_setup$2u(props, ctx) : void 0;
 };
-const ResultPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2u, [["__scopeId", "data-v-83e3ca60"]]), { __name: "StudioResultPane" });
+const ResultPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2u, [["__scopeId", "data-v-985747cd"]]), { __name: "StudioResultPane" });
 const _sfc_main$2t = /* @__PURE__ */ defineComponent({
   __name: "AnimaLLLitePanel",
   __ssrInlineRender: true,
@@ -19037,6 +19435,8 @@ const comparisonLoras = (items) => items.filter((item) => item.enabled !== false
 const MAX_BULK_CURATION_ITEMS = 500;
 const MAX_BULK_TAG_OPERATIONS = 100;
 const MAX_USER_TAGS = 160;
+class LibraryOrganizationInterrupted extends Error {
+}
 const normalizeTag = (tag) => String(tag).trim().replace(/\s+/g, " ");
 const tagKey = (tag) => tag.normalize("NFKC").toUpperCase();
 const stableUniqueTags = (tags) => {
@@ -19127,6 +19527,12 @@ const assertBulkDeleteSelection = (ids) => {
   return uniqueIds2;
 };
 const canSubmitBulkDelete = (selectionCount, saving) => selectionCount >= 1 && selectionCount <= MAX_BULK_DELETE_ITEMS && !saving;
+const requestBulkUpdate = (ids, patch) => $fetch("/api/generations/history/bulk", {
+  baseURL: useApiBase(),
+  method: "PATCH",
+  retry: 0,
+  body: { ids, ...patch }
+});
 const errorMessage$1 = (error) => {
   return userFacingErrorMessage(error, "common.error.library");
 };
@@ -19158,6 +19564,7 @@ const useImageLibraryStore = defineStore("imageLibrary", {
     hasMore: false,
     scanning: false,
     saving: false,
+    organizationResult: null,
     exportingId: null,
     scanMessage: "",
     folderCreateError: "",
@@ -19237,6 +19644,7 @@ const useImageLibraryStore = defineStore("imageLibrary", {
       }
     },
     async refreshVisiblePage() {
+      if (this.loading) return this.refresh();
       const requestId = this.refreshRequestId + 1;
       this.refreshRequestId = requestId;
       const visibleCount = Math.max(72, this.items.length);
@@ -19386,6 +19794,9 @@ const useImageLibraryStore = defineStore("imageLibrary", {
     },
     async bulkUpdate(ids, patch) {
       const isBulkCuration = "favorite" in patch || "tags_add" in patch || "tags_remove" in patch;
+      if (!isBulkCuration && ("rating" in patch || patch.update_folder)) {
+        return this.saveOrganization([...new Set(ids)], { ...patch });
+      }
       const uniqueIds2 = isBulkCuration ? assertBulkCurationSelection(ids) : [...new Set(ids)];
       if (!uniqueIds2.length) {
         return [];
@@ -19393,13 +19804,8 @@ const useImageLibraryStore = defineStore("imageLibrary", {
       this.saving = true;
       this.error = "";
       try {
-        const response = await $fetch("/api/generations/history/bulk", {
-          baseURL: useApiBase(),
-          method: "PATCH",
-          body: { ids: uniqueIds2, ...patch }
-        });
-        const updatedById = new Map(response.items.map((item) => [item.id, item]));
-        this.items = this.items.map((item) => updatedById.get(item.id) ?? item).filter((item) => this.activeFolder === "all" || (this.activeFolder === "unclassified" ? item.folder_id === null : String(item.folder_id) === this.activeFolder));
+        const response = await requestBulkUpdate(uniqueIds2, patch);
+        this.applyBulkItems(response.items);
         await this.refresh();
         return response.items;
       } catch (error) {
@@ -19408,6 +19814,64 @@ const useImageLibraryStore = defineStore("imageLibrary", {
       } finally {
         this.saving = false;
       }
+    },
+    applyBulkItems(items) {
+      const byId = new Map(items.map((item) => [item.id, item]));
+      this.items = this.items.map((item) => byId.get(item.id) ?? item).filter((item) => this.activeFolder === "all" || (this.activeFolder === "unclassified" ? item.folder_id === null : String(item.folder_id) === this.activeFolder));
+    },
+    async saveOrganization(ids, patch, alreadySaved = 0) {
+      if (!ids.length) return [];
+      if (this.saving) throw new LibraryOrganizationInterrupted();
+      this.saving = true;
+      this.error = "";
+      this.organizationResult = null;
+      const updated = [];
+      let offset = 0;
+      let missing = [];
+      try {
+        for (; offset < ids.length; offset += MAX_BULK_CURATION_ITEMS) {
+          const batch = ids.slice(offset, offset + MAX_BULK_CURATION_ITEMS);
+          missing = batch;
+          const response = await requestBulkUpdate(batch, patch);
+          const byId = new Map(response.items.map((item) => [item.id, item]));
+          const confirmed = batch.flatMap((id) => byId.has(id) ? [byId.get(id)] : []);
+          updated.push(...confirmed);
+          this.applyBulkItems(confirmed);
+          missing = batch.filter((id) => !byId.has(id));
+          if (missing.length) throw new LibraryOrganizationInterrupted(messageText$1("library.organizationMissing"));
+        }
+        this.organizationResult = { patch, saved: alreadySaved + updated.length, failed: [], unprocessed: [], reason: "" };
+      } catch (error) {
+        const reason = error instanceof LibraryOrganizationInterrupted ? error.message : errorMessage$1(error);
+        this.organizationResult = {
+          patch,
+          saved: alreadySaved + updated.length,
+          failed: missing,
+          unprocessed: ids.slice(offset + MAX_BULK_CURATION_ITEMS),
+          reason
+        };
+        throw new LibraryOrganizationInterrupted(reason);
+      } finally {
+        try {
+          if (updated.length && patch.update_folder) {
+            await this.refreshVisiblePage();
+            const revision = this.refreshRequestId;
+            const folders = await $fetch("/api/generations/history/folders", { baseURL: useApiBase() });
+            if (this.refreshRequestId === revision) this.folders = folders.items;
+          }
+        } catch (error) {
+          this.refreshVisiblePageError = errorMessage$1(error);
+        } finally {
+          this.saving = false;
+        }
+      }
+      return updated;
+    },
+    async retryOrganization() {
+      const result = this.organizationResult;
+      if (!result || this.saving) return;
+      const remaining = [...result.failed, ...result.unprocessed];
+      if (remaining.length) return this.saveOrganization(remaining, { ...result.patch }, result.saved);
     },
     async bulkDelete(ids, deleteFiles) {
       const uniqueIds2 = assertBulkDeleteSelection(ids);
@@ -22197,9 +22661,9 @@ const generateHelp = {
         "title": "Embeddingを挿入する",
         "body": "学習済みの短い語句として、Embeddingをプロンプトに挿入できます。",
         "steps": [
-          "生成画面のEmbedding欄で、使うEmbeddingを選びます。",
-          "挿入先のプロンプトと、挿入された語句を確認します。",
-          "対応モデルを確認して生成します。不要になった場合は、入力欄から挿入した語句を取り除きます。"
+          "生成画面で「プロンプト作成ツール」を開き、「Embeddings」の一覧から使いたい項目を選びます。選ぶだけでは入力欄に追加されません。",
+          "「プロンプトへ挿入」を押します。ネガティブプロンプトに追加したい場合は、対応モデルで表示される「ネガティブプロンプトへ挿入」を押します。",
+          "ツールを閉じて、入力欄に追加された語句を確認します。使わない場合は、その語句を削除します。"
         ],
         "items": [
           "Embeddingも対応するモデルの系統に合わせてください。ファイルが見つからない場合は、保存場所を確認してアセットを更新します。"
@@ -22539,9 +23003,9 @@ const generateHelp = {
         "title": "Insert an Embedding",
         "body": "Use a learned Embedding as a prompt token.",
         "steps": [
-          "Select an Embedding in Generate.",
-          "Check the destination prompt and the inserted token.",
-          "Confirm model compatibility before generating. Remove the inserted token from the prompt when it is no longer needed."
+          "In Generate, open Prompt tools, choose Embeddings, and select an item. Selecting it does not change your prompt.",
+          "Choose Insert to Prompt. To add it to the negative prompt instead, choose Insert to Negative Prompt if your model supports it.",
+          "Close Prompt tools and check the inserted token in the prompt field. To stop using it, delete the token."
         ],
         "items": [
           "Embeddings must match the model family. If a file is missing, check its configured location and refresh assets."
@@ -23052,10 +23516,11 @@ const workspaceHelp = {
           "body": "保存されたプロンプトやモデルの情報を確認し、生成画面へ戻せます。",
           "steps": [
             "画像詳細で「生成設定の復元・比較」を開きます。",
-            "元の文章とモデル・VAE・LoRA・Embeddingを確認します。欠落や変更がある資産は、対応するものを選び直します。",
+            "元の文章と、生成に使ったモデル・VAE・LoRA・Embeddingを確認します。",
             "生成画面へ設定を戻し、プロンプト、モデル、Seed、補正設定を確認してから再生成します。"
           ],
           "items": [
+            "元のモデルが見つからなくても、プロンプトやSeedは戻せます。モデル欄は直前の選択のままです。別のモデルで生成したいときだけ、選択を変えてください。",
             "モデルファイルの更新や実行環境の違いにより、同じSeedでも画素が一致するとは限りません。",
             "二つの生成記録の数値を調べる場合は、次の「記録された生成条件を比較する」を使います。"
           ],
@@ -23408,10 +23873,11 @@ const workspaceHelp = {
           "body": "Review saved prompts and assets, then restore the settings in Generate.",
           "steps": [
             "Open Restore and compare generation settings in image details.",
-            "Review the prompt, model, VAE, LoRAs and Embeddings. Select replacements for missing or changed assets.",
+            "Review the original prompt, model, VAE, LoRAs and Embeddings.",
             "Restore the settings to Generate. Check the prompt, model, Seed and enhancements before running again."
           ],
           "items": [
+            "If the original model cannot be found, you can still restore the prompt and Seed. The model field keeps its previous selection. Change it only if you want to generate with a different model.",
             "Updated model files or a different execution environment may change pixels even with the same Seed.",
             "Use the numerical comparison procedure to inspect differences between two saved generation records."
           ],
@@ -28015,7 +28481,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
       hasPendingDraft
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--[--><input hidden type="file" accept="image/*" data-v-e4081861><input hidden type="file" accept="image/*" data-v-e4081861>`);
+      _push(`<!--[--><input hidden type="file" accept="image/*" data-v-46b2138c><input hidden type="file" accept="image/*" data-v-46b2138c>`);
       _push(ssrRenderComponent(ImageEditWorkspaceBody, {
         "aria-label": unref(t)("imageEditor.workspaceAria")
       }, {
@@ -28063,7 +28529,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         inspector: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<aside class="image-workspace__panel image-workspace__panel--inspector" style="${ssrRenderStyle(!unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-e4081861${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-e4081861${_scopeId}><span data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.editWorkflow"))}</span><small data-v-e4081861${_scopeId}>${ssrInterpolate(unref(editModeLabel))}</small></div>`);
+            _push2(`<aside class="image-workspace__panel image-workspace__panel--inspector" style="${ssrRenderStyle(!unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-46b2138c${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-46b2138c${_scopeId}><span data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.editWorkflow"))}</span><small data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(editModeLabel))}</small></div>`);
             _push2(ssrRenderComponent(ImageEditSourceInspector, {
               style: unref(activeInspectorSection) === "source" ? null : { display: "none" },
               mode: unref(generation).mode,
@@ -28108,7 +28574,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               onUseAsSource: ($event) => useRemasterAsSource(false),
               onSendToGenerate: ($event) => useRemasterAsSource(true)
             }, null, _parent2, _scopeId));
-            _push2(`<div style="${ssrRenderStyle(unref(activeInspectorSection) === "mask" ? null : { display: "none" })}" data-v-e4081861${_scopeId}>`);
+            _push2(`<div style="${ssrRenderStyle(unref(activeInspectorSection) === "mask" ? null : { display: "none" })}" data-v-46b2138c${_scopeId}>`);
             _push2(ssrRenderComponent(BodyPartReview, {
               path: unref(generation).initImagePath,
               disabled: !unref(canEdit) || unref(maskDirty) || unref(maskSaving) || unref(generation).isBusy,
@@ -28252,7 +28718,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         canvas: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<main class="image-workspace__preview" data-v-e4081861${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-e4081861${_scopeId}><span data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.canvas"))}</span><small data-v-e4081861${_scopeId}>${ssrInterpolate(unref(generation).initImagePath ? outputFilename(unref(generation).initImagePath) : unref(t)("imageEditor.empty"))}</small></div>`);
+            _push2(`<main class="image-workspace__preview" data-v-46b2138c${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-46b2138c${_scopeId}><span data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.canvas"))}</span><small data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(generation).initImagePath ? outputFilename(unref(generation).initImagePath) : unref(t)("imageEditor.empty"))}</small></div>`);
             _push2(ssrRenderComponent(ImageEditCanvasToolbar, {
               tool: unref(editTool),
               "brush-size": unref(brushSize),
@@ -28270,7 +28736,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               onInvert: invertMask,
               onClear: clearMask,
               onZoomOut: ($event) => unref(stepZoom)(-1),
-              onZoomReset: ($event) => _ctx.setCanvasZoom(1),
+              onZoomReset: unref(resetCanvasNavigation),
               onZoomIn: ($event) => unref(stepZoom)(1)
             }, null, _parent2, _scopeId));
             _push2(ssrRenderComponent(ImageEditorCanvas, {
@@ -28297,7 +28763,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
             }, {
               empty: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<div class="image-empty-state" data-v-e4081861${_scopeId2}><span class="image-empty-state__label" data-v-e4081861${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.noSource"))}</span><strong data-v-e4081861${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openToStart"))}</strong><p data-v-e4081861${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.emptyHelp"))}</p><div class="image-empty-state__actions" data-v-e4081861${_scopeId2}><button class="primary-button" type="button" data-v-e4081861${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openLibrary"))}</button><button type="button" data-v-e4081861${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.uploadImage"))}</button></div></div>`);
+                  _push3(`<div class="image-empty-state" data-v-46b2138c${_scopeId2}><span class="image-empty-state__label" data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.noSource"))}</span><strong data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openToStart"))}</strong><p data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.emptyHelp"))}</p><div class="image-empty-state__actions" data-v-46b2138c${_scopeId2}><button class="primary-button" type="button" data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openLibrary"))}</button><button type="button" data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.uploadImage"))}</button></div></div>`);
                 } else {
                   return [
                     createVNode("div", { class: "image-empty-state" }, [
@@ -28322,12 +28788,12 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               _: 1
             }, _parent2, _scopeId));
             if (unref(historyWarning)) {
-              _push2(`<p class="warning" aria-live="polite" data-v-e4081861${_scopeId}>${ssrInterpolate(unref(historyWarning))}</p>`);
+              _push2(`<p class="warning" aria-live="polite" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(historyWarning))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(editorError)) {
-              _push2(`<p class="error" aria-live="assertive" data-v-e4081861${_scopeId}>${ssrInterpolate(unref(editorError))}</p>`);
+              _push2(`<p class="error" aria-live="assertive" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(editorError))}</p>`);
             } else {
               _push2(`<!---->`);
             }
@@ -28356,7 +28822,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
                   onInvert: invertMask,
                   onClear: clearMask,
                   onZoomOut: ($event) => unref(stepZoom)(-1),
-                  onZoomReset: ($event) => _ctx.setCanvasZoom(1),
+                  onZoomReset: unref(resetCanvasNavigation),
                   onZoomIn: ($event) => unref(stepZoom)(1)
                 }, null, 8, ["tool", "brush-size", "show-mask", "can-edit", "can-undo", "can-redo", "can-zoom-out", "can-zoom-in", "zoom-percentage", "onUpdate:brushSize", "onUpdate:showMask", "onZoomOut", "onZoomReset", "onZoomIn"]),
                 createVNode(ImageEditorCanvas, {
@@ -28417,7 +28883,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         handoff: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="image-send-panel"${ssrRenderAttr("aria-label", unref(t)("imageEditor.sendAria"))} data-v-e4081861${_scopeId}><div class="image-workspace__actions" data-v-e4081861${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(generation).mode !== "txt2img" && !unref(generation).initImagePath) ? " disabled" : ""} data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.sendToGenerate"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(generation).initImagePath) ? " disabled" : ""} data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.useSourceAsControlNet"))}</button></div></div>`);
+            _push2(`<div class="image-send-panel"${ssrRenderAttr("aria-label", unref(t)("imageEditor.sendAria"))} data-v-46b2138c${_scopeId}><div class="image-workspace__actions" data-v-46b2138c${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(generation).mode !== "txt2img" && !unref(generation).initImagePath) ? " disabled" : ""} data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.sendToGenerate"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(generation).initImagePath) ? " disabled" : ""} data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.useSourceAsControlNet"))}</button></div></div>`);
           } else {
             return [
               createVNode("div", {
@@ -28443,13 +28909,13 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         reference: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<aside class="image-workspace__panel image-workspace__panel--reference" style="${ssrRenderStyle(unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-e4081861${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-e4081861${_scopeId}><span data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.referenceWorkflow"))}</span>`);
+            _push2(`<aside class="image-workspace__panel image-workspace__panel--reference" style="${ssrRenderStyle(unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-46b2138c${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-46b2138c${_scopeId}><span data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.referenceWorkflow"))}</span>`);
             if (unref(generation).controlNetUnits.length > 0) {
-              _push2(`<button type="button" data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.add"))}</button>`);
+              _push2(`<button type="button" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.add"))}</button>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</div><nav class="reference-focus-tabs"${ssrRenderAttr("aria-label", unref(t)("imageEditor.referenceTabsAria"))} data-v-e4081861${_scopeId}><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "reference" }, "icon-button"])}" data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.reference"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "openpose" }, "icon-button"])}" data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.openPose"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "presets" }, "icon-button"])}" data-v-e4081861${_scopeId}>${ssrInterpolate(unref(t)("controlNet.presets"))}</button></nav>`);
+            _push2(`</div><nav class="reference-focus-tabs"${ssrRenderAttr("aria-label", unref(t)("imageEditor.referenceTabsAria"))} data-v-46b2138c${_scopeId}><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "reference" }, "icon-button"])}" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.reference"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "openpose" }, "icon-button"])}" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.openPose"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "presets" }, "icon-button"])}" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("controlNet.presets"))}</button></nav>`);
             _push2(ssrRenderComponent(ImageEditReferenceInspector, {
               style: unref(activeInspectorSection) === "reference" ? null : { display: "none" },
               units: unref(generation).controlNetUnits,
@@ -28635,7 +29101,7 @@ _sfc_main$1Q.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageWorkspace.vue");
   return _sfc_setup$1Q ? _sfc_setup$1Q(props, ctx) : void 0;
 };
-const ImageWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Q, [["__scopeId", "data-v-e4081861"]]), { __name: "StudioImageWorkspace" });
+const ImageWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Q, [["__scopeId", "data-v-46b2138c"]]), { __name: "StudioImageWorkspace" });
 const _sfc_main$1P = /* @__PURE__ */ defineComponent({
   __name: "AssistantConversationList",
   __ssrInlineRender: true,
@@ -30997,66 +31463,72 @@ const _sfc_main$1y = /* @__PURE__ */ defineComponent({
       _push(`<div${ssrRenderAttrs(mergeProps({
         class: "image-metadata-backdrop",
         role: "presentation"
-      }, _attrs))} data-v-b22c22e3><section class="image-metadata-dialog" role="dialog" aria-modal="true" aria-labelledby="image-metadata-title" tabindex="-1" data-v-b22c22e3><header class="image-metadata-dialog__header" data-v-b22c22e3><div data-v-b22c22e3><p data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.eyebrow"))}</p><h2 id="image-metadata-title" data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.title"))}</h2><small data-v-b22c22e3>${ssrInterpolate(__props.preview.source.filename)} · ${ssrInterpolate(__props.preview.source.width)}×${ssrInterpolate(__props.preview.source.height)} · ${ssrInterpolate(__props.preview.source.format.toUpperCase())}</small></div><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("imageMetadata.close"))}${ssrIncludeBooleanAttr(__props.applying) ? " disabled" : ""} data-v-b22c22e3> × </button></header><div class="image-metadata-dialog__summary"${ssrRenderAttr("data-status", __props.preview.status)} data-v-b22c22e3><strong data-v-b22c22e3>${ssrInterpolate(unref(t)(`imageMetadata.status.${__props.preview.status}`))}</strong><span data-v-b22c22e3>${ssrInterpolate(unref(t)(`imageMetadata.family.${__props.preview.source_family}`))}</span>`);
-      if (__props.preview.status === "unsupported") {
-        _push(`<small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.unsupportedHelp"))}</small>`);
-      } else if (__props.preview.status === "partial") {
-        _push(`<small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.partialHelp"))}</small>`);
+      }, _attrs))} data-v-8b4416fd><section class="image-metadata-dialog" role="dialog" aria-modal="true" aria-labelledby="image-metadata-title" tabindex="-1" data-v-8b4416fd><header class="image-metadata-dialog__header" data-v-8b4416fd><div data-v-8b4416fd><p data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.eyebrow"))}</p><h2 id="image-metadata-title" data-v-8b4416fd>${ssrInterpolate(unref(t)(__props.preview.source ? "imageMetadata.title" : "imageMetadata.historyTitle"))}</h2>`);
+      if (__props.preview.source) {
+        _push(`<small data-v-8b4416fd>${ssrInterpolate(__props.preview.source.filename)} · ${ssrInterpolate(__props.preview.source.width)}×${ssrInterpolate(__props.preview.source.height)} · ${ssrInterpolate(__props.preview.source.format.toUpperCase())}</small>`);
       } else {
-        _push(`<small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.completeHelp"))}</small>`);
+        _push(`<small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.historyOnly"))}</small>`);
       }
-      _push(`</div><div class="image-metadata-dialog__content" data-v-b22c22e3><section class="image-metadata-section image-metadata-section--prompts" data-v-b22c22e3><header data-v-b22c22e3><h3 data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.prompts"))}</h3><small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.promptsHelp"))}</small></header><dl data-v-b22c22e3><div data-v-b22c22e3><dt data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.positivePrompt"))}</dt><dd data-v-b22c22e3>${ssrInterpolate(promptText(__props.preview.positive_prompt))}</dd></div><div data-v-b22c22e3><dt data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.negativePrompt"))}</dt><dd data-v-b22c22e3>${ssrInterpolate(promptText(__props.preview.negative_prompt))}</dd></div></dl>`);
+      _push(`</div><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("imageMetadata.close"))}${ssrIncludeBooleanAttr(__props.applying) ? " disabled" : ""} data-v-8b4416fd> × </button></header><div class="image-metadata-dialog__summary"${ssrRenderAttr("data-status", __props.preview.status)} data-v-8b4416fd><strong data-v-8b4416fd>${ssrInterpolate(unref(t)(`imageMetadata.status.${__props.preview.status}`))}</strong><span data-v-8b4416fd>${ssrInterpolate(unref(t)(`imageMetadata.family.${__props.preview.source_family}`))}</span>`);
+      if (__props.preview.status === "unsupported") {
+        _push(`<small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.unsupportedHelp"))}</small>`);
+      } else if (__props.preview.status === "partial") {
+        _push(`<small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.partialHelp"))}</small>`);
+      } else {
+        _push(`<small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.completeHelp"))}</small>`);
+      }
+      _push(`</div><div class="image-metadata-dialog__content" data-v-8b4416fd><section class="image-metadata-section image-metadata-section--prompts" data-v-8b4416fd><header data-v-8b4416fd><h3 data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.prompts"))}</h3><small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.promptsHelp"))}</small></header><dl data-v-8b4416fd><div data-v-8b4416fd><dt data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.positivePrompt"))}</dt><dd data-v-8b4416fd>${ssrInterpolate(promptText(__props.preview.positive_prompt))}</dd></div><div data-v-8b4416fd><dt data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.negativePrompt"))}</dt><dd data-v-8b4416fd>${ssrInterpolate(promptText(__props.preview.negative_prompt))}</dd></div></dl>`);
       if (unref(promptInputMessageKey)) {
-        _push(`<p class="image-metadata-prompt-state"${ssrRenderAttr("data-recovered", unref(promptInputRecovered))} data-v-b22c22e3>${ssrInterpolate(unref(t)(unref(promptInputMessageKey)))}</p>`);
+        _push(`<p class="image-metadata-prompt-state"${ssrRenderAttr("data-recovered", unref(promptInputRecovered))} data-v-8b4416fd>${ssrInterpolate(unref(t)(unref(promptInputMessageKey)))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(hasLegacyPlacement)) {
-        _push(`<div class="image-metadata-spatial-prompt" data-v-b22c22e3><p data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.spatialTextOnly"))}</p></div>`);
+        _push(`<div class="image-metadata-spatial-prompt" data-v-8b4416fd><p data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.spatialTextOnly"))}</p></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</section><section class="image-metadata-section" data-v-b22c22e3><header data-v-b22c22e3><h3 data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.settings"))}</h3><small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.settingsHelp"))}</small></header>`);
+      _push(`</section><section class="image-metadata-section" data-v-8b4416fd><header data-v-8b4416fd><h3 data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.settings"))}</h3><small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.settingsHelp"))}</small></header>`);
       if (unref(settingEntries).length) {
-        _push(`<dl class="image-metadata-settings" data-v-b22c22e3><!--[-->`);
+        _push(`<dl class="image-metadata-settings" data-v-8b4416fd><!--[-->`);
         ssrRenderList(unref(settingEntries), (entry2) => {
-          _push(`<div data-v-b22c22e3><dt data-v-b22c22e3>${ssrInterpolate(entry2.label)}</dt><dd data-v-b22c22e3>${ssrInterpolate(entry2.value)}</dd></div>`);
+          _push(`<div data-v-8b4416fd><dt data-v-8b4416fd>${ssrInterpolate(entry2.label)}</dt><dd data-v-8b4416fd>${ssrInterpolate(entry2.value)}</dd></div>`);
         });
         _push(`<!--]--></dl>`);
       } else {
-        _push(`<p class="image-metadata-empty" data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.noSettings"))}</p>`);
+        _push(`<p class="image-metadata-empty" data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.noSettings"))}</p>`);
       }
-      _push(`<div class="image-metadata-seed" data-v-b22c22e3><span data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.foundSeed"))}</span><strong data-v-b22c22e3>${ssrInterpolate(__props.preview.seed ?? unref(t)("imageMetadata.notFound"))}</strong><small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.seedPreservedHelp"))}</small></div></section><section class="image-metadata-section" data-v-b22c22e3><header data-v-b22c22e3><h3 data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.resources"))}</h3><small data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.resourcesHelp"))}</small></header>`);
+      _push(`<div class="image-metadata-seed" data-v-8b4416fd><span data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.foundSeed"))}</span><strong data-v-8b4416fd>${ssrInterpolate(__props.preview.seed ?? unref(t)("imageMetadata.notFound"))}</strong><small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.seedPreservedHelp"))}</small></div></section><section class="image-metadata-section" data-v-8b4416fd><header data-v-8b4416fd><h3 data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.resources"))}</h3><small data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.resourcesHelp"))}</small></header>`);
       if (__props.preview.resources.length) {
-        _push(`<ul class="image-metadata-resources" data-v-b22c22e3><!--[-->`);
+        _push(`<ul class="image-metadata-resources" data-v-8b4416fd><!--[-->`);
         ssrRenderList(unref(availableResources), (resource) => {
-          _push(`<li data-v-b22c22e3><span data-v-b22c22e3>${ssrInterpolate(resource.source_name)}</span><strong data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.resource.available"))}</strong></li>`);
+          _push(`<li data-v-8b4416fd><span data-v-8b4416fd>${ssrInterpolate(resource.source_name)}</span><strong data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.resource.available"))}</strong></li>`);
         });
         _push(`<!--]--><!--[-->`);
         ssrRenderList(unref(unavailableResources), (resource) => {
-          _push(`<li class="image-metadata-resource--warning" data-v-b22c22e3><span data-v-b22c22e3>${ssrInterpolate(resource.source_name)}</span><strong data-v-b22c22e3>${ssrInterpolate(unref(t)(`imageMetadata.resource.${resource.status}`))}</strong></li>`);
+          _push(`<li class="image-metadata-resource--warning" data-v-8b4416fd><span data-v-8b4416fd>${ssrInterpolate(resource.source_name)}</span><strong data-v-8b4416fd>${ssrInterpolate(unref(t)(`imageMetadata.resource.${resource.status}`))}</strong></li>`);
         });
         _push(`<!--]--></ul>`);
       } else {
-        _push(`<p class="image-metadata-empty" data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.noResources"))}</p>`);
+        _push(`<p class="image-metadata-empty" data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.noResources"))}</p>`);
       }
       if (unref(unavailableResources).length) {
-        _push(`<p class="image-metadata-warning" data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.missingResourceHelp"))}</p>`);
+        _push(`<p class="image-metadata-warning" data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.missingResourceHelp"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.preview.warning_codes.length || __props.preview.unsupported_codes.length) {
-        _push(`<p class="image-metadata-warning" data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.metadataWarning"))}</p>`);
+        _push(`<p class="image-metadata-warning" data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.metadataWarning"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       _push(`</section></div>`);
       if (__props.error) {
-        _push(`<p class="image-metadata-error" aria-live="assertive" data-v-b22c22e3>${ssrInterpolate(__props.error)}</p>`);
+        _push(`<p class="image-metadata-error" aria-live="assertive" data-v-8b4416fd>${ssrInterpolate(__props.error)}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<footer class="image-metadata-dialog__actions" data-v-b22c22e3><button data-image-metadata-action="prompts" type="button"${ssrIncludeBooleanAttr(!unref(canReusePrompts) || __props.applying) ? " disabled" : ""} data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.usePrompts"))}</button><button data-image-metadata-action="settings" class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(canReuseSettings) || __props.applying) ? " disabled" : ""} data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.reuseSettings"))}</button><button data-image-metadata-action="image-input" type="button"${ssrIncludeBooleanAttr(!unref(canUseImageInput) || __props.applying) ? " disabled" : ""} data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.useImageInput"))}</button><button data-image-metadata-action="seed" type="button"${ssrIncludeBooleanAttr(!unref(canUseSeed) || __props.applying) ? " disabled" : ""} data-v-b22c22e3>${ssrInterpolate(unref(t)("imageMetadata.useSeed"))}</button></footer></section></div>`);
+      _push(`<footer class="image-metadata-dialog__actions" data-v-8b4416fd><button data-image-metadata-action="prompts" type="button"${ssrIncludeBooleanAttr(!unref(canReusePrompts) || __props.applying) ? " disabled" : ""} data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.usePrompts"))}</button><button data-image-metadata-action="settings" class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(canReuseSettings) || __props.applying) ? " disabled" : ""} data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.reuseSettings"))}</button><button data-image-metadata-action="image-input" type="button"${ssrIncludeBooleanAttr(!unref(canUseImageInput) || __props.applying) ? " disabled" : ""} data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.useImageInput"))}</button><button data-image-metadata-action="seed" type="button"${ssrIncludeBooleanAttr(!unref(canUseSeed) || __props.applying) ? " disabled" : ""} data-v-8b4416fd>${ssrInterpolate(unref(t)("imageMetadata.useSeed"))}</button></footer></section></div>`);
     };
   }
 });
@@ -31066,7 +31538,7 @@ _sfc_main$1y.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageMetadataImportDialog.vue");
   return _sfc_setup$1y ? _sfc_setup$1y(props, ctx) : void 0;
 };
-const ImageMetadataImportDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1y, [["__scopeId", "data-v-b22c22e3"]]), { __name: "StudioImageMetadataImportDialog" });
+const ImageMetadataImportDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1y, [["__scopeId", "data-v-8b4416fd"]]), { __name: "StudioImageMetadataImportDialog" });
 const _sfc_main$1x = /* @__PURE__ */ defineComponent({
   __name: "ImageMetadataImportFlow",
   __ssrInlineRender: true,
@@ -31179,7 +31651,7 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
       finishAction("settings");
     };
     const useImageInput = async () => {
-      if (!preview.value) return;
+      if (!preview.value?.preview_token) return;
       state.value = "applying";
       error.value = "";
       try {
@@ -31204,14 +31676,14 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
     };
     __expose({ openPicker, openLibraryPreview, openBrowserFallback });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--[--><input class="image-metadata-file-input" type="file" accept="image/png,image/jpeg,image/webp" tabindex="-1" data-v-30855332>`);
+      _push(`<!--[--><input class="image-metadata-file-input" type="file" accept="image/png,image/jpeg,image/webp" tabindex="-1" data-v-2b5318df>`);
       if (unref(state) === "picking" || unref(state) === "reading") {
-        _push(`<p class="image-metadata-flow-status" aria-live="polite" data-v-30855332>${ssrInterpolate(unref(state) === "picking" ? unref(t)("imageMetadata.openingPicker") : unref(t)("imageMetadata.reading"))}</p>`);
+        _push(`<p class="image-metadata-flow-status" aria-live="polite" data-v-2b5318df>${ssrInterpolate(unref(state) === "picking" ? unref(t)("imageMetadata.openingPicker") : unref(t)("imageMetadata.reading"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(state) === "failed" && !unref(preview)) {
-        _push(`<div class="image-metadata-failure" role="alertdialog" aria-modal="true" data-v-30855332><button class="icon-button icon-button--close image-metadata-failure__close" type="button"${ssrRenderAttr("aria-label", unref(t)("imageMetadata.close"))} data-v-30855332>×</button><strong data-v-30855332>${ssrInterpolate(unref(t)("imageMetadata.errorTitle"))}</strong><p data-v-30855332>${ssrInterpolate(unref(error))}</p><div data-v-30855332><button type="button" data-v-30855332>${ssrInterpolate(unref(t)("imageMetadata.chooseInBrowser"))}</button></div></div>`);
+        _push(`<div class="image-metadata-failure" role="alertdialog" aria-modal="true" data-v-2b5318df><button class="icon-button icon-button--close image-metadata-failure__close" type="button"${ssrRenderAttr("aria-label", unref(t)("imageMetadata.close"))} data-v-2b5318df>×</button><strong data-v-2b5318df>${ssrInterpolate(unref(t)("imageMetadata.errorTitle"))}</strong><p data-v-2b5318df>${ssrInterpolate(unref(error))}</p><div data-v-2b5318df><button type="button" data-v-2b5318df>${ssrInterpolate(unref(t)("imageMetadata.chooseInBrowser"))}</button></div></div>`);
       } else {
         _push(`<!---->`);
       }
@@ -31239,7 +31711,7 @@ _sfc_main$1x.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageMetadataImportFlow.vue");
   return _sfc_setup$1x ? _sfc_setup$1x(props, ctx) : void 0;
 };
-const ImageMetadataImportFlow = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1x, [["__scopeId", "data-v-30855332"]]), { __name: "StudioImageMetadataImportFlow" });
+const ImageMetadataImportFlow = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1x, [["__scopeId", "data-v-2b5318df"]]), { __name: "StudioImageMetadataImportFlow" });
 const _sfc_main$1w = {};
 function _sfc_ssrRender$1(_ctx, _push, _parent, _attrs) {
   _push(`<div${ssrRenderAttrs(mergeProps({ class: "library-workspace-body" }, _attrs))} data-v-11fe10a6>`);
@@ -31348,97 +31820,98 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
     const { t } = useAsteriaI18n();
     return (_ctx, _push, _parent, _attrs) => {
       const _directive_asteria_tooltip = resolveDirective("asteria-tooltip");
-      _push(`<header${ssrRenderAttrs(mergeProps({ class: "library-filter-bar" }, _attrs))} data-v-88251539><nav class="library-task-switch"${ssrRenderAttr("aria-label", unref(t)("library.tasksAria"))} data-v-88251539><!--[-->`);
+      _push(`<header${ssrRenderAttrs(mergeProps({ class: "library-filter-bar" }, _attrs))} data-v-d3a9a02d><nav class="library-task-switch"${ssrRenderAttr("aria-label", unref(t)("library.tasksAria"))} data-v-d3a9a02d><!--[-->`);
       ssrRenderList(__props.taskOptions, (task) => {
-        _push(`<button class="${ssrRenderClass([{ "library-task-button--active": __props.activeTask === task.id }, "library-task-button"])}" type="button"${ssrRenderAttr("aria-pressed", __props.activeTask === task.id)}${ssrIncludeBooleanAttr(task.id === "compare" && __props.compareItemCount < 2) ? " disabled" : ""} data-v-88251539><span data-v-88251539>${ssrInterpolate(task.label)}</span><small data-v-88251539>${ssrInterpolate(task.metric)}</small></button>`);
+        _push(`<button class="${ssrRenderClass([{ "library-task-button--active": __props.activeTask === task.id }, "library-task-button"])}" type="button"${ssrRenderAttr("aria-pressed", __props.activeTask === task.id)}${ssrIncludeBooleanAttr(task.id === "compare" && __props.compareItemCount < 2) ? " disabled" : ""} data-v-d3a9a02d><span data-v-d3a9a02d>${ssrInterpolate(task.label)}</span><small data-v-d3a9a02d>${ssrInterpolate(task.metric)}</small></button>`);
       });
-      _push(`<!--]--></nav><div class="library-filter-bar__context" data-v-88251539><div data-v-88251539><strong data-v-88251539>${ssrInterpolate(__props.activeFolderLabel)}</strong><small data-v-88251539>${ssrInterpolate(unref(t)("library.summary", { images: __props.itemCount, selected: __props.selectedCount, task: __props.taskOptions.find((task) => task.id === __props.activeTask)?.label ?? "" }))}</small><small data-v-88251539>${ssrInterpolate(__props.taskStatus)}</small>`);
+      _push(`<!--]--></nav><div class="library-filter-bar__context" data-v-d3a9a02d><div data-v-d3a9a02d><strong data-v-d3a9a02d>${ssrInterpolate(__props.activeFolderLabel)}</strong><small data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.summary", { images: __props.itemCount, selected: __props.selectedCount, task: __props.taskOptions.find((task) => task.id === __props.activeTask)?.label ?? "" }))}</small><small data-v-d3a9a02d>${ssrInterpolate(__props.taskStatus)}</small>`);
       if (__props.refreshing) {
-        _push(`<small class="library-filter-bar__refreshing" aria-live="polite" data-v-88251539>${ssrInterpolate(unref(t)("library.checkingLatest"))}</small>`);
+        _push(`<small class="library-filter-bar__refreshing" aria-live="polite" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.checkingLatest"))}</small>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.refreshError) {
-        _push(`<small class="library-filter-bar__warning" role="alert" data-v-88251539>${ssrInterpolate(unref(t)("library.latestRefreshFailed"))}</small>`);
+        _push(`<small class="library-filter-bar__warning" role="alert" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.latestRefreshFailed"))}</small>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.bulkDeleteResultMessage) {
-        _push(`<small class="library-filter-bar__result" aria-live="polite" data-v-88251539>${ssrInterpolate(__props.bulkDeleteResultMessage)}</small>`);
+        _push(`<small class="library-filter-bar__result" aria-live="polite" data-v-d3a9a02d>${ssrInterpolate(__props.bulkDeleteResultMessage)}</small>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.bulkDeleteRefreshWarning) {
-        _push(`<small class="library-filter-bar__warning" aria-live="polite" data-v-88251539>${ssrInterpolate(__props.bulkDeleteRefreshWarning)}</small>`);
+        _push(`<small class="library-filter-bar__warning" aria-live="polite" data-v-d3a9a02d>${ssrInterpolate(__props.bulkDeleteRefreshWarning)}</small>`);
       } else {
         _push(`<!---->`);
       }
+      ssrRenderSlot(_ctx.$slots, "organization-result", {}, null, _push, _parent);
       _push(`</div>`);
       ssrRenderSlot(_ctx.$slots, "task-actions", {}, null, _push, _parent);
-      _push(`</div><div class="library-filter-bar__commands" data-v-88251539><select${ssrRenderAttr("value", __props.conditionVerdict)}${ssrRenderAttr("aria-label", unref(t)("conditions.filter"))} data-v-88251539><option value="" data-v-88251539>${ssrInterpolate(unref(t)("conditions.all"))}</option><!--[-->`);
+      _push(`</div><div class="library-filter-bar__commands" data-v-d3a9a02d><select${ssrRenderAttr("value", __props.conditionVerdict)}${ssrRenderAttr("aria-label", unref(t)("conditions.filter"))} data-v-d3a9a02d><option value="" data-v-d3a9a02d>${ssrInterpolate(unref(t)("conditions.all"))}</option><!--[-->`);
       ssrRenderList(["match", "mismatch", "unknown", "unchecked"], (value) => {
-        _push(`<option${ssrRenderAttr("value", value)} data-v-88251539>${ssrInterpolate(unref(t)(`conditions.filter.${value}`))}</option>`);
+        _push(`<option${ssrRenderAttr("value", value)} data-v-d3a9a02d>${ssrInterpolate(unref(t)(`conditions.filter.${value}`))}</option>`);
       });
-      _push(`<!--]--></select><div class="library-media-filter"${ssrRenderAttr("aria-label", unref(t)("library.mediaFilterAria"))} role="group" data-v-88251539><button value="all" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "all")} data-v-88251539>${ssrInterpolate(unref(t)("library.mediaFilter.all"))}</button><button value="image" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "image")} data-v-88251539>${ssrInterpolate(unref(t)("library.mediaFilter.image"))}</button><button value="video" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "video")} data-v-88251539>${ssrInterpolate(unref(t)("library.mediaFilter.video"))}</button><button value="audio" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "audio")} data-v-88251539>${ssrInterpolate(unref(t)("library.mediaFilter.audio"))}</button></div><input class="library-filter-bar__search"${ssrRenderAttr("value", __props.query)}${ssrRenderAttr("aria-label", unref(t)("library.searchAria"))}${ssrRenderAttr("placeholder", unref(t)("library.searchPlaceholder"))} data-v-88251539><select${ssrRenderAttr("value", __props.profile)}${ssrRenderAttr("aria-label", unref(t)("library.profileFilter"))} data-v-88251539><option value="" data-v-88251539>${ssrInterpolate(unref(t)("library.allProfiles"))}</option><!--[-->`);
+      _push(`<!--]--></select><div class="library-media-filter"${ssrRenderAttr("aria-label", unref(t)("library.mediaFilterAria"))} role="group" data-v-d3a9a02d><button value="all" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "all")} data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.mediaFilter.all"))}</button><button value="image" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "image")} data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.mediaFilter.image"))}</button><button value="video" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "video")} data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.mediaFilter.video"))}</button><button value="audio" type="button"${ssrRenderAttr("aria-pressed", __props.mediaFilter === "audio")} data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.mediaFilter.audio"))}</button></div><input class="library-filter-bar__search"${ssrRenderAttr("value", __props.query)}${ssrRenderAttr("aria-label", unref(t)("library.searchAria"))}${ssrRenderAttr("placeholder", unref(t)("library.searchPlaceholder"))} data-v-d3a9a02d><select${ssrRenderAttr("value", __props.profile)}${ssrRenderAttr("aria-label", unref(t)("library.profileFilter"))} data-v-d3a9a02d><option value="" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.allProfiles"))}</option><!--[-->`);
       ssrRenderList(unref(imageHistoryProfileOptions), (option) => {
-        _push(`<option${ssrRenderAttr("value", option.id)} data-v-88251539>${ssrInterpolate(option.label)}</option>`);
+        _push(`<option${ssrRenderAttr("value", option.id)} data-v-d3a9a02d>${ssrInterpolate(option.label)}</option>`);
       });
-      _push(`<!--]--></select><select${ssrRenderAttr("value", __props.tagSource)}${ssrRenderAttr("aria-label", unref(t)("library.tagSource"))} data-v-88251539><!--[-->`);
+      _push(`<!--]--></select><select${ssrRenderAttr("value", __props.tagSource)}${ssrRenderAttr("aria-label", unref(t)("library.tagSource"))} data-v-d3a9a02d><!--[-->`);
       ssrRenderList(__props.tagSourceOptions, (source) => {
-        _push(`<option${ssrRenderAttr("value", source.id)} data-v-88251539>${ssrInterpolate(source.label)}</option>`);
+        _push(`<option${ssrRenderAttr("value", source.id)} data-v-d3a9a02d>${ssrInterpolate(source.label)}</option>`);
       });
-      _push(`<!--]--></select><select${ssrRenderAttr("value", __props.tag)}${ssrRenderAttr("aria-label", unref(t)("library.tagFilter"))} data-v-88251539><option value="" data-v-88251539>${ssrInterpolate(unref(t)("library.allTags"))}</option>`);
+      _push(`<!--]--></select><select${ssrRenderAttr("value", __props.tag)}${ssrRenderAttr("aria-label", unref(t)("library.tagFilter"))} data-v-d3a9a02d><option value="" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.allTags"))}</option>`);
       if (__props.selectedTagIsHidden) {
-        _push(`<option${ssrRenderAttr("value", __props.tag)} data-v-88251539>${ssrInterpolate(__props.tag)} (${ssrInterpolate(unref(t)("library.activeHiddenTag"))})</option>`);
+        _push(`<option${ssrRenderAttr("value", __props.tag)} data-v-d3a9a02d>${ssrInterpolate(__props.tag)} (${ssrInterpolate(unref(t)("library.activeHiddenTag"))})</option>`);
       } else {
         _push(`<!---->`);
       }
       _push(`<!--[-->`);
       ssrRenderList(__props.visibleTagOptions, (option) => {
-        _push(`<option${ssrRenderAttr("value", option)} data-v-88251539>${ssrInterpolate(option)}</option>`);
+        _push(`<option${ssrRenderAttr("value", option)} data-v-d3a9a02d>${ssrInterpolate(option)}</option>`);
       });
-      _push(`<!--]--></select><label class="library-filter-bar__check" data-v-88251539><input${ssrIncludeBooleanAttr(__props.favoriteOnly) ? " checked" : ""} type="checkbox" data-v-88251539><span data-v-88251539>${ssrInterpolate(unref(t)("library.favorites"))}</span></label><button type="button"${ssrRenderAttr("aria-expanded", __props.savedFiltersOpen)} data-v-88251539>${ssrInterpolate(unref(t)("library.filters"))}</button></div><div class="library-filter-bar__chips" data-v-88251539><!--[-->`);
+      _push(`<!--]--></select><label class="library-filter-bar__check" data-v-d3a9a02d><input${ssrIncludeBooleanAttr(__props.favoriteOnly) ? " checked" : ""} type="checkbox" data-v-d3a9a02d><span data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.favorites"))}</span></label><button type="button"${ssrRenderAttr("aria-expanded", __props.savedFiltersOpen)} data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.filters"))}</button></div><div class="library-filter-bar__chips" data-v-d3a9a02d><!--[-->`);
       ssrRenderList(__props.activeFilterChips, (chip) => {
         _push(`<button${ssrRenderAttrs(mergeProps({
           key: chip.key,
           class: "library-filter-chip",
           type: "button"
-        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(t)("library.clearChip", { label: chip.label }))))} data-v-88251539>${ssrInterpolate(chip.label)} × </button>`);
+        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(t)("library.clearChip", { label: chip.label }))))} data-v-d3a9a02d>${ssrInterpolate(chip.label)} × </button>`);
       });
       _push(`<!--]-->`);
       if (!__props.activeFilterChips.length) {
-        _push(`<small class="muted" data-v-88251539>${ssrInterpolate(unref(t)("library.noFiltersActive"))}</small>`);
+        _push(`<small class="muted" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.noFiltersActive"))}</small>`);
       } else {
-        _push(`<button class="library-filter-bar__clear" type="button" data-v-88251539>${ssrInterpolate(unref(t)("library.clearFilters"))}</button>`);
+        _push(`<button class="library-filter-bar__clear" type="button" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.clearFilters"))}</button>`);
       }
-      _push(`<small class="library-filter-bar__tag-summary" data-v-88251539>${ssrInterpolate(__props.tagFilterSummary)}</small><label class="library-filter-bar__check library-filter-bar__check--internal" data-v-88251539><input${ssrIncludeBooleanAttr(__props.showInternalTags) ? " checked" : ""} type="checkbox" data-v-88251539><span data-v-88251539>${ssrInterpolate(unref(t)("library.internalTags"))}</span></label></div>`);
+      _push(`<small class="library-filter-bar__tag-summary" data-v-d3a9a02d>${ssrInterpolate(__props.tagFilterSummary)}</small><label class="library-filter-bar__check library-filter-bar__check--internal" data-v-d3a9a02d><input${ssrIncludeBooleanAttr(__props.showInternalTags) ? " checked" : ""} type="checkbox" data-v-d3a9a02d><span data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.internalTags"))}</span></label></div>`);
       if (__props.savedFiltersOpen) {
-        _push(`<section class="library-filter-bar__saved"${ssrRenderAttr("aria-label", unref(t)("library.savedFiltersAria"))} data-v-88251539><div class="library-filter-bar__saved-heading" data-v-88251539><div data-v-88251539><strong data-v-88251539>${ssrInterpolate(unref(t)("library.savedFilters"))}</strong><small data-v-88251539>${ssrInterpolate(__props.currentFilterSummary)}</small></div><small data-v-88251539>${ssrInterpolate(unref(t)("library.savedFilterCount", { count: __props.savedFilters.length, max: 12 }))}</small></div><div class="library-filter-bar__save-row" data-v-88251539><input${ssrRenderAttr("value", __props.filterName)}${ssrIncludeBooleanAttr(__props.savedFilterSaving) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.savedFilterName"))}${ssrRenderAttr("placeholder", unref(t)("library.filterNamePlaceholder"))} data-v-88251539><button class="primary-button" type="button"${ssrIncludeBooleanAttr(__props.savedFilterSaving || !__props.canSaveFilter || __props.savedFilterAtLimit) ? " disabled" : ""} data-v-88251539>${ssrInterpolate(unref(t)("library.saveFilter"))}</button></div>`);
+        _push(`<section class="library-filter-bar__saved"${ssrRenderAttr("aria-label", unref(t)("library.savedFiltersAria"))} data-v-d3a9a02d><div class="library-filter-bar__saved-heading" data-v-d3a9a02d><div data-v-d3a9a02d><strong data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.savedFilters"))}</strong><small data-v-d3a9a02d>${ssrInterpolate(__props.currentFilterSummary)}</small></div><small data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.savedFilterCount", { count: __props.savedFilters.length, max: 12 }))}</small></div><div class="library-filter-bar__save-row" data-v-d3a9a02d><input${ssrRenderAttr("value", __props.filterName)}${ssrIncludeBooleanAttr(__props.savedFilterSaving) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.savedFilterName"))}${ssrRenderAttr("placeholder", unref(t)("library.filterNamePlaceholder"))} data-v-d3a9a02d><button class="primary-button" type="button"${ssrIncludeBooleanAttr(__props.savedFilterSaving || !__props.canSaveFilter || __props.savedFilterAtLimit) ? " disabled" : ""} data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.saveFilter"))}</button></div>`);
         if (__props.savedFilterAtLimit) {
-          _push(`<p class="error" data-v-88251539>${ssrInterpolate(unref(t)("library.savedFilterLimit"))}</p>`);
+          _push(`<p class="error" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.savedFilterLimit"))}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.savedFilterError) {
-          _push(`<p class="error" aria-live="assertive" data-v-88251539>${ssrInterpolate(__props.savedFilterError)}</p>`);
+          _push(`<p class="error" aria-live="assertive" data-v-d3a9a02d>${ssrInterpolate(__props.savedFilterError)}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="library-filter-bar__saved-list" data-v-88251539>`);
+        _push(`<div class="library-filter-bar__saved-list" data-v-d3a9a02d>`);
         if (!__props.savedFilters.length) {
-          _push(`<small class="muted" data-v-88251539>${ssrInterpolate(unref(t)("library.noSavedFilters"))}</small>`);
+          _push(`<small class="muted" data-v-d3a9a02d>${ssrInterpolate(unref(t)("library.noSavedFilters"))}</small>`);
         } else {
           _push(`<!---->`);
         }
         _push(`<!--[-->`);
         ssrRenderList(__props.savedFilters, (filter) => {
-          _push(`<span class="library-saved-filter" data-v-88251539><button type="button" data-v-88251539>${ssrInterpolate(filter.label)}</button><button class="destructive-button" type="button"${ssrIncludeBooleanAttr(__props.savedFilterSaving) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.deleteSavedFilter", { label: filter.label }))} data-v-88251539>×</button></span>`);
+          _push(`<span class="library-saved-filter" data-v-d3a9a02d><button type="button" data-v-d3a9a02d>${ssrInterpolate(filter.label)}</button><button class="destructive-button" type="button"${ssrIncludeBooleanAttr(__props.savedFilterSaving) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.deleteSavedFilter", { label: filter.label }))} data-v-d3a9a02d>×</button></span>`);
         });
         _push(`<!--]--></div></section>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="library-filter-bar__bulk-actions" data-v-88251539>`);
+      _push(`<div class="library-filter-bar__bulk-actions" data-v-d3a9a02d>`);
       ssrRenderSlot(_ctx.$slots, "bulk-actions", {}, null, _push, _parent);
       _push(`</div></header>`);
     };
@@ -31450,7 +31923,7 @@ _sfc_main$1u.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryFilterBar.vue");
   return _sfc_setup$1u ? _sfc_setup$1u(props, ctx) : void 0;
 };
-const LibraryFilterBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1u, [["__scopeId", "data-v-88251539"]]), { __name: "StudioLibraryFilterBar" });
+const LibraryFilterBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1u, [["__scopeId", "data-v-d3a9a02d"]]), { __name: "StudioLibraryFilterBar" });
 const MUSIC_MODEL_COMPONENT_ROLES = ["diffusion_model", "text_encoder", "audio_vae"];
 const DRAFT_FIELDS$1 = /* @__PURE__ */ new Set([
   "mode",
@@ -31536,6 +32009,14 @@ const musicCatalogItemState = (item, mode, role) => {
   if (!hasReceipt$1(item)) return rejected("music_model_fingerprint_unavailable");
   return { compatible: true, reason: "ready" };
 };
+const createCustomMusicModelSelection = () => ({
+  profileId: "minimax-music3",
+  architecture: "minimax_music3",
+  bundleId: "custom:manual",
+  label: "",
+  managed: false,
+  components: {}
+});
 const musicModelSelectionState = (draft, bundles, catalog, catalogReady = true) => {
   const selection = draft.modelSelection;
   if (!selection) return { ready: false, reason: "music_model_selection_required" };
@@ -31664,14 +32145,14 @@ const buildMusicRequest = (draft, capability) => {
     }))
   };
 };
-const deepFreeze$3 = (value) => {
+const deepFreeze$2 = (value) => {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
     Object.freeze(value);
-    for (const nested of Object.values(value)) deepFreeze$3(nested);
+    for (const nested of Object.values(value)) deepFreeze$2(nested);
   }
   return value;
 };
-const snapshotMusicSubmission = (submission) => deepFreeze$3(structuredClone(submission));
+const snapshotMusicSubmission = (submission) => deepFreeze$2(structuredClone(submission));
 const musicArtifactUrl = (generationId, artifactId) => {
   if (!Number.isInteger(generationId) || generationId < 1 || !artifactId) throw new Error("music_artifact_identity_invalid");
   return `/api/generations/history/${generationId}/artifacts/${encodeURIComponent(artifactId)}`;
@@ -31728,11 +32209,14 @@ const sequenceArtifactUrl = (generationId, artifactId) => {
   if (!Number.isInteger(generationId) || generationId <= 0 || !artifactId) throw new Error("media_artifact_identity_invalid");
   return `/api/generations/history/${generationId}/artifacts/${encodeURIComponent(artifactId)}`;
 };
-const validSequenceSegment = (value) => typeof value.segment_id === "string" && Number.isInteger(value.ordinal) && value.ordinal >= 0 && Number.isInteger(value.generation_id) && value.generation_id > 0 && typeof value.artifact_id === "string" && Boolean(value.artifact_id);
+const validSequenceSegment = (value) => typeof value.segment_id === "string" && Number.isInteger(value.ordinal) && value.ordinal >= 0 && (value.generation_id === null ? !value.available : Number.isInteger(value.generation_id) && value.generation_id > 0) && typeof value.artifact_id === "string" && Boolean(value.artifact_id);
 const sequenceDetailsForMedia = (item) => {
   const details = item.video_sequence;
-  if (libraryMediaView(item).kind !== "video" || !details || details.schema_version !== "asteria.video.sequence.history.v1" || !details.sequence_id || !Number.isInteger(details.sequence_revision) || details.sequence_revision < 1 || !Number.isInteger(details.active_chain_revision) || details.active_chain_revision < 1) return null;
-  const acceptedSegments = details.accepted_segments.filter((segment) => validSequenceSegment(segment) && Number.isInteger(segment.accepted_revision) && Number(segment.accepted_revision) > 0).map((segment) => Object.freeze({
+  if (libraryMediaView(item).kind !== "video" || !details || details.schema_version !== "asteria.video.sequence.history.v1" || !details.sequence_id) return null;
+  const completed = ["completed", "completed_with_warnings"].includes(item.status);
+  const acceptedClipsKnown = details.accepted_clips_known ?? !completed;
+  const positiveRevision = (value) => typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null;
+  const acceptedSegments = (acceptedClipsKnown ? details.accepted_segments : []).filter((segment) => validSequenceSegment(segment) && Number.isInteger(segment.accepted_revision) && Number(segment.accepted_revision) > 0).map((segment) => Object.freeze({
     segmentId: segment.segment_id,
     ordinal: segment.ordinal,
     acceptedRevision: Number(segment.accepted_revision),
@@ -31755,10 +32239,12 @@ const sequenceDetailsForMedia = (item) => {
   })).sort((left, right) => left.ordinal - right.ordinal);
   return Object.freeze({
     sequenceId: details.sequence_id,
-    sequenceRevision: details.sequence_revision,
-    activeChainRevision: details.active_chain_revision,
+    sequenceRevision: positiveRevision(details.sequence_revision),
+    activeChainRevision: completed && !acceptedClipsKnown ? null : positiveRevision(details.active_chain_revision),
+    editChainRevision: positiveRevision(details.edit_chain_revision === void 0 ? details.active_chain_revision : details.edit_chain_revision),
+    acceptedClipsKnown,
     assemblyRevision: details.assembly_revision,
-    status: details.status,
+    status: completed ? "completed" : details.status,
     assembledGenerationId: details.assembled_generation_id,
     assembledArtifactId: details.assembled_artifact_id,
     sidecarArtifactIds: Object.freeze([...details.sidecar_artifact_ids]),
@@ -31768,15 +32254,15 @@ const sequenceDetailsForMedia = (item) => {
 };
 const videoSequenceHandoffForMedia = (item) => {
   const details = sequenceDetailsForMedia(item);
-  return details ? Object.freeze({
+  return details?.sequenceRevision && details.editChainRevision ? Object.freeze({
     sequenceId: details.sequenceId,
     expectedSequenceRevision: details.sequenceRevision,
-    expectedActiveChainRevision: details.activeChainRevision
+    expectedActiveChainRevision: details.editChainRevision
   }) : null;
 };
 const primaryMediaArtifact = (item) => libraryMediaView(item).primary;
-const videoHandoffForMedia = (item) => {
-  const artifact = primaryMediaArtifact(item);
+const videoHandoffForMedia = (item, selectedImagePath) => {
+  const artifact = artifactKindFor(item) === "image" && selectedImagePath !== void 0 ? item.artifacts?.find((candidate) => candidate.kind === "image" && candidate.path === selectedImagePath) : primaryMediaArtifact(item);
   if (!artifact || !["image", "video", "audio"].includes(artifact.kind)) return null;
   const kind = artifact.kind;
   return Object.freeze({
@@ -31788,7 +32274,7 @@ const videoHandoffForMedia = (item) => {
       kind,
       label: artifact.path.split(/[\\/]/).pop() ?? artifact.path,
       role: kind === "audio" ? "voice" : kind === "video" ? "motion" : "identity",
-      previewUrl: null
+      previewUrl: kind === "image" ? mediaArtifactUrl(item.id, artifact) : null
     })
   });
 };
@@ -31805,7 +32291,7 @@ const musicSnapshotForMedia = (item) => {
   const legacyOptions = request.provider_options && typeof request.provider_options === "object" && !Array.isArray(request.provider_options) ? request.provider_options : {};
   const sampling = request.sampling && typeof request.sampling === "object" && !Array.isArray(request.sampling) ? request.sampling : null;
   const options = sampling ? { ...sampling, cfg_scale: sampling.text_guidance } : legacyOptions;
-  return { request, options, mode, description };
+  return { request, options, mode, description, textGuidance: Math.max(0, finiteNumber(options.cfg_scale, 1.7)) };
 };
 const musicSeedForMedia = (item, value) => {
   if (typeof item.seed_decimal === "string" && isExactMusicSeed(item.seed_decimal)) return item.seed_decimal;
@@ -31834,6 +32320,8 @@ const musicModelSelectionForMedia = (value) => {
   }
   if (!components.diffusion_model || !components.text_encoder || !components.audio_vae) return null;
   const bundleId = typeof saved.bundle_id === "string" ? saved.bundle_id : "";
+  const manual = createCustomMusicModelSelection();
+  if (bundleId === manual.bundleId) return { ...manual, components };
   return {
     profileId: "minimax-music3",
     architecture: "minimax_music3",
@@ -31856,7 +32344,7 @@ const musicDetailsForMedia = (item) => {
     seed: musicSeedForMedia(item, request.seed),
     requestedDurationSeconds: Math.max(0.04, finiteNumber(request.duration_intent, 120)),
     effectiveDurationSeconds: Math.max(0.04, finiteNumber(item.settings?.effective_duration_seconds, finiteNumber(request.duration_intent, 120))),
-    cfgScale: Math.max(0.1, finiteNumber(options.cfg_scale, 1.7)),
+    cfgScale: snapshot2.textGuidance,
     topK: Number.isSafeInteger(options.top_k) && Number(options.top_k) > 0 ? Number(options.top_k) : 30,
     tiledDecode: typeof options.tiled_decode === "boolean" ? options.tiled_decode : true,
     executionProfile: typeof item.settings?.execution_profile === "string" ? item.settings.execution_profile : ""
@@ -31875,7 +32363,7 @@ const musicRegenerationForMedia = (item) => {
     lyrics: mode === "vocal" && typeof request.lyrics === "string" ? request.lyrics.trim() : "",
     seed,
     durationSeconds: Math.max(0.04, finiteNumber(request.duration_intent, 120)),
-    textGuidance: Math.max(0.1, finiteNumber(options.cfg_scale, 1.7)),
+    textGuidance: snapshot2.textGuidance,
     topK: Number.isSafeInteger(options.top_k) && Number(options.top_k) > 0 ? Number(options.top_k) : 30,
     tiledDecode: typeof options.tiled_decode === "boolean" ? options.tiled_decode : true,
     steps: finiteNumber(options.steps, 30),
@@ -32313,23 +32801,41 @@ const _sfc_main$1p = /* @__PURE__ */ defineComponent({
     const selectedArtifactId = ref("");
     const selectedSegment = computed(() => props.details.acceptedSegments.find((segment) => segment.artifactId === selectedArtifactId.value) ?? props.details.acceptedSegments.find((segment) => segment.available) ?? null);
     watch(
-      () => props.details.sequenceId,
+      () => props.details.assembledGenerationId,
       () => {
         selectedArtifactId.value = props.details.acceptedSegments.find((segment) => segment.available)?.artifactId ?? "";
       },
       { immediate: true }
     );
-    const playbackUrl = computed(() => selectedSegment.value?.available ? useApiUrl(sequenceArtifactUrl(selectedSegment.value.generationId, selectedSegment.value.artifactId)) : "");
+    const playbackUrl = computed(() => selectedSegment.value?.available && selectedSegment.value.generationId !== null ? useApiUrl(sequenceArtifactUrl(selectedSegment.value.generationId, selectedSegment.value.artifactId)) : "");
     const contextLabel = (method) => t(`library.sequence.context.${method ?? "initial"}`);
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "library-sequence-details",
         "aria-label": unref(t)("library.sequence.details")
-      }, _attrs))} data-v-f23c888b><header data-v-f23c888b><div data-v-f23c888b><strong data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.details"))}</strong><small data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.chainRevision", { revision: __props.details.activeChainRevision }))}</small></div><button data-sequence-action="continue-edit" class="primary-button" type="button" data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.continueEdit"))}</button></header><div class="library-sequence-summary" data-v-f23c888b><span data-v-f23c888b>${ssrInterpolate(unref(t)(`library.sequence.status.${__props.details.status}`))}</span><span data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.assemblyRevision", { revision: __props.details.assemblyRevision }))}</span><span data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.clipCount", { count: __props.details.acceptedSegments.length }))}</span></div><section class="library-sequence-chain" data-v-f23c888b><h4 data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.acceptedClips"))}</h4><div class="library-sequence-chain__selector" role="list" data-v-f23c888b><!--[-->`);
+      }, _attrs))} data-v-76553386><header data-v-76553386><div data-v-76553386><strong data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.details"))}</strong>`);
+      if (__props.details.activeChainRevision) {
+        _push(`<small data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.chainRevision", { revision: __props.details.activeChainRevision }))}</small>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div>`);
+      if (__props.details.sequenceRevision && __props.details.editChainRevision) {
+        _push(`<button data-sequence-action="continue-edit" class="primary-button" type="button" data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.continueEdit"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</header><div class="library-sequence-summary" data-v-76553386><span data-v-76553386>${ssrInterpolate(unref(t)(`library.sequence.status.${__props.details.status}`))}</span><span data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.assemblyRevision", { revision: __props.details.assemblyRevision }))}</span>`);
+      if (__props.details.acceptedClipsKnown) {
+        _push(`<span data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.clipCount", { count: __props.details.acceptedSegments.length }))}</span>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div><section class="library-sequence-chain" data-v-76553386><h4 data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.acceptedClips"))}</h4><div class="library-sequence-chain__selector" role="list" data-v-76553386><!--[-->`);
       ssrRenderList(__props.details.acceptedSegments, (segment) => {
-        _push(`<button type="button" role="listitem" class="${ssrRenderClass({ "is-active": unref(selectedSegment)?.artifactId === segment.artifactId })}"${ssrIncludeBooleanAttr(!segment.available) ? " disabled" : ""} data-v-f23c888b><strong data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.clip", { number: segment.ordinal + 1 }))}</strong><span data-v-f23c888b>${ssrInterpolate(contextLabel(segment.contextMethod))}</span>`);
+        _push(`<button type="button" role="listitem" class="${ssrRenderClass({ "is-active": unref(selectedSegment)?.artifactId === segment.artifactId })}"${ssrIncludeBooleanAttr(!segment.available) ? " disabled" : ""} data-v-76553386><strong data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.clip", { number: segment.ordinal + 1 }))}</strong><span data-v-76553386>${ssrInterpolate(contextLabel(segment.contextMethod))}</span>`);
         if (!segment.available) {
-          _push(`<small data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.artifactMissing"))}</small>`);
+          _push(`<small data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.artifactMissing"))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -32344,13 +32850,13 @@ const _sfc_main$1p = /* @__PURE__ */ defineComponent({
           compact: ""
         }, null, _parent));
       } else {
-        _push(`<p class="muted" data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.noPlayableClip"))}</p>`);
+        _push(`<p class="muted" data-v-76553386>${ssrInterpolate(unref(t)(__props.details.acceptedClipsKnown ? "library.sequence.noPlayableClip" : "library.sequence.unrecordedClips"))}</p>`);
       }
       _push(`</section>`);
       if (__props.details.historicalArtifacts.length) {
-        _push(`<details class="library-sequence-history" data-v-f23c888b><summary data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.history", { count: __props.details.historicalArtifacts.length }))}</summary><ul data-v-f23c888b><!--[-->`);
+        _push(`<details class="library-sequence-history" data-v-76553386><summary data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.history", { count: __props.details.historicalArtifacts.length }))}</summary><ul data-v-76553386><!--[-->`);
         ssrRenderList(__props.details.historicalArtifacts, (artifact) => {
-          _push(`<li data-v-f23c888b><span data-v-f23c888b>${ssrInterpolate(unref(t)("library.sequence.clip", { number: artifact.ordinal + 1 }))}</span><small data-v-f23c888b>${ssrInterpolate(unref(t)(`library.sequence.historyState.${artifact.state}`))} · ${ssrInterpolate(contextLabel(artifact.contextMethod))}</small></li>`);
+          _push(`<li data-v-76553386><span data-v-76553386>${ssrInterpolate(unref(t)("library.sequence.clip", { number: artifact.ordinal + 1 }))}</span><small data-v-76553386>${ssrInterpolate(unref(t)(`library.sequence.historyState.${artifact.state}`))} · ${ssrInterpolate(contextLabel(artifact.contextMethod))}</small></li>`);
         });
         _push(`<!--]--></ul></details>`);
       } else {
@@ -32366,7 +32872,7 @@ _sfc_main$1p.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryVideoSequenceDetails.vue");
   return _sfc_setup$1p ? _sfc_setup$1p(props, ctx) : void 0;
 };
-const LibraryVideoSequenceDetails = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1p, [["__scopeId", "data-v-f23c888b"]]), { __name: "StudioLibraryVideoSequenceDetails" });
+const LibraryVideoSequenceDetails = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1p, [["__scopeId", "data-v-76553386"]]), { __name: "StudioLibraryVideoSequenceDetails" });
 const _sfc_main$1o = /* @__PURE__ */ defineComponent({
   __name: "LibraryDetailsInspector",
   __ssrInlineRender: true,
@@ -32401,33 +32907,34 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
       _push(`<aside${ssrRenderAttrs(mergeProps({
         class: "library-details-inspector library-detail",
         "aria-label": unref(t)("library.selectedMediaDetailsAria")
-      }, _attrs))} data-v-7bdf0ce0><div class="library-panel-title library-panel-title--sticky" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.details"))}</span><small data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.selectedCount", { count: __props.selectedCount }))}</small></div>`);
+      }, _attrs))} data-v-67e7aa2f><div class="library-panel-title library-panel-title--sticky" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.details"))}</span><small data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.selectedCount", { count: __props.selectedCount }))}</small></div>`);
       if (__props.item) {
         _push(`<!--[-->`);
+        _push(ssrRenderComponent(InpaintRecovery, { item: __props.item }, null, _parent));
         _push(ssrRenderComponent(MakingVideo, { item: __props.item }, null, _parent));
         _push(ssrRenderComponent(GenerationBranch, {
           item: __props.item,
           onStarted: ($event) => emit("open-generate")
         }, null, _parent));
         if (__props.selectableOutputs.length > 1) {
-          _push(`<label class="field library-output-picker" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.output"))}</span><select${ssrRenderAttr("value", __props.currentOutputPath)}${ssrRenderAttr("aria-label", unref(t)("library.output"))} data-v-7bdf0ce0><!--[-->`);
+          _push(`<label class="field library-output-picker" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.output"))}</span><select${ssrRenderAttr("value", __props.currentOutputPath)}${ssrRenderAttr("aria-label", unref(t)("library.output"))} data-v-67e7aa2f><!--[-->`);
           ssrRenderList(__props.selectableOutputs, (output) => {
-            _push(`<option${ssrRenderAttr("value", output.path)} data-v-7bdf0ce0>${ssrInterpolate(unref(t)(`outputKind.${output.kind}`))} · ${ssrInterpolate(__props.outputFilename(output.path))}</option>`);
+            _push(`<option${ssrRenderAttr("value", output.path)} data-v-67e7aa2f>${ssrInterpolate(unref(t)(`outputKind.${output.kind}`))} · ${ssrInterpolate(__props.outputFilename(output.path))}</option>`);
           });
           _push(`<!--]--></select></label>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.mediaView?.kind === "image" && __props.currentOutputPath) {
-          _push(`<button class="library-detail__preview-button" type="button"${ssrRenderAttr("aria-label", unref(t)("library.expand"))} data-v-7bdf0ce0><img class="library-detail__preview"${ssrRenderAttr("src", __props.outputUrl(__props.currentOutputPath))}${ssrRenderAttr("alt", __props.outputFilename(__props.currentOutputPath))} data-v-7bdf0ce0></button>`);
+          _push(`<button class="library-detail__preview-button" type="button"${ssrRenderAttr("aria-label", unref(t)("library.expand"))} data-v-67e7aa2f><img class="library-detail__preview"${ssrRenderAttr("src", __props.outputUrl(__props.currentOutputPath))}${ssrRenderAttr("alt", __props.outputFilename(__props.currentOutputPath))} data-v-67e7aa2f></button>`);
         } else if (__props.mediaView?.kind === "video" && __props.mediaSrc) {
-          _push(`<button class="library-detail__video-preview" type="button"${ssrRenderAttr("aria-label", unref(t)("library.playVideo"))} data-v-7bdf0ce0>`);
+          _push(`<button class="library-detail__video-preview" type="button"${ssrRenderAttr("aria-label", unref(t)("library.playVideo"))} data-v-67e7aa2f>`);
           if (__props.posterSrc) {
-            _push(`<img${ssrRenderAttr("src", __props.posterSrc)}${ssrRenderAttr("alt", unref(t)("library.videoPosterAlt", { id: __props.item.id }))} data-v-7bdf0ce0>`);
+            _push(`<img${ssrRenderAttr("src", __props.posterSrc)}${ssrRenderAttr("alt", unref(t)("library.videoPosterAlt", { id: __props.item.id }))} data-v-67e7aa2f>`);
           } else {
-            _push(`<span class="library-detail__video-placeholder" aria-hidden="true" data-v-7bdf0ce0>▶</span>`);
+            _push(`<span class="library-detail__video-placeholder" aria-hidden="true" data-v-67e7aa2f>▶</span>`);
           }
-          _push(`<span class="library-detail__video-action" data-v-7bdf0ce0><span aria-hidden="true" data-v-7bdf0ce0>▶</span>${ssrInterpolate(unref(t)("library.playVideo"))}</span></button>`);
+          _push(`<span class="library-detail__video-action" data-v-67e7aa2f><span aria-hidden="true" data-v-67e7aa2f>▶</span>${ssrInterpolate(unref(t)("library.playVideo"))}</span></button>`);
         } else if (__props.mediaView?.kind === "audio" && __props.mediaSrc) {
           _push(ssrRenderComponent(LibraryAudioPlayer, {
             src: __props.mediaSrc,
@@ -32437,12 +32944,12 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
           _push(`<!---->`);
         }
         if (unref(outputCheckStatus)) {
-          _push(`<p class="${ssrRenderClass([{ "library-detail__image-check--warning": unref(outputCheckStatus) !== "pass" }, "library-detail__image-check"])}" role="status" data-v-7bdf0ce0>${ssrInterpolate(unref(t)(`imageCheck.savedStatus.${unref(outputCheckStatus)}`))}</p>`);
+          _push(`<p class="${ssrRenderClass([{ "library-detail__image-check--warning": unref(outputCheckStatus) !== "pass" }, "library-detail__image-check"])}" role="status" data-v-67e7aa2f>${ssrInterpolate(unref(t)(`imageCheck.savedStatus.${unref(outputCheckStatus)}`))}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.mediaView && __props.mediaView.kind !== "image") {
-          _push(`<section class="library-detail-section library-detail-media" data-v-7bdf0ce0><div class="library-detail-section__heading" data-v-7bdf0ce0><strong data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.mediaDetails"))}</strong><small data-v-7bdf0ce0>${ssrInterpolate(unref(t)(`library.mediaKind.${__props.mediaView.kind}`))}</small></div><dl class="library-detail-list" data-v-7bdf0ce0><dt data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.duration"))}</dt><dd data-v-7bdf0ce0>${ssrInterpolate(__props.mediaView.durationLabel || unref(t)("library.notAvailable"))}</dd><dt data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.resolution"))}</dt><dd data-v-7bdf0ce0>${ssrInterpolate(__props.mediaView.resolutionLabel || unref(t)("library.notAvailable"))}</dd><dt data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.encoding"))}</dt><dd data-v-7bdf0ce0>${ssrInterpolate(__props.mediaView.detailLabel || unref(t)("library.notAvailable"))}</dd></dl></section>`);
+          _push(`<section class="library-detail-section library-detail-media" data-v-67e7aa2f><div class="library-detail-section__heading" data-v-67e7aa2f><strong data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.mediaDetails"))}</strong><small data-v-67e7aa2f>${ssrInterpolate(unref(t)(`library.mediaKind.${__props.mediaView.kind}`))}</small></div><dl class="library-detail-list" data-v-67e7aa2f><dt data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.duration"))}</dt><dd data-v-67e7aa2f>${ssrInterpolate(__props.mediaView.durationLabel || unref(t)("library.notAvailable"))}</dd><dt data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.resolution"))}</dt><dd data-v-67e7aa2f>${ssrInterpolate(__props.mediaView.resolutionLabel || unref(t)("library.notAvailable"))}</dd><dt data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.encoding"))}</dt><dd data-v-67e7aa2f>${ssrInterpolate(__props.mediaView.detailLabel || unref(t)("library.notAvailable"))}</dd></dl></section>`);
         } else {
           _push(`<!---->`);
         }
@@ -32455,15 +32962,15 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
           _push(`<!---->`);
         }
         if (__props.videoSequenceError) {
-          _push(`<p class="error" role="alert" data-v-7bdf0ce0>${ssrInterpolate(__props.videoSequenceError)}</p>`);
+          _push(`<p class="error" role="alert" data-v-67e7aa2f>${ssrInterpolate(__props.videoSequenceError)}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<section class="library-detail-section" data-v-7bdf0ce0><div class="library-detail-section__heading" data-v-7bdf0ce0><strong data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.detailGeneration"))}</strong><small data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.detailGenerationHelp"))}</small></div><dl class="library-detail-list" data-v-7bdf0ce0><!--[-->`);
+        _push(`<section class="library-detail-section" data-v-67e7aa2f><div class="library-detail-section__heading" data-v-67e7aa2f><strong data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.detailGeneration"))}</strong><small data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.detailGenerationHelp"))}</small></div><dl class="library-detail-list" data-v-67e7aa2f><!--[-->`);
         ssrRenderList(__props.detailRows, (row) => {
-          _push(`<!--[--><dt data-v-7bdf0ce0>${ssrInterpolate(row.label)}</dt><dd data-v-7bdf0ce0>${ssrInterpolate(row.value)}</dd><!--]-->`);
+          _push(`<!--[--><dt data-v-67e7aa2f>${ssrInterpolate(row.label)}</dt><dd data-v-67e7aa2f>${ssrInterpolate(row.value)}</dd><!--]-->`);
         });
-        _push(`<!--]--></dl></section><section class="library-detail-section" data-v-7bdf0ce0><div class="library-detail-section__heading" data-v-7bdf0ce0><strong data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.detailPrompt"))}</strong><small data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.detailPromptHelp"))}</small></div>`);
+        _push(`<!--]--></dl></section><section class="library-detail-section" data-v-67e7aa2f><div class="library-detail-section__heading" data-v-67e7aa2f><strong data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.detailPrompt"))}</strong><small data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.detailPromptHelp"))}</small></div>`);
         _push(ssrRenderComponent(PromptInterpretation, { item: __props.item }, null, _parent));
         _push(ssrRenderComponent(WordMaskEdit, {
           item: __props.item,
@@ -32475,7 +32982,7 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
           output: __props.selectableOutputs.find((output) => output.path === __props.currentOutputPath),
           onApplied: ($event) => emit("open-generate")
         }, null, _parent));
-        _push(`<label class="field library-detail-field" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.expandedPrompt"))}</span><textarea readonly rows="6" data-v-7bdf0ce0>${ssrInterpolate(__props.item.expanded_prompt || __props.item.prompt)}</textarea></label></section><section class="library-detail-section" data-v-7bdf0ce0><div class="library-detail-section__heading" data-v-7bdf0ce0><strong data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.detailCuration"))}</strong><small data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.detailCurationHelp"))}</small></div>`);
+        _push(`<label class="field library-detail-field" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.expandedPrompt"))}</span><textarea readonly rows="6" data-v-67e7aa2f>${ssrInterpolate(__props.item.expanded_prompt || __props.item.prompt)}</textarea></label></section><section class="library-detail-section" data-v-67e7aa2f><div class="library-detail-section__heading" data-v-67e7aa2f><strong data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.detailCuration"))}</strong><small data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.detailCurationHelp"))}</small></div>`);
         if (__props.mediaView?.kind === "image" && __props.currentOutputPath) {
           _push(ssrRenderComponent(ImageConditionCheck, {
             "generation-id": __props.item.id,
@@ -32502,45 +33009,45 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="library-detail-curation-row" data-v-7bdf0ce0><label class="field" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.rating"))}</span><select${ssrRenderAttr("value", __props.item.rating || 0)}${ssrRenderAttr("aria-label", unref(t)("library.rating"))} data-v-7bdf0ce0><!--[-->`);
+        _push(`<div class="library-detail-curation-row" data-v-67e7aa2f><label class="field" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.rating"))}</span><select${ssrRenderAttr("value", __props.item.rating || 0)}${ssrRenderAttr("aria-label", unref(t)("library.rating"))} data-v-67e7aa2f><!--[-->`);
         ssrRenderList([0, 1, 2, 3, 4, 5], (rating) => {
-          _push(`<option${ssrRenderAttr("value", rating)} data-v-7bdf0ce0>${ssrInterpolate(rating)}</option>`);
+          _push(`<option${ssrRenderAttr("value", rating)} data-v-67e7aa2f>${ssrInterpolate(rating)}</option>`);
         });
-        _push(`<!--]--></select></label><label class="check-field library-detail-check" data-v-7bdf0ce0><input${ssrIncludeBooleanAttr(__props.item.favorite) ? " checked" : ""} type="checkbox" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.favorite"))}</span></label></div><label class="field library-detail-field" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.creatorTags"))}</span><input${ssrRenderAttr("value", __props.tags)}${ssrRenderAttr("placeholder", unref(t)("library.tagsPlaceholder"))} data-v-7bdf0ce0></label><div class="library-tag-board" data-v-7bdf0ce0><div data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.savedCreatorTags"))}</span><div data-v-7bdf0ce0><!--[-->`);
+        _push(`<!--]--></select></label><label class="check-field library-detail-check" data-v-67e7aa2f><input${ssrIncludeBooleanAttr(__props.item.favorite) ? " checked" : ""} type="checkbox" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.favorite"))}</span></label></div><label class="field library-detail-field" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.creatorTags"))}</span><input${ssrRenderAttr("value", __props.tags)}${ssrRenderAttr("placeholder", unref(t)("library.tagsPlaceholder"))} data-v-67e7aa2f></label><div class="library-tag-board" data-v-67e7aa2f><div data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.savedCreatorTags"))}</span><div data-v-67e7aa2f><!--[-->`);
         ssrRenderList(__props.creatorTags, (tag) => {
-          _push(`<small class="library-tag-chip" data-v-7bdf0ce0>${ssrInterpolate(tag)}</small>`);
+          _push(`<small class="library-tag-chip" data-v-67e7aa2f>${ssrInterpolate(tag)}</small>`);
         });
         _push(`<!--]-->`);
         if (!__props.creatorTags.length) {
-          _push(`<small class="library-tag-chip library-tag-chip--empty" data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.none"))}</small>`);
+          _push(`<small class="library-tag-chip library-tag-chip--empty" data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.none"))}</small>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</div></div><div data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.promptTags"))}</span><div data-v-7bdf0ce0><!--[-->`);
+        _push(`</div></div><div data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.promptTags"))}</span><div data-v-67e7aa2f><!--[-->`);
         ssrRenderList(__props.promptTags, (tag) => {
-          _push(`<small class="library-tag-chip" data-v-7bdf0ce0>${ssrInterpolate(tag)}</small>`);
+          _push(`<small class="library-tag-chip" data-v-67e7aa2f>${ssrInterpolate(tag)}</small>`);
         });
         _push(`<!--]-->`);
         if (!__props.promptTags.length) {
-          _push(`<small class="library-tag-chip library-tag-chip--empty" data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.none"))}</small>`);
+          _push(`<small class="library-tag-chip library-tag-chip--empty" data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.none"))}</small>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.hiddenPromptTagCount) {
-          _push(`<small class="library-tag-chip library-tag-chip--muted" data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.moreTags", { count: __props.hiddenPromptTagCount }))}</small>`);
+          _push(`<small class="library-tag-chip library-tag-chip--muted" data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.moreTags", { count: __props.hiddenPromptTagCount }))}</small>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.internalPromptTagCount) {
-          _push(`<small class="library-tag-chip library-tag-chip--muted" data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.internalHidden", { count: __props.internalPromptTagCount }))}</small>`);
+          _push(`<small class="library-tag-chip library-tag-chip--muted" data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.internalHidden", { count: __props.internalPromptTagCount }))}</small>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</div></div></div><label class="field library-detail-field" data-v-7bdf0ce0><span data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.notes"))}</span><textarea rows="4" data-v-7bdf0ce0>${ssrInterpolate(__props.notes)}</textarea></label></section><details class="library-detail-section library-metadata" data-v-7bdf0ce0><summary data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.metadata"))}</summary><pre data-v-7bdf0ce0>${ssrInterpolate(__props.metadataText)}</pre></details>`);
+        _push(`</div></div></div><label class="field library-detail-field" data-v-67e7aa2f><span data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.notes"))}</span><textarea rows="4" data-v-67e7aa2f>${ssrInterpolate(__props.notes)}</textarea></label></section><details class="library-detail-section library-metadata" data-v-67e7aa2f><summary data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.metadata"))}</summary><pre data-v-67e7aa2f>${ssrInterpolate(__props.metadataText)}</pre></details>`);
         ssrRenderSlot(_ctx.$slots, "actions", {}, null, _push, _parent);
         _push(`<!--]-->`);
       } else {
-        _push(`<div class="empty" data-v-7bdf0ce0>${ssrInterpolate(unref(t)("library.selectMedia"))}</div>`);
+        _push(`<div class="empty" data-v-67e7aa2f>${ssrInterpolate(unref(t)("library.selectMedia"))}</div>`);
       }
       _push(`</aside>`);
     };
@@ -32552,7 +33059,7 @@ _sfc_main$1o.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryDetailsInspector.vue");
   return _sfc_setup$1o ? _sfc_setup$1o(props, ctx) : void 0;
 };
-const LibraryDetailsInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1o, [["__scopeId", "data-v-7bdf0ce0"]]), { __name: "StudioLibraryDetailsInspector" });
+const LibraryDetailsInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1o, [["__scopeId", "data-v-67e7aa2f"]]), { __name: "StudioLibraryDetailsInspector" });
 const _sfc_main$1n = /* @__PURE__ */ defineComponent({
   __name: "LibrarySelectionInspector",
   __ssrInlineRender: true,
@@ -33215,27 +33722,27 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "library-compare",
         "aria-label": unref(t)("library.imageCompareAria")
-      }, _attrs))} data-v-4bfcf40b>`);
+      }, _attrs))} data-v-05435551>`);
       if (__props.items.length >= 2) {
-        _push(`<!--[--><header class="library-compare__toolbar" data-v-4bfcf40b><div data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareTitle"))}</strong><small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareSelectionSummary", { count: __props.items.length, zoom: __props.zoomLabel }))}</small></div></header>`);
+        _push(`<!--[--><header class="library-compare__toolbar" data-v-05435551><div data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.compareTitle"))}</strong><small data-v-05435551>${ssrInterpolate(unref(t)("library.compareSelectionSummary", { count: __props.items.length, zoom: __props.zoomLabel }))}</small></div></header>`);
         if (__props.exportMessage) {
-          _push(`<small class="muted library-export-message" data-v-4bfcf40b>${ssrInterpolate(__props.exportMessage)}</small>`);
+          _push(`<small class="muted library-export-message" data-v-05435551>${ssrInterpolate(__props.exportMessage)}</small>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="library-compare__sides" data-v-4bfcf40b><!--[-->`);
+        _push(`<div class="library-compare__sides" data-v-05435551><!--[-->`);
         ssrRenderList(__props.items, (item, index) => {
-          _push(`<article class="library-compare__side" data-v-4bfcf40b><header class="library-compare__side-header" data-v-4bfcf40b><div data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)(`library.compareSide.${sideKey(index)}`))}</strong><small data-v-4bfcf40b>#${ssrInterpolate(item.id)} / ${ssrInterpolate(item.profile)}</small></div>`);
+          _push(`<article class="library-compare__side" data-v-05435551><header class="library-compare__side-header" data-v-05435551><div data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)(`library.compareSide.${sideKey(index)}`))}</strong><small data-v-05435551>#${ssrInterpolate(item.id)} / ${ssrInterpolate(item.profile)}</small></div>`);
           if (__props.selectableOutputs(item).length > 1) {
-            _push(`<label class="field library-compare__output" data-v-4bfcf40b><span data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.output"))}</span><select${ssrRenderAttr("value", __props.currentOutputPath(item))}${ssrRenderAttr("aria-label", unref(t)("library.compareOutputAria", { side: unref(t)(`library.compareSide.${sideKey(index)}`) }))} data-v-4bfcf40b><!--[-->`);
+            _push(`<label class="field library-compare__output" data-v-05435551><span data-v-05435551>${ssrInterpolate(unref(t)("library.output"))}</span><select${ssrRenderAttr("value", __props.currentOutputPath(item))}${ssrRenderAttr("aria-label", unref(t)("library.compareOutputAria", { side: unref(t)(`library.compareSide.${sideKey(index)}`) }))} data-v-05435551><!--[-->`);
             ssrRenderList(__props.selectableOutputs(item), (output) => {
-              _push(`<option${ssrRenderAttr("value", output.path)} data-v-4bfcf40b>${ssrInterpolate(unref(t)(`outputKind.${output.kind}`))} · ${ssrInterpolate(__props.outputFilename(output.path))}</option>`);
+              _push(`<option${ssrRenderAttr("value", output.path)} data-v-05435551>${ssrInterpolate(unref(t)(`outputKind.${output.kind}`))} · ${ssrInterpolate(__props.outputFilename(output.path))}</option>`);
             });
             _push(`<!--]--></select></label>`);
           } else {
             _push(`<!---->`);
           }
-          _push(`</header><div class="library-compare__stage" data-v-4bfcf40b>`);
+          _push(`</header><div class="library-compare__stage" data-v-05435551>`);
           if (outputIsAvailable(item)) {
             _push(ssrRenderComponent(ImageReviewStage, {
               src: __props.outputUrl(__props.currentOutputPath(item)),
@@ -33245,44 +33752,44 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
               onError: ($event) => onOutputError(item)
             }, null, _parent));
           } else {
-            _push(`<div class="library-compare__missing" data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareOutputMissing"))}</strong><small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareOutputMissingHelp"))}</small></div>`);
+            _push(`<div class="library-compare__missing" data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.compareOutputMissing"))}</strong><small data-v-05435551>${ssrInterpolate(unref(t)("library.compareOutputMissingHelp"))}</small></div>`);
           }
-          _push(`</div><div class="library-compare__identity" data-v-4bfcf40b><strong data-v-4bfcf40b>#${ssrInterpolate(item.id)} / ${ssrInterpolate(item.profile)}</strong><small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.seed"))} ${ssrInterpolate(item.settings.seed ?? unref(t)("library.notAvailable"))} / ${ssrInterpolate(item.settings.width ?? "?")}×${ssrInterpolate(item.settings.height ?? "?")}</small></div><section class="library-compare__actions library-compare__actions--primary" data-v-4bfcf40b><div data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.reuse"))}</strong><small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.reuseCompareHelp"))}</small></div><div data-v-4bfcf40b><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!outputIsAvailable(item)) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.useAsImg2Img"))}</button><button type="button"${ssrIncludeBooleanAttr(!outputIsAvailable(item)) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.openInImage"))}</button><button type="button"${ssrIncludeBooleanAttr(!outputIsAvailable(item)) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.expand"))}</button></div></section><section class="library-compare__actions" data-v-4bfcf40b><div data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareDelivery"))}</strong><small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.exportCompareHelp"))}</small><small data-v-4bfcf40b>${ssrInterpolate(__props.eagleStatusLabel(item))}</small></div><div data-v-4bfcf40b><button type="button"${ssrIncludeBooleanAttr(__props.exportingId === item.id) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(__props.exportingId === item.id ? unref(t)("library.exporting") : unref(t)("library.exportBundle"))}</button><button type="button"${ssrIncludeBooleanAttr(__props.eagleLoading || !__props.eagleConnected || !outputIsAvailable(item)) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(__props.eagleLoading ? unref(t)("library.sending") : __props.eagleActionLabel(item))}</button><button type="button"${ssrIncludeBooleanAttr(__props.topazLoading || !__props.topazInstalled || !outputIsAvailable(item)) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(__props.topazProcessingPath === __props.currentOutputPath(item) ? unref(t)("library.processing") : unref(t)("library.sendToTopaz"))}</button></div></section></article>`);
+          _push(`</div><div class="library-compare__identity" data-v-05435551><strong data-v-05435551>#${ssrInterpolate(item.id)} / ${ssrInterpolate(item.profile)}</strong><small data-v-05435551>${ssrInterpolate(unref(t)("library.seed"))} ${ssrInterpolate(item.settings.seed ?? unref(t)("library.notAvailable"))} / ${ssrInterpolate(item.settings.width ?? "?")}×${ssrInterpolate(item.settings.height ?? "?")}</small></div><section class="library-compare__actions library-compare__actions--primary" data-v-05435551><div data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.reuse"))}</strong><small data-v-05435551>${ssrInterpolate(unref(t)("library.reuseCompareHelp"))}</small></div><div data-v-05435551><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!outputIsAvailable(item)) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(unref(t)("library.useAsImg2Img"))}</button><button type="button"${ssrIncludeBooleanAttr(!outputIsAvailable(item)) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(unref(t)("library.openInImage"))}</button><button type="button"${ssrIncludeBooleanAttr(!outputIsAvailable(item)) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(unref(t)("library.expand"))}</button></div></section><section class="library-compare__actions" data-v-05435551><div data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.compareDelivery"))}</strong><small data-v-05435551>${ssrInterpolate(unref(t)("library.exportCompareHelp"))}</small><small data-v-05435551>${ssrInterpolate(__props.eagleStatusLabel(item))}</small></div><div data-v-05435551><button type="button"${ssrIncludeBooleanAttr(__props.exportingId === item.id) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(__props.exportingId === item.id ? unref(t)("library.exporting") : unref(t)("library.exportBundle"))}</button><button type="button"${ssrIncludeBooleanAttr(__props.eagleLoading || !__props.eagleConnected || !outputIsAvailable(item)) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(__props.eagleLoading ? unref(t)("library.sending") : __props.eagleActionLabel(item))}</button><button type="button"${ssrIncludeBooleanAttr(__props.topazLoading || !__props.topazInstalled || !outputIsAvailable(item)) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(__props.topazProcessingPath === __props.currentOutputPath(item) ? unref(t)("library.processing") : unref(t)("library.sendToTopaz"))}</button></div></section></article>`);
         });
-        _push(`<!--]--></div><div class="library-compare__zoom"${ssrRenderAttr("aria-label", unref(t)("library.zoomControlsAria"))} data-v-4bfcf40b><button class="icon-button" type="button"${ssrIncludeBooleanAttr(__props.zoom <= 0.5) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.zoomOut"))} data-v-4bfcf40b>−</button><label data-v-4bfcf40b><span data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.zoom"))}</span><input${ssrRenderAttr("value", __props.zoom)}${ssrRenderAttr("aria-label", unref(t)("library.zoom"))} type="range" min="0.5" max="3" step="0.1" data-v-4bfcf40b></label><button class="icon-button" type="button"${ssrIncludeBooleanAttr(__props.zoom >= 3) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.zoomIn"))} data-v-4bfcf40b>+</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(__props.zoom === 1) ? " disabled" : ""} data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.zoomFit"))}</button></div>`);
+        _push(`<!--]--></div><div class="library-compare__zoom"${ssrRenderAttr("aria-label", unref(t)("library.zoomControlsAria"))} data-v-05435551><button class="icon-button" type="button"${ssrIncludeBooleanAttr(__props.zoom <= 0.5) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.zoomOut"))} data-v-05435551>−</button><label data-v-05435551><span data-v-05435551>${ssrInterpolate(unref(t)("library.zoom"))}</span><input${ssrRenderAttr("value", __props.zoom)}${ssrRenderAttr("aria-label", unref(t)("library.zoom"))} type="range" min="0.5" max="3" step="0.1" data-v-05435551></label><button class="icon-button" type="button"${ssrIncludeBooleanAttr(__props.zoom >= 3) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.zoomIn"))} data-v-05435551>+</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(__props.zoom === 1) ? " disabled" : ""} data-v-05435551>${ssrInterpolate(unref(t)("library.zoomFit"))}</button></div>`);
         if (__props.eagleError) {
-          _push(`<p class="error" aria-live="assertive" data-v-4bfcf40b>${ssrInterpolate(__props.eagleError)}</p>`);
+          _push(`<p class="error" aria-live="assertive" data-v-05435551><strong data-v-05435551>Eagle:</strong> ${ssrInterpolate(__props.eagleError)}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.topazError) {
-          _push(`<p class="error" aria-live="assertive" data-v-4bfcf40b>${ssrInterpolate(__props.topazError)}</p>`);
+          _push(`<p class="error" aria-live="assertive" data-v-05435551><strong data-v-05435551>Topaz:</strong> ${ssrInterpolate(__props.topazError)}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<section class="library-compare__diff"${ssrRenderAttr("aria-label", unref(t)("library.compareDifferenceAria"))} data-v-4bfcf40b><div data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.promptDiff"))}</strong>`);
+        _push(`<section class="library-compare__diff"${ssrRenderAttr("aria-label", unref(t)("library.compareDifferenceAria"))} data-v-05435551><div data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.promptDiff"))}</strong>`);
         if (unref(hasPromptDiff)) {
           _push(`<!--[-->`);
           ssrRenderList(__props.promptDiff, (group) => {
-            _push(`<dl data-v-4bfcf40b><dt data-v-4bfcf40b>${ssrInterpolate(unref(t)(`library.only${group.side === "left" ? "Left" : "Right"}`))}</dt><dd data-v-4bfcf40b>${ssrInterpolate(group.values.join(", ") || unref(t)("library.none"))}</dd></dl>`);
+            _push(`<dl data-v-05435551><dt data-v-05435551>${ssrInterpolate(unref(t)(`library.only${group.side === "left" ? "Left" : "Right"}`))}</dt><dd data-v-05435551>${ssrInterpolate(group.values.join(", ") || unref(t)("library.none"))}</dd></dl>`);
           });
           _push(`<!--]-->`);
         } else {
-          _push(`<small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareNoPromptDiff"))}</small>`);
+          _push(`<small data-v-05435551>${ssrInterpolate(unref(t)("library.compareNoPromptDiff"))}</small>`);
         }
-        _push(`</div><div data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.settingsDiff"))}</strong>`);
+        _push(`</div><div data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.settingsDiff"))}</strong>`);
         if (__props.settingsDiff.length) {
-          _push(`<div class="library-compare__settings-table" data-v-4bfcf40b><div class="library-compare__settings-heading" data-v-4bfcf40b><span data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.setting"))}</span><span data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareSide.left"))}</span><span data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareSide.right"))}</span></div><!--[-->`);
+          _push(`<div class="library-compare__settings-table" data-v-05435551><div class="library-compare__settings-heading" data-v-05435551><span data-v-05435551>${ssrInterpolate(unref(t)("library.setting"))}</span><span data-v-05435551>${ssrInterpolate(unref(t)("library.compareSide.left"))}</span><span data-v-05435551>${ssrInterpolate(unref(t)("library.compareSide.right"))}</span></div><!--[-->`);
           ssrRenderList(__props.settingsDiff, (row) => {
-            _push(`<dl data-v-4bfcf40b><dt data-v-4bfcf40b>${ssrInterpolate(row.key)}</dt><dd data-v-4bfcf40b>${ssrInterpolate(row.left)}</dd><dd data-v-4bfcf40b>${ssrInterpolate(row.right)}</dd></dl>`);
+            _push(`<dl data-v-05435551><dt data-v-05435551>${ssrInterpolate(row.key)}</dt><dd data-v-05435551>${ssrInterpolate(row.left)}</dd><dd data-v-05435551>${ssrInterpolate(row.right)}</dd></dl>`);
           });
           _push(`<!--]--></div>`);
         } else {
-          _push(`<small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.compareNoSettingsDiff"))}</small>`);
+          _push(`<small data-v-05435551>${ssrInterpolate(unref(t)("library.compareNoSettingsDiff"))}</small>`);
         }
         _push(`</div></section><!--]-->`);
       } else {
-        _push(`<div class="library-compare__empty" data-v-4bfcf40b><strong data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.selectTwoImages"))}</strong><small data-v-4bfcf40b>${ssrInterpolate(unref(t)("library.statusCompareNeedsTwo"))}</small></div>`);
+        _push(`<div class="library-compare__empty" data-v-05435551><strong data-v-05435551>${ssrInterpolate(unref(t)("library.selectTwoImages"))}</strong><small data-v-05435551>${ssrInterpolate(unref(t)("library.statusCompareNeedsTwo"))}</small></div>`);
       }
       _push(`</section>`);
     };
@@ -33294,7 +33801,7 @@ _sfc_main$1h.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryCompareView.vue");
   return _sfc_setup$1h ? _sfc_setup$1h(props, ctx) : void 0;
 };
-const LibraryCompareView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1h, [["__scopeId", "data-v-4bfcf40b"]]), { __name: "StudioLibraryCompareView" });
+const LibraryCompareView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1h, [["__scopeId", "data-v-05435551"]]), { __name: "StudioLibraryCompareView" });
 const libraryExportMessage = (result, fallbackMessage, t) => {
   if (!result) {
     return fallbackMessage;
@@ -33395,16 +33902,16 @@ const buildLibraryLoRADatasetHandoff = (items, resolveOutputPath) => {
     skippedDuplicatePathCount
   };
 };
-const clonePlainValue$1 = (value) => {
+const clonePlainValue = (value) => {
   if (value === null || typeof value !== "object") {
     return value;
   }
   return JSON.parse(JSON.stringify(value));
 };
-const deepFreeze$2 = (value) => {
+const deepFreeze$1 = (value) => {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) {
-      deepFreeze$2(child);
+      deepFreeze$1(child);
     }
     Object.freeze(value);
   }
@@ -33413,16 +33920,16 @@ const deepFreeze$2 = (value) => {
 const buildLibraryDeliverySnapshot = (records, options) => {
   const items = records.map((sourceRecord) => {
     const outputPath = options.getOutputPath(sourceRecord);
-    const record = deepFreeze$2(clonePlainValue$1(sourceRecord));
-    return deepFreeze$2({
+    const record = deepFreeze$1(clonePlainValue(sourceRecord));
+    return deepFreeze$1({
       id: options.getId(sourceRecord),
       record,
       outputPath
     });
   });
   const eligibleCount = items.filter((item) => Boolean(item.outputPath)).length;
-  const topazSettings = options.topazSettings === null ? null : deepFreeze$2(clonePlainValue$1(options.topazSettings));
-  return deepFreeze$2({
+  const topazSettings = options.topazSettings === null ? null : deepFreeze$1(clonePlainValue(options.topazSettings));
+  return deepFreeze$1({
     items,
     eligibleCount,
     skippedCount: items.length - eligibleCount,
@@ -33433,7 +33940,7 @@ const buildLibraryDeliverySnapshot = (records, options) => {
 };
 const selectLibraryDeliverySnapshotItems = (snapshot2, items) => {
   const eligibleCount = items.filter((item) => Boolean(item.outputPath)).length;
-  return deepFreeze$2({
+  return deepFreeze$1({
     ...snapshot2,
     items: [...items],
     eligibleCount,
@@ -33652,13 +34159,26 @@ const formatLibraryDiffValue = (value) => {
   }
   return JSON.stringify(sanitizeLibraryDisplayValue(value)) ?? String(value);
 };
-const buildLibrarySettingsDiff = (left, right, limit = 80) => {
+const sameSetting = (left, right) => {
+  if (left === right) return true;
+  if (left === null || right === null || typeof left !== "object" || typeof right !== "object") return false;
+  if (Array.isArray(left) || Array.isArray(right)) {
+    return Array.isArray(left) && Array.isArray(right) && left.length === right.length && left.every((value, index) => sameSetting(value, right[index]));
+  }
+  const a = left;
+  const b = right;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every((key) => Object.hasOwn(b, key) && sameSetting(a[key], b[key]));
+};
+const buildLibrarySettingsDiff = (left, right) => {
   const keys = [.../* @__PURE__ */ new Set([...Object.keys(left), ...Object.keys(right)])].sort();
-  return keys.filter((key) => JSON.stringify(left[key]) !== JSON.stringify(right[key])).slice(0, limit).map((key) => ({
-    key,
-    left: formatLibraryDiffValue(left[key]),
-    right: formatLibraryDiffValue(right[key])
-  }));
+  const rows = [];
+  for (const key of keys) {
+    const a = Object.hasOwn(left, key) ? left[key] : void 0;
+    const b = Object.hasOwn(right, key) ? right[key] : void 0;
+    if (!sameSetting(a, b)) rows.push({ key, left: formatLibraryDiffValue(a), right: formatLibraryDiffValue(b) });
+  }
+  return rows;
 };
 const present = (value) => Boolean(value.trim());
 const copyMachineMethodsForProfile = (profile) => profile === "anima" ? ["anima_experimental"] : ["direct_difference", "classic_copy_machine"];
@@ -33732,6 +34252,9 @@ const loraTrainingWarningMessage = (warning) => {
   }
   if (warning.startsWith("caption_sidecar_unreadable:") || warning.startsWith("caption_source_unreadable:") || warning.startsWith("caption_source_empty:")) {
     return messageText("lora.caption.warningCaptionSourceNeedsReview");
+  }
+  if (warning.startsWith("caption_source_ambiguous:")) {
+    return messageText("lora.caption.warningSourceAmbiguous", { path: warning.slice("caption_source_ambiguous:".length) });
   }
   if (warning.startsWith("anima_tagger_ron_")) {
     return messageText("lora.caption.warningRonExportNeedsReview");
@@ -34416,7 +34939,13 @@ const useLoraTrainingStore = defineStore("loraTraining", {
           method: "POST"
         });
         this.replaceRun(run, false);
-        this.message = messageText("lora.message.trainingRunCancelled", { name: run.dataset_name });
+        const messages2 = {
+          cancelled: "lora.message.trainingRunCancelled",
+          completed: "lora.message.trainingAlreadyCompleted",
+          failed: "lora.message.trainingAlreadyFailed"
+        };
+        const statusMessage = messages2[run.status];
+        this.message = statusMessage ? messageText(statusMessage, { name: run.dataset_name }) : "";
         return run;
       } catch (error) {
         this.error = errorMessage(error, "lora.error.cancelRun");
@@ -35364,14 +35893,14 @@ const restoreVideoDraft = (request, catalog, sources) => {
   }
   return { draft, warnings: [...new Set(warnings)] };
 };
-const deepFreeze$1 = (value) => {
+const deepFreeze = (value) => {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
     Object.freeze(value);
-    for (const nested of Object.values(value)) deepFreeze$1(nested);
+    for (const nested of Object.values(value)) deepFreeze(nested);
   }
   return value;
 };
-const snapshotVideoSubmission = (submission) => deepFreeze$1(structuredClone(submission));
+const snapshotVideoSubmission = (submission) => deepFreeze(structuredClone(submission));
 const removeVideoSource = (draft, slot, artifactId) => {
   if (slot === "first" && draft.firstFrame?.artifactId === artifactId) return { ...draft, firstFrame: null };
   if (slot === "last" && draft.lastFrame?.artifactId === artifactId) return { ...draft, lastFrame: null };
@@ -35816,7 +36345,9 @@ const useVideoStore = defineStore("video", {
           kind: artifact.kind,
           label: basename(artifact.path),
           role: sourceRole(artifact.kind),
-          previewUrl: artifact.kind === "audio" ? null : useApiUrl(`/api/generations/history/${item.id}/thumbnail`)
+          previewUrl: artifact.kind === "audio" ? null : useApiUrl(
+            artifact.kind === "image" && !(item.media_kind === "image" && item.output_paths?.length === 1 && item.output_paths[0] === artifact.path) ? videoArtifactUrl(item.id, artifact.artifact_id) : `/api/generations/history/${item.id}/thumbnail`
+          )
         })));
         if (!isCurrentRequest()) return false;
         this.sources = sources;
@@ -35855,7 +36386,11 @@ const useVideoStore = defineStore("video", {
         }
         const retainedDraft = this.upscaleSource?.generation_id === response.generation_id && this.upscaleSource.artifact_id === response.artifact_id ? this.upscaleDraft : null;
         this.upscaleSource = response;
-        this.upscaleDraft = this.upscaleSavedRequest ? restoreVideoUpscaleDraft(this.upscaleSavedRequest, response, catalog) : retainedDraft ?? createDefaultVideoUpscaleDraft(response);
+        if (this.upscaleSavedRequest) {
+          if (!this.restoreUpscaleDraftForSource(this.upscaleSavedRequest, response, catalog)) return false;
+        } else {
+          this.upscaleDraft = retainedDraft ?? createDefaultVideoUpscaleDraft(response);
+        }
         this.upscaleSourceState = response.setup_ready ? "ready" : "unavailable";
         return response.setup_ready;
       } catch (_error) {
@@ -35908,13 +36443,24 @@ const useVideoStore = defineStore("video", {
         if (isCurrentRequest()) this.upscaleSubmitting = false;
       }
     },
+    restoreUpscaleDraftForSource(saved, source, catalog) {
+      try {
+        this.upscaleDraft = restoreVideoUpscaleDraft(saved, source, catalog);
+        this.upscaleSourceState = source.setup_ready ? "ready" : "unavailable";
+        return true;
+      } catch {
+        this.upscaleDraft = null;
+        this.upscaleSourceState = "settings_unavailable";
+        return false;
+      }
+    },
     async restoreLatestUpscaleJob(catalog = []) {
       if (this.upscaleSubmitting || this.upscaleRetrying || this.upscaleCancelling) return false;
       const requestVersion = ++this.upscaleJobRequestVersion;
       const isCurrentRequest = () => requestVersion === this.upscaleJobRequestVersion;
       this.upscaleError = "";
       try {
-        const response = await $fetch(useApiUrl("/api/operations?limit=100"));
+        const response = await $fetch(useApiUrl("/api/operations?latest_kind=video.upscale"));
         if (!isCurrentRequest()) return false;
         const latest = response.items.filter((item) => item.kind === "video.upscale").reduce((candidate, item) => !candidate || Date.parse(item.updated_at) > Date.parse(candidate.updated_at) ? item : candidate, null);
         if (!latest) return false;
@@ -35937,11 +36483,12 @@ const useVideoStore = defineStore("video", {
           this.upscaleSavedRequest = null;
           return false;
         }
-        const restored = this.upscaleSource && this.upscaleSource.generation_id === saved.source_generation_id && this.upscaleSource.artifact_id === saved.source_artifact_id ? restoreVideoUpscaleDraft(saved, this.upscaleSource, catalog) : null;
         this.upscaleJob = job;
         this.upscaleSavedRequest = structuredClone(saved);
-        if (restored) this.upscaleDraft = restored;
         this.upscaleGenerationId = Number.isInteger(job.generation_id) && Number(job.generation_id) > 0 ? Number(job.generation_id) : null;
+        if (this.upscaleSource?.generation_id === saved.source_generation_id && this.upscaleSource.artifact_id === saved.source_artifact_id) {
+          this.restoreUpscaleDraftForSource(saved, this.upscaleSource, catalog);
+        }
         return true;
       } catch (error) {
         if (!isCurrentRequest()) return false;
@@ -36109,7 +36656,7 @@ const useVideoStore = defineStore("video", {
       const isCurrentRequest = () => requestVersion === this.jobRequestVersion;
       this.jobError = "";
       try {
-        const response = await $fetch(useApiUrl("/api/operations?limit=100"));
+        const response = await $fetch(useApiUrl("/api/operations?latest_kind=video.generate"));
         if (!isCurrentRequest()) return false;
         const latest = response.items.filter((item) => item.kind === "video.generate").reduce((candidate, item) => !candidate || Date.parse(item.updated_at) > Date.parse(candidate.updated_at) ? item : candidate, null);
         if (!latest) return false;
@@ -36460,6 +37007,10 @@ const useVideoSequenceStore = defineStore("videoSequence", {
             "video.sequence.error.libraryChanged"
           );
           return false;
+        }
+        const segment = currentSequenceSegment(response);
+        if (segment?.status === "accepted" && segment.accepted_candidate_id) {
+          this.selectedCandidateId = segment.accepted_candidate_id;
         }
         return true;
       } catch (error) {
@@ -36865,7 +37416,7 @@ const useMusicStore = defineStore("music", {
       const current = () => version === this.jobRequestVersion;
       this.jobError = "";
       try {
-        const response = await $fetch(useApiUrl("/api/operations?limit=100"));
+        const response = await $fetch(useApiUrl("/api/operations?latest_kind=music.generate"));
         if (!current()) return false;
         const latest = response.items.filter((item) => item.kind === "music.generate").reduce((candidate, item) => !candidate || Date.parse(item.updated_at) > Date.parse(candidate.updated_at) ? item : candidate, null);
         if (!latest) return false;
@@ -37044,6 +37595,15 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
   emits: ["openImageMask", "openImage", "openGenerate", "openLora", "openVideo", "openMusic", "openMetadataImage", "openLibraryMetadata"],
   setup(__props, { emit: __emit }) {
     const library = useImageLibraryStore();
+    const organization = computed(() => library.organizationResult);
+    const organizationRemaining = computed(() => (organization.value?.failed.length ?? 0) + (organization.value?.unprocessed.length ?? 0));
+    const organizationAction = computed(() => {
+      const patch = organization.value?.patch;
+      if (!patch) return "";
+      if (!patch.update_folder) return t("library.organizationRating", { rating: patch.rating ?? 0 });
+      const folder = patch.folder_id == null ? t("library.unclassified") : library.folders.find((item) => item.id === patch.folder_id)?.name ?? String(patch.folder_id);
+      return t("library.organizationMove", { folder });
+    });
     const appSettings = useAppSettingsStore();
     const generation = useGenerationStore();
     const generationHistory = useGenerationHistoryStore();
@@ -37640,7 +38200,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         await action();
         return true;
       } catch (error) {
-        library.error = userFacingErrorMessage(error, "common.error.library");
+        if (!(error instanceof LibraryOrganizationInterrupted)) library.error = userFacingErrorMessage(error, "common.error.library");
         return false;
       }
     };
@@ -37986,15 +38546,24 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         openItemInImage(primarySelection.value);
       }
     };
+    const selectedVideoHandoff = computed(() => {
+      const item = primarySelection.value;
+      if (!item) return null;
+      const path = selectedOutput(item)?.path ?? (item.id in selectedOutputPaths ? null : void 0);
+      return videoHandoffForMedia(item, path);
+    });
+    const videoImageUnavailable = computed(() => {
+      const item = primarySelection.value;
+      return item && isImageGeneration(item) && !selectedVideoHandoff.value && (item.id in selectedOutputPaths || Boolean(selectedOutput(item)));
+    });
     const sendSelectionToVideo = () => {
       const item = primarySelection.value;
-      if (!item) return;
-      const handoff = videoHandoffForMedia(item);
-      if (!handoff) return;
+      const handoff = selectedVideoHandoff.value;
+      if (!item || !handoff) return;
       video.setMode(handoff.mode);
       video.selectSource(handoff.slot, {
         ...handoff.source,
-        previewUrl: handoff.source.kind === "audio" ? null : posterUrl(item) || thumbnailUrl(item)
+        previewUrl: handoff.source.previewUrl ? useApiUrl(handoff.source.previewUrl) : handoff.source.kind === "video" ? posterUrl(item) || thumbnailUrl(item) : null
       });
       emit("openVideo");
     };
@@ -38189,7 +38758,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         }],
         tabindex: "0",
         "aria-label": unref(t)("library.workspaceAria")
-      }, _attrs))} data-v-ef113214>`);
+      }, _attrs))} data-v-326c7787>`);
       _push(ssrRenderComponent(LibraryWorkspaceBody, null, {
         folders: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
@@ -38232,7 +38801,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         }),
         workspace: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<main class="${ssrRenderClass([{ "library-grid-pane--compare": unref(activeLibraryTask) === "compare" }, "library-grid-pane"])}"${ssrRenderAttr("aria-label", unref(t)("library.mediaAria"))} data-v-ef113214${_scopeId}>`);
+            _push2(`<main class="${ssrRenderClass([{ "library-grid-pane--compare": unref(activeLibraryTask) === "compare" }, "library-grid-pane"])}"${ssrRenderAttr("aria-label", unref(t)("library.mediaAria"))} data-v-326c7787${_scopeId}>`);
             _push2(ssrRenderComponent(LibraryFilterBar, {
               "task-options": unref(libraryTaskOptions),
               "active-task": unref(activeLibraryTask),
@@ -38289,10 +38858,47 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
               onDeleteFilter: deleteSavedLibraryFilter,
               onToggleSavedFilters: ($event) => savedFiltersOpen.value = !unref(savedFiltersOpen)
             }, {
+              "organization-result": withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  if (unref(organization) && (unref(organizationRemaining) || unref(organization).saved > 1)) {
+                    _push3(`<div class="library-organization-result" data-v-326c7787${_scopeId2}><span role="status" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(organizationRemaining) ? unref(t)("library.organizationPartial", { action: unref(organizationAction), saved: unref(organization).saved, failed: unref(organization).failed.length, pending: unref(organization).unprocessed.length }) : unref(t)("library.organizationSaved", { action: unref(organizationAction), saved: unref(organization).saved }))}</span>`);
+                    if (unref(organization).reason) {
+                      _push3(`<small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(organization).reason)}</small>`);
+                    } else {
+                      _push3(`<!---->`);
+                    }
+                    if (unref(organizationRemaining)) {
+                      _push3(`<button type="button" class="icon-button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.organizationRetry", { count: unref(organizationRemaining) }))}</button>`);
+                    } else {
+                      _push3(`<!---->`);
+                    }
+                    _push3(`</div>`);
+                  } else {
+                    _push3(`<!---->`);
+                  }
+                } else {
+                  return [
+                    unref(organization) && (unref(organizationRemaining) || unref(organization).saved > 1) ? (openBlock(), createBlock("div", {
+                      key: 0,
+                      class: "library-organization-result"
+                    }, [
+                      createVNode("span", { role: "status" }, toDisplayString(unref(organizationRemaining) ? unref(t)("library.organizationPartial", { action: unref(organizationAction), saved: unref(organization).saved, failed: unref(organization).failed.length, pending: unref(organization).unprocessed.length }) : unref(t)("library.organizationSaved", { action: unref(organizationAction), saved: unref(organization).saved })), 1),
+                      unref(organization).reason ? (openBlock(), createBlock("small", { key: 0 }, toDisplayString(unref(organization).reason), 1)) : createCommentVNode("", true),
+                      unref(organizationRemaining) ? (openBlock(), createBlock("button", {
+                        key: 1,
+                        type: "button",
+                        class: "icon-button",
+                        disabled: unref(library).saving,
+                        onClick: ($event) => runLibraryAction(() => unref(library).retryOrganization())
+                      }, toDisplayString(unref(t)("library.organizationRetry", { count: unref(organizationRemaining) })), 9, ["disabled", "onClick"])) : createCommentVNode("", true)
+                    ])) : createCommentVNode("", true)
+                  ];
+                }
+              }),
               "task-actions": withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
                   if (unref(activeLibraryTask) !== "board") {
-                    _push3(`<div class="library-task-context__actions" data-v-ef113214${_scopeId2}>`);
+                    _push3(`<div class="library-task-context__actions" data-v-326c7787${_scopeId2}>`);
                     _push3(ssrRenderComponent(SeriesConsistency, {
                       images: unref(selectedImageItems).map((item) => ({ generation_id: item.id, output_path: selectedImageOutput(item) })),
                       "output-url": outputUrl
@@ -38302,17 +38908,17 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                       onEdit: ($event) => emit("openImageMask", $event)
                     }, null, _parent3, _scopeId2));
                     if (unref(activeLibraryTask) === "browse") {
-                      _push3(`<button class="icon-button" type="button" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.previewExternalImage"))}</button>`);
+                      _push3(`<button class="icon-button" type="button" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.previewExternalImage"))}</button>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(activeLibraryTask) === "organize") {
-                      _push3(`<!--[--><button class="icon-button" type="button" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.selectAllVisible"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedIds).length) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.clearSelection"))}</button><!--]-->`);
+                      _push3(`<!--[--><button class="icon-button" type="button" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.selectAllVisible"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedIds).length) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.clearSelection"))}</button><!--]-->`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(activeLibraryTask) === "compare") {
-                      _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(imageItems).length < 2) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.refreshPair"))}</button>`);
+                      _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(imageItems).length < 2) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.refreshPair"))}</button>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -38367,19 +38973,19 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
               "bulk-actions": withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
                   if (unref(activeLibraryTask) === "organize" && unref(organizeInspectorMode) === "organize") {
-                    _push3(`<!--[--><button type="button" aria-haspopup="dialog"${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving || unref(bulkCurationSelectionLimitExceeded)) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCuration"))}</button>`);
+                    _push3(`<!--[--><button type="button" aria-haspopup="dialog"${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving || unref(bulkCurationSelectionLimitExceeded)) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCuration"))}</button>`);
                     if (unref(bulkCurationSelectionLimitExceeded)) {
-                      _push3(`<small class="library-toolbar__limit error" aria-live="polite" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCurationSelectionLimit"))}</small>`);
+                      _push3(`<small class="library-toolbar__limit error" aria-live="polite" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCurationSelectionLimit"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`<select${ssrRenderAttr("value", unref(selectedRating))}${ssrRenderAttr("aria-label", unref(t)("library.bulkRating"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-ef113214${_scopeId2}><option value="" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.rating"))}</option><!--[-->`);
+                    _push3(`<select${ssrRenderAttr("value", unref(selectedRating))}${ssrRenderAttr("aria-label", unref(t)("library.bulkRating"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-326c7787${_scopeId2}><option value="" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.rating"))}</option><!--[-->`);
                     ssrRenderList([0, 1, 2, 3, 4, 5], (rating) => {
-                      _push3(`<option${ssrRenderAttr("value", rating)} data-v-ef113214${_scopeId2}>${ssrInterpolate(rating)}</option>`);
+                      _push3(`<option${ssrRenderAttr("value", rating)} data-v-326c7787${_scopeId2}>${ssrInterpolate(rating)}</option>`);
                     });
-                    _push3(`<!--]--></select><select${ssrRenderAttr("aria-label", unref(t)("library.moveSelectedToFolder"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-ef113214${_scopeId2}><option value="" data-v-ef113214${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), "") : ssrLooseEqual(unref(selectedMoveFolder), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.moveTo"))}</option><!--[-->`);
+                    _push3(`<!--]--></select><select${ssrRenderAttr("aria-label", unref(t)("library.moveSelectedToFolder"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-326c7787${_scopeId2}><option value="" data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), "") : ssrLooseEqual(unref(selectedMoveFolder), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.moveTo"))}</option><!--[-->`);
                     ssrRenderList(unref(movableFolders), (folder) => {
-                      _push3(`<option${ssrRenderAttr("value", folderKey(folder))} data-v-ef113214${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), folderKey(folder)) : ssrLooseEqual(unref(selectedMoveFolder), folderKey(folder))) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(folder.name)}</option>`);
+                      _push3(`<option${ssrRenderAttr("value", folderKey(folder))} data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), folderKey(folder)) : ssrLooseEqual(unref(selectedMoveFolder), folderKey(folder))) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(folder.name)}</option>`);
                     });
                     _push3(`<!--]--></select><!--]-->`);
                   } else {
@@ -38558,6 +39164,22 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                   onDeleteFilter: deleteSavedLibraryFilter,
                   onToggleSavedFilters: ($event) => savedFiltersOpen.value = !unref(savedFiltersOpen)
                 }, {
+                  "organization-result": withCtx(() => [
+                    unref(organization) && (unref(organizationRemaining) || unref(organization).saved > 1) ? (openBlock(), createBlock("div", {
+                      key: 0,
+                      class: "library-organization-result"
+                    }, [
+                      createVNode("span", { role: "status" }, toDisplayString(unref(organizationRemaining) ? unref(t)("library.organizationPartial", { action: unref(organizationAction), saved: unref(organization).saved, failed: unref(organization).failed.length, pending: unref(organization).unprocessed.length }) : unref(t)("library.organizationSaved", { action: unref(organizationAction), saved: unref(organization).saved })), 1),
+                      unref(organization).reason ? (openBlock(), createBlock("small", { key: 0 }, toDisplayString(unref(organization).reason), 1)) : createCommentVNode("", true),
+                      unref(organizationRemaining) ? (openBlock(), createBlock("button", {
+                        key: 1,
+                        type: "button",
+                        class: "icon-button",
+                        disabled: unref(library).saving,
+                        onClick: ($event) => runLibraryAction(() => unref(library).retryOrganization())
+                      }, toDisplayString(unref(t)("library.organizationRetry", { count: unref(organizationRemaining) })), 9, ["disabled", "onClick"])) : createCommentVNode("", true)
+                    ])) : createCommentVNode("", true)
+                  ]),
                   "task-actions": withCtx(() => [
                     unref(activeLibraryTask) !== "board" ? (openBlock(), createBlock("div", {
                       key: 0,
@@ -38860,48 +39482,53 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                 actions: withCtx((_2, _push3, _parent3, _scopeId2) => {
                   if (_push3) {
                     _push3(ssrRenderComponent(ExtensionSurfaceDock, { surface: "media_library.context_action" }, null, _parent3, _scopeId2));
-                    _push3(`<div class="library-action-stack"${ssrRenderAttr("aria-label", unref(t)("library.selectedMediaActionsAria"))} data-v-ef113214${_scopeId2}><section class="library-action-group library-action-group--primary" data-v-ef113214${_scopeId2}><div data-v-ef113214${_scopeId2}><strong data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.reuse"))}</strong><small data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-ef113214${_scopeId2}><button data-library-reuse="prompts" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.usePromptsFromImage"))}</button><button data-library-reuse="settings" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseSettingsFromImage"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) === null) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) ?? "—" }))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.useAsImg2Img"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.openInImage"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.expand"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(primaryMediaArtifact)(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.useInVideo"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(musicRegenerationForMedia)(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.regenerateInMusic"))}</button></div>`);
-                    if (!unref(isImageGeneration)(unref(primarySelection))) {
-                      _push3(`<small class="muted" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.imageToolsUnavailableForMedia"))}</small>`);
+                    _push3(`<div class="library-action-stack"${ssrRenderAttr("aria-label", unref(t)("library.selectedMediaActionsAria"))} data-v-326c7787${_scopeId2}><section class="library-action-group library-action-group--primary" data-v-326c7787${_scopeId2}><div data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.reuse"))}</strong><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-326c7787${_scopeId2}><button data-library-reuse="prompts" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.usePromptsFromImage"))}</button><button data-library-reuse="settings" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseSettingsFromImage"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) === null) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) ?? "—" }))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.useAsImg2Img"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.openInImage"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.expand"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedVideoHandoff)) ? " disabled" : ""}${ssrRenderAttr("aria-describedby", unref(videoImageUnavailable) ? "library-video-source-unavailable" : void 0)} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.useInVideo"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(musicRegenerationForMedia)(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.regenerateInMusic"))}</button></div>`);
+                    if (unref(videoImageUnavailable)) {
+                      _push3(`<small id="library-video-source-unavailable" class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.videoSourceUnavailable"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`</section><section class="library-action-group" data-v-ef113214${_scopeId2}><div data-v-ef113214${_scopeId2}><strong data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.externalTools"))}</strong><small data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.externalToolsHelp"))}</small></div>`);
+                    if (!unref(isImageGeneration)(unref(primarySelection))) {
+                      _push3(`<small class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.imageToolsUnavailableForMedia"))}</small>`);
+                    } else {
+                      _push3(`<!---->`);
+                    }
+                    _push3(`</section><section class="library-action-group" data-v-326c7787${_scopeId2}><div data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.externalTools"))}</strong><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.externalToolsHelp"))}</small></div>`);
                     _push3(ssrRenderComponent(_component_StudioEagleFolderSelect, null, null, _parent3, _scopeId2));
-                    _push3(`<small class="${ssrRenderClass({ error: eagleRegistration(unref(primarySelection)).status === "failed" })}" data-v-ef113214${_scopeId2}>${ssrInterpolate(eagleRegistrationLabel(unref(primarySelection)))}</small><label class="field library-topaz-preset" data-v-ef113214${_scopeId2}><span data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.topazPreset"))}</span><select${ssrRenderAttr("aria-label", unref(t)("library.topazPreset"))} data-v-ef113214${_scopeId2}><option value="" data-v-ef113214${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), "") : ssrLooseEqual(unref(selectedTopazPresetId), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.defaultTopazSettings"))}</option><!--[-->`);
+                    _push3(`<small class="${ssrRenderClass({ error: eagleRegistration(unref(primarySelection)).status === "failed" })}" data-v-326c7787${_scopeId2}>${ssrInterpolate(eagleRegistrationLabel(unref(primarySelection)))}</small><label class="field library-topaz-preset" data-v-326c7787${_scopeId2}><span data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.topazPreset"))}</span><select${ssrRenderAttr("aria-label", unref(t)("library.topazPreset"))} data-v-326c7787${_scopeId2}><option value="" data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), "") : ssrLooseEqual(unref(selectedTopazPresetId), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.defaultTopazSettings"))}</option><!--[-->`);
                     ssrRenderList(unref(topazPresets), (preset) => {
-                      _push3(`<option${ssrRenderAttr("value", preset.id)} data-v-ef113214${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), preset.id) : ssrLooseEqual(unref(selectedTopazPresetId), preset.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(preset.name)}</option>`);
+                      _push3(`<option${ssrRenderAttr("value", preset.id)} data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), preset.id) : ssrLooseEqual(unref(selectedTopazPresetId), preset.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(preset.name)}</option>`);
                     });
-                    _push3(`<!--]--></select><small data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(topazPresetSummary))}</small></label><div class="asset-actions library-action-row" data-v-ef113214${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(eagleActionLabel(unref(primarySelection)))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).topazLoading || !unref(externalIntegrations).topazStatus?.installed || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(externalIntegrations).topazLoading ? unref(t)("library.processing") : unref(t)("library.sendToTopaz"))}</button></div>`);
+                    _push3(`<!--]--></select><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(topazPresetSummary))}</small></label><div class="asset-actions library-action-row" data-v-326c7787${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(eagleActionLabel(unref(primarySelection)))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).topazLoading || !unref(externalIntegrations).topazStatus?.installed || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(externalIntegrations).topazLoading ? unref(t)("library.processing") : unref(t)("library.sendToTopaz"))}</button></div>`);
                     if (unref(externalIntegrations).eagleError) {
-                      _push3(`<p class="error" aria-live="assertive" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
+                      _push3(`<p class="error" aria-live="assertive" data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>Eagle:</strong> ${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(externalIntegrations).topazError) {
-                      _push3(`<p class="error" aria-live="assertive" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(externalIntegrations).topazError)}</p>`);
+                      _push3(`<p class="error" aria-live="assertive" data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>Topaz:</strong> ${ssrInterpolate(unref(externalIntegrations).topazError)}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`</section><section class="library-action-group" data-v-ef113214${_scopeId2}><div data-v-ef113214${_scopeId2}><strong data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.export"))}</strong><small data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.exportDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-ef113214${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(library).exportingId !== null) ? " disabled" : ""} data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(library).exportingId === unref(primarySelection).id ? unref(t)("library.exporting") : unref(t)("library.exportBundle"))}</button></div>`);
+                    _push3(`</section><section class="library-action-group" data-v-326c7787${_scopeId2}><div data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.export"))}</strong><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.exportDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-326c7787${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(library).exportingId !== null) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(library).exportingId === unref(primarySelection).id ? unref(t)("library.exporting") : unref(t)("library.exportBundle"))}</button></div>`);
                     if (unref(libraryExportError)) {
-                      _push3(`<p class="error" aria-live="assertive" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(libraryExportError))}</p>`);
+                      _push3(`<p class="error" aria-live="assertive" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(libraryExportError))}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`</section></div><small class="muted" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.eagleStatus", { status: unref(externalIntegrations).eagleStatus?.connected ? unref(t)("library.connected") : unref(t)("library.notConnected") }))}</small><small class="muted" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(t)("library.topazStatus", { status: unref(externalIntegrations).topazStatus?.installed ? unref(t)("library.installed") : unref(t)("library.notInstalled") }))}</small>`);
+                    _push3(`</section></div><small class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.eagleStatus", { status: unref(externalIntegrations).eagleStatus?.connected ? unref(t)("library.connected") : unref(t)("library.notConnected") }))}</small><small class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.topazStatus", { status: unref(externalIntegrations).topazStatus?.installed ? unref(t)("library.installed") : unref(t)("library.notInstalled") }))}</small>`);
                     if (unref(eagleIntegrationMessage)) {
-                      _push3(`<small class="muted" aria-live="polite" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(eagleIntegrationMessage))}</small>`);
+                      _push3(`<small class="muted" aria-live="polite" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(eagleIntegrationMessage))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(topazIntegrationMessage)) {
-                      _push3(`<small class="muted" aria-live="polite" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(topazIntegrationMessage))}</small>`);
+                      _push3(`<small class="muted" aria-live="polite" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(topazIntegrationMessage))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(libraryExportMessage$1)) {
-                      _push3(`<small class="muted library-export-message" data-v-ef113214${_scopeId2}>${ssrInterpolate(unref(libraryExportMessage$1))}</small>`);
+                      _push3(`<small class="muted library-export-message" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(libraryExportMessage$1))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -38956,9 +39583,10 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                             createVNode("button", {
                               class: "icon-button",
                               type: "button",
-                              disabled: !unref(primaryMediaArtifact)(unref(primarySelection)),
+                              disabled: !unref(selectedVideoHandoff),
+                              "aria-describedby": unref(videoImageUnavailable) ? "library-video-source-unavailable" : void 0,
                               onClick: sendSelectionToVideo
-                            }, toDisplayString(unref(t)("library.useInVideo")), 9, ["disabled"]),
+                            }, toDisplayString(unref(t)("library.useInVideo")), 9, ["disabled", "aria-describedby"]),
                             createVNode("button", {
                               class: "icon-button",
                               type: "button",
@@ -38966,8 +39594,13 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                               onClick: regenerateSelectionInMusic
                             }, toDisplayString(unref(t)("library.regenerateInMusic")), 9, ["disabled"])
                           ]),
-                          !unref(isImageGeneration)(unref(primarySelection)) ? (openBlock(), createBlock("small", {
+                          unref(videoImageUnavailable) ? (openBlock(), createBlock("small", {
                             key: 0,
+                            id: "library-video-source-unavailable",
+                            class: "muted"
+                          }, toDisplayString(unref(t)("library.videoSourceUnavailable")), 1)) : createCommentVNode("", true),
+                          !unref(isImageGeneration)(unref(primarySelection)) ? (openBlock(), createBlock("small", {
+                            key: 1,
                             class: "muted"
                           }, toDisplayString(unref(t)("library.imageToolsUnavailableForMedia")), 1)) : createCommentVNode("", true)
                         ]),
@@ -39014,12 +39647,18 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                             key: 0,
                             class: "error",
                             "aria-live": "assertive"
-                          }, toDisplayString(unref(externalIntegrations).eagleError), 1)) : createCommentVNode("", true),
+                          }, [
+                            createVNode("strong", null, "Eagle:"),
+                            createTextVNode(" " + toDisplayString(unref(externalIntegrations).eagleError), 1)
+                          ])) : createCommentVNode("", true),
                           unref(externalIntegrations).topazError ? (openBlock(), createBlock("p", {
                             key: 1,
                             class: "error",
                             "aria-live": "assertive"
-                          }, toDisplayString(unref(externalIntegrations).topazError), 1)) : createCommentVNode("", true)
+                          }, [
+                            createVNode("strong", null, "Topaz:"),
+                            createTextVNode(" " + toDisplayString(unref(externalIntegrations).topazError), 1)
+                          ])) : createCommentVNode("", true)
                         ]),
                         createVNode("section", { class: "library-action-group" }, [
                           createVNode("div", null, [
@@ -39237,9 +39876,10 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                         createVNode("button", {
                           class: "icon-button",
                           type: "button",
-                          disabled: !unref(primaryMediaArtifact)(unref(primarySelection)),
+                          disabled: !unref(selectedVideoHandoff),
+                          "aria-describedby": unref(videoImageUnavailable) ? "library-video-source-unavailable" : void 0,
                           onClick: sendSelectionToVideo
-                        }, toDisplayString(unref(t)("library.useInVideo")), 9, ["disabled"]),
+                        }, toDisplayString(unref(t)("library.useInVideo")), 9, ["disabled", "aria-describedby"]),
                         createVNode("button", {
                           class: "icon-button",
                           type: "button",
@@ -39247,8 +39887,13 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                           onClick: regenerateSelectionInMusic
                         }, toDisplayString(unref(t)("library.regenerateInMusic")), 9, ["disabled"])
                       ]),
-                      !unref(isImageGeneration)(unref(primarySelection)) ? (openBlock(), createBlock("small", {
+                      unref(videoImageUnavailable) ? (openBlock(), createBlock("small", {
                         key: 0,
+                        id: "library-video-source-unavailable",
+                        class: "muted"
+                      }, toDisplayString(unref(t)("library.videoSourceUnavailable")), 1)) : createCommentVNode("", true),
+                      !unref(isImageGeneration)(unref(primarySelection)) ? (openBlock(), createBlock("small", {
+                        key: 1,
                         class: "muted"
                       }, toDisplayString(unref(t)("library.imageToolsUnavailableForMedia")), 1)) : createCommentVNode("", true)
                     ]),
@@ -39295,12 +39940,18 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                         key: 0,
                         class: "error",
                         "aria-live": "assertive"
-                      }, toDisplayString(unref(externalIntegrations).eagleError), 1)) : createCommentVNode("", true),
+                      }, [
+                        createVNode("strong", null, "Eagle:"),
+                        createTextVNode(" " + toDisplayString(unref(externalIntegrations).eagleError), 1)
+                      ])) : createCommentVNode("", true),
                       unref(externalIntegrations).topazError ? (openBlock(), createBlock("p", {
                         key: 1,
                         class: "error",
                         "aria-live": "assertive"
-                      }, toDisplayString(unref(externalIntegrations).topazError), 1)) : createCommentVNode("", true)
+                      }, [
+                        createVNode("strong", null, "Topaz:"),
+                        createTextVNode(" " + toDisplayString(unref(externalIntegrations).topazError), 1)
+                      ])) : createCommentVNode("", true)
                     ]),
                     createVNode("section", { class: "library-action-group" }, [
                       createVNode("div", null, [
@@ -39350,75 +40001,75 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         _: 1
       }, _parent));
       if (unref(contextMenu).open) {
-        _push(`<div class="library-context-menu" role="menu" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))} style="${ssrRenderStyle({ left: `${unref(contextMenu).x}px`, top: `${unref(contextMenu).y}px` })}" data-v-ef113214><strong data-v-ef113214>${ssrInterpolate(unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))}</strong><span data-v-ef113214>${ssrInterpolate(unref(t)("library.rating"))}</span><div class="library-context-menu__row" data-v-ef113214><!--[-->`);
+        _push(`<div class="library-context-menu" role="menu" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))} style="${ssrRenderStyle({ left: `${unref(contextMenu).x}px`, top: `${unref(contextMenu).y}px` })}" data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))}</strong><span data-v-326c7787>${ssrInterpolate(unref(t)("library.rating"))}</span><div class="library-context-menu__row" data-v-326c7787><!--[-->`);
         ssrRenderList([0, 1, 2, 3, 4, 5], (rating) => {
-          _push(`<button role="menuitem" type="button" data-v-ef113214>${ssrInterpolate(rating)}</button>`);
+          _push(`<button role="menuitem" type="button" data-v-326c7787>${ssrInterpolate(rating)}</button>`);
         });
-        _push(`<!--]--></div><span data-v-ef113214>${ssrInterpolate(unref(t)("library.moveToFolder"))}</span><!--[-->`);
+        _push(`<!--]--></div><span data-v-326c7787>${ssrInterpolate(unref(t)("library.moveToFolder"))}</span><!--[-->`);
         ssrRenderList(unref(movableFolders), (folder) => {
-          _push(`<button class="library-context-menu__item" role="menuitem" type="button" data-v-ef113214>${ssrInterpolate(folderNameForKey(folderKey(folder)))}</button>`);
+          _push(`<button class="library-context-menu__item" role="menuitem" type="button" data-v-326c7787>${ssrInterpolate(folderNameForKey(folderKey(folder)))}</button>`);
         });
         _push(`<!--]--></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(bulkCurationOpen)) {
-        _push(`<div class="library-modal" data-v-ef113214><section class="library-modal__panel library-bulk-curation" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkCuration"))} aria-describedby="library-bulk-curation-status" tabindex="-1" data-v-ef113214><header class="library-modal__header" data-v-ef113214><div data-v-ef113214><strong data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCuration"))}</strong><small data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCurationSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214>×</button></header><fieldset class="library-bulk-curation__group"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214><legend data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkFavorite"))}</legend><div class="library-bulk-curation__segments" data-v-ef113214><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "unchanged")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "unchanged" })}" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkFavoriteUnchanged"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "on")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "on" })}" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkFavoriteOn"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "off")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "off" })}" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkFavoriteOff"))}</button></div></fieldset><div class="library-bulk-curation__fields" data-v-ef113214><label class="field" data-v-ef113214><span data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkTagsAdd"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-ef113214>${ssrInterpolate(unref(bulkTagsAddDraft))}</textarea>`);
+        _push(`<div class="library-modal" data-v-326c7787><section class="library-modal__panel library-bulk-curation" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkCuration"))} aria-describedby="library-bulk-curation-status" tabindex="-1" data-v-326c7787><header class="library-modal__header" data-v-326c7787><div data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCuration"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>×</button></header><fieldset class="library-bulk-curation__group"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787><legend data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavorite"))}</legend><div class="library-bulk-curation__segments" data-v-326c7787><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "unchanged")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "unchanged" })}" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavoriteUnchanged"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "on")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "on" })}" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavoriteOn"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "off")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "off" })}" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavoriteOff"))}</button></div></fieldset><div class="library-bulk-curation__fields" data-v-326c7787><label class="field" data-v-326c7787><span data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkTagsAdd"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-326c7787>${ssrInterpolate(unref(bulkTagsAddDraft))}</textarea>`);
         if (unref(bulkTagsAdd).length) {
-          _push(`<span class="library-bulk-curation__chips" data-v-ef113214><!--[-->`);
+          _push(`<span class="library-bulk-curation__chips" data-v-326c7787><!--[-->`);
           ssrRenderList(unref(bulkTagsAdd), (tag) => {
-            _push(`<span data-v-ef113214>+ ${ssrInterpolate(tag)}</span>`);
+            _push(`<span data-v-326c7787>+ ${ssrInterpolate(tag)}</span>`);
           });
           _push(`<!--]--></span>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</label><label class="field" data-v-ef113214><span data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkTagsRemove"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-ef113214>${ssrInterpolate(unref(bulkTagsRemoveDraft))}</textarea>`);
+        _push(`</label><label class="field" data-v-326c7787><span data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkTagsRemove"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-326c7787>${ssrInterpolate(unref(bulkTagsRemoveDraft))}</textarea>`);
         if (unref(bulkTagsRemove).length) {
-          _push(`<span class="library-bulk-curation__chips library-bulk-curation__chips--remove" data-v-ef113214><!--[-->`);
+          _push(`<span class="library-bulk-curation__chips library-bulk-curation__chips--remove" data-v-326c7787><!--[-->`);
           ssrRenderList(unref(bulkTagsRemove), (tag) => {
-            _push(`<span data-v-ef113214>− ${ssrInterpolate(tag)}</span>`);
+            _push(`<span data-v-326c7787>− ${ssrInterpolate(tag)}</span>`);
           });
           _push(`<!--]--></span>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</label></div><div id="library-bulk-curation-status" class="library-bulk-curation__status" aria-live="polite" data-v-ef113214>`);
+        _push(`</label></div><div id="library-bulk-curation-status" class="library-bulk-curation__status" aria-live="polite" data-v-326c7787>`);
         if (unref(bulkTagConflictValues).length) {
-          _push(`<p class="error" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCurationConflict", { tags: unref(bulkTagConflictValues).join(", ") }))}</p>`);
+          _push(`<p class="error" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationConflict", { tags: unref(bulkTagConflictValues).join(", ") }))}</p>`);
         } else if (unref(bulkCurationOperationLimitExceeded)) {
-          _push(`<p class="error" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCurationOperationLimit"))}</p>`);
+          _push(`<p class="error" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationOperationLimit"))}</p>`);
         } else if (unref(bulkCurationTagLimitExceeded)) {
-          _push(`<p class="error" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCurationTagLimit"))}</p>`);
+          _push(`<p class="error" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationTagLimit"))}</p>`);
         } else {
-          _push(`<small class="muted" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCurationHelp"))}</small>`);
+          _push(`<small class="muted" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationHelp"))}</small>`);
         }
-        _push(`<small class="muted" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkCurationPreview", { count: unref(bulkCurationPreview).length, add: unref(bulkTagsAdd).length, remove: unref(bulkTagsRemove).length }))}</small></div><footer class="library-bulk-curation__actions" data-v-ef113214><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(bulkCurationCanApply)) ? " disabled" : ""} data-v-ef113214>${ssrInterpolate(unref(library).saving ? unref(t)("library.saving") : unref(t)("library.apply"))}</button></footer></section></div>`);
+        _push(`<small class="muted" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationPreview", { count: unref(bulkCurationPreview).length, add: unref(bulkTagsAdd).length, remove: unref(bulkTagsRemove).length }))}</small></div><footer class="library-bulk-curation__actions" data-v-326c7787><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(bulkCurationCanApply)) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(library).saving ? unref(t)("library.saving") : unref(t)("library.apply"))}</button></footer></section></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(bulkDeleteOpen)) {
-        _push(`<div class="library-modal" data-v-ef113214><section class="library-modal__panel library-bulk-delete" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkDelete"))} aria-describedby="library-bulk-delete-description" tabindex="-1" data-v-ef113214><header class="library-modal__header" data-v-ef113214><div data-v-ef113214><strong data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDelete"))}</strong><small data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214>×</button></header><p id="library-bulk-delete-description" class="library-bulk-delete__description" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteDescription"))}</p><fieldset class="library-bulk-delete__modes" data-v-ef113214><legend data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteMode"))}</legend><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_only" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_only")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214><strong data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnly"))}</strong><small data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnlyHelp"))}</small></button><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_and_artifacts" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_and_artifacts")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214><strong data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifacts"))}</strong><small data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifactsHelp"))}</small></button></fieldset>`);
+        _push(`<div class="library-modal" data-v-326c7787><section class="library-modal__panel library-bulk-delete" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkDelete"))} aria-describedby="library-bulk-delete-description" tabindex="-1" data-v-326c7787><header class="library-modal__header" data-v-326c7787><div data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDelete"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>×</button></header><p id="library-bulk-delete-description" class="library-bulk-delete__description" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteDescription"))}</p><fieldset class="library-bulk-delete__modes" data-v-326c7787><legend data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteMode"))}</legend><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_only" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_only")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnly"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnlyHelp"))}</small></button><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_and_artifacts" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_and_artifacts")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifacts"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifactsHelp"))}</small></button></fieldset>`);
         if (unref(bulkDeleteMode) === "history_and_artifacts") {
-          _push(`<p class="library-bulk-delete__warning" data-v-ef113214>${ssrInterpolate(unref(t)("library.bulkDeleteArtifactsWarning"))}</p>`);
+          _push(`<p class="library-bulk-delete__warning" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteArtifactsWarning"))}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(bulkDeleteError)) {
-          _push(`<p class="error" aria-live="assertive" data-v-ef113214>${ssrInterpolate(unref(bulkDeleteError))}</p>`);
+          _push(`<p class="error" aria-live="assertive" data-v-326c7787>${ssrInterpolate(unref(bulkDeleteError))}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<footer class="library-bulk-delete__actions" data-v-ef113214><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-ef113214>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="library-danger-button library-danger-button--filled" type="button"${ssrIncludeBooleanAttr(!unref(canSubmitBulkDelete)(unref(selectedIds).length, unref(library).saving)) ? " disabled" : ""} data-v-ef113214>${ssrInterpolate(unref(library).saving ? unref(t)("library.bulkDeleting") : unref(t)("library.bulkDeleteConfirm", { count: unref(selectedIds).length }))}</button></footer></section></div>`);
+        _push(`<footer class="library-bulk-delete__actions" data-v-326c7787><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="library-danger-button library-danger-button--filled" type="button"${ssrIncludeBooleanAttr(!unref(canSubmitBulkDelete)(unref(selectedIds).length, unref(library).saving)) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(library).saving ? unref(t)("library.bulkDeleting") : unref(t)("library.bulkDeleteConfirm", { count: unref(selectedIds).length }))}</button></footer></section></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(lightboxItem)) {
-        _push(`<div class="library-lightbox" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.mediaPreviewAria", { kind: unref(t)(`library.mediaKind.${unref(lightboxMediaView)?.kind ?? "image"}`) }))} data-v-ef113214>`);
+        _push(`<div class="library-lightbox" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.mediaPreviewAria", { kind: unref(t)(`library.mediaKind.${unref(lightboxMediaView)?.kind ?? "image"}`) }))} data-v-326c7787>`);
         if (unref(lightboxMediaView)?.kind === "image" && selectedImageOutput(unref(lightboxItem))) {
-          _push(`<img${ssrRenderAttr("src", outputUrl(selectedImageOutput(unref(lightboxItem))))}${ssrRenderAttr("alt", outputFilename(selectedImageOutput(unref(lightboxItem))))} data-v-ef113214>`);
+          _push(`<img${ssrRenderAttr("src", outputUrl(selectedImageOutput(unref(lightboxItem))))}${ssrRenderAttr("alt", outputFilename(selectedImageOutput(unref(lightboxItem))))} data-v-326c7787>`);
         } else if (unref(lightboxMediaView)?.kind === "video") {
-          _push(`<div class="library-lightbox__video" data-v-ef113214>`);
+          _push(`<div class="library-lightbox__video" data-v-326c7787>`);
           _push(ssrRenderComponent(LibraryVideoPlayer, {
             src: mediaUrl(unref(lightboxItem)),
             poster: posterUrl(unref(lightboxItem)),
@@ -39431,16 +40082,16 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
           _push(`<!---->`);
         }
         if (unref(lightboxMediaView)?.kind === "image") {
-          _push(`<button class="library-lightbox__nav library-lightbox__nav--previous" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[0]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.previousImage"))} data-v-ef113214> ‹ </button>`);
+          _push(`<button class="library-lightbox__nav library-lightbox__nav--previous" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[0]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.previousImage"))} data-v-326c7787> ‹ </button>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(lightboxMediaView)?.kind === "image") {
-          _push(`<button class="library-lightbox__nav library-lightbox__nav--next" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[unref(previewableImageItems).length - 1]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.nextImage"))} data-v-ef113214> › </button>`);
+          _push(`<button class="library-lightbox__nav library-lightbox__nav--next" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[unref(previewableImageItems).length - 1]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.nextImage"))} data-v-326c7787> › </button>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="library-lightbox__identity" data-v-ef113214><strong data-v-ef113214>#${ssrInterpolate(unref(lightboxItem).id)} / ${ssrInterpolate(unref(lightboxItem).profile)}</strong><small data-v-ef113214>${ssrInterpolate(unref(lightboxFilename))}</small></div><button class="library-lightbox__close icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))} data-v-ef113214>×</button></div>`);
+        _push(`<div class="library-lightbox__identity" data-v-326c7787><strong data-v-326c7787>#${ssrInterpolate(unref(lightboxItem).id)} / ${ssrInterpolate(unref(lightboxItem).profile)}</strong><small data-v-326c7787>${ssrInterpolate(unref(lightboxFilename))}</small></div><button class="library-lightbox__close icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))} data-v-326c7787>×</button></div>`);
       } else {
         _push(`<!---->`);
       }
@@ -39454,7 +40105,7 @@ _sfc_main$1g.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageLibraryView.vue");
   return _sfc_setup$1g ? _sfc_setup$1g(props, ctx) : void 0;
 };
-const ImageLibraryView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1g, [["__scopeId", "data-v-ef113214"]]), { __name: "StudioImageLibraryView" });
+const ImageLibraryView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1g, [["__scopeId", "data-v-326c7787"]]), { __name: "StudioImageLibraryView" });
 const canonicalDraft = (draft) => ({
   dataset_id: draft.dataset_id,
   dataset_updated_at: draft.dataset_updated_at,
@@ -39806,11 +40457,15 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
     const selectedDataset = computed(() => props.datasets.find((dataset) => dataset.id === props.draft.dataset_id) ?? null);
     const selectedPreset = computed(() => props.presets.find((preset) => preset.id === props.draft.preset_id) ?? null);
     const characterGate = computed(() => props.activeRun?.preflight.character_caption_gate ?? props.materialized?.character_caption_gate ?? null);
-    const snapshotItemCount = computed(() => {
-      if (characterGate.value?.applicable) return characterGate.value.total_count;
-      return props.materialized?.item_count ?? selectedDataset.value?.items.length ?? 0;
+    const snapshotCounts = computed(() => {
+      const run = props.activeRun;
+      if (run) {
+        if (run.prepared_image_count == null || run.skipped_image_count == null) return null;
+        return { count: String(run.prepared_image_count), skipped: String(run.skipped_image_count) };
+      }
+      const files = props.materialized;
+      return files ? { count: String(files.item_count), skipped: String(files.skipped_items.length) } : null;
     });
-    const snapshotSkippedCount = computed(() => props.materialized?.skipped_items.length ?? Math.max(0, (selectedDataset.value?.items.length ?? 0) - snapshotItemCount.value));
     const allReadinessChecks = computed(() => [
       ...props.readiness.runtime_checks,
       ...props.readiness.model_checks,
@@ -39862,62 +40517,62 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
       return hours > 0 ? `${hours}h ${minutes}m` : minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
     };
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<div${ssrRenderAttrs(mergeProps({ class: "lora-standard-workspace" }, _attrs))} data-v-ae8113a8><aside class="lora-standard-rail" data-lora-standard-region="dataset-runs"${ssrRenderAttr("aria-label", unref(t)("lora.standard.datasetRunsTitle"))} data-v-ae8113a8><div class="lora-standard-heading" data-v-ae8113a8><div data-v-ae8113a8><p class="eyebrow" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.contextEyebrow"))}</p><h2 data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.datasetRunsTitle"))}</h2></div><button type="button" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.openCaptionStudio"))}</button></div><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.dataset"))}</span><select${ssrRenderAttr("value", __props.draft.dataset_id)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8><option value="" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.noDataset"))}</option><!--[-->`);
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "lora-standard-workspace" }, _attrs))} data-v-7e68e561><aside class="lora-standard-rail" data-lora-standard-region="dataset-runs"${ssrRenderAttr("aria-label", unref(t)("lora.standard.datasetRunsTitle"))} data-v-7e68e561><div class="lora-standard-heading" data-v-7e68e561><div data-v-7e68e561><p class="eyebrow" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.contextEyebrow"))}</p><h2 data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.datasetRunsTitle"))}</h2></div><button type="button" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.openCaptionStudio"))}</button></div><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.dataset"))}</span><select${ssrRenderAttr("value", __props.draft.dataset_id)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561><option value="" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.noDataset"))}</option><!--[-->`);
       ssrRenderList(__props.datasets, (dataset) => {
-        _push(`<option${ssrRenderAttr("value", dataset.id)} data-v-ae8113a8>${ssrInterpolate(dataset.name)} · ${ssrInterpolate(dataset.items.length)}</option>`);
+        _push(`<option${ssrRenderAttr("value", dataset.id)} data-v-7e68e561>${ssrInterpolate(dataset.name)} · ${ssrInterpolate(dataset.items.length)}</option>`);
       });
       _push(`<!--]--></select></label>`);
       if (unref(selectedDataset)) {
-        _push(`<div class="lora-standard-context" data-v-ae8113a8><strong data-v-ae8113a8>${ssrInterpolate(unref(selectedDataset).name)}</strong><small data-v-ae8113a8>${ssrInterpolate(unref(selectedDataset).profile)} · ${ssrInterpolate(unref(selectedDataset).training_type)}</small><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.datasetCount", { count: String(unref(selectedDataset).items.length) }))}</small></div>`);
+        _push(`<div class="lora-standard-context" data-v-7e68e561><strong data-v-7e68e561>${ssrInterpolate(unref(selectedDataset).name)}</strong><small data-v-7e68e561>${ssrInterpolate(unref(selectedDataset).profile)} · ${ssrInterpolate(unref(selectedDataset).training_type)}</small><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.datasetCount", { count: String(unref(selectedDataset).items.length) }))}</small></div>`);
       } else {
-        _push(`<p class="muted" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.datasetRequired"))}</p>`);
+        _push(`<p class="muted" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.datasetRequired"))}</p>`);
       }
-      _push(`<div class="lora-standard-run-list" data-v-ae8113a8><div class="lora-standard-section-title" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.recentRuns"))}</span><small data-v-ae8113a8>${ssrInterpolate(__props.runs.length)}</small></div><!--[-->`);
+      _push(`<div class="lora-standard-run-list" data-v-7e68e561><div class="lora-standard-section-title" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.recentRuns"))}</span><small data-v-7e68e561>${ssrInterpolate(__props.runs.length)}</small></div><!--[-->`);
       ssrRenderList(__props.runs, (run) => {
-        _push(`<button class="${ssrRenderClass(["lora-standard-run", { "lora-standard-run--active": run.id === __props.activeRun?.id }])}" type="button" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(run.dataset_name)}</span><small data-v-ae8113a8>${ssrInterpolate(filenameFromPath2(run.output_name))}</small><em${ssrRenderAttr("data-status", run.status)} data-v-ae8113a8>${ssrInterpolate(run.status)}</em></button>`);
+        _push(`<button class="${ssrRenderClass(["lora-standard-run", { "lora-standard-run--active": run.id === __props.activeRun?.id }])}" type="button" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(run.dataset_name)}</span><small data-v-7e68e561>${ssrInterpolate(filenameFromPath2(run.output_name))}</small><em${ssrRenderAttr("data-status", run.status)} data-v-7e68e561>${ssrInterpolate(run.status)}</em></button>`);
       });
       _push(`<!--]-->`);
       if (!__props.runs.length) {
-        _push(`<small class="muted" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.noRuns"))}</small>`);
+        _push(`<small class="muted" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.noRuns"))}</small>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</div></aside><main class="lora-standard-setup" data-lora-standard-region="training-setup"${ssrRenderAttr("aria-label", unref(t)("lora.standard.trainingSetupTitle"))} data-v-ae8113a8><div class="lora-standard-heading" data-v-ae8113a8><div data-v-ae8113a8><p class="eyebrow" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.setupEyebrow"))}</p><h2 data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.trainingSetupTitle"))}</h2></div><span class="status-pill"${ssrRenderAttr("data-draft-state", __props.planState.draft_state)} data-v-ae8113a8>${ssrInterpolate(unref(t)(`lora.standard.state.${unref(draftStateKey)}`))}</span></div><div class="lora-standard-setup-grid" data-v-ae8113a8><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.preset"))}</span><select${ssrRenderAttr("value", __props.draft.preset_id)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8><!--[-->`);
+      _push(`</div></aside><main class="lora-standard-setup" data-lora-standard-region="training-setup"${ssrRenderAttr("aria-label", unref(t)("lora.standard.trainingSetupTitle"))} data-v-7e68e561><div class="lora-standard-heading" data-v-7e68e561><div data-v-7e68e561><p class="eyebrow" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.setupEyebrow"))}</p><h2 data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.trainingSetupTitle"))}</h2></div><span class="status-pill"${ssrRenderAttr("data-draft-state", __props.planState.draft_state)} data-v-7e68e561>${ssrInterpolate(unref(t)(`lora.standard.state.${unref(draftStateKey)}`))}</span></div><div class="lora-standard-setup-grid" data-v-7e68e561><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.preset"))}</span><select${ssrRenderAttr("value", __props.draft.preset_id)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561><!--[-->`);
       ssrRenderList(__props.presets, (preset) => {
-        _push(`<option${ssrRenderAttr("value", preset.id)} data-v-ae8113a8>${ssrInterpolate(preset.name)}</option>`);
+        _push(`<option${ssrRenderAttr("value", preset.id)} data-v-7e68e561>${ssrInterpolate(preset.name)}</option>`);
       });
-      _push(`<!--]--></select></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.baseModel"))}</span><input${ssrRenderAttr("value", __props.draft.pretrained_model_name_or_path)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.outputName"))}</span><input${ssrRenderAttr("value", __props.draft.output_name)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.repeats"))}</span><input${ssrRenderAttr("value", __props.draft.repeats ?? "")}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} min="0" type="number" data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.classTokens"))}</span><input${ssrRenderAttr("value", __props.draft.class_tokens)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.captionExtension"))}</span><input${ssrRenderAttr("value", __props.draft.caption_extension)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label></div>`);
+      _push(`<!--]--></select></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.baseModel"))}</span><input${ssrRenderAttr("value", __props.draft.pretrained_model_name_or_path)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.outputName"))}</span><input${ssrRenderAttr("value", __props.draft.output_name)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.repeats"))}</span><input${ssrRenderAttr("value", __props.draft.repeats ?? "")}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} min="0" type="number" data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.classTokens"))}</span><input${ssrRenderAttr("value", __props.draft.class_tokens)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.captionExtension"))}</span><input${ssrRenderAttr("value", __props.draft.caption_extension)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label></div>`);
       if (unref(selectedPreset)) {
-        _push(`<div class="lora-standard-resolved" data-v-ae8113a8><div data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.profile"))}</span><strong data-v-ae8113a8>${ssrInterpolate(unref(selectedPreset).profile)}</strong></div><div data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.trainingType"))}</span><strong data-v-ae8113a8>${ssrInterpolate(unref(selectedPreset).training_type)}</strong></div><div data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.network"))}</span><strong data-v-ae8113a8>${ssrInterpolate(unref(selectedPreset).network_dim)} / ${ssrInterpolate(unref(selectedPreset).network_alpha)}</strong></div><div data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.keepTokens"))}</span><strong data-v-ae8113a8>${ssrInterpolate(unref(selectedPreset).keep_tokens)}</strong></div></div>`);
+        _push(`<div class="lora-standard-resolved" data-v-7e68e561><div data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.profile"))}</span><strong data-v-7e68e561>${ssrInterpolate(unref(selectedPreset).profile)}</strong></div><div data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.trainingType"))}</span><strong data-v-7e68e561>${ssrInterpolate(unref(selectedPreset).training_type)}</strong></div><div data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.network"))}</span><strong data-v-7e68e561>${ssrInterpolate(unref(selectedPreset).network_dim)} / ${ssrInterpolate(unref(selectedPreset).network_alpha)}</strong></div><div data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.keepTokens"))}</span><strong data-v-7e68e561>${ssrInterpolate(unref(selectedPreset).keep_tokens)}</strong></div></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<details class="lora-standard-advanced" data-v-ae8113a8><summary data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.advanced"))}</summary><div class="lora-standard-setup-grid" data-v-ae8113a8><label class="field field-with-action" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.imageDirectory"))} <button type="button" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", __props.draft.image_dir)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field field-with-action" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.outputDirectory"))} <button type="button" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", __props.draft.output_dir)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>VAE</span><input${ssrRenderAttr("value", __props.draft.vae)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>Qwen3</span><input${ssrRenderAttr("value", __props.draft.qwen3)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field field-with-action" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.sdScriptsDir"))} <button type="button" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", __props.draft.working_dir)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.accelerateCommand"))}</span><input${ssrRenderAttr("value", __props.draft.accelerate_command)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.optimizer"))}</span><input${ssrRenderAttr("value", __props.draft.optimizer_type)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label><label class="field" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.optimizerArgs"))}</span><input${ssrRenderAttr("value", __props.draft.optimizer_args)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8></label></div><label class="field field--checkbox" data-v-ae8113a8><input${ssrIncludeBooleanAttr(__props.draft.optimizer_low_vram) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} type="checkbox" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.optimizerLowVram"))}</span></label></details><div class="lora-standard-actions" data-v-ae8113a8><button type="button"${ssrIncludeBooleanAttr(__props.busy || __props.planState.inputs_locked) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.previewConfig"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(__props.busy || __props.planState.inputs_locked || !unref(selectedDataset) || !unref(selectedDataset).items.length || !unref(selectedPreset)) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.prepareAndPlan"))}</button><button type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.refreshPresets"))}</button></div>`);
+      _push(`<details class="lora-standard-advanced" data-v-7e68e561><summary data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.advanced"))}</summary><div class="lora-standard-setup-grid" data-v-7e68e561><label class="field field-with-action" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.imageDirectory"))} <button type="button" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", __props.draft.image_dir)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field field-with-action" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.outputDirectory"))} <button type="button" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", __props.draft.output_dir)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>VAE</span><input${ssrRenderAttr("value", __props.draft.vae)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>Qwen3</span><input${ssrRenderAttr("value", __props.draft.qwen3)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field field-with-action" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.sdScriptsDir"))} <button type="button" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", __props.draft.working_dir)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.accelerateCommand"))}</span><input${ssrRenderAttr("value", __props.draft.accelerate_command)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.optimizer"))}</span><input${ssrRenderAttr("value", __props.draft.optimizer_type)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label><label class="field" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.optimizerArgs"))}</span><input${ssrRenderAttr("value", __props.draft.optimizer_args)}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561></label></div><label class="field field--checkbox" data-v-7e68e561><input${ssrIncludeBooleanAttr(__props.draft.optimizer_low_vram) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.planState.inputs_locked) ? " disabled" : ""} type="checkbox" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.optimizerLowVram"))}</span></label></details><div class="lora-standard-actions" data-v-7e68e561><button type="button"${ssrIncludeBooleanAttr(__props.busy || __props.planState.inputs_locked) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.previewConfig"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(__props.busy || __props.planState.inputs_locked || !unref(selectedDataset) || !unref(selectedDataset).items.length || !unref(selectedPreset)) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.prepareAndPlan"))}</button><button type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.training.refreshPresets"))}</button></div>`);
       if (__props.error) {
-        _push(`<p class="error" aria-live="assertive" data-v-ae8113a8>${ssrInterpolate(__props.error)}</p>`);
+        _push(`<p class="error" aria-live="assertive" data-v-7e68e561>${ssrInterpolate(__props.error)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.message) {
-        _push(`<small class="muted" data-v-ae8113a8>${ssrInterpolate(__props.message)}</small>`);
+        _push(`<small class="muted" data-v-7e68e561>${ssrInterpolate(__props.message)}</small>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.preview?.warnings.length) {
-        _push(`<small class="lora-standard-warning" data-v-ae8113a8>${ssrInterpolate(__props.preview.warnings.map((item) => item.replaceAll("_", " ")).join(" · "))}</small>`);
+        _push(`<small class="lora-standard-warning" data-v-7e68e561>${ssrInterpolate(__props.preview.warnings.map((item) => item.replaceAll("_", " ")).join(" · "))}</small>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</main><aside class="lora-standard-readiness" data-lora-standard-region="readiness-run"${ssrRenderAttr("aria-label", unref(t)("lora.standard.readinessTitle"))} data-v-ae8113a8><div class="lora-standard-heading" data-v-ae8113a8><div data-v-ae8113a8><p class="eyebrow" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.snapshotEyebrow"))}</p><h2 data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.readinessTitle"))}</h2></div><span class="status-pill"${ssrRenderAttr("data-plan-state", __props.planState.state)} data-v-ae8113a8>${ssrInterpolate(unref(t)(`lora.standard.state.${__props.planState.state}`))}</span></div>`);
+      _push(`</main><aside class="lora-standard-readiness" data-lora-standard-region="readiness-run"${ssrRenderAttr("aria-label", unref(t)("lora.standard.readinessTitle"))} data-v-7e68e561><div class="lora-standard-heading" data-v-7e68e561><div data-v-7e68e561><p class="eyebrow" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.snapshotEyebrow"))}</p><h2 data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.readinessTitle"))}</h2></div><span class="status-pill"${ssrRenderAttr("data-plan-state", __props.planState.state)} data-v-7e68e561>${ssrInterpolate(unref(t)(`lora.standard.state.${__props.planState.state}`))}</span></div>`);
       if (__props.materialized || __props.activeRun) {
-        _push(`<div class="lora-standard-snapshot" data-v-ae8113a8><strong data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.training.preparedFilesSummary", { count: String(unref(snapshotItemCount)), skipped: String(unref(snapshotSkippedCount)) }))}</strong><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.immutableSnapshot"))}</small></div>`);
+        _push(`<div class="lora-standard-snapshot" data-v-7e68e561><strong data-v-7e68e561>${ssrInterpolate(unref(snapshotCounts) ? unref(t)("lora.training.preparedFilesSummary", unref(snapshotCounts)) : unref(t)("lora.training.preparedCountNotRecorded"))}</strong><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.immutableSnapshot"))}</small></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(characterGate)?.applicable) {
-        _push(`<section class="lora-standard-gate" data-v-ae8113a8><div class="lora-standard-section-title" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.characterGate"))}</span><em${ssrRenderAttr("data-ready", unref(characterGate).passed)} data-v-ae8113a8>${ssrInterpolate(unref(characterGate).passed ? unref(t)("lora.standard.pass") : unref(t)("lora.run.blocked"))}</em></div><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.triggerFirst", { ready: String(unref(characterGate).trigger_first_count), total: String(unref(characterGate).total_count) }))}</small><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.keepTokensValue", { count: String(unref(characterGate).effective_keep_tokens) }))}</small><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.identityHits", { count: String(unref(characterGate).identity_hit_count) }))}</small>`);
+        _push(`<section class="lora-standard-gate" data-v-7e68e561><div class="lora-standard-section-title" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.characterGate"))}</span><em${ssrRenderAttr("data-ready", unref(characterGate).passed)} data-v-7e68e561>${ssrInterpolate(unref(characterGate).passed ? unref(t)("lora.standard.pass") : unref(t)("lora.run.blocked"))}</em></div><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.triggerFirst", { ready: String(unref(characterGate).trigger_first_count), total: String(unref(characterGate).total_count) }))}</small><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.keepTokensValue", { count: String(unref(characterGate).effective_keep_tokens) }))}</small><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.identityHits", { count: String(unref(characterGate).identity_hit_count) }))}</small>`);
         if (!unref(characterGate).passed) {
-          _push(`<button type="button" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.openCaptionStudio"))}</button>`);
+          _push(`<button type="button" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.openCaptionStudio"))}</button>`);
         } else {
           _push(`<!---->`);
         }
@@ -39925,48 +40580,48 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="lora-standard-checks" data-v-ae8113a8><!--[-->`);
+      _push(`<div class="lora-standard-checks" data-v-7e68e561><!--[-->`);
       ssrRenderList(unref(allReadinessChecks), (check) => {
-        _push(`<div class="lora-standard-check" data-v-ae8113a8><span${ssrRenderAttr("data-ready", check.passed)} data-v-ae8113a8>${ssrInterpolate(check.passed ? "✓" : "!")}</span><div data-v-ae8113a8><strong data-v-ae8113a8>${ssrInterpolate(check.label)}</strong><small data-v-ae8113a8>${ssrInterpolate(check.detail)}</small></div></div>`);
+        _push(`<div class="lora-standard-check" data-v-7e68e561><span${ssrRenderAttr("data-ready", check.passed)} data-v-7e68e561>${ssrInterpolate(check.passed ? "✓" : "!")}</span><div data-v-7e68e561><strong data-v-7e68e561>${ssrInterpolate(check.label)}</strong><small data-v-7e68e561>${ssrInterpolate(check.detail)}</small></div></div>`);
       });
       _push(`<!--]--></div>`);
       if (__props.readiness.errors.length || __props.readiness.warnings.length) {
-        _push(`<div class="lora-standard-issues" data-v-ae8113a8><!--[-->`);
+        _push(`<div class="lora-standard-issues" data-v-7e68e561><!--[-->`);
         ssrRenderList(__props.readiness.errors, (issue2) => {
-          _push(`<small class="error" data-v-ae8113a8>${ssrInterpolate(issue2)}</small>`);
+          _push(`<small class="error" data-v-7e68e561>${ssrInterpolate(issue2)}</small>`);
         });
         _push(`<!--]--><!--[-->`);
         ssrRenderList(__props.readiness.warnings, (issue2) => {
-          _push(`<small data-v-ae8113a8>${ssrInterpolate(issue2)}</small>`);
+          _push(`<small data-v-7e68e561>${ssrInterpolate(issue2)}</small>`);
         });
         _push(`<!--]--></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<button class="primary-button lora-standard-primary-action" type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.canStart) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.start"))}</button></aside><section class="lora-standard-progress" data-lora-standard-region="progress"${ssrRenderAttr("aria-label", unref(t)("lora.run.progressAria"))} data-v-ae8113a8>`);
+      _push(`<button class="primary-button lora-standard-primary-action" type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.canStart) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.start"))}</button></aside><section class="lora-standard-progress" data-lora-standard-region="progress"${ssrRenderAttr("aria-label", unref(t)("lora.run.progressAria"))} data-v-7e68e561>`);
       if (__props.activeRun) {
         _push(`<!--[-->`);
         if (__props.activeRun.status === "failed" && __props.activeRun.failure_code) {
-          _push(`<p class="error lora-standard-run-error" role="alert" data-v-ae8113a8>${ssrInterpolate(("userFacingErrorMessage" in _ctx ? _ctx.userFacingErrorMessage : unref(userFacingErrorMessage))({ data: { detail: { code: __props.activeRun.failure_code } } }))}</p>`);
+          _push(`<p class="error lora-standard-run-error" role="alert" data-v-7e68e561>${ssrInterpolate(("userFacingErrorMessage" in _ctx ? _ctx.userFacingErrorMessage : unref(userFacingErrorMessage))({ data: { detail: { code: __props.activeRun.failure_code } } }))}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.activeRun.preserved_output_dir && (__props.activeRun.status === "failed" || __props.activeRun.status === "cancelled")) {
-          _push(`<p class="lora-standard-run-error" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.preservedOutputFolder", { path: __props.activeRun.preserved_output_dir }))}</p>`);
+          _push(`<p class="lora-standard-run-error" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.preservedOutputFolder", { path: __props.activeRun.preserved_output_dir }))}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="lora-standard-heading" data-v-ae8113a8><div data-v-ae8113a8><p class="eyebrow" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.activityEyebrow"))}</p><h2 data-v-ae8113a8>${ssrInterpolate(__props.activeRun.dataset_name)}</h2></div><span class="status-pill"${ssrRenderAttr("data-status", __props.activeRun.status)} data-v-ae8113a8>${ssrInterpolate(__props.activeRun.status === "planned" && __props.activeRun.operation_id ? unref(t)("operations.status.queued") : __props.activeRun.status)}</span></div><div class="run-progress" data-v-ae8113a8><div class="run-progress__meta" data-v-ae8113a8><span data-v-ae8113a8>${ssrInterpolate(unref(progressLabel))}</span><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.elapsed", { value: formatElapsedTime(__props.activeRun) }))}`);
+        _push(`<div class="lora-standard-heading" data-v-7e68e561><div data-v-7e68e561><p class="eyebrow" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.activityEyebrow"))}</p><h2 data-v-7e68e561>${ssrInterpolate(__props.activeRun.dataset_name)}</h2></div><span class="status-pill"${ssrRenderAttr("data-status", __props.activeRun.status)} data-v-7e68e561>${ssrInterpolate(__props.activeRun.status === "planned" && __props.activeRun.operation_id ? unref(t)("operations.status.queued") : __props.activeRun.status)}</span></div><div class="run-progress" data-v-7e68e561><div class="run-progress__meta" data-v-7e68e561><span data-v-7e68e561>${ssrInterpolate(unref(progressLabel))}</span><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.elapsed", { value: formatElapsedTime(__props.activeRun) }))}`);
         if (unref(activityLabel)) {
           _push(`<!--[--> · ${ssrInterpolate(unref(activityLabel))}<!--]-->`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</small></div><div class="run-progress__track" data-v-ae8113a8><span style="${ssrRenderStyle({ width: `${unref(progressPercent)}%` })}" data-v-ae8113a8></span></div></div>`);
+        _push(`</small></div><div class="run-progress__track" data-v-7e68e561><span style="${ssrRenderStyle({ width: `${unref(progressPercent)}%` })}" data-v-7e68e561></span></div></div>`);
         if (__props.activeRun.status === "running" || __props.activeRun.status === "planned" && __props.activeRun.operation_id || __props.activeRun.failure_code === "lora_training_exit_unconfirmed") {
-          _push(`<div class="lora-standard-actions" data-v-ae8113a8><button type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.refresh"))}</button>`);
+          _push(`<div class="lora-standard-actions" data-v-7e68e561><button type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.refresh"))}</button>`);
           if (__props.activeRun.status !== "failed") {
-            _push(`<button class="destructive-button" type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.cancel"))}</button>`);
+            _push(`<button class="destructive-button" type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.cancel"))}</button>`);
           } else {
             _push(`<!---->`);
           }
@@ -39976,36 +40631,36 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
         }
         _push(`<!--]-->`);
       } else {
-        _push(`<small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.noRunSelected"))}</small>`);
+        _push(`<small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.noRunSelected"))}</small>`);
       }
-      _push(`</section><section class="lora-standard-artifacts" data-lora-standard-region="artifacts"${ssrRenderAttr("aria-label", unref(t)("lora.standard.artifactsTitle"))} data-v-ae8113a8><div class="lora-standard-heading" data-v-ae8113a8><div data-v-ae8113a8><p class="eyebrow" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.reviewEyebrow"))}</p><h2 data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.artifactsTitle"))}</h2></div></div>`);
+      _push(`</section><section class="lora-standard-artifacts" data-lora-standard-region="artifacts"${ssrRenderAttr("aria-label", unref(t)("lora.standard.artifactsTitle"))} data-v-7e68e561><div class="lora-standard-heading" data-v-7e68e561><div data-v-7e68e561><p class="eyebrow" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.reviewEyebrow"))}</p><h2 data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.artifactsTitle"))}</h2></div></div>`);
       if (__props.activeRun?.status === "completed") {
-        _push(`<!--[--><div class="lora-standard-models" data-v-ae8113a8><!--[-->`);
+        _push(`<!--[--><div class="lora-standard-models" data-v-7e68e561><!--[-->`);
         ssrRenderList(__props.activeRun.trained_model_paths, (path) => {
-          _push(`<article data-v-ae8113a8><strong data-v-ae8113a8>${ssrInterpolate(filenameFromPath2(path))}</strong><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.trainedModel"))}</small></article>`);
+          _push(`<article data-v-7e68e561><strong data-v-7e68e561>${ssrInterpolate(filenameFromPath2(path))}</strong><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.trainedModel"))}</small></article>`);
         });
         _push(`<!--]--></div>`);
         if (__props.activeRun.sample_image_paths.length) {
-          _push(`<div class="lora-standard-samples" data-v-ae8113a8><!--[-->`);
+          _push(`<div class="lora-standard-samples" data-v-7e68e561><!--[-->`);
           ssrRenderList(__props.activeRun.sample_image_paths, (path, sampleIndex) => {
-            _push(`<figure data-v-ae8113a8><img${ssrRenderAttr("src", sampleImageUrl(__props.activeRun.id, sampleIndex))}${ssrRenderAttr("alt", filenameFromPath2(path))} loading="lazy" data-v-ae8113a8><figcaption data-v-ae8113a8>${ssrInterpolate(filenameFromPath2(path))}</figcaption></figure>`);
+            _push(`<figure data-v-7e68e561><img${ssrRenderAttr("src", sampleImageUrl(__props.activeRun.id, sampleIndex))}${ssrRenderAttr("alt", filenameFromPath2(path))} loading="lazy" data-v-7e68e561><figcaption data-v-7e68e561>${ssrInterpolate(filenameFromPath2(path))}</figcaption></figure>`);
           });
           _push(`<!--]--></div>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.activeRun.sample_image_scores.length) {
-          _push(`<div class="lora-standard-scores" data-v-ae8113a8><!--[-->`);
+          _push(`<div class="lora-standard-scores" data-v-7e68e561><!--[-->`);
           ssrRenderList(__props.activeRun.sample_image_scores, (score) => {
-            _push(`<article data-v-ae8113a8><strong data-v-ae8113a8>${ssrInterpolate(score.score)} / 100 · ${ssrInterpolate(score.width)}×${ssrInterpolate(score.height)}</strong><small data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.mechanicalScore"))}</small></article>`);
+            _push(`<article data-v-7e68e561><strong data-v-7e68e561>${ssrInterpolate(score.score)} / 100 · ${ssrInterpolate(score.width)}×${ssrInterpolate(score.height)}</strong><small data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.mechanicalScore"))}</small></article>`);
           });
           _push(`<!--]--></div>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<p class="lora-standard-review-note" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.visualReviewRequired"))}</p><div class="lora-standard-actions" data-v-ae8113a8><button type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.activeRun.sample_image_paths.length) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.scoreSamples"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.activeRun.trained_model_paths.length) ? " disabled" : ""} data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.run.registerLora"))}</button>`);
+        _push(`<p class="lora-standard-review-note" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.visualReviewRequired"))}</p><div class="lora-standard-actions" data-v-7e68e561><button type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.activeRun.sample_image_paths.length) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.scoreSamples"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.activeRun.trained_model_paths.length) ? " disabled" : ""} data-v-7e68e561>${ssrInterpolate(unref(t)("lora.run.registerLora"))}</button>`);
         if (__props.activeRun.registered_model_paths.length) {
-          _push(`<button type="button" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.testInGenerate"))}</button>`);
+          _push(`<button type="button" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.testInGenerate"))}</button>`);
         } else {
           _push(`<!---->`);
         }
@@ -40019,7 +40674,7 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
         }
         _push(`</div><!--]-->`);
       } else {
-        _push(`<small class="muted" data-v-ae8113a8>${ssrInterpolate(unref(t)("lora.standard.artifactsPending"))}</small>`);
+        _push(`<small class="muted" data-v-7e68e561>${ssrInterpolate(unref(t)("lora.standard.artifactsPending"))}</small>`);
       }
       _push(`</section></div>`);
     };
@@ -40031,7 +40686,7 @@ _sfc_main$1d.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRAStandardWorkspace.vue");
   return _sfc_setup$1d ? _sfc_setup$1d(props, ctx) : void 0;
 };
-const LoRAStandardWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1d, [["__scopeId", "data-v-ae8113a8"]]), { __name: "StudioLoraTrainingLoRAStandardWorkspace" });
+const LoRAStandardWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1d, [["__scopeId", "data-v-7e68e561"]]), { __name: "StudioLoraTrainingLoRAStandardWorkspace" });
 const _sfc_main$1c = /* @__PURE__ */ defineComponent({
   __name: "LoRADatasetRail",
   __ssrInlineRender: true,
@@ -40896,6 +41551,12 @@ const failLoRACaptionSave = (state, error) => ({
   status: "error",
   error
 });
+async function saveLoRACaptionDraft(current, update, submit) {
+  const submitted = current();
+  update(beginLoRACaptionSave(submitted));
+  const error = await submit(submitted.draft_caption, submitted.draft_tags);
+  update(error ? failLoRACaptionSave(current(), error) : finishLoRACaptionSave(current(), submitted.draft_caption, submitted.draft_tags));
+}
 const applyLoRACaptionAiDraft = (state) => editLoRAFinalCaption(state, state.ai_draft);
 const auditLoRACharacterSourceDraft = ({
   source_id,
@@ -41092,6 +41753,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
     const captionSourceDrafts = reactive({});
     const loraDatasetError = ref("");
     const loraCaptionSourceError = ref("");
+    const captionSourceFeedback = ref(null);
     const loraCaptionAssistError = ref("");
     const loraCaptionReviewError = ref("");
     const captionSourceTypeOptions = computed(() => [
@@ -41840,17 +42502,22 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
         captionSourceRefreshCommands.value = tool.default_commands[0];
       }
     };
-    watch(selectedDataset, (dataset) => {
-      if (dataset?.preset_id && loraTraining.presets.some((preset) => preset.id === dataset.preset_id)) {
+    watch(selectedDataset, (dataset, previous) => {
+      const sameDataset = !!dataset && dataset.id === previous?.id;
+      if ((!sameDataset || selectedPresetId.value === previous?.preset_id) && dataset?.preset_id && loraTraining.presets.some((preset) => preset.id === dataset.preset_id)) {
         selectedPresetId.value = dataset.preset_id;
       }
-      const settings = dataset?.caption_export_settings;
-      captionSuppressedTags.value = settings?.suppressed_tags?.join(", ") ?? "";
-      captionOrganizationalTags.value = settings?.organizational_tags?.join(", ") ?? "";
-      captionMinSourceConfidence.value = settings?.min_source_confidence ?? 0;
-      captionExcludeRatingTags.value = settings?.exclude_rating_tags ?? true;
-      captionCategoryPrefixing.value = settings?.category_prefixing ?? false;
-      captionOutputMode.value = settings?.output_mode ?? "caption_txt";
+      const sync = (field, read) => {
+        if (!sameDataset || field.value === read(previous?.caption_export_settings)) {
+          field.value = read(dataset?.caption_export_settings);
+        }
+      };
+      sync(captionSuppressedTags, (s) => s?.suppressed_tags?.join(", ") ?? "");
+      sync(captionOrganizationalTags, (s) => s?.organizational_tags?.join(", ") ?? "");
+      sync(captionMinSourceConfidence, (s) => s?.min_source_confidence ?? 0);
+      sync(captionExcludeRatingTags, (s) => s?.exclude_rating_tags ?? true);
+      sync(captionCategoryPrefixing, (s) => s?.category_prefixing ?? false);
+      sync(captionOutputMode, (s) => s?.output_mode ?? "caption_txt");
       if (!dataset?.items.some((item) => item.id === selectedCaptionReviewItemId.value)) {
         selectedCaptionReviewItemId.value = "";
       }
@@ -42055,10 +42722,12 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
     };
     const prepareTrainingRun = async () => {
       const dataset = selectedDataset.value;
-      if (!dataset) {
+      const preset = selectedPreset.value;
+      if (!dataset || !preset) {
         return null;
       }
       return loraTraining.prepareRun(dataset.id, {
+        preset_id: preset.id,
         output_dir: outputDir.value,
         output_name: outputName.value,
         pretrained_model_name_or_path: baseModel.value,
@@ -42114,13 +42783,17 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
     const saveCaptionEditorItem = async (item) => {
       const dataset = selectedDataset.value;
       if (!dataset) return;
-      const editor = ensureCaptionEditorState(item);
-      captionStudioEditorStates[item.id] = beginLoRACaptionSave(editor);
-      await runLoraDatasetAction(async () => {
-        await loraTraining.updateItem(dataset.id, item.id, editor.draft_caption, editor.draft_tags);
-      });
-      const saving = captionStudioEditorStates[item.id];
-      captionStudioEditorStates[item.id] = loraDatasetError.value ? failLoRACaptionSave(saving, loraDatasetError.value) : finishLoRACaptionSave(saving, editor.draft_caption, editor.draft_tags);
+      ensureCaptionEditorState(item);
+      await saveLoRACaptionDraft(
+        () => captionStudioEditorStates[item.id],
+        (state) => {
+          captionStudioEditorStates[item.id] = state;
+        },
+        async (caption, tags) => {
+          await runLoraDatasetAction(() => loraTraining.updateItem(dataset.id, item.id, caption, tags));
+          return loraDatasetError.value;
+        }
+      );
     };
     const saveCaptionStudioItem = async () => {
       const item = captionStudioSelectedItem.value;
@@ -42315,18 +42988,23 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
       if (!dataset) {
         return;
       }
+      const suppressed = captionSuppressedTags.value;
+      const organizational = captionOrganizationalTags.value;
+      const confidence = captionMinSourceConfidence.value;
       await runLoraDatasetAction(async () => {
         const updated = await loraTraining.updateCaptionExportSettings(dataset.id, {
-          suppressed_tags: splitLoRATags(captionSuppressedTags.value),
-          organizational_tags: splitLoRATags(captionOrganizationalTags.value),
-          min_source_confidence: Math.min(1, Math.max(0, Number(captionMinSourceConfidence.value) || 0)),
+          suppressed_tags: splitLoRATags(suppressed),
+          organizational_tags: splitLoRATags(organizational),
+          min_source_confidence: Math.min(1, Math.max(0, Number(confidence) || 0)),
           exclude_rating_tags: captionExcludeRatingTags.value,
           category_prefixing: captionCategoryPrefixing.value,
           output_mode: captionOutputMode.value
         });
-        if (updated) {
-          selectedDatasetId.value = updated.id;
-        }
+        if (!updated || updated.id !== selectedDataset.value?.id) return;
+        const accepted = updated.caption_export_settings;
+        if (captionSuppressedTags.value === suppressed) captionSuppressedTags.value = accepted.suppressed_tags.join(", ");
+        if (captionOrganizationalTags.value === organizational) captionOrganizationalTags.value = accepted.organizational_tags.join(", ");
+        if (captionMinSourceConfidence.value === confidence) captionMinSourceConfidence.value = accepted.min_source_confidence;
       });
     };
     const deleteDataset = async () => {
@@ -42714,6 +43392,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
       applyPathValue(candidate.path);
     };
     const clearLoraLocalActionErrors = () => {
+      captionSourceFeedback.value = null;
       loraDatasetError.value = "";
       loraCaptionSourceError.value = "";
       loraCaptionAssistError.value = "";
@@ -42727,9 +43406,14 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
     };
     const runLoraCaptionSourceAction = async (action) => {
       clearLoraLocalActionErrors();
+      const datasetId = selectedDataset.value?.id;
       loraTraining.error = "";
+      loraTraining.message = "";
       await action();
       loraCaptionSourceError.value = loraTraining.error;
+      if (datasetId && selectedDataset.value?.id === datasetId && !loraTraining.error && loraTraining.message) {
+        captionSourceFeedback.value = { datasetId, text: loraTraining.message };
+      }
     };
     const runLoraCaptionAssistAction = async (action) => {
       clearLoraLocalActionErrors();
@@ -43121,11 +43805,11 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
         ref: loraTrainingWorkspace,
         class: "lora-training-workspace",
         "aria-label": unref(t)("lora.training.aria")
-      }, _attrs))} data-v-aa080a83>`);
+      }, _attrs))} data-v-b5233915>`);
       _push(ssrRenderComponent(LoRATrainingWorkspaceBody, null, {
         header: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<header class="lora-training-workspace__header" data-v-aa080a83${_scopeId}><div data-v-aa080a83${_scopeId}><p class="eyebrow" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.training.eyebrow"))}</p><h1 data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.training.title"))}</h1></div><div class="lora-training-workspace__actions" data-v-aa080a83${_scopeId}><button class="guide-link" type="button" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.training.guide"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.training.refresh"))}</button></div></header>`);
+            _push2(`<header class="lora-training-workspace__header" data-v-b5233915${_scopeId}><div data-v-b5233915${_scopeId}><p class="eyebrow" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.training.eyebrow"))}</p><h1 data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.training.title"))}</h1></div><div class="lora-training-workspace__actions" data-v-b5233915${_scopeId}><button class="guide-link" type="button" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.training.guide"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.training.refresh"))}</button></div></header>`);
           } else {
             return [
               createVNode("header", { class: "lora-training-workspace__header" }, [
@@ -43151,7 +43835,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
         }),
         tabs: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<nav class="lora-section-tabs"${ssrRenderAttr("aria-label", unref(t)("lora.sections.aria"))} data-v-aa080a83${_scopeId}><button type="button" class="${ssrRenderClass(["lora-section-tab", { "lora-section-tab--active": unref(loraTrainingSection) === "standard" }])}"${ssrRenderAttr("aria-pressed", unref(loraTrainingSection) === "standard")} data-v-aa080a83${_scopeId}><strong data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.standard"))}</strong><small data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.standardHelp"))}</small></button><button type="button" class="${ssrRenderClass(["lora-section-tab", { "lora-section-tab--active": unref(loraTrainingSection) === "copyMachine" }])}"${ssrRenderAttr("aria-pressed", unref(loraTrainingSection) === "copyMachine")} data-v-aa080a83${_scopeId}><strong data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.copyMachine"))}</strong><small data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.copyMachineHelp"))}</small></button></nav>`);
+            _push2(`<nav class="lora-section-tabs"${ssrRenderAttr("aria-label", unref(t)("lora.sections.aria"))} data-v-b5233915${_scopeId}><button type="button" class="${ssrRenderClass(["lora-section-tab", { "lora-section-tab--active": unref(loraTrainingSection) === "standard" }])}"${ssrRenderAttr("aria-pressed", unref(loraTrainingSection) === "standard")} data-v-b5233915${_scopeId}><strong data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.standard"))}</strong><small data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.standardHelp"))}</small></button><button type="button" class="${ssrRenderClass(["lora-section-tab", { "lora-section-tab--active": unref(loraTrainingSection) === "copyMachine" }])}"${ssrRenderAttr("aria-pressed", unref(loraTrainingSection) === "copyMachine")} data-v-b5233915${_scopeId}><strong data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.copyMachine"))}</strong><small data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.sections.copyMachineHelp"))}</small></button></nav>`);
           } else {
             return [
               createVNode("nav", {
@@ -43285,7 +43969,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
         standard: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             if (unref(loraTrainingSection) === "standard") {
-              _push2(`<div class="lora-training-grid" data-v-aa080a83${_scopeId}>`);
+              _push2(`<div class="lora-training-grid" data-v-b5233915${_scopeId}>`);
               if (unref(standardWorkspaceView) === "run") {
                 _push2(ssrRenderComponent(LoRAStandardWorkspace, {
                   draft: unref(standardPlanDraft),
@@ -43367,14 +44051,14 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                 }, {
                   import: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<section class="training-dataset-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.addImageAria"))} data-v-aa080a83${_scopeId2}><div class="asset-actions" role="tablist"${ssrRenderAttr("aria-label", unref(t)("lora.caption.importModeAria"))} data-v-aa080a83${_scopeId2}><button data-import-mode="single" class="${ssrRenderClass(unref(datasetImportMode) === "single" ? "primary-button" : "icon-button")}" type="button" role="tab"${ssrRenderAttr("aria-selected", unref(datasetImportMode) === "single")} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importSingle"))}</button><button data-import-mode="folder" class="${ssrRenderClass(unref(datasetImportMode) === "folder" ? "primary-button" : "icon-button")}" type="button" role="tab"${ssrRenderAttr("aria-selected", unref(datasetImportMode) === "folder")} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importFolderMode"))}</button></div>`);
+                      _push3(`<section class="training-dataset-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.addImageAria"))} data-v-b5233915${_scopeId2}><div class="asset-actions" role="tablist"${ssrRenderAttr("aria-label", unref(t)("lora.caption.importModeAria"))} data-v-b5233915${_scopeId2}><button data-import-mode="single" class="${ssrRenderClass(unref(datasetImportMode) === "single" ? "primary-button" : "icon-button")}" type="button" role="tab"${ssrRenderAttr("aria-selected", unref(datasetImportMode) === "single")} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importSingle"))}</button><button data-import-mode="folder" class="${ssrRenderClass(unref(datasetImportMode) === "folder" ? "primary-button" : "icon-button")}" type="button" role="tab"${ssrRenderAttr("aria-selected", unref(datasetImportMode) === "folder")} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importFolderMode"))}</button></div>`);
                       if (unref(datasetImportMode) === "single") {
-                        _push3(`<div class="lora-caption-import-mode" data-v-aa080a83${_scopeId2}><label class="field field-with-action" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.imagePath"))} <button class="icon-button field-action-button" type="button" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(datasetImagePath))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.imagePathAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.imagePathPlaceholder"))} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.caption"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.imageCaptionAria"))} rows="4" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(datasetCaption))}</textarea></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tags"))}</span><input${ssrRenderAttr("value", unref(datasetTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.imageTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.imageTagsPlaceholder"))} data-v-aa080a83${_scopeId2}></label><div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sourceGeneration"))}</span><input${ssrRenderAttr("value", unref(datasetSourceGenerationId))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceGenerationAria"))} type="number" min="1" data-v-aa080a83${_scopeId2}></label><label class="field field-with-action" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sourceOutput"))} <button class="icon-button field-action-button" type="button" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(datasetSourceOutputPath))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceOutputAria"))} data-v-aa080a83${_scopeId2}></label></div><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(datasetImagePath).trim()) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.addImage"))}</button></div>`);
+                        _push3(`<div class="lora-caption-import-mode" data-v-b5233915${_scopeId2}><label class="field field-with-action" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.imagePath"))} <button class="icon-button field-action-button" type="button" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(datasetImagePath))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.imagePathAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.imagePathPlaceholder"))} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.caption"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.imageCaptionAria"))} rows="4" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(datasetCaption))}</textarea></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tags"))}</span><input${ssrRenderAttr("value", unref(datasetTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.imageTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.imageTagsPlaceholder"))} data-v-b5233915${_scopeId2}></label><div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sourceGeneration"))}</span><input${ssrRenderAttr("value", unref(datasetSourceGenerationId))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceGenerationAria"))} type="number" min="1" data-v-b5233915${_scopeId2}></label><label class="field field-with-action" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sourceOutput"))} <button class="icon-button field-action-button" type="button" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(datasetSourceOutputPath))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceOutputAria"))} data-v-b5233915${_scopeId2}></label></div><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(datasetImagePath).trim()) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.addImage"))}</button></div>`);
                       } else {
-                        _push3(`<div class="lora-caption-import-mode" data-v-aa080a83${_scopeId2}><label class="field field-with-action" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.folderImport"))} <button class="icon-button field-action-button" type="button" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(datasetImportDirectory))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.folderImportAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.folderImportPlaceholder"))} data-v-aa080a83${_scopeId2}></label><div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.captionExtension"))}</span><input${ssrRenderAttr("value", unref(datasetImportCaptionExtension))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importCaptionExtensionAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.importCaptionExtensionPlaceholder"))} data-v-aa080a83${_scopeId2}></label><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(datasetImportRecursive)) ? ssrLooseContain(unref(datasetImportRecursive), null) : unref(datasetImportRecursive)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importRecursiveAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.recursive"))}</span></label></div><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.defaultTags"))}</span><input${ssrRenderAttr("value", unref(datasetImportTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.defaultTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.defaultTagsPlaceholder"))} data-v-aa080a83${_scopeId2}></label><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(datasetImportDirectory).trim()) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importFolder"))}</button></div>`);
+                        _push3(`<div class="lora-caption-import-mode" data-v-b5233915${_scopeId2}><label class="field field-with-action" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.folderImport"))} <button class="icon-button field-action-button" type="button" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(datasetImportDirectory))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.folderImportAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.folderImportPlaceholder"))} data-v-b5233915${_scopeId2}></label><div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.captionExtension"))}</span><input${ssrRenderAttr("value", unref(datasetImportCaptionExtension))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importCaptionExtensionAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.importCaptionExtensionPlaceholder"))} data-v-b5233915${_scopeId2}></label><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(datasetImportRecursive)) ? ssrLooseContain(unref(datasetImportRecursive), null) : unref(datasetImportRecursive)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importRecursiveAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.recursive"))}</span></label></div><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.defaultTags"))}</span><input${ssrRenderAttr("value", unref(datasetImportTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.defaultTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.defaultTagsPlaceholder"))} data-v-b5233915${_scopeId2}></label><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(datasetImportDirectory).trim()) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importFolder"))}</button></div>`);
                       }
                       if (unref(loraDatasetError)) {
-                        _push3(`<p class="error" aria-live="assertive" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(loraDatasetError))}</p>`);
+                        _push3(`<p class="error" aria-live="assertive" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(loraDatasetError))}</p>`);
                       } else {
                         _push3(`<!---->`);
                       }
@@ -43559,7 +44243,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                   }),
                   export: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<section class="training-dataset-panel caption-export-settings-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.exportSettingsAria"))} data-v-aa080a83${_scopeId2}><div class="training-dataset-board__header" data-v-aa080a83${_scopeId2}><div data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionExport"))}</strong><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionExportHelp"))}</small></div><span class="status-pill status-pill--installed" data-v-aa080a83${_scopeId2}>dataset</span></div><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.suppressedTags"))}</span><input${ssrRenderAttr("value", unref(captionSuppressedTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.suppressedTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.suppressedTagsPlaceholder"))} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.reviewTags"))}</span><input${ssrRenderAttr("value", unref(captionOrganizationalTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.reviewTagsPlaceholder"))} data-v-aa080a83${_scopeId2}></label><div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.minSourceConfidence"))}</span><input${ssrRenderAttr("value", unref(captionMinSourceConfidence))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.minSourceConfidenceAria"))} type="number" min="0" max="1" step="0.05" data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputMode"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.outputModeAria"))} data-v-aa080a83${_scopeId2}><option value="caption_txt" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionOutputMode)) ? ssrLooseContain(unref(captionOutputMode), "caption_txt") : ssrLooseEqual(unref(captionOutputMode), "caption_txt")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputCaptionTxt"))}</option><option value="caption_txt_and_metadata_json" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionOutputMode)) ? ssrLooseContain(unref(captionOutputMode), "caption_txt_and_metadata_json") : ssrLooseEqual(unref(captionOutputMode), "caption_txt_and_metadata_json")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputTxtMetadata"))}</option><option value="metadata_json" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionOutputMode)) ? ssrLooseContain(unref(captionOutputMode), "metadata_json") : ssrLooseEqual(unref(captionOutputMode), "metadata_json")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputMetadataOnly"))}</option></select></label></div><div class="toggle-grid" data-v-aa080a83${_scopeId2}><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionExcludeRatingTags)) ? ssrLooseContain(unref(captionExcludeRatingTags), null) : unref(captionExcludeRatingTags)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.excludeRatingTagsAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.excludeRatingTags"))}</span></label><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionCategoryPrefixing)) ? ssrLooseContain(unref(captionCategoryPrefixing), null) : unref(captionCategoryPrefixing)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.categoryPrefixesAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.categoryPrefixes"))}</span></label></div><small class="settings-message" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.exportFallbackToTags"))}</small><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset)) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.saveExportSettings"))}</button></section>`);
+                      _push3(`<section class="training-dataset-panel caption-export-settings-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.exportSettingsAria"))} data-v-b5233915${_scopeId2}><div class="training-dataset-board__header" data-v-b5233915${_scopeId2}><div data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionExport"))}</strong><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionExportHelp"))}</small></div><span class="status-pill status-pill--installed" data-v-b5233915${_scopeId2}>dataset</span></div><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.suppressedTags"))}</span><input${ssrRenderAttr("value", unref(captionSuppressedTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.suppressedTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.suppressedTagsPlaceholder"))} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.reviewTags"))}</span><input${ssrRenderAttr("value", unref(captionOrganizationalTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewTagsAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.reviewTagsPlaceholder"))} data-v-b5233915${_scopeId2}></label><div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.minSourceConfidence"))}</span><input${ssrRenderAttr("value", unref(captionMinSourceConfidence))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.minSourceConfidenceAria"))} type="number" min="0" max="1" step="0.05" data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputMode"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.outputModeAria"))} data-v-b5233915${_scopeId2}><option value="caption_txt" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionOutputMode)) ? ssrLooseContain(unref(captionOutputMode), "caption_txt") : ssrLooseEqual(unref(captionOutputMode), "caption_txt")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputCaptionTxt"))}</option><option value="caption_txt_and_metadata_json" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionOutputMode)) ? ssrLooseContain(unref(captionOutputMode), "caption_txt_and_metadata_json") : ssrLooseEqual(unref(captionOutputMode), "caption_txt_and_metadata_json")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputTxtMetadata"))}</option><option value="metadata_json" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionOutputMode)) ? ssrLooseContain(unref(captionOutputMode), "metadata_json") : ssrLooseEqual(unref(captionOutputMode), "metadata_json")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.outputMetadataOnly"))}</option></select></label></div><div class="toggle-grid" data-v-b5233915${_scopeId2}><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionExcludeRatingTags)) ? ssrLooseContain(unref(captionExcludeRatingTags), null) : unref(captionExcludeRatingTags)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.excludeRatingTagsAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.excludeRatingTags"))}</span></label><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionCategoryPrefixing)) ? ssrLooseContain(unref(captionCategoryPrefixing), null) : unref(captionCategoryPrefixing)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.categoryPrefixesAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.categoryPrefixes"))}</span></label></div><small class="settings-message" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.exportFallbackToTags"))}</small><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset)) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.saveExportSettings"))}</button></section>`);
                     } else {
                       return [
                         createVNode("section", {
@@ -43662,66 +44346,68 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                   evidence: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
                       if (unref(selectedDataset)?.training_type === "character_lora") {
-                        _push3(`<section class="training-dataset-panel caption-policy-panel" data-caption-policy="character"${ssrRenderAttr("aria-label", unref(t)("lora.caption.trainingPolicyAria"))} data-v-aa080a83${_scopeId2}><div class="training-dataset-board__header" data-v-aa080a83${_scopeId2}><div data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.trainingPolicy"))}</strong><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.trainingPolicyHelp"))}</small></div>`);
+                        _push3(`<section class="training-dataset-panel caption-policy-panel" data-caption-policy="character"${ssrRenderAttr("aria-label", unref(t)("lora.caption.trainingPolicyAria"))} data-v-b5233915${_scopeId2}><div class="training-dataset-board__header" data-v-b5233915${_scopeId2}><div data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.trainingPolicy"))}</strong><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.trainingPolicyHelp"))}</small></div>`);
                         if (unref(captionStudioDatasetDraftAudit)) {
-                          _push3(`<span class="${ssrRenderClass(["status-pill", unref(captionStudioDatasetDraftAudit).passed ? "status-pill--installed" : "status-pill--warning"])}" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(captionStudioDatasetDraftAudit).passed ? unref(t)("lora.caption.draftPolicyPassed") : unref(t)("lora.caption.draftPolicyFailed"))}</span>`);
+                          _push3(`<span class="${ssrRenderClass(["status-pill", unref(captionStudioDatasetDraftAudit).passed ? "status-pill--installed" : "status-pill--warning"])}" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(captionStudioDatasetDraftAudit).passed ? unref(t)("lora.caption.draftPolicyPassed") : unref(t)("lora.caption.draftPolicyFailed"))}</span>`);
                         } else {
                           _push3(`<!---->`);
                         }
-                        _push3(`</div><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.triggerToken"))}</span><input${ssrRenderAttr("value", unref(characterPolicyTriggerToken))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.triggerTokenAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.triggerTokenPlaceholder"))} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.stableIdentityTags"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.stableIdentityTagsAria"))} rows="2"${ssrRenderAttr("placeholder", unref(t)("lora.caption.stableIdentityTagsPlaceholder"))} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(characterPolicyIdentityTags))}</textarea></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.variableDetailGuidance"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.variableDetailGuidanceAria"))} rows="3" maxlength="2000"${ssrRenderAttr("placeholder", unref(t)("lora.caption.variableDetailGuidancePlaceholder"))} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(characterPolicyVariableGuidance))}</textarea></label>`);
+                        _push3(`</div><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.triggerToken"))}</span><input${ssrRenderAttr("value", unref(characterPolicyTriggerToken))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.triggerTokenAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.triggerTokenPlaceholder"))} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.stableIdentityTags"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.stableIdentityTagsAria"))} rows="2"${ssrRenderAttr("placeholder", unref(t)("lora.caption.stableIdentityTagsPlaceholder"))} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(characterPolicyIdentityTags))}</textarea></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.variableDetailGuidance"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.variableDetailGuidanceAria"))} rows="3" maxlength="2000"${ssrRenderAttr("placeholder", unref(t)("lora.caption.variableDetailGuidancePlaceholder"))} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(characterPolicyVariableGuidance))}</textarea></label>`);
                         if (unref(captionStudioDatasetDraftAudit)) {
-                          _push3(`<div class="caption-policy-audit"${ssrRenderAttr("aria-label", unref(t)("lora.caption.datasetDraftAuditAria"))} data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.datasetDraftAudit"))}</strong><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.standard.triggerFirst", { ready: String(unref(captionStudioDatasetDraftAudit).trigger_first_count), total: String(unref(captionStudioDatasetDraftAudit).total_count) }))}</small><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.duplicateTriggerCount", { count: String(unref(captionStudioDatasetDraftAudit).duplicate_trigger_item_ids.length) }))}</small><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.standard.identityHits", { count: String(unref(captionStudioDatasetDraftAudit).identity_hit_count) }))}</small><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.standard.keepTokensValue", { count: String(unref(captionStudioDatasetDraftAudit).effective_keep_tokens) }))}</small></div>`);
+                          _push3(`<div class="caption-policy-audit"${ssrRenderAttr("aria-label", unref(t)("lora.caption.datasetDraftAuditAria"))} data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.datasetDraftAudit"))}</strong><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.standard.triggerFirst", { ready: String(unref(captionStudioDatasetDraftAudit).trigger_first_count), total: String(unref(captionStudioDatasetDraftAudit).total_count) }))}</small><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.duplicateTriggerCount", { count: String(unref(captionStudioDatasetDraftAudit).duplicate_trigger_item_ids.length) }))}</small><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.standard.identityHits", { count: String(unref(captionStudioDatasetDraftAudit).identity_hit_count) }))}</small><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.standard.keepTokensValue", { count: String(unref(captionStudioDatasetDraftAudit).effective_keep_tokens) }))}</small></div>`);
                         } else {
                           _push3(`<!---->`);
                         }
-                        _push3(`<button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.saveTrainingPolicy"))}</button></section>`);
+                        _push3(`<button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.saveTrainingPolicy"))}</button></section>`);
                       } else {
                         _push3(`<!---->`);
                       }
-                      _push3(`<section class="training-dataset-panel caption-source-import-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.evidenceSidecarsAria"))} data-v-aa080a83${_scopeId2}><div class="training-dataset-board__header" data-v-aa080a83${_scopeId2}><div data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionEvidence"))}</strong><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionEvidenceHelp"))}</small></div><span class="status-pill status-pill--installed" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(captionSourceToolStatusLabel))}</span></div>`);
+                      _push3(`<section class="training-dataset-panel caption-source-import-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.evidenceSidecarsAria"))} data-v-b5233915${_scopeId2}><div class="training-dataset-board__header" data-v-b5233915${_scopeId2}><div data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionEvidence"))}</strong><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionEvidenceHelp"))}</small></div><span class="status-pill status-pill--installed" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(captionSourceToolStatusLabel))}</span></div>`);
                       if (unref(captionSourceToolReadiness)) {
-                        _push3(`<div class="caption-source-tool-grid" data-v-aa080a83${_scopeId2}><!--[-->`);
+                        _push3(`<div class="caption-source-tool-grid" data-v-b5233915${_scopeId2}><!--[-->`);
                         ssrRenderList(unref(captionSourceToolReadiness).items, (tool) => {
-                          _push3(`<article class="caption-source-tool-card" data-v-aa080a83${_scopeId2}><div class="caption-source-tool-card__header" data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(captionSourceToolLabel(tool))}</strong><span class="${ssrRenderClass(["status-pill", captionSourceToolStatusClass(tool.status)])}" data-v-aa080a83${_scopeId2}>${ssrInterpolate(captionSourceToolStatusText(tool.status))}</span></div><div class="caption-source-tool-card__meta" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(tool.source_extension)} / ${ssrInterpolate(captionSourceToolContentLabel(tool.content_kind))}</span><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(captionSourceToolDefaultLabel(tool))}</span></div><!--[-->`);
+                          _push3(`<article class="caption-source-tool-card" data-v-b5233915${_scopeId2}><div class="caption-source-tool-card__header" data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(captionSourceToolLabel(tool))}</strong><span class="${ssrRenderClass(["status-pill", captionSourceToolStatusClass(tool.status)])}" data-v-b5233915${_scopeId2}>${ssrInterpolate(captionSourceToolStatusText(tool.status))}</span></div><div class="caption-source-tool-card__meta" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(tool.source_extension)} / ${ssrInterpolate(captionSourceToolContentLabel(tool.content_kind))}</span><span data-v-b5233915${_scopeId2}>${ssrInterpolate(captionSourceToolDefaultLabel(tool))}</span></div><!--[-->`);
                           ssrRenderList(captionSourceToolNotes(tool), (note) => {
-                            _push3(`<p data-v-aa080a83${_scopeId2}>${ssrInterpolate(note)}</p>`);
+                            _push3(`<p data-v-b5233915${_scopeId2}>${ssrInterpolate(note)}</p>`);
                           });
-                          _push3(`<!--]--><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.useSettings"))}</button></article>`);
+                          _push3(`<!--]--><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.useSettings"))}</button></article>`);
                         });
                         _push3(`<!--]--></div>`);
                       } else {
                         _push3(`<!---->`);
                       }
-                      _push3(`<label class="field field-with-action" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sidecarFolder"))} <button class="icon-button field-action-button" type="button" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(captionSourceImportDirectory))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sidecarFolderAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.sidecarFolderPlaceholder"))} data-v-aa080a83${_scopeId2}></label><div class="field-grid field-grid--three" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.evidenceType"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.evidenceTypeAria"))} data-v-aa080a83${_scopeId2}><!--[-->`);
+                      _push3(`<label class="field field-with-action" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sidecarFolder"))} <button class="icon-button field-action-button" type="button" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.training.browse"))}</button></span><input${ssrRenderAttr("value", unref(captionSourceImportDirectory))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sidecarFolderAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.sidecarFolderPlaceholder"))} data-v-b5233915${_scopeId2}></label><div class="field-grid field-grid--three" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.evidenceType"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.evidenceTypeAria"))} data-v-b5233915${_scopeId2}><!--[-->`);
                       ssrRenderList(unref(captionSourceTypeOptions), (option) => {
-                        _push3(`<option${ssrRenderAttr("value", option.value)} data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportType)) ? ssrLooseContain(unref(captionSourceImportType), option.value) : ssrLooseEqual(unref(captionSourceImportType), option.value)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(option.label)}</option>`);
+                        _push3(`<option${ssrRenderAttr("value", option.value)} data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportType)) ? ssrLooseContain(unref(captionSourceImportType), option.value) : ssrLooseEqual(unref(captionSourceImportType), option.value)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(option.label)}</option>`);
                       });
-                      _push3(`<!--]--></select></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.extension"))}</span><input${ssrRenderAttr("value", unref(captionSourceImportExtension))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.extensionAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.extensionPlaceholder"))} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.content"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.contentAria"))} data-v-aa080a83${_scopeId2}><option value="tags" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "tags") : ssrLooseEqual(unref(captionSourceImportKind), "tags")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tags"))}</option><option value="caption" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "caption") : ssrLooseEqual(unref(captionSourceImportKind), "caption")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.caption"))}</option><option value="json" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "json") : ssrLooseEqual(unref(captionSourceImportKind), "json")) ? " selected" : ""}${_scopeId2}>JSON</option><option value="anima_tagger_ron" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "anima_tagger_ron") : ssrLooseEqual(unref(captionSourceImportKind), "anima_tagger_ron")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.contentAnimaRon"))}</option></select></label></div><div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.label"))}</span><input${ssrRenderAttr("value", unref(captionSourceImportLabel))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importLabelAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.importLabelPlaceholder"))} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.confidence"))}</span><input${ssrRenderAttr("value", unref(captionSourceImportConfidence))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importConfidenceAria"))} type="number" min="0" max="1" step="0.01" data-v-aa080a83${_scopeId2}></label></div><div class="toggle-grid" data-v-aa080a83${_scopeId2}><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportRecursive)) ? ssrLooseContain(unref(captionSourceImportRecursive), null) : unref(captionSourceImportRecursive)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceImportRecursiveAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.recursive"))}</span></label><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportReplaceExisting)) ? ssrLooseContain(unref(captionSourceImportReplaceExisting), null) : unref(captionSourceImportReplaceExisting)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.replaceMatchingSourcesAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.replaceMatchingSources"))}</span></label><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceRonExportOverwrite)) ? ssrLooseContain(unref(captionSourceRonExportOverwrite), null) : unref(captionSourceRonExportOverwrite)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.overwriteRonAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.overwriteRon"))}</span></label></div>`);
+                      _push3(`<!--]--></select></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.extension"))}</span><input${ssrRenderAttr("value", unref(captionSourceImportExtension))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.extensionAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.extensionPlaceholder"))} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.content"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.contentAria"))} data-v-b5233915${_scopeId2}><option value="tags" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "tags") : ssrLooseEqual(unref(captionSourceImportKind), "tags")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tags"))}</option><option value="caption" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "caption") : ssrLooseEqual(unref(captionSourceImportKind), "caption")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.caption"))}</option><option value="json" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "json") : ssrLooseEqual(unref(captionSourceImportKind), "json")) ? " selected" : ""}${_scopeId2}>JSON</option><option value="anima_tagger_ron" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportKind)) ? ssrLooseContain(unref(captionSourceImportKind), "anima_tagger_ron") : ssrLooseEqual(unref(captionSourceImportKind), "anima_tagger_ron")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.contentAnimaRon"))}</option></select></label></div><div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.label"))}</span><input${ssrRenderAttr("value", unref(captionSourceImportLabel))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importLabelAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.importLabelPlaceholder"))} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.confidence"))}</span><input${ssrRenderAttr("value", unref(captionSourceImportConfidence))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.importConfidenceAria"))} type="number" min="0" max="1" step="0.01" data-v-b5233915${_scopeId2}></label></div><div class="toggle-grid" data-v-b5233915${_scopeId2}><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportRecursive)) ? ssrLooseContain(unref(captionSourceImportRecursive), null) : unref(captionSourceImportRecursive)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceImportRecursiveAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.recursive"))}</span></label><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceImportReplaceExisting)) ? ssrLooseContain(unref(captionSourceImportReplaceExisting), null) : unref(captionSourceImportReplaceExisting)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.replaceMatchingSourcesAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.replaceMatchingSources"))}</span></label><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionSourceRonExportOverwrite)) ? ssrLooseContain(unref(captionSourceRonExportOverwrite), null) : unref(captionSourceRonExportOverwrite)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.overwriteRonAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.overwriteRon"))}</span></label></div>`);
                       {
                         _push3(`<!---->`);
                       }
                       {
                         _push3(`<!---->`);
                       }
-                      _push3(`<div class="asset-actions" data-v-aa080a83${_scopeId2}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(captionSourceImportDirectory).trim()) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.exportRonSidecars"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(captionSourceImportDirectory).trim()) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importSidecars"))}</button></div>`);
+                      _push3(`<div class="asset-actions" data-v-b5233915${_scopeId2}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(captionSourceImportDirectory).trim()) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.exportRonSidecars"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(captionSourceImportDirectory).trim()) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.importSidecars"))}</button></div>`);
                       if (unref(loraCaptionSourceError)) {
-                        _push3(`<p class="error" aria-live="assertive" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(loraCaptionSourceError))}</p>`);
+                        _push3(`<p class="error" aria-live="assertive" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(loraCaptionSourceError))}</p>`);
+                      } else if (unref(captionSourceFeedback) && unref(captionSourceFeedback).datasetId === unref(selectedDataset)?.id) {
+                        _push3(`<p class="caption-source-feedback" role="status" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(captionSourceFeedback).text)}</p>`);
                       } else {
                         _push3(`<!---->`);
                       }
                       _push3(`</section>`);
                       if (unref(selectedDatasetCaptionCoverage)) {
-                        _push3(`<section class="training-dataset-panel caption-coverage-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.coverageAuditAria"))} data-v-aa080a83${_scopeId2}><div class="training-dataset-board__header" data-v-aa080a83${_scopeId2}><div data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionCoverage"))}</strong><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.coverageSummary", { review: String(unref(selectedDatasetCaptionCoverage).review_count), count: String(unref(selectedDatasetCaptionCoverage).item_count) }))}</small></div><span class="${ssrRenderClass(["status-pill", unref(selectedDatasetCaptionCoverage).review_count ? "status-pill--warning" : "status-pill--installed"])}" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(selectedDatasetCaptionCoverage).training_type)}</span></div>`);
+                        _push3(`<section class="training-dataset-panel caption-coverage-panel"${ssrRenderAttr("aria-label", unref(t)("lora.caption.coverageAuditAria"))} data-v-b5233915${_scopeId2}><div class="training-dataset-board__header" data-v-b5233915${_scopeId2}><div data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionCoverage"))}</strong><small data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.coverageSummary", { review: String(unref(selectedDatasetCaptionCoverage).review_count), count: String(unref(selectedDatasetCaptionCoverage).item_count) }))}</small></div><span class="${ssrRenderClass(["status-pill", unref(selectedDatasetCaptionCoverage).review_count ? "status-pill--warning" : "status-pill--installed"])}" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(selectedDatasetCaptionCoverage).training_type)}</span></div>`);
                         if (unref(selectedDatasetCaptionCoverage).warnings.length) {
-                          _push3(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-aa080a83${_scopeId2}><!--[-->`);
+                          _push3(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-b5233915${_scopeId2}><!--[-->`);
                           ssrRenderList(unref(selectedDatasetCaptionCoverage).warnings, (warning) => {
-                            _push3(`<small data-v-aa080a83${_scopeId2}>${ssrInterpolate(loraWarningLabel(warning))}</small>`);
+                            _push3(`<small data-v-b5233915${_scopeId2}>${ssrInterpolate(loraWarningLabel(warning))}</small>`);
                           });
                           _push3(`<!--]--></div>`);
                         } else {
                           _push3(`<!---->`);
                         }
-                        _push3(`<div class="caption-coverage-summary" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.coverageHelpFinal"))}</span><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.coverageHelpSource"))}</span></div></section>`);
+                        _push3(`<div class="caption-coverage-summary" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.coverageHelpFinal"))}</span><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.coverageHelpSource"))}</span></div></section>`);
                       } else {
                         _push3(`<!---->`);
                       }
@@ -43977,7 +44663,11 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                             key: 3,
                             class: "error",
                             "aria-live": "assertive"
-                          }, toDisplayString(unref(loraCaptionSourceError)), 1)) : createCommentVNode("", true)
+                          }, toDisplayString(unref(loraCaptionSourceError)), 1)) : unref(captionSourceFeedback) && unref(captionSourceFeedback).datasetId === unref(selectedDataset)?.id ? (openBlock(), createBlock("p", {
+                            key: 4,
+                            class: "caption-source-feedback",
+                            role: "status"
+                          }, toDisplayString(unref(captionSourceFeedback).text), 1)) : createCommentVNode("", true)
                         ], 8, ["aria-label"]),
                         unref(selectedDatasetCaptionCoverage) ? (openBlock(), createBlock("section", {
                           key: 1,
@@ -44011,52 +44701,52 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                   }),
                   assist: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<section class="training-dataset-panel training-dataset-panel--assist"${ssrRenderAttr("aria-label", unref(t)("lora.caption.assistOptionsAria"))} data-v-aa080a83${_scopeId2}><div class="field-grid field-grid--three" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.assistLanguage"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.assistLanguageAria"))} data-v-aa080a83${_scopeId2}><option value="en" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistLanguage)) ? ssrLooseContain(unref(captionAssistLanguage), "en") : ssrLooseEqual(unref(captionAssistLanguage), "en")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("common.language.english"))}</option><option value="ja" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistLanguage)) ? ssrLooseContain(unref(captionAssistLanguage), "ja") : ssrLooseEqual(unref(captionAssistLanguage), "ja")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("common.language.japanese"))}</option></select></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionStyle"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.captionStyleAria"))} data-v-aa080a83${_scopeId2}><option value="tags" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistStyle)) ? ssrLooseContain(unref(captionAssistStyle), "tags") : ssrLooseEqual(unref(captionAssistStyle), "tags")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tagsRecommended"))}</option><option value="natural" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistStyle)) ? ssrLooseContain(unref(captionAssistStyle), "natural") : ssrLooseEqual(unref(captionAssistStyle), "natural")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tagFirstNatural"))}</option></select></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.maxTags"))}</span><input${ssrRenderAttr("value", unref(captionAssistMaxTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.maxTagsAria"))} type="number" min="1" max="80" data-v-aa080a83${_scopeId2}></label></div><div class="field-grid field-grid--three" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.provider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.providerAria"))} data-v-aa080a83${_scopeId2}><option value="prompt_only" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "prompt_only") : ssrLooseEqual(unref(captionAssistProviderMode), "prompt_only")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.promptOnly"))}</option><option value="openai_compatible" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "openai_compatible") : ssrLooseEqual(unref(captionAssistProviderMode), "openai_compatible")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerOpenAICompatible"))}</option><option value="openai_responses" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "openai_responses") : ssrLooseEqual(unref(captionAssistProviderMode), "openai_responses")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerOpenAIResponses"))}</option><option value="anthropic" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "anthropic") : ssrLooseEqual(unref(captionAssistProviderMode), "anthropic")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerAnthropic"))}</option><option value="gemini" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "gemini") : ssrLooseEqual(unref(captionAssistProviderMode), "gemini")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerGemini"))}</option></select></label><label class="${ssrRenderClass([{ "field--disabled": !unref(captionAssistUsesProvider) }, "field"])}" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.model"))}</span><input${ssrRenderAttr("value", unref(captionAssistModelInput))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.providerModelAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.providerModelPlaceholder"))}${ssrIncludeBooleanAttr(!unref(captionAssistUsesProvider) || Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-aa080a83${_scopeId2}></label><label class="${ssrRenderClass([{ "field--disabled": !unref(captionAssistUsesProvider) }, "field"])}" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.timeout"))}</span><input${ssrRenderAttr("value", unref(captionAssistTimeoutInput))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.providerTimeoutAria"))} type="number" min="1" max="300"${ssrIncludeBooleanAttr(!unref(captionAssistUsesProvider) || Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-aa080a83${_scopeId2}></label></div>`);
+                      _push3(`<section class="training-dataset-panel training-dataset-panel--assist"${ssrRenderAttr("aria-label", unref(t)("lora.caption.assistOptionsAria"))} data-v-b5233915${_scopeId2}><div class="field-grid field-grid--three" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.assistLanguage"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.assistLanguageAria"))} data-v-b5233915${_scopeId2}><option value="en" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistLanguage)) ? ssrLooseContain(unref(captionAssistLanguage), "en") : ssrLooseEqual(unref(captionAssistLanguage), "en")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("common.language.english"))}</option><option value="ja" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistLanguage)) ? ssrLooseContain(unref(captionAssistLanguage), "ja") : ssrLooseEqual(unref(captionAssistLanguage), "ja")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("common.language.japanese"))}</option></select></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.captionStyle"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.captionStyleAria"))} data-v-b5233915${_scopeId2}><option value="tags" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistStyle)) ? ssrLooseContain(unref(captionAssistStyle), "tags") : ssrLooseEqual(unref(captionAssistStyle), "tags")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tagsRecommended"))}</option><option value="natural" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistStyle)) ? ssrLooseContain(unref(captionAssistStyle), "natural") : ssrLooseEqual(unref(captionAssistStyle), "natural")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.tagFirstNatural"))}</option></select></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.maxTags"))}</span><input${ssrRenderAttr("value", unref(captionAssistMaxTags))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.maxTagsAria"))} type="number" min="1" max="80" data-v-b5233915${_scopeId2}></label></div><div class="field-grid field-grid--three" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.provider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.providerAria"))} data-v-b5233915${_scopeId2}><option value="prompt_only" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "prompt_only") : ssrLooseEqual(unref(captionAssistProviderMode), "prompt_only")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.promptOnly"))}</option><option value="openai_compatible" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "openai_compatible") : ssrLooseEqual(unref(captionAssistProviderMode), "openai_compatible")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerOpenAICompatible"))}</option><option value="openai_responses" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "openai_responses") : ssrLooseEqual(unref(captionAssistProviderMode), "openai_responses")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerOpenAIResponses"))}</option><option value="anthropic" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "anthropic") : ssrLooseEqual(unref(captionAssistProviderMode), "anthropic")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerAnthropic"))}</option><option value="gemini" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderMode)) ? ssrLooseContain(unref(captionAssistProviderMode), "gemini") : ssrLooseEqual(unref(captionAssistProviderMode), "gemini")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.providerGemini"))}</option></select></label><label class="${ssrRenderClass([{ "field--disabled": !unref(captionAssistUsesProvider) }, "field"])}" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.model"))}</span><input${ssrRenderAttr("value", unref(captionAssistModelInput))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.providerModelAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.providerModelPlaceholder"))}${ssrIncludeBooleanAttr(!unref(captionAssistUsesProvider) || Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-b5233915${_scopeId2}></label><label class="${ssrRenderClass([{ "field--disabled": !unref(captionAssistUsesProvider) }, "field"])}" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.timeout"))}</span><input${ssrRenderAttr("value", unref(captionAssistTimeoutInput))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.providerTimeoutAria"))} type="number" min="1" max="300"${ssrIncludeBooleanAttr(!unref(captionAssistUsesProvider) || Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-b5233915${_scopeId2}></label></div>`);
                       if (unref(captionAssistUsesProvider)) {
-                        _push3(`<div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.savedProvider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.savedProviderAria"))} data-v-aa080a83${_scopeId2}><option value="" data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderPresetId)) ? ssrLooseContain(unref(captionAssistProviderPresetId), "") : ssrLooseEqual(unref(captionAssistProviderPresetId), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.manualEndpoint"))}</option><!--[-->`);
+                        _push3(`<div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.savedProvider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.savedProviderAria"))} data-v-b5233915${_scopeId2}><option value="" data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderPresetId)) ? ssrLooseContain(unref(captionAssistProviderPresetId), "") : ssrLooseEqual(unref(captionAssistProviderPresetId), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.manualEndpoint"))}</option><!--[-->`);
                         ssrRenderList(unref(captionAssistProviders), (provider) => {
-                          _push3(`<option${ssrRenderAttr("value", provider.id)} data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderPresetId)) ? ssrLooseContain(unref(captionAssistProviderPresetId), provider.id) : ssrLooseEqual(unref(captionAssistProviderPresetId), provider.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(provider.name || provider.id)}</option>`);
+                          _push3(`<option${ssrRenderAttr("value", provider.id)} data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistProviderPresetId)) ? ssrLooseContain(unref(captionAssistProviderPresetId), provider.id) : ssrLooseEqual(unref(captionAssistProviderPresetId), provider.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(provider.name || provider.id)}</option>`);
                         });
-                        _push3(`<!--]--></select></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.apiKey"))}</span><input${ssrRenderAttr("value", unref(captionAssistApiKey))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.apiKeyAria"))} autocomplete="off"${ssrRenderAttr("placeholder", unref(t)("lora.caption.perRequestOnly"))} type="password" data-v-aa080a83${_scopeId2}></label></div>`);
+                        _push3(`<!--]--></select></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.apiKey"))}</span><input${ssrRenderAttr("value", unref(captionAssistApiKey))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.apiKeyAria"))} autocomplete="off"${ssrRenderAttr("placeholder", unref(t)("lora.caption.perRequestOnly"))} type="password" data-v-b5233915${_scopeId2}></label></div>`);
                       } else {
                         _push3(`<!---->`);
                       }
                       if (unref(captionAssistUsesProvider)) {
-                        _push3(`<div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.apiKeyEnvVar"))}</span><input${ssrRenderAttr("value", unref(captionAssistApiKeyEnvVar))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.apiKeyEnvVarAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.apiKeyEnvVarPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.selectedEnvVar"))}</span><input${ssrRenderAttr("value", unref(captionAssistApiKeyEnvVarValue))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.selectedEnvVarAria"))} readonly data-v-aa080a83${_scopeId2}></label><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistIncludeImage)) ? ssrLooseContain(unref(captionAssistIncludeImage), null) : unref(captionAssistIncludeImage)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.includeImageAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sendImage"))}</span></label></div>`);
+                        _push3(`<div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.apiKeyEnvVar"))}</span><input${ssrRenderAttr("value", unref(captionAssistApiKeyEnvVar))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.apiKeyEnvVarAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.apiKeyEnvVarPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.selectedEnvVar"))}</span><input${ssrRenderAttr("value", unref(captionAssistApiKeyEnvVarValue))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.selectedEnvVarAria"))} readonly data-v-b5233915${_scopeId2}></label><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistIncludeImage)) ? ssrLooseContain(unref(captionAssistIncludeImage), null) : unref(captionAssistIncludeImage)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.includeImageAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.sendImage"))}</span></label></div>`);
                       } else {
                         _push3(`<!---->`);
                       }
                       if (unref(captionAssistUsesProvider)) {
-                        _push3(`<div class="field-grid" data-v-aa080a83${_scopeId2}><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.endpoint"))}</span><input${ssrRenderAttr("value", unref(captionAssistEndpoint))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.endpointAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.endpointPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-aa080a83${_scopeId2}></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.selectedEndpoint"))}</span><input${ssrRenderAttr("value", unref(captionAssistEndpointValue))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.selectedEndpointAria"))} readonly data-v-aa080a83${_scopeId2}></label></div>`);
+                        _push3(`<div class="field-grid" data-v-b5233915${_scopeId2}><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.endpoint"))}</span><input${ssrRenderAttr("value", unref(captionAssistEndpoint))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.endpointAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.endpointPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedCaptionAssistProvider))) ? " disabled" : ""} data-v-b5233915${_scopeId2}></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.selectedEndpoint"))}</span><input${ssrRenderAttr("value", unref(captionAssistEndpointValue))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.selectedEndpointAria"))} readonly data-v-b5233915${_scopeId2}></label></div>`);
                       } else {
                         _push3(`<!---->`);
                       }
                       if (unref(selectedCaptionAssistProvider)) {
-                        _push3(`<small class="settings-message" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.usingSavedProvider", { provider: unref(selectedCaptionAssistProvider).name || unref(selectedCaptionAssistProvider).id }))}</small>`);
+                        _push3(`<small class="settings-message" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.usingSavedProvider", { provider: unref(selectedCaptionAssistProvider).name || unref(selectedCaptionAssistProvider).id }))}</small>`);
                       } else {
                         _push3(`<!---->`);
                       }
-                      _push3(`<label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.extraInstruction"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.extraInstructionAria"))} rows="2" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(captionAssistInstruction))}</textarea></label><div class="field-grid field-grid--three" data-v-aa080a83${_scopeId2}><label class="field field--checkbox" data-v-aa080a83${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistOnlyMissing)) ? ssrLooseContain(unref(captionAssistOnlyMissing), null) : unref(captionAssistOnlyMissing)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.onlyMissingAria"))} type="checkbox" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.onlyEmptyCaptions"))}</span></label><label class="field" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchLimit"))}</span><input${ssrRenderAttr("value", unref(captionAssistBatchLimit))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.batchLimitAria"))} type="number" min="1" max="100" data-v-aa080a83${_scopeId2}></label><div class="training-stat" data-v-aa080a83${_scopeId2}><strong data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(selectedDatasetMissingCaptionCount))}</strong><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.emptyDraftSummary", { drafts: String(unref(selectedDatasetDraftCount)) }))}</span></div></div><div class="asset-actions" data-v-aa080a83${_scopeId2}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(selectedDataset).items.length) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(captionAssistDatasetActionLabel))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDatasetDraftCount)) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.saveDraftsAsSources"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDatasetDraftCount)) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.applyAllDrafts"))}</button></div>`);
+                      _push3(`<label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.extraInstruction"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.extraInstructionAria"))} rows="2" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(captionAssistInstruction))}</textarea></label><div class="field-grid field-grid--three" data-v-b5233915${_scopeId2}><label class="field field--checkbox" data-v-b5233915${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(captionAssistOnlyMissing)) ? ssrLooseContain(unref(captionAssistOnlyMissing), null) : unref(captionAssistOnlyMissing)) ? " checked" : ""}${ssrRenderAttr("aria-label", unref(t)("lora.caption.onlyMissingAria"))} type="checkbox" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.onlyEmptyCaptions"))}</span></label><label class="field" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchLimit"))}</span><input${ssrRenderAttr("value", unref(captionAssistBatchLimit))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.batchLimitAria"))} type="number" min="1" max="100" data-v-b5233915${_scopeId2}></label><div class="training-stat" data-v-b5233915${_scopeId2}><strong data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(selectedDatasetMissingCaptionCount))}</strong><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.emptyDraftSummary", { drafts: String(unref(selectedDatasetDraftCount)) }))}</span></div></div><div class="asset-actions" data-v-b5233915${_scopeId2}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDataset) || !unref(selectedDataset).items.length) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(captionAssistDatasetActionLabel))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDatasetDraftCount)) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.saveDraftsAsSources"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(selectedDatasetDraftCount)) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.applyAllDrafts"))}</button></div>`);
                       if (unref(captionAssistBatchState)) {
-                        _push3(`<section class="caption-assist-batch-results"${ssrRenderAttr("aria-label", unref(t)("lora.caption.batchResultsAria"))} data-v-aa080a83${_scopeId2}><div class="analysis-stats" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchSucceeded", { count: String(unref(captionAssistBatchState).succeeded_count) }))}</span><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchFailed", { count: String(unref(captionAssistBatchState).failed_count) }))}</span><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchPending", { count: String(unref(captionAssistBatchState).pending_count) }))}</span></div><div class="training-list training-list--compact" data-v-aa080a83${_scopeId2}><!--[-->`);
+                        _push3(`<section class="caption-assist-batch-results"${ssrRenderAttr("aria-label", unref(t)("lora.caption.batchResultsAria"))} data-v-b5233915${_scopeId2}><div class="analysis-stats" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchSucceeded", { count: String(unref(captionAssistBatchState).succeeded_count) }))}</span><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchFailed", { count: String(unref(captionAssistBatchState).failed_count) }))}</span><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchPending", { count: String(unref(captionAssistBatchState).pending_count) }))}</span></div><div class="training-list training-list--compact" data-v-b5233915${_scopeId2}><!--[-->`);
                         ssrRenderList(unref(captionAssistBatchState).rows, (row) => {
-                          _push3(`<div class="dataset-row" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(filenameFromPath2(unref(selectedDataset)?.items.find((item) => item.id === row.item_id)?.image_path ?? row.item_id))}</span><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(row.message)}</small><span class="${ssrRenderClass(["status-pill", row.status === "failed" ? "status-pill--missing" : row.status === "success" ? "status-pill--installed" : "status-pill--warning"])}" data-v-aa080a83${_scopeId2}>${ssrInterpolate(row.status === "failed" ? unref(t)("lora.caption.batchStatusFailed") : row.status === "success" ? unref(t)("lora.caption.batchStatusSuccess") : unref(t)("lora.caption.batchStatusPending"))}</span></div>`);
+                          _push3(`<div class="dataset-row" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(filenameFromPath2(unref(selectedDataset)?.items.find((item) => item.id === row.item_id)?.image_path ?? row.item_id))}</span><small data-v-b5233915${_scopeId2}>${ssrInterpolate(row.message)}</small><span class="${ssrRenderClass(["status-pill", row.status === "failed" ? "status-pill--missing" : row.status === "success" ? "status-pill--installed" : "status-pill--warning"])}" data-v-b5233915${_scopeId2}>${ssrInterpolate(row.status === "failed" ? unref(t)("lora.caption.batchStatusFailed") : row.status === "success" ? unref(t)("lora.caption.batchStatusSuccess") : unref(t)("lora.caption.batchStatusPending"))}</span></div>`);
                         });
-                        _push3(`<!--]--></div><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(captionAssistBatchState).failed_count) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.retryFailed"))}</button></section>`);
+                        _push3(`<!--]--></div><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(captionAssistBatchState).failed_count) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.retryFailed"))}</button></section>`);
                       } else {
                         _push3(`<!---->`);
                       }
                       if (unref(captionApplyBatchState)) {
-                        _push3(`<section class="caption-assist-batch-results"${ssrRenderAttr("aria-label", unref(t)("lora.caption.applyResultsAria"))} data-v-aa080a83${_scopeId2}><div class="analysis-stats" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchAppliedCount", { count: String(unref(captionApplyBatchState).succeeded_count) }))}</span><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchFailed", { count: String(unref(captionApplyBatchState).failed_count) }))}</span></div><div class="training-list training-list--compact" data-v-aa080a83${_scopeId2}><!--[-->`);
+                        _push3(`<section class="caption-assist-batch-results"${ssrRenderAttr("aria-label", unref(t)("lora.caption.applyResultsAria"))} data-v-b5233915${_scopeId2}><div class="analysis-stats" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchAppliedCount", { count: String(unref(captionApplyBatchState).succeeded_count) }))}</span><span data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.batchFailed", { count: String(unref(captionApplyBatchState).failed_count) }))}</span></div><div class="training-list training-list--compact" data-v-b5233915${_scopeId2}><!--[-->`);
                         ssrRenderList(unref(captionApplyBatchState).rows, (row) => {
-                          _push3(`<div class="dataset-row" data-v-aa080a83${_scopeId2}><span data-v-aa080a83${_scopeId2}>${ssrInterpolate(filenameFromPath2(unref(selectedDataset)?.items.find((item) => item.id === row.item_id)?.image_path ?? row.item_id))}</span><small data-v-aa080a83${_scopeId2}>${ssrInterpolate(row.message)}</small></div>`);
+                          _push3(`<div class="dataset-row" data-v-b5233915${_scopeId2}><span data-v-b5233915${_scopeId2}>${ssrInterpolate(filenameFromPath2(unref(selectedDataset)?.items.find((item) => item.id === row.item_id)?.image_path ?? row.item_id))}</span><small data-v-b5233915${_scopeId2}>${ssrInterpolate(row.message)}</small></div>`);
                         });
-                        _push3(`<!--]--></div><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(captionApplyBatchState).failed_count) ? " disabled" : ""} data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.retryFailed"))}</button></section>`);
+                        _push3(`<!--]--></div><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(captionApplyBatchState).failed_count) ? " disabled" : ""} data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(t)("lora.caption.retryFailed"))}</button></section>`);
                       } else {
                         _push3(`<!---->`);
                       }
                       if (unref(loraCaptionAssistError)) {
-                        _push3(`<p class="error" aria-live="assertive" data-v-aa080a83${_scopeId2}>${ssrInterpolate(unref(loraCaptionAssistError))}</p>`);
+                        _push3(`<p class="error" aria-live="assertive" data-v-b5233915${_scopeId2}>${ssrInterpolate(unref(loraCaptionAssistError))}</p>`);
                       } else {
                         _push3(`<!---->`);
                       }
@@ -45010,7 +45700,11 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                         key: 3,
                         class: "error",
                         "aria-live": "assertive"
-                      }, toDisplayString(unref(loraCaptionSourceError)), 1)) : createCommentVNode("", true)
+                      }, toDisplayString(unref(loraCaptionSourceError)), 1)) : unref(captionSourceFeedback) && unref(captionSourceFeedback).datasetId === unref(selectedDataset)?.id ? (openBlock(), createBlock("p", {
+                        key: 4,
+                        class: "caption-source-feedback",
+                        role: "status"
+                      }, toDisplayString(unref(captionSourceFeedback).text), 1)) : createCommentVNode("", true)
                     ], 8, ["aria-label"]),
                     unref(selectedDatasetCaptionCoverage) ? (openBlock(), createBlock("section", {
                       key: 1,
@@ -45373,7 +46067,7 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
         }),
         extensions: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="lora-training-extension-docks" data-v-aa080a83${_scopeId}>`);
+            _push2(`<div class="lora-training-extension-docks" data-v-b5233915${_scopeId}>`);
             _push2(ssrRenderComponent(ExtensionSurfaceDock, { surface: "lora_training.tool" }, null, _parent2, _scopeId));
             _push2(ssrRenderComponent(ExtensionSurfaceDock, { surface: "lora_training.action" }, null, _parent2, _scopeId));
             _push2(`</div>`);
@@ -45390,36 +46084,36 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
           if (_push2) {
             ssrRenderTeleport(_push2, (_push3) => {
               if (unref(loraPathPickerConfig) && !unref(nativePathPickerOpen)) {
-                _push3(`<div class="lora-path-picker-backdrop" role="presentation" data-v-aa080a83${_scopeId}><section class="lora-path-picker-dialog" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(loraPathPickerConfig).title)} data-v-aa080a83${_scopeId}><header class="caption-review-dialog__header" data-v-aa080a83${_scopeId}><div data-v-aa080a83${_scopeId}><p class="eyebrow" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.title"))}</p><h2 data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(loraPathPickerConfig).title)}</h2></div><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.close"))} data-v-aa080a83${_scopeId}> × </button></header><p class="settings-message" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(loraPathPickerConfig).description)}</p><div class="lora-path-picker-columns" data-v-aa080a83${_scopeId}><section class="lora-path-picker-column"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.candidatesAria"))} data-v-aa080a83${_scopeId}><div class="lora-path-picker-section-title" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.usefulPaths"))}</span><small data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.usefulPathsHelp"))}</small></div><div class="lora-path-picker-list" data-v-aa080a83${_scopeId}><!--[-->`);
+                _push3(`<div class="lora-path-picker-backdrop" role="presentation" data-v-b5233915${_scopeId}><section class="lora-path-picker-dialog" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(loraPathPickerConfig).title)} data-v-b5233915${_scopeId}><header class="caption-review-dialog__header" data-v-b5233915${_scopeId}><div data-v-b5233915${_scopeId}><p class="eyebrow" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.title"))}</p><h2 data-v-b5233915${_scopeId}>${ssrInterpolate(unref(loraPathPickerConfig).title)}</h2></div><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.close"))} data-v-b5233915${_scopeId}> × </button></header><p class="settings-message" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(loraPathPickerConfig).description)}</p><div class="lora-path-picker-columns" data-v-b5233915${_scopeId}><section class="lora-path-picker-column"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.candidatesAria"))} data-v-b5233915${_scopeId}><div class="lora-path-picker-section-title" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.usefulPaths"))}</span><small data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.usefulPathsHelp"))}</small></div><div class="lora-path-picker-list" data-v-b5233915${_scopeId}><!--[-->`);
                 ssrRenderList(unref(loraPathPickerConfig).candidates, (candidate) => {
-                  _push3(`<article class="lora-path-picker-option" data-v-aa080a83${_scopeId}><button class="lora-path-picker-option__main" type="button" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(candidate.label)}</span><strong data-v-aa080a83${_scopeId}>${ssrInterpolate(candidate.path)}</strong><small data-v-aa080a83${_scopeId}>${ssrInterpolate(candidate.note)}</small></button><button class="icon-button" type="button" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.open"))}</button></article>`);
+                  _push3(`<article class="lora-path-picker-option" data-v-b5233915${_scopeId}><button class="lora-path-picker-option__main" type="button" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(candidate.label)}</span><strong data-v-b5233915${_scopeId}>${ssrInterpolate(candidate.path)}</strong><small data-v-b5233915${_scopeId}>${ssrInterpolate(candidate.note)}</small></button><button class="icon-button" type="button" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.open"))}</button></article>`);
                 });
-                _push3(`<!--]--></div></section><section class="lora-path-picker-column"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.localBrowserAria"))} data-v-aa080a83${_scopeId}><div class="lora-path-picker-section-title" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.localBrowser"))}</span>`);
+                _push3(`<!--]--></div></section><section class="lora-path-picker-column"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.localBrowserAria"))} data-v-b5233915${_scopeId}><div class="lora-path-picker-section-title" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.localBrowser"))}</span>`);
                 if (unref(filesystemBrowser)?.current_path) {
-                  _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(filesystemBrowser).current_path)}</small>`);
+                  _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(unref(filesystemBrowser).current_path)}</small>`);
                 } else {
-                  _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.selectRoot"))}</small>`);
+                  _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.selectRoot"))}</small>`);
                 }
-                _push3(`</div><div class="lora-path-picker-actions" data-v-aa080a83${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(filesystemBrowser)?.parent_path || unref(filesystemBrowserLoading)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.up"))}</button>`);
+                _push3(`</div><div class="lora-path-picker-actions" data-v-b5233915${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(filesystemBrowser)?.parent_path || unref(filesystemBrowserLoading)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.up"))}</button>`);
                 if (unref(loraPathPickerConfig).target === "directory" && unref(filesystemBrowser)?.current_path) {
-                  _push3(`<button class="primary-button" type="button" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.selectCurrentFolder"))}</button>`);
+                  _push3(`<button class="primary-button" type="button" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.selectCurrentFolder"))}</button>`);
                 } else {
                   _push3(`<!---->`);
                 }
                 _push3(`</div>`);
                 if (unref(filesystemBrowserError)) {
-                  _push3(`<p class="error" aria-live="assertive" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(filesystemBrowserError))}</p>`);
+                  _push3(`<p class="error" aria-live="assertive" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(filesystemBrowserError))}</p>`);
                 } else {
                   _push3(`<!---->`);
                 }
                 if (unref(filesystemBrowserLoading)) {
-                  _push3(`<div class="empty-note" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.loading"))}</div>`);
+                  _push3(`<div class="empty-note" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.loading"))}</div>`);
                 } else {
-                  _push3(`<div class="lora-path-picker-list lora-path-picker-list--browser" data-v-aa080a83${_scopeId}><!--[-->`);
+                  _push3(`<div class="lora-path-picker-list lora-path-picker-list--browser" data-v-b5233915${_scopeId}><!--[-->`);
                   ssrRenderList(unref(filesystemBrowser)?.entries ?? [], (entry2) => {
-                    _push3(`<article class="${ssrRenderClass([{ "lora-path-picker-option--file": entry2.kind === "file" }, "lora-path-picker-option lora-path-picker-option--entry"])}" data-v-aa080a83${_scopeId}><button class="lora-path-picker-option__main" type="button" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(entry2.kind)}</span><strong data-v-aa080a83${_scopeId}>${ssrInterpolate(entry2.name)}</strong><small data-v-aa080a83${_scopeId}>${ssrInterpolate(entry2.path)}</small></button>`);
+                    _push3(`<article class="${ssrRenderClass([{ "lora-path-picker-option--file": entry2.kind === "file" }, "lora-path-picker-option lora-path-picker-option--entry"])}" data-v-b5233915${_scopeId}><button class="lora-path-picker-option__main" type="button" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(entry2.kind)}</span><strong data-v-b5233915${_scopeId}>${ssrInterpolate(entry2.name)}</strong><small data-v-b5233915${_scopeId}>${ssrInterpolate(entry2.path)}</small></button>`);
                     if (entry2.selectable) {
-                      _push3(`<button class="icon-button" type="button" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.select"))}</button>`);
+                      _push3(`<button class="icon-button" type="button" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.pathPicker.select"))}</button>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -45434,44 +46128,44 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
             }, "body", false, _parent2);
             ssrRenderTeleport(_push2, (_push3) => {
               if (unref(selectedCaptionReviewItem)) {
-                _push3(`<div class="caption-review-backdrop" role="presentation" data-v-aa080a83${_scopeId}><section class="caption-review-dialog" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("lora.caption.imageReviewAria"))} data-v-aa080a83${_scopeId}><header class="caption-review-dialog__header" data-v-aa080a83${_scopeId}><div data-v-aa080a83${_scopeId}><p class="eyebrow" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.captionReview"))}</p><h2 data-v-aa080a83${_scopeId}>${ssrInterpolate(filenameFromPath2(unref(selectedCaptionReviewItem).image_path))}</h2></div><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.close"))} data-v-aa080a83${_scopeId}> × </button></header><div class="caption-review-dialog__body" data-v-aa080a83${_scopeId}><figure class="caption-review-preview" data-v-aa080a83${_scopeId}><img${ssrRenderAttr("src", datasetItemImageUrl(unref(selectedCaptionReviewItem)))}${ssrRenderAttr("alt", `LoRA source ${filenameFromPath2(unref(selectedCaptionReviewItem).image_path)}`)} data-v-aa080a83${_scopeId}><figcaption data-v-aa080a83${_scopeId}>${ssrInterpolate(filenameFromPath2(unref(selectedCaptionReviewItem).image_path))}</figcaption></figure><div class="caption-review-editor" data-v-aa080a83${_scopeId}><label class="field" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.finalCaption"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.finalCaptionAria"))} rows="6" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(reviewItemCaptionText))}</textarea></label><label class="field" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.trainingTags"))}</span><input${ssrRenderAttr("value", unref(reviewItemTagsText))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.trainingTagsAria"))} data-v-aa080a83${_scopeId}></label>`);
+                _push3(`<div class="caption-review-backdrop" role="presentation" data-v-b5233915${_scopeId}><section class="caption-review-dialog" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("lora.caption.imageReviewAria"))} data-v-b5233915${_scopeId}><header class="caption-review-dialog__header" data-v-b5233915${_scopeId}><div data-v-b5233915${_scopeId}><p class="eyebrow" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.captionReview"))}</p><h2 data-v-b5233915${_scopeId}>${ssrInterpolate(filenameFromPath2(unref(selectedCaptionReviewItem).image_path))}</h2></div><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("lora.pathPicker.close"))} data-v-b5233915${_scopeId}> × </button></header><div class="caption-review-dialog__body" data-v-b5233915${_scopeId}><figure class="caption-review-preview" data-v-b5233915${_scopeId}><img${ssrRenderAttr("src", datasetItemImageUrl(unref(selectedCaptionReviewItem)))}${ssrRenderAttr("alt", `LoRA source ${filenameFromPath2(unref(selectedCaptionReviewItem).image_path)}`)} data-v-b5233915${_scopeId}><figcaption data-v-b5233915${_scopeId}>${ssrInterpolate(filenameFromPath2(unref(selectedCaptionReviewItem).image_path))}</figcaption></figure><div class="caption-review-editor" data-v-b5233915${_scopeId}><label class="field" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.finalCaption"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.finalCaptionAria"))} rows="6" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(reviewItemCaptionText))}</textarea></label><label class="field" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.trainingTags"))}</span><input${ssrRenderAttr("value", unref(reviewItemTagsText))}${ssrRenderAttr("aria-label", unref(t)("lora.caption.trainingTagsAria"))} data-v-b5233915${_scopeId}></label>`);
                 if (unref(loraCaptionReviewError)) {
-                  _push3(`<p class="error" aria-live="assertive" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(loraCaptionReviewError))}</p>`);
+                  _push3(`<p class="error" aria-live="assertive" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(loraCaptionReviewError))}</p>`);
                 } else {
                   _push3(`<!---->`);
                 }
-                _push3(`<section class="caption-coverage-card caption-coverage-card--modal"${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewCoverageAria"))} data-v-aa080a83${_scopeId}><div class="caption-source-editor__header" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.coverage"))}</span>`);
+                _push3(`<section class="caption-coverage-card caption-coverage-card--modal"${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewCoverageAria"))} data-v-b5233915${_scopeId}><div class="caption-source-editor__header" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.coverage"))}</span>`);
                 if (captionCoverageForItem(unref(selectedCaptionReviewItem))) {
-                  _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(coverageReviewLabel(captionCoverageForItem(unref(selectedCaptionReviewItem))?.needs_review))}</small>`);
+                  _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(coverageReviewLabel(captionCoverageForItem(unref(selectedCaptionReviewItem))?.needs_review))}</small>`);
                 } else {
-                  _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.auditCoverage"))}</button>`);
+                  _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.auditCoverage"))}</button>`);
                 }
                 _push3(`</div>`);
                 if (captionCoverageForItem(unref(selectedCaptionReviewItem))) {
-                  _push3(`<!--[--><div class="analysis-stats" data-v-aa080a83${_scopeId}><span class="${ssrRenderClass(captionCoverageForItem(unref(selectedCaptionReviewItem))?.needs_review ? "status-pill status-pill--warning" : "status-pill status-pill--installed")}" data-v-aa080a83${_scopeId}>${ssrInterpolate(coverageStatusLabel(captionCoverageForItem(unref(selectedCaptionReviewItem))?.needs_review))}</span>`);
+                  _push3(`<!--[--><div class="analysis-stats" data-v-b5233915${_scopeId}><span class="${ssrRenderClass(captionCoverageForItem(unref(selectedCaptionReviewItem))?.needs_review ? "status-pill status-pill--warning" : "status-pill status-pill--installed")}" data-v-b5233915${_scopeId}>${ssrInterpolate(coverageStatusLabel(captionCoverageForItem(unref(selectedCaptionReviewItem))?.needs_review))}</span>`);
                   if (captionCoverageForItem(unref(selectedCaptionReviewItem))?.missing_final_categories.length) {
-                    _push3(`<span data-v-aa080a83${_scopeId}>${ssrInterpolate(missingCategoriesLabel(captionCoverageForItem(unref(selectedCaptionReviewItem))?.missing_final_categories ?? []))}</span>`);
+                    _push3(`<span data-v-b5233915${_scopeId}>${ssrInterpolate(missingCategoriesLabel(captionCoverageForItem(unref(selectedCaptionReviewItem))?.missing_final_categories ?? []))}</span>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`</div><div class="tag-suggestion-list" data-v-aa080a83${_scopeId}><!--[-->`);
+                  _push3(`</div><div class="tag-suggestion-list" data-v-b5233915${_scopeId}><!--[-->`);
                   ssrRenderList(captionCoverageForItem(unref(selectedCaptionReviewItem))?.final_categories ?? [], (category) => {
-                    _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(categoryLabel("final", category))}</small>`);
+                    _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(categoryLabel("final", category))}</small>`);
                   });
                   _push3(`<!--]--></div>`);
                   if (captionCoverageForItem(unref(selectedCaptionReviewItem))?.source_categories.length) {
-                    _push3(`<div class="tag-suggestion-list tag-suggestion-list--source" data-v-aa080a83${_scopeId}><!--[-->`);
+                    _push3(`<div class="tag-suggestion-list tag-suggestion-list--source" data-v-b5233915${_scopeId}><!--[-->`);
                     ssrRenderList(captionCoverageForItem(unref(selectedCaptionReviewItem))?.source_categories ?? [], (category) => {
-                      _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(categoryLabel("source", category))}</small>`);
+                      _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(categoryLabel("source", category))}</small>`);
                     });
                     _push3(`<!--]--></div>`);
                   } else {
                     _push3(`<!---->`);
                   }
                   if (captionCoverageForItem(unref(selectedCaptionReviewItem))?.warnings.length) {
-                    _push3(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-aa080a83${_scopeId}><!--[-->`);
+                    _push3(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-b5233915${_scopeId}><!--[-->`);
                     ssrRenderList(captionCoverageForItem(unref(selectedCaptionReviewItem))?.warnings ?? [], (warning) => {
-                      _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(loraWarningLabel(warning))}</small>`);
+                      _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(loraWarningLabel(warning))}</small>`);
                     });
                     _push3(`<!--]--></div>`);
                   } else {
@@ -45479,56 +46173,56 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
                   }
                   _push3(`<!--]-->`);
                 } else {
-                  _push3(`<small class="settings-message" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.runCoverageAuditHelp"))}</small>`);
+                  _push3(`<small class="settings-message" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.runCoverageAuditHelp"))}</small>`);
                 }
-                _push3(`</section><div class="caption-review-evidence" data-v-aa080a83${_scopeId}><div class="caption-source-editor__header" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.sourceEvidence"))}</span><small data-v-aa080a83${_scopeId}>${ssrInterpolate(savedSourcesLabel(unref(selectedCaptionReviewItem).caption_sources?.length ?? 0))}</small></div>`);
+                _push3(`</section><div class="caption-review-evidence" data-v-b5233915${_scopeId}><div class="caption-source-editor__header" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.sourceEvidence"))}</span><small data-v-b5233915${_scopeId}>${ssrInterpolate(savedSourcesLabel(unref(selectedCaptionReviewItem).caption_sources?.length ?? 0))}</small></div>`);
                 if (unref(selectedCaptionReviewItem).caption_sources?.length) {
-                  _push3(`<div class="caption-source-list caption-source-list--compact" data-v-aa080a83${_scopeId}><!--[-->`);
+                  _push3(`<div class="caption-source-list caption-source-list--compact" data-v-b5233915${_scopeId}><!--[-->`);
                   ssrRenderList(unref(selectedCaptionReviewItem).caption_sources, (source) => {
-                    _push3(`<article class="caption-source-card" data-v-aa080a83${_scopeId}><div data-v-aa080a83${_scopeId}><strong data-v-aa080a83${_scopeId}>${ssrInterpolate(captionSourceLabel(source))}</strong>`);
+                    _push3(`<article class="caption-source-card" data-v-b5233915${_scopeId}><div data-v-b5233915${_scopeId}><strong data-v-b5233915${_scopeId}>${ssrInterpolate(captionSourceLabel(source))}</strong>`);
                     if (source.label) {
-                      _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(source.label)}</small>`);
+                      _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(source.label)}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     _push3(`</div>`);
                     if (source.tags.length) {
-                      _push3(`<div class="tag-suggestion-list" data-v-aa080a83${_scopeId}><!--[-->`);
+                      _push3(`<div class="tag-suggestion-list" data-v-b5233915${_scopeId}><!--[-->`);
                       ssrRenderList(source.tags.slice(0, 16), (tag) => {
-                        _push3(`<small data-v-aa080a83${_scopeId}>${ssrInterpolate(tag)}</small>`);
+                        _push3(`<small data-v-b5233915${_scopeId}>${ssrInterpolate(tag)}</small>`);
                       });
                       _push3(`<!--]--></div>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (source.caption) {
-                      _push3(`<p data-v-aa080a83${_scopeId}>${ssrInterpolate(source.caption)}</p>`);
+                      _push3(`<p data-v-b5233915${_scopeId}>${ssrInterpolate(source.caption)}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`<div class="caption-source-card__actions" data-v-aa080a83${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.copyToCaption"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.editSource"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.removeSource"))}</button></div></article>`);
+                    _push3(`<div class="caption-source-card__actions" data-v-b5233915${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.copyToCaption"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.editSource"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.removeSource"))}</button></div></article>`);
                   });
                   _push3(`<!--]--></div>`);
                 } else {
-                  _push3(`<small class="settings-message" data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.noSourceEvidence"))}</small>`);
+                  _push3(`<small class="settings-message" data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.noSourceEvidence"))}</small>`);
                 }
-                _push3(`<div class="caption-source-inline-editor"${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceEditorAria"))} data-v-aa080a83${_scopeId}>`);
+                _push3(`<div class="caption-source-inline-editor"${ssrRenderAttr("aria-label", unref(t)("lora.caption.sourceEditorAria"))} data-v-b5233915${_scopeId}>`);
                 if (captionSourceDraftForItem(unref(selectedCaptionReviewItem)).id) {
-                  _push3(`<small class="settings-message" data-v-aa080a83${_scopeId}>${ssrInterpolate(editingSourceLabel(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).label))}</small>`);
+                  _push3(`<small class="settings-message" data-v-b5233915${_scopeId}>${ssrInterpolate(editingSourceLabel(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).label))}</small>`);
                 } else {
                   _push3(`<!---->`);
                 }
-                _push3(`<div class="caption-source-editor__grid" data-v-aa080a83${_scopeId}><label class="field" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.source"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceTypeAria"))} data-v-aa080a83${_scopeId}><!--[-->`);
+                _push3(`<div class="caption-source-editor__grid" data-v-b5233915${_scopeId}><label class="field" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.source"))}</span><select${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceTypeAria"))} data-v-b5233915${_scopeId}><!--[-->`);
                 ssrRenderList(unref(captionSourceTypeOptions), (option) => {
-                  _push3(`<option${ssrRenderAttr("value", option.value)} data-v-aa080a83${ssrIncludeBooleanAttr(Array.isArray(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).source_type) ? ssrLooseContain(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).source_type, option.value) : ssrLooseEqual(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).source_type, option.value)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+                  _push3(`<option${ssrRenderAttr("value", option.value)} data-v-b5233915${ssrIncludeBooleanAttr(Array.isArray(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).source_type) ? ssrLooseContain(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).source_type, option.value) : ssrLooseEqual(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).source_type, option.value)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
                 });
-                _push3(`<!--]--></select></label><label class="field" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.label"))}</span><input${ssrRenderAttr("value", captionSourceDraftForItem(unref(selectedCaptionReviewItem)).label)}${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceLabelAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.sourceLabelPlaceholder"))} data-v-aa080a83${_scopeId}></label></div><label class="field" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.sourceTags"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceTagsAria"))} rows="3"${ssrRenderAttr("placeholder", unref(t)("lora.caption.sourceTagsPlaceholder"))} data-v-aa080a83${_scopeId}>${ssrInterpolate(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).tags)}</textarea></label><label class="field" data-v-aa080a83${_scopeId}><span data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.sourceCaption"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceCaptionAria"))} rows="2" data-v-aa080a83${_scopeId}>${ssrInterpolate(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).caption)}</textarea></label><div class="asset-actions" data-v-aa080a83${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.saveSource"))}</button>`);
+                _push3(`<!--]--></select></label><label class="field" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.label"))}</span><input${ssrRenderAttr("value", captionSourceDraftForItem(unref(selectedCaptionReviewItem)).label)}${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceLabelAria"))}${ssrRenderAttr("placeholder", unref(t)("lora.caption.sourceLabelPlaceholder"))} data-v-b5233915${_scopeId}></label></div><label class="field" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.sourceTags"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceTagsAria"))} rows="3"${ssrRenderAttr("placeholder", unref(t)("lora.caption.sourceTagsPlaceholder"))} data-v-b5233915${_scopeId}>${ssrInterpolate(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).tags)}</textarea></label><label class="field" data-v-b5233915${_scopeId}><span data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.sourceCaption"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("lora.caption.reviewSourceCaptionAria"))} rows="2" data-v-b5233915${_scopeId}>${ssrInterpolate(captionSourceDraftForItem(unref(selectedCaptionReviewItem)).caption)}</textarea></label><div class="asset-actions" data-v-b5233915${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.saveSource"))}</button>`);
                 if (captionSourceDraftForItem(unref(selectedCaptionReviewItem)).id) {
-                  _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.clearEdit"))}</button>`);
+                  _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.clearEdit"))}</button>`);
                 } else {
                   _push3(`<!---->`);
                 }
-                _push3(`</div></div></div><div class="asset-actions" data-v-aa080a83${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.analyze"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(captionAssistUsesProvider) ? unref(t)("lora.caption.runLlm") : unref(t)("lora.caption.llmPrompt"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !analysisForItem(unref(selectedCaptionReviewItem))) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.applySuggestion"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !captionAssistForItem(unref(selectedCaptionReviewItem))) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.applyPromptBase"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-aa080a83${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.saveCaption"))}</button></div></div></div></section></div>`);
+                _push3(`</div></div></div><div class="asset-actions" data-v-b5233915${_scopeId}><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.analyze"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(captionAssistUsesProvider) ? unref(t)("lora.caption.runLlm") : unref(t)("lora.caption.llmPrompt"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !analysisForItem(unref(selectedCaptionReviewItem))) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.applySuggestion"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || !captionAssistForItem(unref(selectedCaptionReviewItem))) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.applyPromptBase"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b5233915${_scopeId}>${ssrInterpolate(unref(t)("lora.caption.saveCaption"))}</button></div></div></div></section></div>`);
               } else {
                 _push3(`<!---->`);
               }
@@ -45954,7 +46648,7 @@ _sfc_main$16.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/LoRATrainingView.vue");
   return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
 };
-const LoRATrainingView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$16, [["__scopeId", "data-v-aa080a83"]]), { __name: "StudioLoRATrainingView" });
+const LoRATrainingView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$16, [["__scopeId", "data-v-b5233915"]]), { __name: "StudioLoRATrainingView" });
 const _sfc_main$15 = /* @__PURE__ */ defineComponent({
   __name: "MergeWorkspaceBody",
   __ssrInlineRender: true,
@@ -46804,43 +47498,43 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         id: "merge-candidate-studio",
         class: "candidate-studio"
-      }, _attrs))} data-v-dc908f0f><header class="candidate-studio__header" data-v-dc908f0f><div data-v-dc908f0f><span class="candidate-studio__eyebrow" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzPrecheck"))}</span><h2 data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.candidateSetupTitle"))}</h2><small data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.candidateSetupHelp"))}</small></div><span class="candidate-studio__status"${ssrRenderAttr("data-status", __props.studioState.status)} data-v-dc908f0f>${ssrInterpolate(unref(t)(statusKeys[__props.studioState.status]))}</span></header><div class="candidate-studio__summary" data-v-dc908f0f><div data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.recipe"))}</span><strong data-v-dc908f0f>${ssrInterpolate(__props.recipeName)}</strong><small data-v-dc908f0f>${ssrInterpolate(__props.familyLabel)}</small></div><div data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.baseSettings"))}</span><strong data-v-dc908f0f>${ssrInterpolate(__props.baseLabel)}</strong><small data-v-dc908f0f>${ssrInterpolate(unref(t)(bindingKeys[__props.bindingState.status]))}</small></div><div data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.estimatedCandidates"))}</span><strong data-v-dc908f0f>${ssrInterpolate(__props.preflight.cellCount)}</strong><small data-v-dc908f0f>${ssrInterpolate(__props.preflight.counts.join(" × ") || "—")}</small></div><div data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.hiresState"))}</span><strong data-v-dc908f0f>${ssrInterpolate(__props.hiresLabel)}</strong></div></div><div class="candidate-studio__grid" data-v-dc908f0f><section class="candidate-studio__rail"${ssrRenderAttr("aria-label", unref(t)("merge.xyzGenerationSnapshot"))} data-v-dc908f0f><header data-v-dc908f0f><strong data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzGenerationSnapshot"))}</strong><small data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzGenerationSnapshotHelp"))}</small></header><div class="candidate-studio__actions" data-v-dc908f0f><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.bindCurrentGenerate"))}</button><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || !__props.bindingState.canRelease) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.releaseSnapshot"))}</button></div><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.historyBase"))}</span><input${ssrRenderAttr("value", __props.historyInput)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.historyBasePlaceholder"))} data-v-dc908f0f></label><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || __props.bindingState.status === "loading-history" || !__props.historyInput.trim()) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(__props.bindingState.status === "loading-history" ? unref(t)("merge.loadingHistorySettings") : unref(t)("merge.useHistorySettings"))}</button></section><section class="candidate-studio__axes"${ssrRenderAttr("aria-label", unref(t)("merge.xyzAxes"))} data-v-dc908f0f><header data-v-dc908f0f><strong data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzAxes"))}</strong><small data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzAxesHelp"))}</small></header><!--[-->`);
+      }, _attrs))} data-v-01a61ce1><header class="candidate-studio__header" data-v-01a61ce1><div data-v-01a61ce1><span class="candidate-studio__eyebrow" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzPrecheck"))}</span><h2 data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.candidateSetupTitle"))}</h2><small data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.candidateSetupHelp"))}</small></div><span class="candidate-studio__status"${ssrRenderAttr("data-status", __props.studioState.status)} data-v-01a61ce1>${ssrInterpolate(unref(t)(statusKeys[__props.studioState.status]))}</span></header><div class="candidate-studio__summary" data-v-01a61ce1><div data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.recipe"))}</span><strong data-v-01a61ce1>${ssrInterpolate(__props.recipeName)}</strong><small data-v-01a61ce1>${ssrInterpolate(__props.familyLabel)}</small></div><div data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.baseSettings"))}</span><strong data-v-01a61ce1>${ssrInterpolate(__props.baseLabel)}</strong><small data-v-01a61ce1>${ssrInterpolate(unref(t)(bindingKeys[__props.bindingState.status]))}</small></div><div data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.estimatedCandidates"))}</span><strong data-v-01a61ce1>${ssrInterpolate(__props.preflight.cellCount)}</strong><small data-v-01a61ce1>${ssrInterpolate(__props.preflight.counts.join(" × ") || "—")}</small></div><div data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.hiresState"))}</span><strong data-v-01a61ce1>${ssrInterpolate(__props.hiresLabel)}</strong></div></div><div class="candidate-studio__grid" data-v-01a61ce1><section class="candidate-studio__rail"${ssrRenderAttr("aria-label", unref(t)("merge.xyzGenerationSnapshot"))} data-v-01a61ce1><header data-v-01a61ce1><strong data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzGenerationSnapshot"))}</strong><small data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzGenerationSnapshotHelp"))}</small></header><div class="candidate-studio__actions" data-v-01a61ce1><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.bindCurrentGenerate"))}</button><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || !__props.bindingState.canRelease) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.releaseSnapshot"))}</button></div><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.historyBase"))}</span><input${ssrRenderAttr("value", __props.historyInput)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.historyBasePlaceholder"))} data-v-01a61ce1></label><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || __props.bindingState.status === "loading-history" || !__props.historyInput.trim()) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(__props.bindingState.status === "loading-history" ? unref(t)("merge.loadingHistorySettings") : unref(t)("merge.useHistorySettings"))}</button></section><section class="candidate-studio__axes"${ssrRenderAttr("aria-label", unref(t)("merge.xyzAxes"))} data-v-01a61ce1><header data-v-01a61ce1><strong data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzAxes"))}</strong><small data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzAxesHelp"))}</small></header><!--[-->`);
       ssrRenderList(__props.axes, (axis, index) => {
-        _push(`<article class="candidate-studio__axis" data-v-dc908f0f><span class="candidate-studio__axis-index" data-v-dc908f0f>${ssrInterpolate(String.fromCharCode(88 + index))}</span><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(vocabularyTerm)("axisType"))}</span><small class="field-help" data-v-dc908f0f>${ssrInterpolate(unref(vocabularyDescription)("axisType"))}</small><select${ssrRenderAttr("value", axis.target)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-dc908f0f><!--[-->`);
+        _push(`<article class="candidate-studio__axis" data-v-01a61ce1><span class="candidate-studio__axis-index" data-v-01a61ce1>${ssrInterpolate(String.fromCharCode(88 + index))}</span><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(vocabularyTerm)("axisType"))}</span><small class="field-help" data-v-01a61ce1>${ssrInterpolate(unref(vocabularyDescription)("axisType"))}</small><select${ssrRenderAttr("value", axis.target)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-01a61ce1><!--[-->`);
         ssrRenderList(__props.targetOptions, (option) => {
-          _push(`<option${ssrRenderAttr("value", option.id)} data-v-dc908f0f>${ssrInterpolate(option.label)}</option>`);
+          _push(`<option${ssrRenderAttr("value", option.id)} data-v-01a61ce1>${ssrInterpolate(option.label)}</option>`);
         });
-        _push(`<!--]--></select></label><div class="candidate-studio__axis-values" data-v-dc908f0f><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.values"))} · ${ssrInterpolate(__props.preflight.counts[index] ?? 0)}</span><textarea rows="4"${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", axis.target === "alpha_beta" ? unref(t)("merge.alphaBetaValuesPlaceholder") : unref(t)("merge.oneValuePerLine"))} data-v-dc908f0f>${ssrInterpolate(axis.values)}</textarea></label>`);
+        _push(`<!--]--></select></label><div class="candidate-studio__axis-values" data-v-01a61ce1><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.values"))} · ${ssrInterpolate(__props.preflight.counts[index] ?? 0)}</span><textarea rows="4"${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", axis.target === "alpha_beta" ? unref(t)("merge.alphaBetaValuesPlaceholder") : unref(t)("merge.oneValuePerLine"))} data-v-01a61ce1>${ssrInterpolate(axis.values)}</textarea></label>`);
         if (axis.target === "mbw_preset") {
-          _push(`<div class="candidate-studio__preset-helper" data-v-dc908f0f><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzPresetHelper"))}</span><select${ssrRenderAttr("value", unref(mbwPresetSelections)[index] ?? "")}${ssrIncludeBooleanAttr(__props.studioState.locked || !__props.mbwPresetOptions.length) ? " disabled" : ""} data-v-dc908f0f><option value="" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.selectPreset"))}</option><!--[-->`);
+          _push(`<div class="candidate-studio__preset-helper" data-v-01a61ce1><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzPresetHelper"))}</span><select${ssrRenderAttr("value", unref(mbwPresetSelections)[index] ?? "")}${ssrIncludeBooleanAttr(__props.studioState.locked || !__props.mbwPresetOptions.length) ? " disabled" : ""} data-v-01a61ce1><option value="" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.selectPreset"))}</option><!--[-->`);
           ssrRenderList(__props.mbwPresetOptions, (preset) => {
-            _push(`<option${ssrRenderAttr("value", preset.id)} data-v-dc908f0f>${ssrInterpolate(preset.name)} / ${ssrInterpolate(preset.family)}</option>`);
+            _push(`<option${ssrRenderAttr("value", preset.id)} data-v-01a61ce1>${ssrInterpolate(preset.name)} / ${ssrInterpolate(preset.family)}</option>`);
           });
-          _push(`<!--]--></select></label><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || !(unref(mbwPresetSelections)[index] ?? "")) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.addPresetToAxis"))}</button></div>`);
+          _push(`<!--]--></select></label><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || !(unref(mbwPresetSelections)[index] ?? "")) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.addPresetToAxis"))}</button></div>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</div><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.axisLabel"))}</span><input${ssrRenderAttr("value", axis.label)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-dc908f0f></label><button class="destructive-button" type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || __props.axes.length <= 1) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.remove"))}</button></article>`);
+        _push(`</div><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.axisLabel"))}</span><input${ssrRenderAttr("value", axis.label)}${ssrRenderAttr("placeholder", __props.targetOptions.find((option) => option.id === axis.target)?.label)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-01a61ce1></label><button class="destructive-button" type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || __props.axes.length <= 1) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.remove"))}</button></article>`);
       });
-      _push(`<!--]--><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || __props.axes.length >= 3) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.addAxis"))}</button></section></div><details class="candidate-studio__overrides"${ssrIncludeBooleanAttr(false) ? " open" : ""} data-v-dc908f0f><summary data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzOverrides"))}</summary><div class="candidate-studio__override-grid" data-v-dc908f0f><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.overrideSeed"))}</span><input${ssrRenderAttr("value", __props.overrides.seed)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.overrideSteps"))}</span><input${ssrRenderAttr("value", __props.overrides.steps)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.overrideCfg"))}</span><input${ssrRenderAttr("value", __props.overrides.cfgScale)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.overrideDenoise"))}</span><input${ssrRenderAttr("value", __props.overrides.denoisingStrength)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>Hires.fix</span><select${ssrRenderAttr("value", __props.overrides.hiresEnabled === null ? "" : String(__props.overrides.hiresEnabled))}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-dc908f0f><option value="" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.inherit"))}</option><option value="true" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.enabled"))}</option><option value="false" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.disabled"))}</option></select></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.hiresDenoise"))}</span><input${ssrRenderAttr("value", __props.overrides.hiresDenoisingStrength)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.hiresScale"))}</span><input${ssrRenderAttr("value", __props.overrides.hiresScale)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label><label class="field" data-v-dc908f0f><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.hiresSteps"))}</span><input${ssrRenderAttr("value", __props.overrides.hiresSteps)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-dc908f0f></label></div></details>`);
+      _push(`<!--]--><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || __props.axes.length >= 3) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.addAxis"))}</button></section></div><details class="candidate-studio__overrides"${ssrIncludeBooleanAttr(false) ? " open" : ""} data-v-01a61ce1><summary data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzOverrides"))}</summary><div class="candidate-studio__override-grid" data-v-01a61ce1><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.overrideSeed"))}</span><input${ssrRenderAttr("value", __props.overrides.seed)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.overrideSteps"))}</span><input${ssrRenderAttr("value", __props.overrides.steps)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.overrideCfg"))}</span><input${ssrRenderAttr("value", __props.overrides.cfgScale)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.overrideDenoise"))}</span><input${ssrRenderAttr("value", __props.overrides.denoisingStrength)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>Hires.fix</span><select${ssrRenderAttr("value", __props.overrides.hiresEnabled === null ? "" : String(__props.overrides.hiresEnabled))}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""} data-v-01a61ce1><option value="" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.inherit"))}</option><option value="true" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.enabled"))}</option><option value="false" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.disabled"))}</option></select></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.hiresDenoise"))}</span><input${ssrRenderAttr("value", __props.overrides.hiresDenoisingStrength)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.hiresScale"))}</span><input${ssrRenderAttr("value", __props.overrides.hiresScale)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label><label class="field" data-v-01a61ce1><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.hiresSteps"))}</span><input${ssrRenderAttr("value", __props.overrides.hiresSteps)}${ssrIncludeBooleanAttr(__props.studioState.locked) ? " disabled" : ""}${ssrRenderAttr("placeholder", unref(t)("merge.inherit"))} data-v-01a61ce1></label></div></details>`);
       if (__props.preflight.issues.length) {
-        _push(`<ul class="candidate-studio__issues" aria-live="polite" data-v-dc908f0f><!--[-->`);
+        _push(`<ul class="candidate-studio__issues" aria-live="polite" data-v-01a61ce1><!--[-->`);
         ssrRenderList(__props.preflight.issues, (issue2, index) => {
-          _push(`<li${ssrRenderAttr("data-severity", issue2.severity)} data-v-dc908f0f>${ssrInterpolate(issue2.axisIndex === null ? "" : `${String.fromCharCode(88 + issue2.axisIndex)} · `)}${ssrInterpolate(unref(t)(issueKeys[issue2.code]))}</li>`);
+          _push(`<li${ssrRenderAttr("data-severity", issue2.severity)} data-v-01a61ce1>${ssrInterpolate(issue2.axisIndex === null ? "" : `${String.fromCharCode(88 + issue2.axisIndex)} · `)}${ssrInterpolate(unref(t)(issueKeys[issue2.code]))}</li>`);
         });
         _push(`<!--]--></ul>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.estimate) {
-        _push(`<section class="candidate-studio__estimate"${ssrRenderAttr("data-severity", __props.estimate.warning_severity)} aria-live="polite" data-v-dc908f0f><strong data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateTitle"))}</strong><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateOrder"))}</span><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateDimensions", { width: __props.estimate.final_width, height: __props.estimate.final_height }))}</span><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateTemporary", { lower: formatBytes(__props.estimate.temporary_bytes_lower_bound), upper: formatBytes(__props.estimate.temporary_bytes_upper_bound) }))}</span><span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateSources", { size: formatBytes(__props.estimate.source_size_lower_bound_bytes) }))}</span><span data-v-dc908f0f>${ssrInterpolate(__props.estimate.duration_seconds === null ? unref(t)("merge.xyzEstimateDurationUnknown") : unref(t)("merge.xyzEstimateDuration", { duration: __props.estimate.duration_label }))}</span>`);
+        _push(`<section class="candidate-studio__estimate"${ssrRenderAttr("data-severity", __props.estimate.warning_severity)} aria-live="polite" data-v-01a61ce1><strong data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateTitle"))}</strong><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateOrder"))}</span><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateDimensions", { width: __props.estimate.final_width, height: __props.estimate.final_height }))}</span><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateTemporary", { lower: formatBytes(__props.estimate.temporary_bytes_lower_bound), upper: formatBytes(__props.estimate.temporary_bytes_upper_bound) }))}</span><span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateSources", { size: formatBytes(__props.estimate.source_size_lower_bound_bytes) }))}</span><span data-v-01a61ce1>${ssrInterpolate(__props.estimate.duration_seconds === null ? unref(t)("merge.xyzEstimateDurationUnknown") : unref(t)("merge.xyzEstimateDuration", { duration: __props.estimate.duration_label }))}</span>`);
         if (__props.estimate.requires_confirmation) {
-          _push(`<small data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateWarning"))}</small>`);
+          _push(`<small data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateWarning"))}</small>`);
         } else {
           _push(`<!---->`);
         }
         if (!__props.estimate.png_representable) {
-          _push(`<small data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzEstimateBlocked"))}</small>`);
+          _push(`<small data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzEstimateBlocked"))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -46849,37 +47543,37 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
         _push(`<!---->`);
       }
       if (__props.studioState.status === "completed-with-warnings") {
-        _push(`<p class="candidate-studio__warning" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzContactSheetWarning"))}</p>`);
+        _push(`<p class="candidate-studio__warning" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzContactSheetWarning"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.actionError) {
-        _push(`<p class="error" aria-live="assertive" data-v-dc908f0f>${ssrInterpolate(__props.actionError)}</p>`);
+        _push(`<p class="error" aria-live="assertive" data-v-01a61ce1>${ssrInterpolate(__props.actionError)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.assetBlockMessage) {
-        _push(`<p class="candidate-studio__blocked" data-v-dc908f0f>${ssrInterpolate(__props.assetBlockMessage)}</p>`);
+        _push(`<p class="candidate-studio__blocked" data-v-01a61ce1>${ssrInterpolate(__props.assetBlockMessage)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.studioState.status === "stale-board") {
-        _push(`<p class="candidate-studio__blocked" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.xyzBoardStale"))}</p>`);
+        _push(`<p class="candidate-studio__blocked" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.xyzBoardStale"))}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<footer class="candidate-studio__footer" data-v-dc908f0f><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || !__props.savedOutputAvailable) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.compareSavedOutput"))}</button>`);
+      _push(`<footer class="candidate-studio__footer" data-v-01a61ce1><button type="button"${ssrIncludeBooleanAttr(__props.studioState.locked || !__props.savedOutputAvailable) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.compareSavedOutput"))}</button>`);
       if (__props.contactSheetUrl) {
-        _push(`<a class="candidate-studio__secondary-action"${ssrRenderAttr("href", __props.contactSheetUrl)} target="_blank" rel="noopener" data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.openContactSheet"))}</a>`);
+        _push(`<a class="candidate-studio__secondary-action"${ssrRenderAttr("href", __props.contactSheetUrl)} target="_blank" rel="noopener" data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.openContactSheet"))}</a>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.completedCount !== null) {
-        _push(`<span data-v-dc908f0f>${ssrInterpolate(unref(t)("merge.precheckCompleted", { count: __props.completedCount }))}</span>`);
+        _push(`<span data-v-01a61ce1>${ssrInterpolate(unref(t)("merge.precheckCompleted", { count: __props.completedCount }))}</span>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<button class="primary-button" type="button"${ssrIncludeBooleanAttr(!__props.studioState.canGenerate) ? " disabled" : ""} data-v-dc908f0f>${ssrInterpolate(__props.studioState.locked ? unref(t)("merge.runningPrecheck") : unref(t)("merge.generatePrecheckXyz"))}</button></footer>`);
+      _push(`<button class="primary-button" type="button"${ssrIncludeBooleanAttr(!__props.studioState.canGenerate) ? " disabled" : ""} data-v-01a61ce1>${ssrInterpolate(__props.studioState.locked ? unref(t)("merge.runningPrecheck") : unref(t)("merge.generatePrecheckXyz"))}</button></footer>`);
       if (__props.studioState.showBoard) {
         ssrRenderSlot(_ctx.$slots, "board", {}, null, _push, _parent);
       } else {
@@ -46895,7 +47589,7 @@ _sfc_main$Z.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeCandidateStudio.vue");
   return _sfc_setup$Z ? _sfc_setup$Z(props, ctx) : void 0;
 };
-const MergeCandidateStudio = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Z, [["__scopeId", "data-v-dc908f0f"]]), { __name: "StudioMergeCandidateStudio" });
+const MergeCandidateStudio = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Z, [["__scopeId", "data-v-01a61ce1"]]), { __name: "StudioMergeCandidateStudio" });
 const _sfc_main$Y = /* @__PURE__ */ defineComponent({
   __name: "MergeCandidateBoard",
   __ssrInlineRender: true,
@@ -46992,17 +47686,17 @@ const SCHEMA_BY_VARIANT = {
 const animaMergeSchemaForVariant = (variant) => variant ? SCHEMA_BY_VARIANT[variant] ?? null : null;
 const resolveAnimaMergeSchema = (sources, library, catalog) => {
   const selected = sources.filter((source) => source.path.trim());
-  if (!selected.length) return { schema: "anima", issue: null };
+  if (!selected.length) return { schema: null, issue: null };
   const schemas = /* @__PURE__ */ new Set();
   for (const source of selected) {
     const libraryItem = library.find((item) => item.path === source.path);
     const descriptor = libraryItem?.stable_model_id ? catalog.find((item) => item.stable_asset_id === libraryItem.stable_model_id) : null;
     const schema = descriptor?.architecture === "anima" && descriptor.compatibility === "supported" ? animaMergeSchemaForVariant(descriptor.variant) : null;
-    if (!schema) return { schema: "anima", issue: "catalog_missing" };
+    if (!schema) return { schema: null, issue: "catalog_missing" };
     schemas.add(schema);
   }
-  if (schemas.size > 1) return { schema: "anima", issue: "variant_mismatch" };
-  return { schema: [...schemas][0] ?? "anima", issue: null };
+  if (schemas.size > 1) return { schema: null, issue: "variant_mismatch" };
+  return { schema: [...schemas][0] ?? null, issue: null };
 };
 const RECIPE_PRESENTATION_FIELDS = /* @__PURE__ */ new Set([
   "id",
@@ -47037,6 +47731,13 @@ const normalizeMergeRecipeSnapshot = (recipe) => {
   return snapshot2;
 };
 const mergeRecipeFingerprint = (recipe) => JSON.stringify(normalizeMergeRecipeSnapshot(recipe));
+const applyMergeRecipeSave = (before, current, saved) => {
+  const next = { ...saved };
+  for (const key of Object.keys(current)) {
+    if (JSON.stringify(current[key]) !== JSON.stringify(before[key])) next[key] = current[key];
+  }
+  return next;
+};
 const projectMergeRecipeViewState = ({
   draft,
   savedRecipe,
@@ -47393,6 +48094,14 @@ const SNAPSHOT_FIELDS = [
   "clip_skip",
   "loras",
   "model_slot_overrides",
+  "freeu_enabled",
+  "freeu_b1",
+  "freeu_b2",
+  "freeu_s1",
+  "freeu_s2",
+  "sag_enabled",
+  "sag_scale",
+  "sag_blur_sigma",
   "hires_enabled",
   "hires_denoising_strength",
   "hires_scale",
@@ -47504,8 +48213,9 @@ const createMergeXyzConfirmedRequest = (submission, confirmationFingerprint) => 
   ...cloneValue$1(submission),
   confirmation_fingerprint: confirmationFingerprint
 });
+const wholeLineAxisTargets = /* @__PURE__ */ new Set(["alpha_beta", "prompt", "mbw_alpha", "mbw_beta", "pinpoint_blocks", "elemental"]);
 const parseMergeXyzAxisValues = (value, target) => {
-  const separator = target.trim().toLowerCase() === "alpha_beta" ? /\r?\n/ : /\r?\n|,/;
+  const separator = wholeLineAxisTargets.has(target.trim().toLowerCase()) ? /\r?\n/ : /\r?\n|,/;
   return value.split(separator).map((item) => item.trim()).filter(Boolean);
 };
 const reconcileMergeXyzCalculationModeAxes = (axes, allowedModes) => {
@@ -47788,43 +48498,9 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     const animaModelCatalog = useMediaModelCatalog("image");
     const { t } = useAsteriaI18n();
     const refreshingModels = ref(false);
-    const mergeXyzAxisLabelDefaults = {
-      mbwPreset: { key: "merge.xyzAxisLabel.mbwPreset", en: "MBW preset", ja: "MBWプリセット" },
-      calculationMode: { key: "merge.xyzAxisLabel.calculationMode", en: "Calculation mode", ja: "計算モード" },
-      alpha: { key: "merge.xyzAxisLabel.alpha", en: "alpha", ja: "alpha" },
-      beta: { key: "merge.xyzAxisLabel.beta", en: "beta", ja: "beta" },
-      seed: { key: "merge.xyzAxisLabel.seed", en: "seed", ja: "seed" },
-      checkpoint: { key: "merge.xyzAxisLabel.checkpoint", en: "checkpoint", ja: "checkpoint" }
-    };
-    const mergeXyzAxisLabelKeyForText = (label) => {
-      if (!label) return void 0;
-      return Object.entries(mergeXyzAxisLabelDefaults).find(([, defaults]) => label === defaults.en || label === defaults.ja)?.[0];
-    };
-    const mergeXyzAxisDefaultLabel = (labelKey) => t(mergeXyzAxisLabelDefaults[labelKey].key);
-    const isDefaultMergeXyzAxisLabel = (axis) => {
-      if (!axis.labelKey) return false;
-      const defaults = mergeXyzAxisLabelDefaults[axis.labelKey];
-      return !axis.label || axis.label === defaults.en || axis.label === defaults.ja;
-    };
-    const createMergeXyzAxis = (target, values2, labelKey) => ({
-      target,
-      values: values2,
-      label: mergeXyzAxisLabelDefaults[labelKey].en,
-      labelKey
-    });
-    const displayMergeXyzAxisLabel = (axis) => {
-      if (axis.labelKey && isDefaultMergeXyzAxisLabel(axis)) {
-        return mergeXyzAxisDefaultLabel(axis.labelKey);
-      }
-      return axis.label || formatMergeXyzAxisTarget(axis.target);
-    };
-    const displayMergeXyzLabel = (label, target) => {
-      const labelKey = mergeXyzAxisLabelKeyForText(label);
-      if (labelKey) {
-        return mergeXyzAxisDefaultLabel(labelKey);
-      }
-      return label || (target ? formatMergeXyzAxisTarget(target) : "");
-    };
+    const createMergeXyzAxis = (target, values2) => ({ target, values: values2, label: "" });
+    const displayMergeXyzLabel = (label, target) => label || (target ? formatMergeXyzAxisTarget(target) : "");
+    const displayMergeXyzAxisLabel = (axis) => displayMergeXyzLabel(axis.label, axis.target);
     computed(() => ({
       saveModel: t("merge.outputPolicyHelp.saveModel"),
       overwrite: t("merge.outputPolicyHelp.overwrite"),
@@ -47908,8 +48584,8 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     ref("0.25\n0.5\n0.75");
     ref("0\n0.25");
     const mergeXyzAxes = ref([
-      createMergeXyzAxis("mbw_preset", "sdxl:GRAD_V", "mbwPreset"),
-      createMergeXyzAxis("calculation_mode", "normal\ncosineA\ncosineB\ntensor\ntensor2\nslerp\nnuslerp\nnearswap\nmoment_weave\nlog_weave\ndual_residual", "calculationMode")
+      createMergeXyzAxis("mbw_preset", "sdxl:GRAD_V"),
+      createMergeXyzAxis("calculation_mode", "normal\ncosineA\ncosineB\ntensor\ntensor2\nslerp\nnuslerp\nnearswap\nmoment_weave\nlog_weave\ndual_residual")
     ]);
     const xyzOverrides = ref({
       seed: "",
@@ -48678,7 +49354,7 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     const syncAnimaBlockSchema = () => {
       if (draft.value.model_family !== "anima" || draft.value.merge_type !== "checkpoint") return;
       const nextSchema = animaSchemaResolution.value.schema;
-      if (draft.value.block_schema === nextSchema) return;
+      if (!nextSchema || draft.value.block_schema === nextSchema) return;
       draft.value.block_schema = nextSchema;
       draft.value.block_weight_preset = "";
       draft.value.block_weights = "";
@@ -48792,12 +49468,20 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       recipeActivity.value = "saving";
       error.value = "";
       try {
+        const owner = draft.value;
+        const before = JSON.parse(JSON.stringify(owner));
         const saved = await $fetch("/api/merge/recipes", {
           baseURL: useApiBase(),
           method: "POST",
           body: normalizedDraft()
         });
-        draft.value = { ...emptyRecipe(), ...saved, sources: [...saved.sources, ...defaultSources()].filter((source, index, array) => array.findIndex((item) => item.role === source.role) === index) };
+        if (draft.value === owner) {
+          draft.value = applyMergeRecipeSave(before, owner, {
+            ...emptyRecipe(),
+            ...saved,
+            sources: [...saved.sources, ...defaultSources()].filter((source, index, all) => all.findIndex((item) => item.role === source.role) === index)
+          });
+        }
         await fetchRecipes();
       } catch (err) {
         error.value = userFacingErrorMessage(err, "common.error.merge");
@@ -49088,14 +49772,14 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       const handoff = createSavedOutputHandoffIntent(draft.value.output_path, axes);
       generation.xyzAxes = [
         ...handoff.axes.map((axis) => ({ ...axis, values: axis.values.join("\n") })),
-        { target: "checkpoint", values: handoff.outputPath, label: mergeXyzAxisDefaultLabel("checkpoint") }
+        { target: "checkpoint", values: handoff.outputPath, label: t("merge.xyzAxisLabel.checkpoint") }
       ];
       generation.xyzContactSheet = true;
       if (handoff.startGeneration === false) emit("openGenerate");
     };
     const addMergeXyzAxis = () => {
       if (mergeXyzAxes.value.length < 3) {
-        mergeXyzAxes.value.push(createMergeXyzAxis("alpha", "0.25\n0.5\n0.75", "alpha"));
+        mergeXyzAxes.value.push(createMergeXyzAxis("alpha", "0.25\n0.5\n0.75"));
       }
     };
     const removeMergeXyzAxis = (index) => {
@@ -49107,7 +49791,6 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       const axis = mergeXyzAxes.value[index];
       if (!axis) return;
       axis[field] = value;
-      if (field === "label") axis.labelKey = void 0;
     };
     const updateMergeXyzOverride = (field, value) => {
       if (field === "hiresEnabled") {
@@ -49145,22 +49828,17 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       mergeGenerationBindingError.value = "";
       mergeXyzActionError.value = "";
       error.value = "";
-      let response;
+      let item;
       try {
-        response = await $fetch("/api/generations/history", {
+        const response = await $fetch("/api/actions/generation.history.get", {
           baseURL: useApiBase(),
-          query: { limit: 100 }
+          method: "POST",
+          body: { arguments: { generation_id: id } }
         });
+        item = response.data;
       } catch (err) {
-        const message = userFacingErrorMessage(err, "common.error.merge");
-        error.value = message;
-        mergeGenerationBindingError.value = message;
-        mergeGenerationBindingActivity.value = "idle";
-        return;
-      }
-      const item = response.items.find((entry2) => Number(entry2.id) === id);
-      if (!item) {
-        const message = t("merge.historyNotFound", { id: String(id) });
+        const code = err?.data?.detail?.code;
+        const message = code === "generation_not_found" ? t("merge.historyNotFound", { id: String(id) }) : userFacingErrorMessage(err, "common.error.merge");
         error.value = message;
         mergeGenerationBindingError.value = message;
         mergeGenerationBindingActivity.value = "idle";
@@ -49169,6 +49847,8 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       const settings = item.settings && typeof item.settings === "object" ? item.settings : {};
       const modelSlots = item.model_slots && typeof item.model_slots === "object" ? item.model_slots : {};
       const historyBase = {
+        // The shared snapshot field list selects generation inputs; never inherit live adjustments here.
+        ...settings,
         profile: item.profile,
         runtime: settings.runtime === "comfy_workflow" || settings.runtime_adapter === "comfy_workflow" ? "comfy_workflow" : generation.runtime,
         prompt: item.prompt || "merge comparison",
@@ -49557,15 +50237,7 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
         promotingCandidateIndex.value = null;
       }
     };
-    watch(
-      [
-        () => draft.value.model_family,
-        () => draft.value.merge_type,
-        () => draft.value.sources.map((source) => `${source.role}:${source.path}`).join("\0"),
-        () => animaModelCatalog.items.value.map((item) => `${item.stable_asset_id}:${item.fingerprint_value ?? ""}`).join("\0")
-      ],
-      syncAnimaBlockSchema
-    );
+    watch(animaSchemaResolution, syncAnimaBlockSchema);
     watch(() => draft.value.id, (recipeId, previousRecipeId) => {
       if (recipeId !== previousRecipeId) {
         resetMergeAnalysis();
@@ -49611,17 +50283,17 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
       }, _attrs), {
         headerTask: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="merge-hero" data-v-284a070b${_scopeId}><div data-v-284a070b${_scopeId}><span class="eyebrow" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.eyebrow"))}</span><h1 data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.title"))}</h1><p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.description"))}</p></div><div class="hero-actions" data-v-284a070b${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(refreshingModels) || unref(modelDependencies).loading) ? " disabled" : ""} data-v-284a070b${_scopeId}>${ssrInterpolate(unref(refreshingModels) ? unref(t)("merge.refreshing") : unref(t)("merge.refreshModels"))}</button><button id="merge-clear-candidate-cache" class="destructive-button" type="button"${ssrIncludeBooleanAttr(unref(clearingCandidateCache)) ? " disabled" : ""} data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.clearPreviewCache"))}</button></div></div>`);
+            _push2(`<div class="merge-hero" data-v-2287eb76${_scopeId}><div data-v-2287eb76${_scopeId}><span class="eyebrow" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.eyebrow"))}</span><h1 data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.title"))}</h1><p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.description"))}</p></div><div class="hero-actions" data-v-2287eb76${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(refreshingModels) || unref(modelDependencies).loading) ? " disabled" : ""} data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(refreshingModels) ? unref(t)("merge.refreshing") : unref(t)("merge.refreshModels"))}</button><button id="merge-clear-candidate-cache" class="destructive-button" type="button"${ssrIncludeBooleanAttr(unref(clearingCandidateCache)) ? " disabled" : ""} data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.clearPreviewCache"))}</button></div></div>`);
             if (unref(candidateCacheError)) {
-              _push2(`<p class="error merge-workspace-action-error" aria-live="assertive" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(candidateCacheError))}</p>`);
+              _push2(`<p class="error merge-workspace-action-error" aria-live="assertive" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(candidateCacheError))}</p>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<nav class="merge-tabs"${ssrRenderAttr("aria-label", unref(t)("merge.mergeTypeAria"))} data-v-284a070b${_scopeId}><!--[-->`);
+            _push2(`<nav class="merge-tabs"${ssrRenderAttr("aria-label", unref(t)("merge.mergeTypeAria"))} data-v-2287eb76${_scopeId}><!--[-->`);
             ssrRenderList(unref(catalog)?.merge_types ?? [], (type) => {
-              _push2(`<button type="button" class="${ssrRenderClass({ active: unref(activeTab) === type.id })}" data-v-284a070b${_scopeId}>${ssrInterpolate(type.label)}</button>`);
+              _push2(`<button type="button" class="${ssrRenderClass({ active: unref(activeTab) === type.id })}" data-v-2287eb76${_scopeId}>${ssrInterpolate(type.label)}</button>`);
             });
-            _push2(`<!--]--></nav><nav class="merge-section-nav"${ssrRenderAttr("aria-label", unref(t)("merge.sectionNavigation"))} data-v-284a070b${_scopeId}><button type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.modelSetupTitle"))}</button><button type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.advancedRecipe"))}</button><button type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.candidateStudio"))}</button><button type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.recipeSaveTitle"))}</button></nav>`);
+            _push2(`<!--]--></nav><nav class="merge-section-nav"${ssrRenderAttr("aria-label", unref(t)("merge.sectionNavigation"))} data-v-2287eb76${_scopeId}><button type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.modelSetupTitle"))}</button><button type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.advancedRecipe"))}</button><button type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.candidateStudio"))}</button><button type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.recipeSaveTitle"))}</button></nav>`);
           } else {
             return [
               createVNode("div", { class: "merge-hero" }, [
@@ -50141,82 +50813,82 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
         overlays: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             if (unref(pendingMergeXyzConfirmation)) {
-              _push2(`<div class="merge-confirmation-backdrop" data-v-284a070b${_scopeId}><section class="merge-confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="merge-xyz-confirmation-title" data-v-284a070b${_scopeId}><span class="eyebrow" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzLargeRunEyebrow"))}</span><h2 id="merge-xyz-confirmation-title" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzLargeRunTitle", { count: unref(pendingMergeXyzConfirmation).estimate.candidate_count }))}</h2><p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzLargeRunHelp"))}</p><ul data-v-284a070b${_scopeId}><li data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateOrder"))}</li><li data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateDimensions", { width: unref(pendingMergeXyzConfirmation).estimate.final_width, height: unref(pendingMergeXyzConfirmation).estimate.final_height }))}</li><li data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateTemporary", { lower: formatMergeXyzBytes(unref(pendingMergeXyzConfirmation).estimate.temporary_bytes_lower_bound), upper: formatMergeXyzBytes(unref(pendingMergeXyzConfirmation).estimate.temporary_bytes_upper_bound) }))}</li><li data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateDurationUnknown"))}</li></ul><div class="asset-actions" data-v-284a070b${_scopeId}><button type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button><button class="primary-button" type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.continueLargeRun"))}</button></div></section></div>`);
+              _push2(`<div class="merge-confirmation-backdrop" data-v-2287eb76${_scopeId}><section class="merge-confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="merge-xyz-confirmation-title" data-v-2287eb76${_scopeId}><span class="eyebrow" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzLargeRunEyebrow"))}</span><h2 id="merge-xyz-confirmation-title" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzLargeRunTitle", { count: unref(pendingMergeXyzConfirmation).estimate.candidate_count }))}</h2><p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzLargeRunHelp"))}</p><ul data-v-2287eb76${_scopeId}><li data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateOrder"))}</li><li data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateDimensions", { width: unref(pendingMergeXyzConfirmation).estimate.final_width, height: unref(pendingMergeXyzConfirmation).estimate.final_height }))}</li><li data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateTemporary", { lower: formatMergeXyzBytes(unref(pendingMergeXyzConfirmation).estimate.temporary_bytes_lower_bound), upper: formatMergeXyzBytes(unref(pendingMergeXyzConfirmation).estimate.temporary_bytes_upper_bound) }))}</li><li data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.xyzEstimateDurationUnknown"))}</li></ul><div class="asset-actions" data-v-2287eb76${_scopeId}><button type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button><button class="primary-button" type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.continueLargeRun"))}</button></div></section></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(pendingRecipeConfirmation)) {
-              _push2(`<div class="merge-confirmation-backdrop" data-v-284a070b${_scopeId}><section class="merge-confirmation-dialog" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-labelledby", "merge-confirmation-title")} data-v-284a070b${_scopeId}><span class="eyebrow" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.confirmationEyebrow"))}</span><h2 id="merge-confirmation-title" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(pendingRecipeConfirmation).kind === "delete-recipe" ? unref(t)("merge.confirmDeleteRecipe") : unref(t)("merge.confirmDiscardDraft"))}</h2>`);
+              _push2(`<div class="merge-confirmation-backdrop" data-v-2287eb76${_scopeId}><section class="merge-confirmation-dialog" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-labelledby", "merge-confirmation-title")} data-v-2287eb76${_scopeId}><span class="eyebrow" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.confirmationEyebrow"))}</span><h2 id="merge-confirmation-title" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(pendingRecipeConfirmation).kind === "delete-recipe" ? unref(t)("merge.confirmDeleteRecipe") : unref(t)("merge.confirmDiscardDraft"))}</h2>`);
               if (unref(pendingRecipeConfirmation).kind === "delete-recipe") {
-                _push2(`<p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.deleteRecipeOnlyHelp", { name: unref(pendingRecipeConfirmation).recipeName }))}</p>`);
+                _push2(`<p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.deleteRecipeOnlyHelp", { name: unref(pendingRecipeConfirmation).recipeName }))}</p>`);
               } else {
-                _push2(`<p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.discardDraftHelp"))}</p>`);
+                _push2(`<p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.discardDraftHelp"))}</p>`);
               }
-              _push2(`<div class="asset-actions" data-v-284a070b${_scopeId}><button type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button><button class="destructive-button" type="button"${ssrIncludeBooleanAttr(unref(loading)) ? " disabled" : ""} data-v-284a070b${_scopeId}>${ssrInterpolate(unref(pendingRecipeConfirmation).kind === "delete-recipe" ? unref(t)("merge.deleteRecipeOnly") : unref(t)("merge.discardAndSwitch"))}</button></div></section></div>`);
+              _push2(`<div class="asset-actions" data-v-2287eb76${_scopeId}><button type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button><button class="destructive-button" type="button"${ssrIncludeBooleanAttr(unref(loading)) ? " disabled" : ""} data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(pendingRecipeConfirmation).kind === "delete-recipe" ? unref(t)("merge.deleteRecipeOnly") : unref(t)("merge.discardAndSwitch"))}</button></div></section></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(lightboxCandidate)) {
-              _push2(`<div class="candidate-lightbox" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("merge.candidateLightbox"))} data-v-284a070b${_scopeId}><button class="candidate-lightbox__nav candidate-lightbox__nav--left" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.previousCandidate"))} data-v-284a070b${_scopeId}>‹</button><div class="candidate-lightbox__stage" data-v-284a070b${_scopeId}>`);
+              _push2(`<div class="candidate-lightbox" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("merge.candidateLightbox"))} data-v-2287eb76${_scopeId}><button class="candidate-lightbox__nav candidate-lightbox__nav--left" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.previousCandidate"))} data-v-2287eb76${_scopeId}>‹</button><div class="candidate-lightbox__stage" data-v-2287eb76${_scopeId}>`);
               if (candidateImageUrl(unref(lightboxCandidate))) {
-                _push2(`<img${ssrRenderAttr("src", candidateImageUrl(unref(lightboxCandidate)))}${ssrRenderAttr("alt", candidateDisplayId(unref(lightboxCandidate)))} data-v-284a070b${_scopeId}>`);
+                _push2(`<img${ssrRenderAttr("src", candidateImageUrl(unref(lightboxCandidate)))}${ssrRenderAttr("alt", candidateDisplayId(unref(lightboxCandidate)))} data-v-2287eb76${_scopeId}>`);
               } else {
-                _push2(`<div class="candidate-lightbox__empty" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.noImageOutput"))}</div>`);
+                _push2(`<div class="candidate-lightbox__empty" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.noImageOutput"))}</div>`);
               }
-              _push2(`</div><button class="candidate-lightbox__nav candidate-lightbox__nav--right" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.nextCandidate"))} data-v-284a070b${_scopeId}>›</button><div class="candidate-lightbox__bar" data-v-284a070b${_scopeId}><div data-v-284a070b${_scopeId}><strong data-v-284a070b${_scopeId}>${ssrInterpolate(candidateDisplayId(unref(lightboxCandidate)))}</strong><small data-v-284a070b${_scopeId}>${ssrInterpolate(candidateAxisSummary(unref(lightboxCandidate)))}</small></div><div class="candidate-rating" data-v-284a070b${_scopeId}><!--[-->`);
+              _push2(`</div><button class="candidate-lightbox__nav candidate-lightbox__nav--right" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.nextCandidate"))} data-v-2287eb76${_scopeId}>›</button><div class="candidate-lightbox__bar" data-v-2287eb76${_scopeId}><div data-v-2287eb76${_scopeId}><strong data-v-2287eb76${_scopeId}>${ssrInterpolate(candidateDisplayId(unref(lightboxCandidate)))}</strong><small data-v-2287eb76${_scopeId}>${ssrInterpolate(candidateAxisSummary(unref(lightboxCandidate)))}</small></div><div class="candidate-rating" data-v-2287eb76${_scopeId}><!--[-->`);
               ssrRenderList([1, 2, 3, 4, 5], (rating) => {
-                _push2(`<button type="button" class="${ssrRenderClass({ active: candidateRating(unref(lightboxCandidate)) >= rating })}"${ssrIncludeBooleanAttr(unref(candidateRatingSaving) === unref(lightboxCandidate).index) ? " disabled" : ""} data-v-284a070b${_scopeId}> ★ </button>`);
+                _push2(`<button type="button" class="${ssrRenderClass({ active: candidateRating(unref(lightboxCandidate)) >= rating })}"${ssrIncludeBooleanAttr(unref(candidateRatingSaving) === unref(lightboxCandidate).index) ? " disabled" : ""} data-v-2287eb76${_scopeId}> ★ </button>`);
               });
-              _push2(`<!--]--></div><button class="primary-button" type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.setToRecipe"))}</button><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.close"))} data-v-284a070b${_scopeId}>×</button></div></div>`);
+              _push2(`<!--]--></div><button class="primary-button" type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.setToRecipe"))}</button><button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.close"))} data-v-2287eb76${_scopeId}>×</button></div></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(candidatePromotionIntent)) {
-              _push2(`<div class="merge-confirmation-backdrop" data-v-284a070b${_scopeId}><section class="candidate-promotion-dialog" role="alertdialog" aria-modal="true" aria-labelledby="merge-candidate-promotion-title" data-v-284a070b${_scopeId}><span class="eyebrow" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.promotionEyebrow"))}</span><h2 id="merge-candidate-promotion-title" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.promotionTitle"))}</h2><p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.promotionHelp", { name: unref(candidatePromotionIntent).outputName }))}</p>`);
+              _push2(`<div class="merge-confirmation-backdrop" data-v-2287eb76${_scopeId}><section class="candidate-promotion-dialog" role="alertdialog" aria-modal="true" aria-labelledby="merge-candidate-promotion-title" data-v-2287eb76${_scopeId}><span class="eyebrow" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.promotionEyebrow"))}</span><h2 id="merge-candidate-promotion-title" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.promotionTitle"))}</h2><p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.promotionHelp", { name: unref(candidatePromotionIntent).outputName }))}</p>`);
               if (unref(candidateActionError)) {
-                _push2(`<p class="error" aria-live="assertive" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(candidateActionError))}</p>`);
+                _push2(`<p class="error" aria-live="assertive" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(candidateActionError))}</p>`);
               } else {
                 _push2(`<!---->`);
               }
-              _push2(`<div class="asset-actions" data-v-284a070b${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(promotingCandidateIndex) !== null) ? " disabled" : ""} data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(promotingCandidateIndex) !== null) ? " disabled" : ""} data-v-284a070b${_scopeId}>${ssrInterpolate(unref(promotingCandidateIndex) !== null ? unref(t)("merge.saving") : unref(t)("merge.promote"))}</button></div></section></div>`);
+              _push2(`<div class="asset-actions" data-v-2287eb76${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(promotingCandidateIndex) !== null) ? " disabled" : ""} data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(promotingCandidateIndex) !== null) ? " disabled" : ""} data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(promotingCandidateIndex) !== null ? unref(t)("merge.saving") : unref(t)("merge.promote"))}</button></div></section></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(candidateCacheOverlay)) {
-              _push2(`<div class="merge-confirmation-backdrop" data-v-284a070b${_scopeId}><section class="merge-confirmation-dialog cache-cleanup-dialog" role="alertdialog" aria-modal="true" aria-labelledby="merge-cache-cleanup-title" data-v-284a070b${_scopeId}><span class="eyebrow" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupEyebrow"))}</span><h2 id="merge-cache-cleanup-title" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupTitle"))}</h2>`);
+              _push2(`<div class="merge-confirmation-backdrop" data-v-2287eb76${_scopeId}><section class="merge-confirmation-dialog cache-cleanup-dialog" role="alertdialog" aria-modal="true" aria-labelledby="merge-cache-cleanup-title" data-v-2287eb76${_scopeId}><span class="eyebrow" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupEyebrow"))}</span><h2 id="merge-cache-cleanup-title" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupTitle"))}</h2>`);
               if (unref(candidateCacheState).status === "confirming") {
-                _push2(`<!--[--><p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupHelp"))}</p>`);
+                _push2(`<!--[--><p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupHelp"))}</p>`);
                 if (unref(candidateCacheState).warningCurrentBoard) {
-                  _push2(`<p class="warning" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupBoardWarning"))}</p>`);
+                  _push2(`<p class="warning" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupBoardWarning"))}</p>`);
                 } else {
                   _push2(`<!---->`);
                 }
                 if (unref(candidateCacheState).warningUnpromoted) {
-                  _push2(`<p class="warning" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupPromotionWarning"))}</p>`);
+                  _push2(`<p class="warning" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupPromotionWarning"))}</p>`);
                 } else {
                   _push2(`<!---->`);
                 }
                 _push2(`<!--]-->`);
               } else if (unref(candidateCacheState).status === "working") {
-                _push2(`<p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupWorking"))}</p>`);
+                _push2(`<p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupWorking"))}</p>`);
               } else if (unref(candidateCacheState).status === "succeeded") {
-                _push2(`<p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupSucceeded", { count: unref(candidateCacheState).deletedFiles }))}</p>`);
+                _push2(`<p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupSucceeded", { count: unref(candidateCacheState).deletedFiles }))}</p>`);
               } else if (unref(candidateCacheState).status === "failed") {
-                _push2(`<!--[--><p class="error" aria-live="assertive" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(candidateCacheState).error)}</p><p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupUnresolved", { count: unref(candidateCacheState).unresolvedCount }))}</p><p data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupRetryHelp"))}</p><!--]-->`);
+                _push2(`<!--[--><p class="error" aria-live="assertive" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(candidateCacheState).error)}</p><p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupUnresolved", { count: unref(candidateCacheState).unresolvedCount }))}</p><p data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupRetryHelp"))}</p><!--]-->`);
               } else {
                 _push2(`<!---->`);
               }
-              _push2(`<div class="cache-cleanup-dialog__retained" data-v-284a070b${_scopeId}><strong data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupRetained"))}</strong><ul data-v-284a070b${_scopeId}><!--[-->`);
+              _push2(`<div class="cache-cleanup-dialog__retained" data-v-2287eb76${_scopeId}><strong data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cacheCleanupRetained"))}</strong><ul data-v-2287eb76${_scopeId}><!--[-->`);
               ssrRenderList(unref(candidateCacheState).retainedCategories, (category) => {
-                _push2(`<li data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)(`merge.cacheRetained.${category}`))}</li>`);
+                _push2(`<li data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)(`merge.cacheRetained.${category}`))}</li>`);
               });
-              _push2(`<!--]--></ul></div><div class="asset-actions" data-v-284a070b${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(candidateCacheState).locked) ? " disabled" : ""} data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button>`);
+              _push2(`<!--]--></ul></div><div class="asset-actions" data-v-2287eb76${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(candidateCacheState).locked) ? " disabled" : ""} data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.cancel"))}</button>`);
               if (unref(candidateCacheState).status === "confirming") {
-                _push2(`<button class="destructive-button" type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.clearPreviewCache"))}</button>`);
+                _push2(`<button class="destructive-button" type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.clearPreviewCache"))}</button>`);
               } else if (unref(candidateCacheState).status === "failed") {
-                _push2(`<button class="primary-button" type="button" data-v-284a070b${_scopeId}>${ssrInterpolate(unref(t)("merge.retry"))}</button>`);
+                _push2(`<button class="primary-button" type="button" data-v-2287eb76${_scopeId}>${ssrInterpolate(unref(t)("merge.retry"))}</button>`);
               } else if (unref(candidateCacheState).status !== "working") {
-                _push2(`<button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.close"))} data-v-284a070b${_scopeId}>×</button>`);
+                _push2(`<button class="icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("merge.close"))} data-v-2287eb76${_scopeId}>×</button>`);
               } else {
                 _push2(`<!---->`);
               }
@@ -50488,7 +51160,7 @@ _sfc_main$X.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/MergeStudioView.vue");
   return _sfc_setup$X ? _sfc_setup$X(props, ctx) : void 0;
 };
-const MergeStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$X, [["__scopeId", "data-v-284a070b"]]), { __name: "StudioMergeStudioView" });
+const MergeStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$X, [["__scopeId", "data-v-2287eb76"]]), { __name: "StudioMergeStudioView" });
 const _sfc_main$W = /* @__PURE__ */ defineComponent({
   __name: "MusicGenerationForm",
   __ssrInlineRender: true,
@@ -50700,17 +51372,23 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
   },
   emits: ["download", "refresh"],
   setup(__props, { emit: __emit }) {
+    const props = __props;
     const { t } = useAsteriaI18n();
-    const agreed = ref(false);
+    const checkedTerms = ref(null);
+    const currentTerms = computed(() => {
+      const license = props.setup?.license;
+      return license ? JSON.stringify([license.id, license.version, license.revision, license.url, license.attribution]) : null;
+    });
+    const agreed = computed(() => Boolean(props.setup?.license.accepted || currentTerms.value !== null && checkedTerms.value === currentTerms.value));
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "music-setup-card",
         "aria-live": "polite"
-      }, _attrs))} data-v-29e0edf8><header data-v-29e0edf8><div data-v-29e0edf8><p data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.eyebrow"))}</p><h2 data-v-29e0edf8>MiniMax-Music3</h2></div><span class="${ssrRenderClass({ ready: __props.setup?.state === "ready" })}" data-v-29e0edf8>${ssrInterpolate(unref(t)(`music.setup.${__props.setup?.state ?? "loading"}`))}</span></header><p data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.description"))}</p>`);
+      }, _attrs))} data-v-5e2f053b><header data-v-5e2f053b><div data-v-5e2f053b><p data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.eyebrow"))}</p><h2 data-v-5e2f053b>MiniMax-Music3</h2></div><span class="${ssrRenderClass({ ready: __props.setup?.state === "ready" })}" data-v-5e2f053b>${ssrInterpolate(unref(t)(`music.setup.${__props.setup?.state ?? "loading"}`))}</span></header><p data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.description"))}</p>`);
       if (__props.setup) {
-        _push(`<!--[--><div class="music-setup-summary" data-v-29e0edf8><strong data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.downloadSize", { size: (__props.setup.download_size_bytes / 1073741824).toFixed(1) }))}</strong><small data-v-29e0edf8>${ssrInterpolate(__props.setup.artifacts.filter((item) => item.state === "installed").length)} / ${ssrInterpolate(__props.setup.artifacts.length)} ${ssrInterpolate(unref(t)("music.setup.assetsReady"))}</small></div><section class="music-license" data-v-29e0edf8><h3 data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.license"))}</h3><p data-v-29e0edf8>${ssrInterpolate(__props.setup.license.name)}</p><a${ssrRenderAttr("href", __props.setup.license.url)} target="_blank" rel="noopener noreferrer" data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.openLicense"))}</a><label data-v-29e0edf8><input type="checkbox"${ssrIncludeBooleanAttr(__props.setup.license.accepted || unref(agreed)) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || __props.setup.license.accepted) ? " disabled" : ""} data-v-29e0edf8><span data-v-29e0edf8>${ssrInterpolate(__props.setup.license.accepted ? unref(t)("music.setup.accepted") : unref(t)("music.setup.agree"))}</span></label></section>`);
+        _push(`<!--[--><div class="music-setup-summary" data-v-5e2f053b><strong data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.downloadSize", { size: (__props.setup.download_size_bytes / 1073741824).toFixed(1) }))}</strong><small data-v-5e2f053b>${ssrInterpolate(__props.setup.artifacts.filter((item) => item.state === "installed").length)} / ${ssrInterpolate(__props.setup.artifacts.length)} ${ssrInterpolate(unref(t)("music.setup.assetsReady"))}</small></div><section class="music-license" data-v-5e2f053b><h3 data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.license"))}</h3><p data-v-5e2f053b>${ssrInterpolate(__props.setup.license.name)}</p><a${ssrRenderAttr("href", __props.setup.license.url)} target="_blank" rel="noopener noreferrer" data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.openLicense"))}</a><label data-v-5e2f053b><input type="checkbox"${ssrIncludeBooleanAttr(unref(agreed)) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || __props.setup.license.accepted) ? " disabled" : ""} data-v-5e2f053b><span data-v-5e2f053b>${ssrInterpolate(__props.setup.license.accepted ? unref(t)("music.setup.accepted") : unref(t)("music.setup.agree"))}</span></label></section>`);
         if (__props.setup.disk.state !== "sufficient") {
-          _push(`<p class="music-setup-error" data-v-29e0edf8>${ssrInterpolate(unref(t)(`music.setup.disk.${__props.setup.disk.state}`))}</p>`);
+          _push(`<p class="music-setup-error" data-v-5e2f053b>${ssrInterpolate(unref(t)(`music.setup.disk.${__props.setup.disk.state}`))}</p>`);
         } else {
           _push(`<!---->`);
         }
@@ -50719,18 +51397,18 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
         _push(`<!---->`);
       }
       if (__props.error) {
-        _push(`<p class="music-setup-error" role="alert" data-v-29e0edf8>${ssrInterpolate(__props.error)}</p>`);
+        _push(`<p class="music-setup-error" role="alert" data-v-5e2f053b>${ssrInterpolate(__props.error)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.queued) {
-        _push(`<p class="music-setup-queued" data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.queued"))}</p>`);
+        _push(`<p class="music-setup-queued" data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.queued"))}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<footer data-v-29e0edf8><button type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-29e0edf8>${ssrInterpolate(unref(t)("music.setup.refresh"))}</button>`);
+      _push(`<footer data-v-5e2f053b><button type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-5e2f053b>${ssrInterpolate(unref(t)("music.setup.refresh"))}</button>`);
       if (__props.setup?.state !== "ready") {
-        _push(`<button type="button" class="music-setup-primary"${ssrIncludeBooleanAttr(__props.busy || !__props.setup || !unref(agreed) || __props.setup.disk.state !== "sufficient") ? " disabled" : ""} data-v-29e0edf8>${ssrInterpolate(__props.busy ? unref(t)("music.setup.downloading") : unref(t)("music.setup.download"))}</button>`);
+        _push(`<button type="button" class="music-setup-primary"${ssrIncludeBooleanAttr(__props.busy || !__props.setup || !unref(agreed) || __props.setup.disk.state !== "sufficient") ? " disabled" : ""} data-v-5e2f053b>${ssrInterpolate(__props.busy ? unref(t)("music.setup.downloading") : unref(t)("music.setup.download"))}</button>`);
       } else {
         _push(`<!---->`);
       }
@@ -50744,7 +51422,7 @@ _sfc_main$T.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicSetupCard.vue");
   return _sfc_setup$T ? _sfc_setup$T(props, ctx) : void 0;
 };
-const MusicSetupCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$T, [["__scopeId", "data-v-29e0edf8"]]), { __name: "StudioMusicSetupCard" });
+const MusicSetupCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$T, [["__scopeId", "data-v-5e2f053b"]]), { __name: "StudioMusicSetupCard" });
 const _sfc_main$S = /* @__PURE__ */ defineComponent({
   __name: "MusicJobStatus",
   __ssrInlineRender: true,
@@ -51292,13 +51970,15 @@ const _sfc_main$L = /* @__PURE__ */ defineComponent({
         class: "video-result-actions",
         "aria-label": unref(t)("video.upscale.actionsAria"),
         "aria-live": "polite"
-      }, _attrs))} data-v-248c6ee0>`);
+      }, _attrs))} data-v-7b309861>`);
       if (unref(showUpscaleAction)) {
-        _push(`<button class="video-result-actions__upscale" type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-248c6ee0><span aria-hidden="true" data-v-248c6ee0>↗</span> ${ssrInterpolate(__props.busy ? unref(t)("video.upscale.action.opening") : unref(t)("video.upscale.action.open"))}</button>`);
+        _push(`<button class="video-result-actions__upscale" type="button"${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} data-v-7b309861><span aria-hidden="true" data-v-7b309861>↗</span> ${ssrInterpolate(__props.busy ? unref(t)("video.upscale.action.opening") : unref(t)("video.upscale.action.open"))}</button>`);
       } else if (__props.normalH3Result && __props.sourceStatus === "loading") {
-        _push(`<small data-v-248c6ee0>${ssrInterpolate(unref(t)("video.upscale.source.loading"))}</small>`);
+        _push(`<small data-v-7b309861>${ssrInterpolate(unref(t)("video.upscale.source.loading"))}</small>`);
+      } else if (__props.normalH3Result && __props.sourceStatus === "settings_unavailable") {
+        _push(`<small data-v-7b309861>${ssrInterpolate(unref(t)("video.upscale.source.settingsUnavailable"))}</small>`);
       } else if (__props.normalH3Result && __props.sourceStatus === "unavailable") {
-        _push(`<small data-v-248c6ee0>${ssrInterpolate(unref(t)("video.upscale.source.unavailable"))}</small>`);
+        _push(`<small data-v-7b309861>${ssrInterpolate(unref(t)("video.upscale.source.unavailable"))}</small>`);
       } else {
         _push(`<!---->`);
       }
@@ -51312,7 +51992,7 @@ _sfc_main$L.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoResultActions.vue");
   return _sfc_setup$L ? _sfc_setup$L(props, ctx) : void 0;
 };
-const VideoResultActions = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$L, [["__scopeId", "data-v-248c6ee0"]]), { __name: "StudioVideoResultActions" });
+const VideoResultActions = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$L, [["__scopeId", "data-v-7b309861"]]), { __name: "StudioVideoResultActions" });
 const _sfc_main$K = /* @__PURE__ */ defineComponent({
   __name: "VideoResultPanel",
   __ssrInlineRender: true,
@@ -51364,76 +52044,76 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "video-result-panel",
         "aria-label": unref(t)("video.result.title")
-      }, _attrs))} data-v-3978cb51><section class="video-preview-stage" data-v-3978cb51><header data-v-3978cb51><h2 data-v-3978cb51>${ssrInterpolate(unref(t)("video.preview.title"))}</h2>`);
+      }, _attrs))} data-v-26dc4dc8><section class="video-preview-stage" data-v-26dc4dc8><header data-v-26dc4dc8><h2 data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.preview.title"))}</h2>`);
       if (__props.result) {
-        _push(`<span data-v-3978cb51>${ssrInterpolate(unref(t)("video.preview.ready"))}</span>`);
+        _push(`<span data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.preview.ready"))}</span>`);
       } else {
         _push(`<!---->`);
       }
       _push(`</header>`);
       if (unref(displayedResult)) {
-        _push(`<video${ssrRenderAttr("src", unref(displayedResult).url)} controls playsinline preload="metadata" data-v-3978cb51></video>`);
+        _push(`<video${ssrRenderAttr("src", unref(displayedResult).url)} controls playsinline preload="metadata" data-v-26dc4dc8></video>`);
       } else {
-        _push(`<div class="video-preview-empty" data-v-3978cb51><span aria-hidden="true" data-v-3978cb51>▶</span><strong data-v-3978cb51>${ssrInterpolate(__props.loading ? unref(t)("video.result.loading") : unref(t)("video.preview.empty"))}</strong><small data-v-3978cb51>${ssrInterpolate(unref(t)("video.preview.emptyHelp"))}</small></div>`);
+        _push(`<div class="video-preview-empty" data-v-26dc4dc8><span aria-hidden="true" data-v-26dc4dc8>▶</span><strong data-v-26dc4dc8>${ssrInterpolate(__props.loading ? unref(t)("video.result.loading") : unref(t)("video.preview.empty"))}</strong><small data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.preview.emptyHelp"))}</small></div>`);
       }
       if (__props.result && __props.upscaleResult) {
-        _push(`<div class="video-preview-variants"${ssrRenderAttr("aria-label", unref(t)("video.upscale.comparisonAria"))} data-v-3978cb51><button type="button" class="${ssrRenderClass({ selected: unref(selectedPreview) === "original" })}" data-v-3978cb51>${ssrInterpolate(unref(t)("video.upscale.comparison.original"))}</button><button type="button" class="${ssrRenderClass({ selected: unref(selectedPreview) === "upscaled" })}" data-v-3978cb51>${ssrInterpolate(unref(t)("video.upscale.comparison.upscaled"))}</button></div>`);
+        _push(`<div class="video-preview-variants"${ssrRenderAttr("aria-label", unref(t)("video.upscale.comparisonAria"))} data-v-26dc4dc8><button type="button" class="${ssrRenderClass({ selected: unref(selectedPreview) === "original" })}" data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.upscale.comparison.original"))}</button><button type="button" class="${ssrRenderClass({ selected: unref(selectedPreview) === "upscaled" })}" data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.upscale.comparison.upscaled"))}</button></div>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.job?.batch) {
-        _push(`<div class="video-batch-candidates"${ssrRenderAttr("aria-label", unref(t)("video.batch.title"))} data-v-3978cb51><!--[-->`);
+        _push(`<div class="video-batch-candidates"${ssrRenderAttr("aria-label", unref(t)("video.batch.title"))} data-v-26dc4dc8><!--[-->`);
         ssrRenderList(__props.job.batch.candidates, (candidate) => {
-          _push(`<button type="button" class="${ssrRenderClass({ selected: candidate.index === __props.selectedBatchIndex })}"${ssrIncludeBooleanAttr(candidate.status !== "completed") ? " disabled" : ""} data-v-3978cb51><strong data-v-3978cb51>${ssrInterpolate(unref(t)("video.batch.candidate", { number: candidate.index + 1 }))}</strong><small data-v-3978cb51>${ssrInterpolate(unref(t)("video.batch.seed", { seed: candidate.seed }))} · ${ssrInterpolate(unref(t)(`video.status.${statusKey(candidate.status)}`))}</small></button>`);
+          _push(`<button type="button" class="${ssrRenderClass({ selected: candidate.index === __props.selectedBatchIndex })}"${ssrIncludeBooleanAttr(candidate.status !== "completed") ? " disabled" : ""} data-v-26dc4dc8><strong data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.batch.candidate", { number: candidate.index + 1 }))}</strong><small data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.batch.seed", { seed: candidate.seed }))} · ${ssrInterpolate(unref(t)(`video.status.${statusKey(candidate.status)}`))}</small></button>`);
         });
         _push(`<!--]--></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</section><section class="video-job-card" aria-live="polite" data-v-3978cb51><header data-v-3978cb51><h2 data-v-3978cb51>${ssrInterpolate(unref(t)("video.job.title"))}</h2>`);
+      _push(`</section><section class="video-job-card" aria-live="polite" data-v-26dc4dc8><header data-v-26dc4dc8><h2 data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.job.title"))}</h2>`);
       if (__props.job) {
-        _push(`<button type="button"${ssrIncludeBooleanAttr(__props.refreshing || __props.retrying || __props.cancelling) ? " disabled" : ""} data-v-3978cb51>${ssrInterpolate(__props.refreshing ? unref(t)("video.job.refreshing") : unref(t)("video.job.refresh"))}</button>`);
+        _push(`<button type="button"${ssrIncludeBooleanAttr(__props.refreshing || __props.retrying || __props.cancelling) ? " disabled" : ""} data-v-26dc4dc8>${ssrInterpolate(__props.refreshing ? unref(t)("video.job.refreshing") : unref(t)("video.job.refresh"))}</button>`);
       } else {
         _push(`<!---->`);
       }
       _push(`</header>`);
       if (__props.error) {
-        _push(`<p class="video-result-error" role="alert" data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.error"))} ${ssrInterpolate(__props.error)}</p>`);
+        _push(`<p class="video-result-error" role="alert" data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.error"))} ${ssrInterpolate(__props.error)}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (__props.job) {
-        _push(`<div class="video-job-state" data-v-3978cb51><div data-v-3978cb51><strong data-v-3978cb51>${ssrInterpolate(unref(t)(`video.status.${statusKey(__props.job.status)}`))}</strong><small data-v-3978cb51>${ssrInterpolate(unref(t)(`video.status.${statusKey(__props.job.status)}Help`))}</small></div>`);
+        _push(`<div class="video-job-state" data-v-26dc4dc8><div data-v-26dc4dc8><strong data-v-26dc4dc8>${ssrInterpolate(unref(t)(`video.status.${statusKey(__props.job.status)}`))}</strong><small data-v-26dc4dc8>${ssrInterpolate(unref(t)(`video.status.${statusKey(__props.job.status)}Help`))}</small></div>`);
         if (__props.job.progress_total) {
-          _push(`<progress${ssrRenderAttr("value", __props.job.progress_current ?? 0)}${ssrRenderAttr("max", __props.job.progress_total)} data-v-3978cb51></progress>`);
+          _push(`<progress${ssrRenderAttr("value", __props.job.progress_current ?? 0)}${ssrRenderAttr("max", __props.job.progress_total)} data-v-26dc4dc8></progress>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.job.error_code) {
-          _push(`<p data-v-3978cb51>${ssrInterpolate(unref(t)(errorReasonKey(__props.job.error_code)))}</p>`);
+          _push(`<p data-v-26dc4dc8>${ssrInterpolate(unref(t)(errorReasonKey(__props.job.error_code)))}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="video-job-actions" data-v-3978cb51>`);
+        _push(`<div class="video-job-actions" data-v-26dc4dc8>`);
         if (["queued", "preparing", "running", "cancelling"].includes(__props.job.status)) {
-          _push(`<button type="button"${ssrIncludeBooleanAttr(__props.cancelling || __props.job.status === "cancelling") ? " disabled" : ""} data-v-3978cb51>${ssrInterpolate(__props.cancelling ? unref(t)("video.action.cancelling") : unref(t)("video.action.cancel"))}</button>`);
+          _push(`<button type="button"${ssrIncludeBooleanAttr(__props.cancelling || __props.job.status === "cancelling") ? " disabled" : ""} data-v-26dc4dc8>${ssrInterpolate(__props.cancelling ? unref(t)("video.action.cancelling") : unref(t)("video.action.cancel"))}</button>`);
         } else {
           _push(`<!---->`);
         }
         if (__props.job.retryable && ["failed", "cancelled", "interrupted"].includes(__props.job.status)) {
-          _push(`<button type="button"${ssrIncludeBooleanAttr(__props.retrying) ? " disabled" : ""} data-v-3978cb51>${ssrInterpolate(__props.retrying ? unref(t)("video.action.retrying") : __props.retryAcknowledgementRequired ? unref(t)("video.action.runAnyway") : unref(t)("video.action.retry"))}</button>`);
+          _push(`<button type="button"${ssrIncludeBooleanAttr(__props.retrying) ? " disabled" : ""} data-v-26dc4dc8>${ssrInterpolate(__props.retrying ? unref(t)("video.action.retrying") : __props.retryAcknowledgementRequired ? unref(t)("video.action.runAnyway") : unref(t)("video.action.retry"))}</button>`);
         } else {
           _push(`<!---->`);
         }
         _push(`</div></div>`);
       } else {
-        _push(`<div class="video-job-empty" data-v-3978cb51><strong data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.empty"))}</strong><p data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.emptyHelp"))}</p></div>`);
+        _push(`<div class="video-job-empty" data-v-26dc4dc8><strong data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.empty"))}</strong><p data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.emptyHelp"))}</p></div>`);
       }
-      _push(`<section class="video-recent-result" data-v-3978cb51><h3 data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.recent"))}</h3>`);
+      _push(`<section class="video-recent-result" data-v-26dc4dc8><h3 data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.recent"))}</h3>`);
       if (__props.result) {
-        _push(`<div data-v-3978cb51><span data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.completed"))}</span><div class="video-recent-result__actions" data-v-3978cb51><button type="button"${ssrIncludeBooleanAttr(__props.parameterRestoring) ? " disabled" : ""} data-v-3978cb51>${ssrInterpolate(__props.parameterRestoring ? unref(t)("video.parameterRestore.restoring") : unref(t)("video.parameterRestore.action"))}</button><a${ssrRenderAttr("href", __props.result.url)} target="_blank" rel="noopener" referrerpolicy="origin" data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.openArtifact"))}</a></div></div>`);
+        _push(`<div data-v-26dc4dc8><span data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.completed"))}</span><div class="video-recent-result__actions" data-v-26dc4dc8><button type="button"${ssrIncludeBooleanAttr(__props.parameterRestoring) ? " disabled" : ""} data-v-26dc4dc8>${ssrInterpolate(__props.parameterRestoring ? unref(t)("video.parameterRestore.restoring") : unref(t)("video.parameterRestore.action"))}</button><a${ssrRenderAttr("href", __props.result.url)} target="_blank" rel="noopener" referrerpolicy="origin" data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.openArtifact"))}</a></div></div>`);
       } else {
-        _push(`<p data-v-3978cb51>${ssrInterpolate(unref(t)("video.result.none"))}</p>`);
+        _push(`<p data-v-26dc4dc8>${ssrInterpolate(unref(t)("video.result.none"))}</p>`);
       }
       _push(`</section>`);
       _push(ssrRenderComponent(VideoResultActions, {
@@ -51452,7 +52132,7 @@ _sfc_main$K.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoResultPanel.vue");
   return _sfc_setup$K ? _sfc_setup$K(props, ctx) : void 0;
 };
-const VideoResultPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$K, [["__scopeId", "data-v-3978cb51"]]), { __name: "StudioVideoResultPanel" });
+const VideoResultPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$K, [["__scopeId", "data-v-26dc4dc8"]]), { __name: "StudioVideoResultPanel" });
 const _sfc_main$J = /* @__PURE__ */ defineComponent({
   __name: "VideoSetupDialog",
   __ssrInlineRender: true,
@@ -51568,19 +52248,19 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "video-source-panel",
         "aria-label": unref(t)("video.source.title")
-      }, _attrs))} data-v-2f5c09d7><header data-v-2f5c09d7><div data-v-2f5c09d7><h2 data-v-2f5c09d7>${ssrInterpolate(unref(t)(`video.source.${__props.draft.mode}.title`))}</h2><p data-v-2f5c09d7>${ssrInterpolate(unref(t)(`video.source.${__props.draft.mode}.help`))}</p></div><button type="button"${ssrIncludeBooleanAttr(__props.loading) ? " disabled" : ""} data-v-2f5c09d7>${ssrInterpolate(__props.loading ? unref(t)("video.source.loading") : unref(t)("video.source.refresh"))}</button></header>`);
+      }, _attrs))} data-v-556149d8><header data-v-556149d8><div data-v-556149d8><h2 data-v-556149d8>${ssrInterpolate(unref(t)(`video.source.${__props.draft.mode}.title`))}</h2><p data-v-556149d8>${ssrInterpolate(unref(t)(`video.source.${__props.draft.mode}.help`))}</p></div><button type="button"${ssrIncludeBooleanAttr(__props.loading) ? " disabled" : ""} data-v-556149d8>${ssrInterpolate(__props.loading ? unref(t)("video.source.loading") : unref(t)("video.source.refresh"))}</button></header>`);
       if (__props.draft.mode === "image" || __props.draft.mode === "first_last") {
-        _push(`<div class="video-selected-sources" data-v-2f5c09d7><article class="${ssrRenderClass({ "video-source-slot--empty": !__props.draft.firstFrame })}" data-v-2f5c09d7><strong data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.first"))}</strong><span data-v-2f5c09d7>${ssrInterpolate(__props.draft.firstFrame?.label ?? unref(t)("video.source.notSelected"))}</span>`);
+        _push(`<div class="video-selected-sources" data-v-556149d8><article class="${ssrRenderClass({ "video-source-slot--empty": !__props.draft.firstFrame })}" data-v-556149d8><strong data-v-556149d8>${ssrInterpolate(unref(t)("video.source.first"))}</strong><span data-v-556149d8>${ssrInterpolate(__props.draft.firstFrame?.label ?? unref(t)("video.source.notSelected"))}</span>`);
         if (__props.draft.firstFrame) {
-          _push(`<button type="button" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.remove"))}</button>`);
+          _push(`<button type="button" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.remove"))}</button>`);
         } else {
           _push(`<!---->`);
         }
         _push(`</article>`);
         if (__props.draft.mode === "first_last") {
-          _push(`<article class="${ssrRenderClass({ "video-source-slot--empty": !__props.draft.lastFrame })}" data-v-2f5c09d7><strong data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.last"))}</strong><span data-v-2f5c09d7>${ssrInterpolate(__props.draft.lastFrame?.label ?? unref(t)("video.source.notSelected"))}</span>`);
+          _push(`<article class="${ssrRenderClass({ "video-source-slot--empty": !__props.draft.lastFrame })}" data-v-556149d8><strong data-v-556149d8>${ssrInterpolate(unref(t)("video.source.last"))}</strong><span data-v-556149d8>${ssrInterpolate(__props.draft.lastFrame?.label ?? unref(t)("video.source.notSelected"))}</span>`);
           if (__props.draft.lastFrame) {
-            _push(`<button type="button" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.remove"))}</button>`);
+            _push(`<button type="button" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.remove"))}</button>`);
           } else {
             _push(`<!---->`);
           }
@@ -51590,44 +52270,44 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
         }
         _push(`</div>`);
       } else {
-        _push(`<div class="video-selected-sources video-selected-sources--references" data-v-2f5c09d7>`);
+        _push(`<div class="video-selected-sources video-selected-sources--references" data-v-556149d8>`);
         if (!__props.draft.references.length) {
-          _push(`<p data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.referenceEmpty"))}</p>`);
+          _push(`<p data-v-556149d8>${ssrInterpolate(unref(t)("video.source.referenceEmpty"))}</p>`);
         } else {
           _push(`<!---->`);
         }
         _push(`<!--[-->`);
         ssrRenderList(__props.draft.references, (item) => {
-          _push(`<article data-v-2f5c09d7><strong data-v-2f5c09d7>${ssrInterpolate(unref(t)(`video.referenceRole.${item.role}`))}</strong><span data-v-2f5c09d7>${ssrInterpolate(item.label)}</span><button type="button" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.remove"))}</button></article>`);
+          _push(`<article data-v-556149d8><strong data-v-556149d8>${ssrInterpolate(unref(t)(`video.referenceRole.${item.role}`))}</strong><span data-v-556149d8>${ssrInterpolate(item.label)}</span><button type="button" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.remove"))}</button></article>`);
         });
         _push(`<!--]--></div>`);
       }
       if (__props.error) {
-        _push(`<p class="video-source-state video-source-state--error" role="alert" data-v-2f5c09d7>${ssrInterpolate(__props.error)} ${ssrInterpolate(unref(t)("video.source.errorNext"))}</p>`);
+        _push(`<p class="video-source-state video-source-state--error" role="alert" data-v-556149d8>${ssrInterpolate(__props.error)} ${ssrInterpolate(unref(t)("video.source.errorNext"))}</p>`);
       } else if (__props.loading) {
-        _push(`<p class="video-source-state" role="status" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.loadingHelp"))}</p>`);
+        _push(`<p class="video-source-state" role="status" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.loadingHelp"))}</p>`);
       } else if (!unref(availableSources).length) {
-        _push(`<p class="video-source-state" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.empty"))}</p>`);
+        _push(`<p class="video-source-state" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.empty"))}</p>`);
       } else {
-        _push(`<div class="video-source-grid" data-v-2f5c09d7><!--[-->`);
+        _push(`<div class="video-source-grid" data-v-556149d8><!--[-->`);
         ssrRenderList(unref(availableSources), (item) => {
-          _push(`<article class="video-source-card" data-v-2f5c09d7>`);
+          _push(`<article class="video-source-card" data-v-556149d8>`);
           if (item.previewUrl) {
-            _push(`<img${ssrRenderAttr("src", item.previewUrl)}${ssrRenderAttr("alt", item.label)} data-v-2f5c09d7>`);
+            _push(`<img${ssrRenderAttr("src", item.previewUrl)}${ssrRenderAttr("alt", item.label)} loading="lazy" data-v-556149d8>`);
           } else {
-            _push(`<div class="video-source-audio" aria-hidden="true" data-v-2f5c09d7>♪</div>`);
+            _push(`<div class="video-source-audio" aria-hidden="true" data-v-556149d8>♪</div>`);
           }
-          _push(`<strong data-v-2f5c09d7>${ssrInterpolate(item.label)}</strong><small data-v-2f5c09d7>${ssrInterpolate(unref(t)(`video.mediaKind.${item.kind}`))}</small>`);
+          _push(`<strong data-v-556149d8>${ssrInterpolate(item.label)}</strong><small data-v-556149d8>${ssrInterpolate(unref(t)(`video.mediaKind.${item.kind}`))}</small>`);
           if (__props.draft.mode === "reference") {
-            _push(`<div class="video-source-card__actions" data-v-2f5c09d7><label data-v-2f5c09d7><span data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.role"))}</span><select${ssrRenderAttr("value", sourceRole2(item))} data-v-2f5c09d7><!--[-->`);
+            _push(`<div class="video-source-card__actions" data-v-556149d8><label data-v-556149d8><span data-v-556149d8>${ssrInterpolate(unref(t)("video.source.role"))}</span><select${ssrRenderAttr("value", sourceRole2(item))} data-v-556149d8><!--[-->`);
             ssrRenderList(referenceRoles, (role) => {
-              _push(`<option${ssrRenderAttr("value", role)} data-v-2f5c09d7>${ssrInterpolate(unref(t)(`video.referenceRole.${role}`))}</option>`);
+              _push(`<option${ssrRenderAttr("value", role)} data-v-556149d8>${ssrInterpolate(unref(t)(`video.referenceRole.${role}`))}</option>`);
             });
-            _push(`<!--]--></select></label><button type="button"${ssrIncludeBooleanAttr(__props.draft.references.some((source) => source.artifactId === item.artifactId)) ? " disabled" : ""} data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.addReference"))}</button></div>`);
+            _push(`<!--]--></select></label><button type="button"${ssrIncludeBooleanAttr(__props.draft.references.some((source) => source.artifactId === item.artifactId)) ? " disabled" : ""} data-v-556149d8>${ssrInterpolate(unref(t)("video.source.addReference"))}</button></div>`);
           } else {
-            _push(`<div class="video-source-card__actions video-source-card__actions--frames" data-v-2f5c09d7><button type="button" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.useFirst"))}</button>`);
+            _push(`<div class="video-source-card__actions video-source-card__actions--frames" data-v-556149d8><button type="button" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.useFirst"))}</button>`);
             if (__props.draft.mode === "first_last") {
-              _push(`<button type="button" data-v-2f5c09d7>${ssrInterpolate(unref(t)("video.source.useLast"))}</button>`);
+              _push(`<button type="button" data-v-556149d8>${ssrInterpolate(unref(t)("video.source.useLast"))}</button>`);
             } else {
               _push(`<!---->`);
             }
@@ -51647,7 +52327,7 @@ _sfc_main$I.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSourcePanel.vue");
   return _sfc_setup$I ? _sfc_setup$I(props, ctx) : void 0;
 };
-const VideoSourcePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$I, [["__scopeId", "data-v-2f5c09d7"]]), { __name: "StudioVideoSourcePanel" });
+const VideoSourcePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$I, [["__scopeId", "data-v-556149d8"]]), { __name: "StudioVideoSourcePanel" });
 const _sfc_main$H = /* @__PURE__ */ defineComponent({
   __name: "VideoSequenceAssemblyResult",
   __ssrInlineRender: true,
@@ -52034,103 +52714,105 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
     return (_ctx, _push, _parent, _attrs) => {
       ssrRenderTeleport(_push, (_push2) => {
         if (__props.open) {
-          _push2(`<div class="video-upscale-backdrop" role="presentation" data-v-7fd9f0ba><section class="video-upscale-panel" role="dialog" aria-modal="true" aria-labelledby="video-upscale-title" aria-describedby="video-upscale-description" tabindex="-1" data-v-7fd9f0ba><header class="video-upscale-panel__header" data-v-7fd9f0ba><div data-v-7fd9f0ba><p data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.eyebrow"))}</p><h2 id="video-upscale-title" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.title"))}</h2></div><button type="button"${ssrRenderAttr("aria-label", unref(t)("video.upscale.action.close"))}${ssrIncludeBooleanAttr(!unref(canClose)) ? " disabled" : ""} data-v-7fd9f0ba>×</button></header><p id="video-upscale-description" class="video-upscale-panel__description" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.description"))}</p>`);
+          _push2(`<div class="video-upscale-backdrop" role="presentation" data-v-80ba8a49><section class="video-upscale-panel" role="dialog" aria-modal="true" aria-labelledby="video-upscale-title" aria-describedby="video-upscale-description" tabindex="-1" data-v-80ba8a49><header class="video-upscale-panel__header" data-v-80ba8a49><div data-v-80ba8a49><p data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.eyebrow"))}</p><h2 id="video-upscale-title" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.title"))}</h2></div><button type="button"${ssrRenderAttr("aria-label", unref(t)("video.upscale.action.close"))}${ssrIncludeBooleanAttr(!unref(canClose)) ? " disabled" : ""} data-v-80ba8a49>×</button></header><p id="video-upscale-description" class="video-upscale-panel__description" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.description"))}</p>`);
           if (__props.source) {
-            _push2(`<section class="video-upscale-source"${ssrRenderAttr("aria-label", unref(t)("video.upscale.source.title"))} data-v-7fd9f0ba><div data-v-7fd9f0ba><strong data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.source.title"))}</strong><small data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.source.summary", { width: __props.source.source_width, height: __props.source.source_height, frames: __props.source.frame_count, fps: unref(sourceFps) }))}</small></div><span data-v-7fd9f0ba>${ssrInterpolate(__props.source.has_audio ? unref(t)("video.upscale.source.audioIncluded") : unref(t)("video.upscale.source.noAudio"))}</span></section>`);
+            _push2(`<section class="video-upscale-source"${ssrRenderAttr("aria-label", unref(t)("video.upscale.source.title"))} data-v-80ba8a49><div data-v-80ba8a49><strong data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.source.title"))}</strong><small data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.source.summary", { width: __props.source.source_width, height: __props.source.source_height, frames: __props.source.frame_count, fps: unref(sourceFps) }))}</small></div><span data-v-80ba8a49>${ssrInterpolate(__props.source.has_audio ? unref(t)("video.upscale.source.audioIncluded") : unref(t)("video.upscale.source.noAudio"))}</span></section>`);
           } else {
             _push2(`<!---->`);
           }
-          if (__props.source && !unref(sourceReady)) {
-            _push2(`<p class="video-upscale-error" role="alert" data-v-7fd9f0ba>${ssrInterpolate(__props.sourceStatus === "loading" ? unref(t)("video.upscale.source.loading") : __props.source.setup_ready ? unref(t)("video.upscale.source.unavailable") : unref(t)("video.upscale.source.setupRequired"))}</p>`);
+          if (__props.sourceStatus === "settings_unavailable") {
+            _push2(`<p role="status" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.source.settingsUnavailable"))}</p>`);
+          } else if (__props.source && !unref(sourceReady)) {
+            _push2(`<p class="video-upscale-error" role="alert" data-v-80ba8a49>${ssrInterpolate(__props.sourceStatus === "loading" ? unref(t)("video.upscale.source.loading") : __props.source.setup_ready ? unref(t)("video.upscale.source.unavailable") : unref(t)("video.upscale.source.setupRequired"))}</p>`);
           } else if (__props.sourceStatus === "loading") {
-            _push2(`<p class="video-upscale-state" role="status" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.source.loading"))}</p>`);
+            _push2(`<p class="video-upscale-state" role="status" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.source.loading"))}</p>`);
           } else if (__props.sourceStatus === "unavailable") {
-            _push2(`<p class="video-upscale-error" role="alert" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.source.unavailable"))}</p>`);
+            _push2(`<p class="video-upscale-error" role="alert" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.source.unavailable"))}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (__props.error) {
-            _push2(`<p class="video-upscale-error" role="alert" data-v-7fd9f0ba>${ssrInterpolate(__props.error)}</p>`);
+            _push2(`<p class="video-upscale-error" role="alert" data-v-80ba8a49>${ssrInterpolate(__props.error)}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (__props.confirmationRequired) {
-            _push2(`<p class="video-upscale-warning" role="status" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.retryAcknowledgement"))}</p>`);
+            _push2(`<p class="video-upscale-warning" role="status" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.retryAcknowledgement"))}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (unref(validationIssues).length) {
-            _push2(`<section class="video-upscale-validation" role="alert"${ssrRenderAttr("aria-label", unref(t)("video.upscale.validation.blocked"))} data-v-7fd9f0ba><strong data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.validation.blocked"))}</strong><ul data-v-7fd9f0ba><!--[-->`);
+            _push2(`<section class="video-upscale-validation" role="alert"${ssrRenderAttr("aria-label", unref(t)("video.upscale.validation.blocked"))} data-v-80ba8a49><strong data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.validation.blocked"))}</strong><ul data-v-80ba8a49><!--[-->`);
             ssrRenderList(unref(validationIssues), (issue2) => {
-              _push2(`<li data-v-7fd9f0ba>${ssrInterpolate(unref(t)(`video.reason.${issue2}`))}</li>`);
+              _push2(`<li data-v-80ba8a49>${ssrInterpolate(unref(t)(`video.reason.${issue2}`))}</li>`);
             });
             _push2(`<!--]--></ul></section>`);
           } else {
             _push2(`<!---->`);
           }
           if (unref(sourceReady)) {
-            _push2(`<!--[--><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.target.title"))} data-v-7fd9f0ba><div class="video-upscale-section__heading" data-v-7fd9f0ba><h3 data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.title"))}</h3><small data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.gridHelp"))}</small></div><div class="video-upscale-choice-row" role="radiogroup"${ssrRenderAttr("aria-label", unref(t)("video.upscale.target.mode"))} data-v-7fd9f0ba><label data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(__props.draft.targetKind === "scale") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="radio" name="video-upscale-target" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.scaleMode"))}</span></label><label data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(__props.draft.targetKind === "dimensions") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="radio" name="video-upscale-target" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.dimensionsMode"))}</span></label></div>`);
+            _push2(`<!--[--><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.target.title"))} data-v-80ba8a49><div class="video-upscale-section__heading" data-v-80ba8a49><h3 data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.title"))}</h3><small data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.gridHelp"))}</small></div><div class="video-upscale-choice-row" role="radiogroup"${ssrRenderAttr("aria-label", unref(t)("video.upscale.target.mode"))} data-v-80ba8a49><label data-v-80ba8a49><input${ssrIncludeBooleanAttr(__props.draft.targetKind === "scale") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="radio" name="video-upscale-target" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.scaleMode"))}</span></label><label data-v-80ba8a49><input${ssrIncludeBooleanAttr(__props.draft.targetKind === "dimensions") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="radio" name="video-upscale-target" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.dimensionsMode"))}</span></label></div>`);
             if (__props.draft.targetKind === "scale") {
-              _push2(`<label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.scale"))}</span><input${ssrRenderAttr("value", __props.draft.scale)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="1.01" step="0.05" inputmode="decimal" data-v-7fd9f0ba></label>`);
+              _push2(`<label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.scale"))}</span><input${ssrRenderAttr("value", __props.draft.scale)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="1.01" step="0.05" inputmode="decimal" data-v-80ba8a49></label>`);
             } else {
-              _push2(`<div class="video-upscale-grid" data-v-7fd9f0ba><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.width"))}</span><input${ssrRenderAttr("value", __props.draft.width)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="64" max="4096" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.target.height"))}</span><input${ssrRenderAttr("value", __props.draft.height)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="64" max="4096" step="32" inputmode="numeric" data-v-7fd9f0ba></label></div>`);
+              _push2(`<div class="video-upscale-grid" data-v-80ba8a49><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.width"))}</span><input${ssrRenderAttr("value", __props.draft.width)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="64" max="4096" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.target.height"))}</span><input${ssrRenderAttr("value", __props.draft.height)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="64" max="4096" step="32" inputmode="numeric" data-v-80ba8a49></label></div>`);
             }
-            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.mode.title"))} data-v-7fd9f0ba><div class="video-upscale-section__heading" data-v-7fd9f0ba><h3 data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.title"))}</h3><small data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.help"))}</small></div><div class="video-upscale-choice-row" role="radiogroup"${ssrRenderAttr("aria-label", unref(t)("video.upscale.mode.title"))} data-v-7fd9f0ba><label data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(__props.draft.mode === "model_free") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || !(__props.source?.supported_modes.includes("model_free") ?? false)) ? " disabled" : ""} type="radio" name="video-upscale-mode" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.modelFree"))}</span></label><label data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(__props.draft.mode === "h3_3d_model") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || !unref(modelModeSupported)) ? " disabled" : ""} type="radio" name="video-upscale-mode" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.modelBased"))}</span></label></div>`);
+            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.mode.title"))} data-v-80ba8a49><div class="video-upscale-section__heading" data-v-80ba8a49><h3 data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.title"))}</h3><small data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.help"))}</small></div><div class="video-upscale-choice-row" role="radiogroup"${ssrRenderAttr("aria-label", unref(t)("video.upscale.mode.title"))} data-v-80ba8a49><label data-v-80ba8a49><input${ssrIncludeBooleanAttr(__props.draft.mode === "model_free") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || !(__props.source?.supported_modes.includes("model_free") ?? false)) ? " disabled" : ""} type="radio" name="video-upscale-mode" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.modelFree"))}</span></label><label data-v-80ba8a49><input${ssrIncludeBooleanAttr(__props.draft.mode === "h3_3d_model") ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || !unref(modelModeSupported)) ? " disabled" : ""} type="radio" name="video-upscale-mode" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.modelBased"))}</span></label></div>`);
             if (!unref(modelModeSupported)) {
-              _push2(`<p class="video-upscale-blocked" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.modelUnavailable"))}</p>`);
+              _push2(`<p class="video-upscale-blocked" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.modelUnavailable"))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (__props.draft.mode === "h3_3d_model") {
-              _push2(`<label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.model"))}</span><select${ssrRenderAttr("value", __props.draft.upscalerModel?.stable_asset_id ?? "")}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || unref(compatibleModels).length === 0) ? " disabled" : ""} data-v-7fd9f0ba><option value="" disabled data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.selectModel"))}</option><!--[-->`);
+              _push2(`<label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.model"))}</span><select${ssrRenderAttr("value", __props.draft.upscalerModel?.stable_asset_id ?? "")}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || unref(compatibleModels).length === 0) ? " disabled" : ""} data-v-80ba8a49><option value="" disabled data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.selectModel"))}</option><!--[-->`);
               ssrRenderList(unref(compatibleModels), (model) => {
-                _push2(`<option${ssrRenderAttr("value", model.stable_asset_id)} data-v-7fd9f0ba>${ssrInterpolate(model.display_name)}</option>`);
+                _push2(`<option${ssrRenderAttr("value", model.stable_asset_id)} data-v-80ba8a49>${ssrInterpolate(model.display_name)}</option>`);
               });
               _push2(`<!--]--></select>`);
               if (!unref(modelSelectionValid)) {
-                _push2(`<small class="video-upscale-field__error" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.modelRequired"))}</small>`);
+                _push2(`<small class="video-upscale-field__error" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.modelRequired"))}</small>`);
               } else {
                 _push2(`<!---->`);
               }
               _push2(`</label>`);
             } else {
-              _push2(`<label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.mode.interpolation"))}</span><select${ssrRenderAttr("value", __props.draft.interpolation ?? "")}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-7fd9f0ba><!--[-->`);
+              _push2(`<label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.mode.interpolation"))}</span><select${ssrRenderAttr("value", __props.draft.interpolation ?? "")}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-80ba8a49><!--[-->`);
               ssrRenderList(interpolationOptions, (option) => {
-                _push2(`<option${ssrRenderAttr("value", option)} data-v-7fd9f0ba>${ssrInterpolate(unref(t)(`video.upscale.interpolation.${option}`))}</option>`);
+                _push2(`<option${ssrRenderAttr("value", option)} data-v-80ba8a49>${ssrInterpolate(unref(t)(`video.upscale.interpolation.${option}`))}</option>`);
               });
               _push2(`<!--]--></select></label>`);
             }
-            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.temporal.title"))} data-v-7fd9f0ba><div class="video-upscale-section__heading" data-v-7fd9f0ba><h3 data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.temporal.title"))}</h3><label class="video-upscale-toggle" data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(__props.draft.temporalEnabled) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="checkbox" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.enabled"))}</span></label></div>`);
+            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.temporal.title"))} data-v-80ba8a49><div class="video-upscale-section__heading" data-v-80ba8a49><h3 data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.temporal.title"))}</h3><label class="video-upscale-toggle" data-v-80ba8a49><input${ssrIncludeBooleanAttr(__props.draft.temporalEnabled) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="checkbox" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.enabled"))}</span></label></div>`);
             if (__props.draft.temporalEnabled) {
-              _push2(`<div class="video-upscale-grid video-upscale-grid--three" data-v-7fd9f0ba><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.temporal.chunkLength"))}</span><input${ssrRenderAttr("value", __props.draft.chunkLength)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="17" step="17" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.temporal.overlap"))}</span><input${ssrRenderAttr("value", __props.draft.temporalOverlap)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="17" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.temporal.anchorStrength"))}</span><input${ssrRenderAttr("value", __props.draft.anchorStrength)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" max="1" step="0.001" inputmode="decimal" data-v-7fd9f0ba></label></div>`);
+              _push2(`<div class="video-upscale-grid video-upscale-grid--three" data-v-80ba8a49><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.temporal.chunkLength"))}</span><input${ssrRenderAttr("value", __props.draft.chunkLength)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="17" step="17" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.temporal.overlap"))}</span><input${ssrRenderAttr("value", __props.draft.temporalOverlap)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="17" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.temporal.anchorStrength"))}</span><input${ssrRenderAttr("value", __props.draft.anchorStrength)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" max="1" step="0.001" inputmode="decimal" data-v-80ba8a49></label></div>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.spatial.title"))} data-v-7fd9f0ba><div class="video-upscale-section__heading" data-v-7fd9f0ba><h3 data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.title"))}</h3><label class="video-upscale-toggle" data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(__props.draft.spatialEnabled) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="checkbox" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.enabled"))}</span></label></div>`);
+            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.spatial.title"))} data-v-80ba8a49><div class="video-upscale-section__heading" data-v-80ba8a49><h3 data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.title"))}</h3><label class="video-upscale-toggle" data-v-80ba8a49><input${ssrIncludeBooleanAttr(__props.draft.spatialEnabled) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="checkbox" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.enabled"))}</span></label></div>`);
             if (__props.draft.spatialEnabled) {
-              _push2(`<div class="video-upscale-grid video-upscale-grid--three" data-v-7fd9f0ba><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.tileWidth"))}</span><input${ssrRenderAttr("value", __props.draft.tileWidth)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="32" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.tileHeight"))}</span><input${ssrRenderAttr("value", __props.draft.tileHeight)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="32" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.minimumTileSize"))}</span><input${ssrRenderAttr("value", __props.draft.minimumTileSize)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.widthOverlap"))}</span><input${ssrRenderAttr("value", __props.draft.widthOverlap)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.heightOverlap"))}</span><input${ssrRenderAttr("value", __props.draft.heightOverlap)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.overlapMode"))}</span><select${ssrRenderAttr("value", __props.draft.overlapMode)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-7fd9f0ba><!--[-->`);
+              _push2(`<div class="video-upscale-grid video-upscale-grid--three" data-v-80ba8a49><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.tileWidth"))}</span><input${ssrRenderAttr("value", __props.draft.tileWidth)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="32" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.tileHeight"))}</span><input${ssrRenderAttr("value", __props.draft.tileHeight)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="32" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.minimumTileSize"))}</span><input${ssrRenderAttr("value", __props.draft.minimumTileSize)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.widthOverlap"))}</span><input${ssrRenderAttr("value", __props.draft.widthOverlap)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.heightOverlap"))}</span><input${ssrRenderAttr("value", __props.draft.heightOverlap)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.overlapMode"))}</span><select${ssrRenderAttr("value", __props.draft.overlapMode)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-80ba8a49><!--[-->`);
               ssrRenderList(overlapModeOptions, (option) => {
-                _push2(`<option${ssrRenderAttr("value", option)} data-v-7fd9f0ba>${ssrInterpolate(unref(t)(`video.upscale.overlapMode.${option}`))}</option>`);
+                _push2(`<option${ssrRenderAttr("value", option)} data-v-80ba8a49>${ssrInterpolate(unref(t)(`video.upscale.overlapMode.${option}`))}</option>`);
               });
-              _push2(`<!--]--></select></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.fadeWidth"))}</span><input${ssrRenderAttr("value", __props.draft.fadeWidth)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.fadeHeight"))}</span><input${ssrRenderAttr("value", __props.draft.fadeHeight)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.spatial.overlapBlend"))}</span><select${ssrRenderAttr("value", __props.draft.overlapBlend)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-7fd9f0ba><!--[-->`);
+              _push2(`<!--]--></select></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.fadeWidth"))}</span><input${ssrRenderAttr("value", __props.draft.fadeWidth)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.fadeHeight"))}</span><input${ssrRenderAttr("value", __props.draft.fadeHeight)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="0" step="32" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.spatial.overlapBlend"))}</span><select${ssrRenderAttr("value", __props.draft.overlapBlend)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-80ba8a49><!--[-->`);
               ssrRenderList(overlapBlendOptions, (option) => {
-                _push2(`<option${ssrRenderAttr("value", option)} data-v-7fd9f0ba>${ssrInterpolate(unref(t)(`video.upscale.overlapBlend.${option}`))}</option>`);
+                _push2(`<option${ssrRenderAttr("value", option)} data-v-80ba8a49>${ssrInterpolate(unref(t)(`video.upscale.overlapBlend.${option}`))}</option>`);
               });
               _push2(`<!--]--></select></label></div>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.sampling.title"))} data-v-7fd9f0ba><div class="video-upscale-section__heading" data-v-7fd9f0ba><h3 data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.sampling.title"))}</h3><small data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.sampling.cfgFixed", { value: 1 }))}</small></div><div class="video-upscale-grid video-upscale-grid--three" data-v-7fd9f0ba><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.sampling.steps"))}</span><input${ssrRenderAttr("value", __props.draft.steps)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="1" max="10000" step="1" inputmode="numeric" data-v-7fd9f0ba></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.sampling.sampler"))}</span><select${ssrRenderAttr("value", __props.draft.sampler)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || __props.samplerOptions.length === 0) ? " disabled" : ""} data-v-7fd9f0ba><!--[-->`);
+            _push2(`</section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.sampling.title"))} data-v-80ba8a49><div class="video-upscale-section__heading" data-v-80ba8a49><h3 data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.sampling.title"))}</h3><small data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.sampling.cfgFixed", { value: 1 }))}</small></div><div class="video-upscale-grid video-upscale-grid--three" data-v-80ba8a49><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.sampling.steps"))}</span><input${ssrRenderAttr("value", __props.draft.steps)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="1" max="10000" step="1" inputmode="numeric" data-v-80ba8a49></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.sampling.sampler"))}</span><select${ssrRenderAttr("value", __props.draft.sampler)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || __props.samplerOptions.length === 0) ? " disabled" : ""} data-v-80ba8a49><!--[-->`);
             ssrRenderList(__props.samplerOptions, (sampler) => {
-              _push2(`<option${ssrRenderAttr("value", sampler)} data-v-7fd9f0ba>${ssrInterpolate(sampler)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", sampler)} data-v-80ba8a49>${ssrInterpolate(sampler)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.sampling.scheduler"))}</span><select${ssrRenderAttr("value", __props.draft.scheduler)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || __props.schedulerOptions.length === 0) ? " disabled" : ""} data-v-7fd9f0ba><!--[-->`);
+            _push2(`<!--]--></select></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.sampling.scheduler"))}</span><select${ssrRenderAttr("value", __props.draft.scheduler)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive) || __props.schedulerOptions.length === 0) ? " disabled" : ""} data-v-80ba8a49><!--[-->`);
             ssrRenderList(__props.schedulerOptions, (scheduler) => {
-              _push2(`<option${ssrRenderAttr("value", scheduler)} data-v-7fd9f0ba>${ssrInterpolate(scheduler)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", scheduler)} data-v-80ba8a49>${ssrInterpolate(scheduler)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.sampling.seed"))}</span><input${ssrRenderAttr("value", __props.draft.seed)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="-1" step="1" inputmode="numeric" data-v-7fd9f0ba></label></div></section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.runtime.title"))} data-v-7fd9f0ba><h3 data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.title"))}</h3><div class="video-upscale-grid video-upscale-grid--three" data-v-7fd9f0ba><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.device"))}</span><select${ssrRenderAttr("value", __props.draft.device)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-7fd9f0ba><option value="cuda" data-v-7fd9f0ba>CUDA</option><option value="cpu" data-v-7fd9f0ba>CPU</option></select></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.precision"))}</span><select${ssrRenderAttr("value", __props.draft.precision)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-7fd9f0ba><option value="fp16" data-v-7fd9f0ba>FP16</option><option value="bf16" data-v-7fd9f0ba>BF16</option><option value="fp32" data-v-7fd9f0ba>FP32</option></select></label><label class="video-upscale-field" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.offload"))}</span><select${ssrRenderAttr("value", __props.draft.offload)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-7fd9f0ba><option value="auto" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.offloadAuto"))}</option><option value="balanced" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.offloadBalanced"))}</option><option value="maximum" data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.runtime.offloadMaximum"))}</option></select></label></div></section>`);
+            _push2(`<!--]--></select></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.sampling.seed"))}</span><input${ssrRenderAttr("value", __props.draft.seed)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} type="number" min="-1" step="1" inputmode="numeric" data-v-80ba8a49></label></div></section><section class="video-upscale-section"${ssrRenderAttr("aria-label", unref(t)("video.upscale.runtime.title"))} data-v-80ba8a49><h3 data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.title"))}</h3><div class="video-upscale-grid video-upscale-grid--three" data-v-80ba8a49><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.device"))}</span><select${ssrRenderAttr("value", __props.draft.device)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-80ba8a49><option value="cuda" data-v-80ba8a49>CUDA</option><option value="cpu" data-v-80ba8a49>CPU</option></select></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.precision"))}</span><select${ssrRenderAttr("value", __props.draft.precision)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-80ba8a49><option value="fp16" data-v-80ba8a49>FP16</option><option value="bf16" data-v-80ba8a49>BF16</option><option value="fp32" data-v-80ba8a49>FP32</option></select></label><label class="video-upscale-field" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.offload"))}</span><select${ssrRenderAttr("value", __props.draft.offload)}${ssrIncludeBooleanAttr(__props.busy || unref(jobActive)) ? " disabled" : ""} data-v-80ba8a49><option value="auto" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.offloadAuto"))}</option><option value="balanced" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.offloadBalanced"))}</option><option value="maximum" data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.runtime.offloadMaximum"))}</option></select></label></div></section>`);
             if (!unref(jobActive) && !unref(retryable) && !__props.resultUrl) {
-              _push2(`<label class="video-upscale-confirmation" data-v-7fd9f0ba><input${ssrIncludeBooleanAttr(Array.isArray(unref(reviewedPreview)) ? ssrLooseContain(unref(reviewedPreview), null) : unref(reviewedPreview)) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} type="checkbox" data-v-7fd9f0ba><span data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.confirmation.reviewedPreview"))}</span></label>`);
+              _push2(`<label class="video-upscale-confirmation" data-v-80ba8a49><input${ssrIncludeBooleanAttr(Array.isArray(unref(reviewedPreview)) ? ssrLooseContain(unref(reviewedPreview), null) : unref(reviewedPreview)) ? " checked" : ""}${ssrIncludeBooleanAttr(__props.busy) ? " disabled" : ""} type="checkbox" data-v-80ba8a49><span data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.confirmation.reviewedPreview"))}</span></label>`);
             } else {
               _push2(`<!---->`);
             }
@@ -52139,14 +52821,14 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
             _push2(`<!---->`);
           }
           if (__props.job) {
-            _push2(`<section class="video-upscale-job" aria-live="polite" data-v-7fd9f0ba><div data-v-7fd9f0ba><strong data-v-7fd9f0ba>${ssrInterpolate(unref(t)(`video.upscale.status.${__props.job.status}`))}</strong></div>`);
+            _push2(`<section class="video-upscale-job" aria-live="polite" data-v-80ba8a49><div data-v-80ba8a49><strong data-v-80ba8a49>${ssrInterpolate(unref(t)(`video.upscale.status.${__props.job.status}`))}</strong></div>`);
             if (unref(progressTotal)) {
-              _push2(`<progress${ssrRenderAttr("value", unref(progressCurrent))}${ssrRenderAttr("max", unref(progressTotal))} data-v-7fd9f0ba></progress>`);
+              _push2(`<progress${ssrRenderAttr("value", unref(progressCurrent))}${ssrRenderAttr("max", unref(progressTotal))} data-v-80ba8a49></progress>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(progressTotal)) {
-              _push2(`<small data-v-7fd9f0ba>${ssrInterpolate(unref(t)(__props.draft.spatialEnabled ? "video.upscale.progress.spatial" : "video.upscale.progress", { current: unref(progressCurrent), total: unref(progressTotal) }))}</small>`);
+              _push2(`<small data-v-80ba8a49>${ssrInterpolate(unref(t)(__props.draft.spatialEnabled ? "video.upscale.progress.spatial" : "video.upscale.progress", { current: unref(progressCurrent), total: unref(progressTotal) }))}</small>`);
             } else {
               _push2(`<!---->`);
             }
@@ -52154,11 +52836,11 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
           } else {
             _push2(`<!---->`);
           }
-          _push2(`<footer class="video-upscale-panel__actions" data-v-7fd9f0ba><button type="button"${ssrIncludeBooleanAttr(!unref(canClose)) ? " disabled" : ""} data-v-7fd9f0ba>${ssrInterpolate(unref(t)("video.upscale.action.close"))}</button>`);
+          _push2(`<footer class="video-upscale-panel__actions" data-v-80ba8a49><button type="button"${ssrIncludeBooleanAttr(!unref(canClose)) ? " disabled" : ""} data-v-80ba8a49>${ssrInterpolate(unref(t)("video.upscale.action.close"))}</button>`);
           if (__props.resultUrl && !unref(jobActive) && !unref(retryable)) {
-            _push2(`<a class="video-upscale-primary"${ssrRenderAttr("href", __props.resultUrl)} target="_blank" rel="noopener" referrerpolicy="origin" data-v-7fd9f0ba>${ssrInterpolate(unref(primaryLabel))}</a>`);
+            _push2(`<a class="video-upscale-primary"${ssrRenderAttr("href", __props.resultUrl)} target="_blank" rel="noopener" referrerpolicy="origin" data-v-80ba8a49>${ssrInterpolate(unref(primaryLabel))}</a>`);
           } else {
-            _push2(`<button class="video-upscale-primary" type="button"${ssrIncludeBooleanAttr(unref(jobActive) ? props.job?.status === "cancelling" || __props.busy : unref(retryable) ? __props.busy : unref(submitDisabled)) ? " disabled" : ""} data-v-7fd9f0ba>${ssrInterpolate(unref(primaryLabel))}</button>`);
+            _push2(`<button class="video-upscale-primary" type="button"${ssrIncludeBooleanAttr(unref(jobActive) ? props.job?.status === "cancelling" || __props.busy : unref(retryable) ? __props.busy : unref(submitDisabled)) ? " disabled" : ""} data-v-80ba8a49>${ssrInterpolate(unref(primaryLabel))}</button>`);
           }
           _push2(`</footer></section></div>`);
         } else {
@@ -52174,7 +52856,7 @@ _sfc_main$C.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoUpscalePanel.vue");
   return _sfc_setup$C ? _sfc_setup$C(props, ctx) : void 0;
 };
-const VideoUpscalePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$C, [["__scopeId", "data-v-7fd9f0ba"]]), { __name: "StudioVideoUpscalePanel" });
+const VideoUpscalePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$C, [["__scopeId", "data-v-80ba8a49"]]), { __name: "StudioVideoUpscalePanel" });
 const _sfc_main$B = /* @__PURE__ */ defineComponent({
   __name: "VideoStudioView",
   __ssrInlineRender: true,
@@ -52730,6 +53412,71 @@ _sfc_main$A.setup = (props, ctx) => {
 };
 const SettingsPathPicker = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$A, [["__scopeId", "data-v-a1e908af"]]), { __name: "StudioSettingsPathPicker" });
 const _sfc_main$z = /* @__PURE__ */ defineComponent({
+  __name: "SettingsLanPathPicker",
+  __ssrInlineRender: true,
+  props: {
+    config: {},
+    initialPath: {}
+  },
+  emits: ["close", "select"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit = __emit;
+    const { t } = useAsteriaI18n();
+    const data = shallowRef(null);
+    const loading = ref(false);
+    const error = ref("");
+    let request = null;
+    const roots = computed(() => projectSettingsPathCandidates([
+      ...props.config.candidates,
+      ...(data.value?.roots ?? []).map((root) => ({ label: root.label, path: root.path, note: root.kind }))
+    ]).slice(props.config.candidates.length).map((root) => ({ label: root.label, path: root.path, kind: root.note })));
+    const browse = async (path) => {
+      request?.abort();
+      const current = new AbortController();
+      request = current;
+      loading.value = true;
+      error.value = "";
+      try {
+        const next = await $fetch("/api/filesystem/browse", {
+          baseURL: useApiBase(),
+          query: { target: props.config.target, extensions: props.config.extensions, path: path || void 0 },
+          signal: current.signal
+        });
+        if (current.signal.aborted) return;
+        data.value = next;
+        if (next.error) error.value = t("common.error.filesystemBrowser");
+      } catch {
+        if (!current.signal.aborted) error.value = t("common.error.filesystemBrowser");
+      } finally {
+        if (request === current) loading.value = false;
+      }
+    };
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(ssrRenderComponent(SettingsPathPicker, mergeProps({
+        config: __props.config,
+        "current-path": unref(data)?.current_path ?? "",
+        "parent-path": unref(data)?.parent_path,
+        roots: unref(roots),
+        entries: unref(data)?.entries ?? [],
+        loading: unref(loading),
+        error: unref(error),
+        onClose: ($event) => emit("close"),
+        onSelect: ($event) => emit("select", $event),
+        onBrowse: browse,
+        onOpenEntry: ($event) => $event.kind === "directory" && browse($event.path)
+      }, _attrs), null, _parent));
+    };
+  }
+});
+const _sfc_setup$z = _sfc_main$z.setup;
+_sfc_main$z.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsLanPathPicker.vue");
+  return _sfc_setup$z ? _sfc_setup$z(props, ctx) : void 0;
+};
+const SettingsLanPathPicker = Object.assign(_sfc_main$z, { __name: "StudioSettingsLanPathPicker" });
+const _sfc_main$y = /* @__PURE__ */ defineComponent({
   __name: "ExtensionCatalogTab",
   __ssrInlineRender: true,
   props: {
@@ -52826,14 +53573,14 @@ const _sfc_main$z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$z = _sfc_main$z.setup;
-_sfc_main$z.setup = (props, ctx) => {
+const _sfc_setup$y = _sfc_main$y.setup;
+_sfc_main$y.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionCatalogTab.vue");
-  return _sfc_setup$z ? _sfc_setup$z(props, ctx) : void 0;
+  return _sfc_setup$y ? _sfc_setup$y(props, ctx) : void 0;
 };
-const ExtensionCatalogTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$z, [["__scopeId", "data-v-4e380609"]]), { __name: "StudioExtensionsExtensionCatalogTab" });
-const _sfc_main$y = /* @__PURE__ */ defineComponent({
+const ExtensionCatalogTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$y, [["__scopeId", "data-v-4e380609"]]), { __name: "StudioExtensionsExtensionCatalogTab" });
+const _sfc_main$x = /* @__PURE__ */ defineComponent({
   __name: "ExtensionDeveloperTab",
   __ssrInlineRender: true,
   props: {
@@ -52847,14 +53594,14 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$y = _sfc_main$y.setup;
-_sfc_main$y.setup = (props, ctx) => {
+const _sfc_setup$x = _sfc_main$x.setup;
+_sfc_main$x.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionDeveloperTab.vue");
-  return _sfc_setup$y ? _sfc_setup$y(props, ctx) : void 0;
+  return _sfc_setup$x ? _sfc_setup$x(props, ctx) : void 0;
 };
-const ExtensionDeveloperTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$y, [["__scopeId", "data-v-949ad036"]]), { __name: "StudioExtensionsExtensionDeveloperTab" });
-const _sfc_main$x = /* @__PURE__ */ defineComponent({
+const ExtensionDeveloperTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$x, [["__scopeId", "data-v-949ad036"]]), { __name: "StudioExtensionsExtensionDeveloperTab" });
+const _sfc_main$w = /* @__PURE__ */ defineComponent({
   __name: "ExtensionInstalledTab",
   __ssrInlineRender: true,
   props: {
@@ -52960,14 +53707,14 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$x = _sfc_main$x.setup;
-_sfc_main$x.setup = (props, ctx) => {
+const _sfc_setup$w = _sfc_main$w.setup;
+_sfc_main$w.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionInstalledTab.vue");
-  return _sfc_setup$x ? _sfc_setup$x(props, ctx) : void 0;
+  return _sfc_setup$w ? _sfc_setup$w(props, ctx) : void 0;
 };
-const ExtensionInstalledTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$x, [["__scopeId", "data-v-0455d943"]]), { __name: "StudioExtensionsExtensionInstalledTab" });
-const _sfc_main$w = /* @__PURE__ */ defineComponent({
+const ExtensionInstalledTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$w, [["__scopeId", "data-v-0455d943"]]), { __name: "StudioExtensionsExtensionInstalledTab" });
+const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "ExtensionInstallTab",
   __ssrInlineRender: true,
   props: {
@@ -52976,45 +53723,52 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
     checksum: {},
     sizeBytes: {},
     confirmUnverified: { type: Boolean },
-    busy: { type: Boolean }
+    busy: { type: Boolean },
+    pickerPending: { type: Boolean },
+    pickerNotice: {}
   },
   emits: ["update:mode", "update:reference", "update:checksum", "update:sizeBytes", "update:confirmUnverified", "browse", "submit"],
   setup(__props, { emit: __emit }) {
     const { t } = useAsteriaI18n();
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<div${ssrRenderAttrs(mergeProps({ class: "extension-install" }, _attrs))} data-v-53bf4ba9><section class="extension-install__form" data-v-53bf4ba9><header data-v-53bf4ba9><p class="eyebrow" data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.eyebrow"))}</p><h2 data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.title"))}</h2><p data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.detail"))}</p></header><div class="install-modes" role="radiogroup"${ssrRenderAttr("aria-label", unref(t)("extensions.install.methodAria"))} data-v-53bf4ba9><!--[-->`);
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "extension-install" }, _attrs))} data-v-091283f8><section class="extension-install__form" data-v-091283f8><header data-v-091283f8><p class="eyebrow" data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.eyebrow"))}</p><h2 data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.title"))}</h2><p data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.detail"))}</p></header><div class="install-modes" role="radiogroup"${ssrRenderAttr("aria-label", unref(t)("extensions.install.methodAria"))} data-v-091283f8><!--[-->`);
       ssrRenderList(["url", "zip", "folder"], (candidate) => {
-        _push(`<button type="button"${ssrRenderAttr("aria-pressed", __props.mode === candidate)} data-v-53bf4ba9>${ssrInterpolate(unref(t)(`extensions.install.mode.${candidate}`))}</button>`);
+        _push(`<button type="button"${ssrRenderAttr("aria-pressed", __props.mode === candidate)} data-v-091283f8>${ssrInterpolate(unref(t)(`extensions.install.mode.${candidate}`))}</button>`);
       });
-      _push(`<!--]--></div><label data-v-53bf4ba9><span data-v-53bf4ba9>${ssrInterpolate(__props.mode === "url" ? unref(t)("extensions.install.sourceUrl") : unref(t)("extensions.install.localPath"))}</span><div class="install-path-row" data-v-53bf4ba9><input${ssrRenderAttr("value", __props.reference)} type="text" autocomplete="off"${ssrRenderAttr("placeholder", unref(t)(`extensions.install.placeholder.${__props.mode}`))} data-v-53bf4ba9>`);
+      _push(`<!--]--></div><label data-v-091283f8><span data-v-091283f8>${ssrInterpolate(__props.mode === "url" ? unref(t)("extensions.install.sourceUrl") : unref(t)("extensions.install.localPath"))}</span><div class="install-path-row" data-v-091283f8><input${ssrRenderAttr("value", __props.reference)} type="text" autocomplete="off"${ssrRenderAttr("placeholder", unref(t)(`extensions.install.placeholder.${__props.mode}`))} data-v-091283f8>`);
       if (__props.mode !== "url") {
-        _push(`<button type="button" data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.action.browse"))}</button>`);
+        _push(`<button type="button"${ssrIncludeBooleanAttr(__props.pickerPending) ? " disabled" : ""} data-v-091283f8>${ssrInterpolate(unref(t)("extensions.action.browse"))}</button>`);
       } else {
         _push(`<!---->`);
       }
       _push(`</div></label>`);
+      if (__props.pickerNotice) {
+        _push(`<p role="status" data-v-091283f8>${ssrInterpolate(__props.pickerNotice)}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
       if (__props.mode !== "folder") {
-        _push(`<!--[--><label data-v-53bf4ba9><span data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.checksum"))}</span><input${ssrRenderAttr("value", __props.checksum)} type="text" spellcheck="false" autocomplete="off"${ssrRenderAttr("placeholder", unref(t)("extensions.install.checksumPlaceholder"))} data-v-53bf4ba9></label><label data-v-53bf4ba9><span data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.size"))}</span><input${ssrRenderAttr("value", __props.sizeBytes)} type="number" min="1" inputmode="numeric"${ssrRenderAttr("placeholder", unref(t)("extensions.install.sizePlaceholder"))} data-v-53bf4ba9></label><!--]-->`);
+        _push(`<!--[--><label data-v-091283f8><span data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.checksum"))}</span><input${ssrRenderAttr("value", __props.checksum)} type="text" spellcheck="false" autocomplete="off"${ssrRenderAttr("placeholder", unref(t)("extensions.install.checksumPlaceholder"))} data-v-091283f8></label><label data-v-091283f8><span data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.size"))}</span><input${ssrRenderAttr("value", __props.sizeBytes)} type="number" min="1" inputmode="numeric"${ssrRenderAttr("placeholder", unref(t)("extensions.install.sizePlaceholder"))} data-v-091283f8></label><!--]-->`);
       } else {
         _push(`<!---->`);
       }
       if (__props.mode !== "folder" && !__props.checksum.trim()) {
-        _push(`<label class="install-confirm" data-v-53bf4ba9><input${ssrIncludeBooleanAttr(__props.confirmUnverified) ? " checked" : ""} type="checkbox" data-v-53bf4ba9><span data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.unverifiedConfirm"))}</span></label>`);
+        _push(`<label class="install-confirm" data-v-091283f8><input${ssrIncludeBooleanAttr(__props.confirmUnverified) ? " checked" : ""} type="checkbox" data-v-091283f8><span data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.unverifiedConfirm"))}</span></label>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="full-access-warning" data-v-53bf4ba9><strong data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.fullAccessTitle"))}</strong><p data-v-53bf4ba9>${ssrInterpolate(unref(t)("extensions.install.fullAccessWarning"))}</p></div><button class="install-submit" type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.reference.trim() || __props.mode !== "folder" && !__props.checksum.trim() && !__props.confirmUnverified) ? " disabled" : ""} data-v-53bf4ba9>${ssrInterpolate(__props.busy ? unref(t)("extensions.action.working") : unref(t)("extensions.action.reviewInstall"))}</button></section></div>`);
+      _push(`<div class="full-access-warning" data-v-091283f8><strong data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.fullAccessTitle"))}</strong><p data-v-091283f8>${ssrInterpolate(unref(t)("extensions.install.fullAccessWarning"))}</p></div><button class="install-submit" type="button"${ssrIncludeBooleanAttr(__props.busy || !__props.reference.trim() || __props.mode !== "folder" && !__props.checksum.trim() && !__props.confirmUnverified) ? " disabled" : ""} data-v-091283f8>${ssrInterpolate(__props.busy ? unref(t)("extensions.action.working") : unref(t)("extensions.action.reviewInstall"))}</button></section></div>`);
     };
   }
 });
-const _sfc_setup$w = _sfc_main$w.setup;
-_sfc_main$w.setup = (props, ctx) => {
+const _sfc_setup$v = _sfc_main$v.setup;
+_sfc_main$v.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionInstallTab.vue");
-  return _sfc_setup$w ? _sfc_setup$w(props, ctx) : void 0;
+  return _sfc_setup$v ? _sfc_setup$v(props, ctx) : void 0;
 };
-const ExtensionInstallTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$w, [["__scopeId", "data-v-53bf4ba9"]]), { __name: "StudioExtensionsExtensionInstallTab" });
-const _sfc_main$v = /* @__PURE__ */ defineComponent({
+const ExtensionInstallTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$v, [["__scopeId", "data-v-091283f8"]]), { __name: "StudioExtensionsExtensionInstallTab" });
+const _sfc_main$u = /* @__PURE__ */ defineComponent({
   __name: "ExtensionWorkspaceBody",
   __ssrInlineRender: true,
   props: {
@@ -53044,14 +53798,14 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$v = _sfc_main$v.setup;
-_sfc_main$v.setup = (props, ctx) => {
+const _sfc_setup$u = _sfc_main$u.setup;
+_sfc_main$u.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionWorkspaceBody.vue");
-  return _sfc_setup$v ? _sfc_setup$v(props, ctx) : void 0;
+  return _sfc_setup$u ? _sfc_setup$u(props, ctx) : void 0;
 };
-const ExtensionWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$v, [["__scopeId", "data-v-71a7f018"]]), { __name: "StudioExtensionsExtensionWorkspaceBody" });
-const _sfc_main$u = /* @__PURE__ */ defineComponent({
+const ExtensionWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$u, [["__scopeId", "data-v-71a7f018"]]), { __name: "StudioExtensionsExtensionWorkspaceBody" });
+const _sfc_main$t = /* @__PURE__ */ defineComponent({
   __name: "ExtensionsView",
   __ssrInlineRender: true,
   setup(__props) {
@@ -53069,9 +53823,13 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
     const installConfirmUnverified = ref(false);
     const activePathPicker = ref(null);
     const pathPickerInvoker = ref(null);
-    const filesystemBrowser = ref(null);
-    const filesystemBrowserLoading = ref(false);
-    const filesystemBrowserError = ref("");
+    const nativePickerPending = ref(false);
+    const pickerNotice = ref("");
+    let pickerRevision = 0;
+    watch([activeTab, installMode, installReference, pendingConfirmation], () => {
+      pickerRevision++;
+      pickerNotice.value = "";
+    }, { flush: "sync" });
     const installedVersions = computed(() => Object.fromEntries(
       (extensions.status?.items ?? []).filter((item) => item.active_version).map((item) => [item.extension_id, item.active_version])
     ));
@@ -53094,7 +53852,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
       return {
         title: folder ? t("extensions.picker.folderTitle") : t("extensions.picker.zipTitle"),
         description: folder ? t("extensions.picker.folderDetail") : t("extensions.picker.zipDetail"),
-        candidates: installReference.value ? [{ label: t("extensions.picker.current"), path: installReference.value, note: t("extensions.picker.currentDetail") }] : [],
+        candidates: normalizeSettingsAbsolutePath(installReference.value) ? [{ label: t("extensions.picker.current"), path: installReference.value, note: t("extensions.picker.currentDetail") }] : [],
         target: folder ? "directory" : "file",
         extensions: folder ? "" : ".zip"
       };
@@ -53190,40 +53948,45 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
       else if (confirmation.kind === "remove") completed = await extensions.uninstall(confirmation.item.extension_id, true);
       if (completed) pendingConfirmation.value = null;
     };
-    const browseFilesystem = async (path) => {
-      const config = pathPickerConfig.value;
-      if (!config) return;
-      filesystemBrowserLoading.value = true;
-      filesystemBrowserError.value = "";
-      try {
-        const params = new URLSearchParams({ target: config.target, extensions: config.extensions });
-        if (path) params.set("path", path);
-        const response = await fetch(useApiUrl(`/api/filesystem/browse?${params.toString()}`));
-        if (!response.ok) throw new Error("filesystem browse failed");
-        filesystemBrowser.value = await response.json();
-        if (filesystemBrowser.value?.error) filesystemBrowserError.value = t("common.error.filesystemBrowser");
-      } catch (error) {
-        filesystemBrowserError.value = userFacingErrorMessage(error, "common.error.filesystemBrowser");
-      } finally {
-        filesystemBrowserLoading.value = false;
+    const openPathPicker = async (mode, trigger) => {
+      if (nativePickerPending.value || activePathPicker.value) return;
+      const initialPath = normalizeSettingsAbsolutePath(installReference.value);
+      if (isLanBrowserOrigin((void 0).location.origin)) {
+        pathPickerInvoker.value = trigger;
+        activePathPicker.value = mode;
+        return;
       }
-    };
-    const openPathPicker = (mode, trigger) => {
-      activePathPicker.value = mode;
-      pathPickerInvoker.value = trigger;
-      filesystemBrowser.value = null;
-      void browseFilesystem(installReference.value);
+      const revision = pickerRevision;
+      const folder = mode === "folder";
+      nativePickerPending.value = true;
+      pickerNotice.value = "settings.pathPicker.pending";
+      try {
+        const result = await $fetch(useApiUrl("/api/filesystem/pick"), {
+          method: "POST",
+          body: {
+            target: folder ? "directory" : "file",
+            title: t(folder ? "extensions.picker.folderTitle" : "extensions.picker.zipTitle"),
+            initial_path: initialPath || null,
+            extensions: folder ? [] : ["zip"]
+          }
+        });
+        if (revision !== pickerRevision) return;
+        pickerNotice.value = "";
+        if (result.status === "selected" && result.path) installReference.value = result.path;
+        else if (result.status !== "cancelled") pickerNotice.value = "settings.pathPicker.unavailable";
+      } catch {
+        if (revision === pickerRevision) pickerNotice.value = "settings.pathPicker.unavailable";
+      } finally {
+        nativePickerPending.value = false;
+      }
     };
     const closePathPicker = () => {
       activePathPicker.value = null;
-      filesystemBrowser.value = null;
-      filesystemBrowserError.value = "";
-      const invoker = pathPickerInvoker.value;
+      const trigger = pathPickerInvoker.value;
       pathPickerInvoker.value = null;
-      void nextTick(() => invoker?.focus());
-    };
-    const openFilesystemEntry = (entry2) => {
-      if (entry2.kind === "directory" || !entry2.selectable) void browseFilesystem(entry2.path);
+      void nextTick(() => {
+        if (trigger?.isConnected) trigger.focus();
+      });
     };
     const selectPath = (path) => {
       installReference.value = path;
@@ -53264,7 +54027,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
       }, _attrs), {
         header: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<header class="extensions-header" data-v-2c7e6f22${_scopeId}><div data-v-2c7e6f22${_scopeId}><p class="extensions-eyebrow" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.eyebrow"))}</p><h1 data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.title"))}</h1><p data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.description"))}</p></div><button type="button"${ssrIncludeBooleanAttr(unref(extensions).loading || unref(extensions).catalogLoading) ? " disabled" : ""} data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(extensions).loading || unref(extensions).catalogLoading ? unref(t)("extensions.action.refreshing") : unref(t)("extensions.action.refresh"))}</button></header>`);
+            _push2(`<header class="extensions-header" data-v-901b3a7b${_scopeId}><div data-v-901b3a7b${_scopeId}><p class="extensions-eyebrow" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.eyebrow"))}</p><h1 data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.title"))}</h1><p data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.description"))}</p></div><button type="button"${ssrIncludeBooleanAttr(unref(extensions).loading || unref(extensions).catalogLoading) ? " disabled" : ""} data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(extensions).loading || unref(extensions).catalogLoading ? unref(t)("extensions.action.refreshing") : unref(t)("extensions.action.refresh"))}</button></header>`);
           } else {
             return [
               createVNode("header", { class: "extensions-header" }, [
@@ -53284,26 +54047,31 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
         }),
         status: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="extensions-status-stack" data-v-2c7e6f22${_scopeId}>`);
+            _push2(`<div class="extensions-status-stack" data-v-901b3a7b${_scopeId}>`);
             if (unref(extensions).status?.safe_mode) {
-              _push2(`<p class="extensions-status extensions-status--warning" role="status" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.safeMode"))}</p>`);
+              _push2(`<p class="extensions-status extensions-status--warning" role="status" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.safeMode"))}</p>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            if (unref(extensions).status?.snapshot_save_failed) {
+              _push2(`<p class="extensions-status extensions-status--warning" role="status" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.snapshotSaveFailed"))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(extensions).action !== null) {
-              _push2(`<p class="extensions-status extensions-status--warning" role="status" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.operationRunning"))}</p>`);
+              _push2(`<p class="extensions-status extensions-status--warning" role="status" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.operationRunning"))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(extensions).restartRequired) {
-              _push2(`<p class="extensions-status extensions-status--restart" role="status" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.restartRequired"))}</p>`);
+              _push2(`<p class="extensions-status extensions-status--restart" role="status" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.restartRequired"))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(extensions).catalog) {
-              _push2(`<p class="extensions-status" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)(`extensions.status.catalog.${unref(extensions).catalog.source}`))} `);
+              _push2(`<p class="extensions-status" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)(`extensions.status.catalog.${unref(extensions).catalog.source}`))} `);
               if (unref(extensions).catalog.stale) {
-                _push2(`<span data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.stale"))}</span>`);
+                _push2(`<span data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.status.stale"))}</span>`);
               } else {
                 _push2(`<!---->`);
               }
@@ -53312,7 +54080,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
               _push2(`<!---->`);
             }
             if (unref(localizedExtensionError)) {
-              _push2(`<p class="extensions-status extensions-status--error" role="alert" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(localizedExtensionError))}</p>`);
+              _push2(`<p class="extensions-status extensions-status--error" role="alert" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(localizedExtensionError))}</p>`);
             } else {
               _push2(`<!---->`);
             }
@@ -53325,25 +54093,30 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                   class: "extensions-status extensions-status--warning",
                   role: "status"
                 }, toDisplayString(unref(t)("extensions.status.safeMode")), 1)) : createCommentVNode("", true),
-                unref(extensions).action !== null ? (openBlock(), createBlock("p", {
+                unref(extensions).status?.snapshot_save_failed ? (openBlock(), createBlock("p", {
                   key: 1,
+                  class: "extensions-status extensions-status--warning",
+                  role: "status"
+                }, toDisplayString(unref(t)("extensions.status.snapshotSaveFailed")), 1)) : createCommentVNode("", true),
+                unref(extensions).action !== null ? (openBlock(), createBlock("p", {
+                  key: 2,
                   class: "extensions-status extensions-status--warning",
                   role: "status"
                 }, toDisplayString(unref(t)("extensions.status.operationRunning")), 1)) : createCommentVNode("", true),
                 unref(extensions).restartRequired ? (openBlock(), createBlock("p", {
-                  key: 2,
+                  key: 3,
                   class: "extensions-status extensions-status--restart",
                   role: "status"
                 }, toDisplayString(unref(t)("extensions.status.restartRequired")), 1)) : createCommentVNode("", true),
                 unref(extensions).catalog ? (openBlock(), createBlock("p", {
-                  key: 3,
+                  key: 4,
                   class: "extensions-status"
                 }, [
                   createTextVNode(toDisplayString(unref(t)(`extensions.status.catalog.${unref(extensions).catalog.source}`)) + " ", 1),
                   unref(extensions).catalog.stale ? (openBlock(), createBlock("span", { key: 0 }, toDisplayString(unref(t)("extensions.status.stale")), 1)) : createCommentVNode("", true)
                 ])) : createCommentVNode("", true),
                 unref(localizedExtensionError) ? (openBlock(), createBlock("p", {
-                  key: 4,
+                  key: 5,
                   class: "extensions-status extensions-status--error",
                   role: "alert"
                 }, toDisplayString(unref(localizedExtensionError)), 1)) : createCommentVNode("", true)
@@ -53413,6 +54186,8 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
               "confirm-unverified": unref(installConfirmUnverified),
               "onUpdate:confirmUnverified": ($event) => isRef(installConfirmUnverified) ? installConfirmUnverified.value = $event : null,
               busy: unref(busy),
+              "picker-pending": unref(nativePickerPending),
+              "picker-notice": unref(pickerNotice) ? unref(t)(unref(pickerNotice)) : "",
               onBrowse: openPathPicker,
               onSubmit: requestDirectInstall
             }, null, _parent2, _scopeId));
@@ -53430,9 +54205,11 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                 "confirm-unverified": unref(installConfirmUnverified),
                 "onUpdate:confirmUnverified": ($event) => isRef(installConfirmUnverified) ? installConfirmUnverified.value = $event : null,
                 busy: unref(busy),
+                "picker-pending": unref(nativePickerPending),
+                "picker-notice": unref(pickerNotice) ? unref(t)(unref(pickerNotice)) : "",
                 onBrowse: openPathPicker,
                 onSubmit: requestDirectInstall
-              }, null, 8, ["mode", "onUpdate:mode", "reference", "onUpdate:reference", "checksum", "onUpdate:checksum", "size-bytes", "onUpdate:sizeBytes", "confirm-unverified", "onUpdate:confirmUnverified", "busy"])
+              }, null, 8, ["mode", "onUpdate:mode", "reference", "onUpdate:reference", "checksum", "onUpdate:checksum", "size-bytes", "onUpdate:sizeBytes", "confirm-unverified", "onUpdate:confirmUnverified", "busy", "picker-pending", "picker-notice"])
             ];
           }
         }),
@@ -53455,30 +54232,23 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
           if (_push2) {
             ssrRenderTeleport(_push2, (_push3) => {
               if (unref(pendingConfirmation)) {
-                _push3(`<div class="extension-confirm-backdrop" role="presentation" data-v-2c7e6f22${_scopeId}><section class="extension-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="extension-confirm-title" aria-describedby="extension-confirm-detail" data-v-2c7e6f22${_scopeId}><p class="extensions-eyebrow" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.confirm.eyebrow"))}</p><h2 id="extension-confirm-title" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)(`extensions.confirm.${unref(pendingConfirmation).kind}.title`))}</h2><p id="extension-confirm-detail" data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)(`extensions.confirm.${unref(pendingConfirmation).kind}.detail`, { name: unref(confirmationName) }))}</p><div class="extension-confirm-warning" data-v-2c7e6f22${_scopeId}><strong data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)(`extensions.install.${unref(confirmationExecutionLevel) === "standard" ? "standardTitle" : "fullAccessTitle"}`))}</strong><p data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)(`extensions.install.${unref(confirmationExecutionLevel) === "standard" ? "standardWarning" : "fullAccessWarning"}`))}</p></div>`);
+                _push3(`<div class="extension-confirm-backdrop" role="presentation" data-v-901b3a7b${_scopeId}><section class="extension-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="extension-confirm-title" aria-describedby="extension-confirm-detail" data-v-901b3a7b${_scopeId}><p class="extensions-eyebrow" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.confirm.eyebrow"))}</p><h2 id="extension-confirm-title" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)(`extensions.confirm.${unref(pendingConfirmation).kind}.title`))}</h2><p id="extension-confirm-detail" data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)(`extensions.confirm.${unref(pendingConfirmation).kind}.detail`, { name: unref(confirmationName) }))}</p><div class="extension-confirm-warning" data-v-901b3a7b${_scopeId}><strong data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)(`extensions.install.${unref(confirmationExecutionLevel) === "standard" ? "standardTitle" : "fullAccessTitle"}`))}</strong><p data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)(`extensions.install.${unref(confirmationExecutionLevel) === "standard" ? "standardWarning" : "fullAccessWarning"}`))}</p></div>`);
                 if (unref(confirmationExecutionLevel) === "standard" ? unref(confirmationPermissions).length : unref(confirmationCapabilities).length) {
-                  _push3(`<div class="extension-confirm-capabilities" data-v-2c7e6f22${_scopeId}><!--[-->`);
+                  _push3(`<div class="extension-confirm-capabilities" data-v-901b3a7b${_scopeId}><!--[-->`);
                   ssrRenderList(unref(confirmationExecutionLevel) === "standard" ? unref(confirmationPermissions) : unref(confirmationCapabilities), (item) => {
-                    _push3(`<span data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(confirmationExecutionLevel) === "standard" ? item : unref(t)(`extensions.capability.${item}`))}</span>`);
+                    _push3(`<span data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(confirmationExecutionLevel) === "standard" ? item : unref(t)(`extensions.capability.${item}`))}</span>`);
                   });
                   _push3(`<!--]--></div>`);
                 } else {
                   _push3(`<!---->`);
                 }
-                _push3(`<footer data-v-2c7e6f22${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(t)("extensions.action.cancel"))}</button><button class="extension-confirm-primary" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-2c7e6f22${_scopeId}>${ssrInterpolate(unref(busy) ? unref(t)("extensions.action.working") : unref(t)("extensions.action.confirm"))}</button></footer></section></div>`);
+                _push3(`<footer data-v-901b3a7b${_scopeId}><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(t)("extensions.action.cancel"))}</button><button class="extension-confirm-primary" type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-901b3a7b${_scopeId}>${ssrInterpolate(unref(busy) ? unref(t)("extensions.action.working") : unref(t)("extensions.action.confirm"))}</button></footer></section></div>`);
               } else if (unref(pathPickerConfig)) {
-                _push3(ssrRenderComponent(SettingsPathPicker, {
+                _push3(ssrRenderComponent(SettingsLanPathPicker, {
                   config: unref(pathPickerConfig),
-                  "current-path": unref(filesystemBrowser)?.current_path ?? "",
-                  "parent-path": unref(filesystemBrowser)?.parent_path,
-                  roots: unref(filesystemBrowser)?.roots ?? [],
-                  entries: unref(filesystemBrowser)?.entries ?? [],
-                  loading: unref(filesystemBrowserLoading),
-                  error: unref(filesystemBrowserError),
+                  "initial-path": unref(normalizeSettingsAbsolutePath)(unref(installReference)),
                   onClose: closePathPicker,
-                  onBrowse: browseFilesystem,
-                  onSelect: selectPath,
-                  onOpenEntry: openFilesystemEntry
+                  onSelect: selectPath
                 }, null, _parent2, _scopeId));
               } else {
                 _push3(`<!---->`);
@@ -53534,20 +54304,13 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                       }, toDisplayString(unref(busy) ? unref(t)("extensions.action.working") : unref(t)("extensions.action.confirm")), 9, ["disabled"])
                     ])
                   ], 32)
-                ])) : unref(pathPickerConfig) ? (openBlock(), createBlock(SettingsPathPicker, {
+                ])) : unref(pathPickerConfig) ? (openBlock(), createBlock(SettingsLanPathPicker, {
                   key: 1,
                   config: unref(pathPickerConfig),
-                  "current-path": unref(filesystemBrowser)?.current_path ?? "",
-                  "parent-path": unref(filesystemBrowser)?.parent_path,
-                  roots: unref(filesystemBrowser)?.roots ?? [],
-                  entries: unref(filesystemBrowser)?.entries ?? [],
-                  loading: unref(filesystemBrowserLoading),
-                  error: unref(filesystemBrowserError),
+                  "initial-path": unref(normalizeSettingsAbsolutePath)(unref(installReference)),
                   onClose: closePathPicker,
-                  onBrowse: browseFilesystem,
-                  onSelect: selectPath,
-                  onOpenEntry: openFilesystemEntry
-                }, null, 8, ["config", "current-path", "parent-path", "roots", "entries", "loading", "error"])) : createCommentVNode("", true)
+                  onSelect: selectPath
+                }, null, 8, ["config", "initial-path"])) : createCommentVNode("", true)
               ]))
             ];
           }
@@ -53557,14 +54320,14 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$u = _sfc_main$u.setup;
-_sfc_main$u.setup = (props, ctx) => {
+const _sfc_setup$t = _sfc_main$t.setup;
+_sfc_main$t.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ExtensionsView.vue");
-  return _sfc_setup$u ? _sfc_setup$u(props, ctx) : void 0;
+  return _sfc_setup$t ? _sfc_setup$t(props, ctx) : void 0;
 };
-const ExtensionsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$u, [["__scopeId", "data-v-2c7e6f22"]]), { __name: "StudioExtensionsView" });
-const _sfc_main$t = /* @__PURE__ */ defineComponent({
+const ExtensionsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$t, [["__scopeId", "data-v-901b3a7b"]]), { __name: "StudioExtensionsView" });
+const _sfc_main$s = /* @__PURE__ */ defineComponent({
   __name: "SettingsCategoryRail",
   __ssrInlineRender: true,
   props: {
@@ -53586,14 +54349,14 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$t = _sfc_main$t.setup;
-_sfc_main$t.setup = (props, ctx) => {
+const _sfc_setup$s = _sfc_main$s.setup;
+_sfc_main$s.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsCategoryRail.vue");
-  return _sfc_setup$t ? _sfc_setup$t(props, ctx) : void 0;
+  return _sfc_setup$s ? _sfc_setup$s(props, ctx) : void 0;
 };
-const SettingsCategoryRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$t, [["__scopeId", "data-v-0a7aa75c"]]), { __name: "StudioSettingsCategoryRail" });
-const _sfc_main$s = /* @__PURE__ */ defineComponent({
+const SettingsCategoryRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$s, [["__scopeId", "data-v-0a7aa75c"]]), { __name: "StudioSettingsCategoryRail" });
+const _sfc_main$r = /* @__PURE__ */ defineComponent({
   __name: "SettingsWorkspaceBody",
   __ssrInlineRender: true,
   props: {
@@ -53615,14 +54378,14 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$s = _sfc_main$s.setup;
-_sfc_main$s.setup = (props, ctx) => {
+const _sfc_setup$r = _sfc_main$r.setup;
+_sfc_main$r.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsWorkspaceBody.vue");
-  return _sfc_setup$s ? _sfc_setup$s(props, ctx) : void 0;
+  return _sfc_setup$r ? _sfc_setup$r(props, ctx) : void 0;
 };
-const SettingsWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$s, [["__scopeId", "data-v-40a3129d"]]), { __name: "StudioSettingsWorkspaceBody" });
-const _sfc_main$r = /* @__PURE__ */ defineComponent({
+const SettingsWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$r, [["__scopeId", "data-v-40a3129d"]]), { __name: "StudioSettingsWorkspaceBody" });
+const _sfc_main$q = /* @__PURE__ */ defineComponent({
   __name: "SettingsOutputStorageWorkbench",
   __ssrInlineRender: true,
   props: {
@@ -53669,13 +54432,13 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$r = _sfc_main$r.setup;
-_sfc_main$r.setup = (props, ctx) => {
+const _sfc_setup$q = _sfc_main$q.setup;
+_sfc_main$q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsOutputStorageWorkbench.vue");
-  return _sfc_setup$r ? _sfc_setup$r(props, ctx) : void 0;
+  return _sfc_setup$q ? _sfc_setup$q(props, ctx) : void 0;
 };
-const SettingsOutputStorageWorkbench = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$r, [["__scopeId", "data-v-2ed04100"]]), { __name: "StudioSettingsOutputStorageWorkbench" });
+const SettingsOutputStorageWorkbench = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$q, [["__scopeId", "data-v-2ed04100"]]), { __name: "StudioSettingsOutputStorageWorkbench" });
 const useEditAssetLifecycleStore = defineStore("editAssetLifecycle", {
   state: () => ({
     inventory: null,
@@ -53717,7 +54480,7 @@ const useEditAssetLifecycleStore = defineStore("editAssetLifecycle", {
     }
   }
 });
-const _sfc_main$q = /* @__PURE__ */ defineComponent({
+const _sfc_main$p = /* @__PURE__ */ defineComponent({
   __name: "SettingsEditAssetsTool",
   __ssrInlineRender: true,
   setup(__props) {
@@ -53761,14 +54524,14 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$q = _sfc_main$q.setup;
-_sfc_main$q.setup = (props, ctx) => {
+const _sfc_setup$p = _sfc_main$p.setup;
+_sfc_main$p.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsEditAssetsTool.vue");
-  return _sfc_setup$q ? _sfc_setup$q(props, ctx) : void 0;
+  return _sfc_setup$p ? _sfc_setup$p(props, ctx) : void 0;
 };
-const SettingsEditAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$q, [["__scopeId", "data-v-70b0e521"]]), { __name: "StudioSettingsEditAssetsTool" });
-const _sfc_main$p = /* @__PURE__ */ defineComponent({
+const SettingsEditAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$p, [["__scopeId", "data-v-70b0e521"]]), { __name: "StudioSettingsEditAssetsTool" });
+const _sfc_main$o = /* @__PURE__ */ defineComponent({
   __name: "SettingsValidationInspector",
   __ssrInlineRender: true,
   props: {
@@ -53805,14 +54568,14 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$p = _sfc_main$p.setup;
-_sfc_main$p.setup = (props, ctx) => {
+const _sfc_setup$o = _sfc_main$o.setup;
+_sfc_main$o.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsValidationInspector.vue");
-  return _sfc_setup$p ? _sfc_setup$p(props, ctx) : void 0;
+  return _sfc_setup$o ? _sfc_setup$o(props, ctx) : void 0;
 };
-const SettingsValidationInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$p, [["__scopeId", "data-v-53fd0ed9"]]), { __name: "StudioSettingsValidationInspector" });
-const _sfc_main$o = /* @__PURE__ */ defineComponent({
+const SettingsValidationInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$o, [["__scopeId", "data-v-53fd0ed9"]]), { __name: "StudioSettingsValidationInspector" });
+const _sfc_main$n = /* @__PURE__ */ defineComponent({
   __name: "SettingsStartupOverview",
   __ssrInlineRender: true,
   props: {
@@ -54018,13 +54781,13 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$o = _sfc_main$o.setup;
-_sfc_main$o.setup = (props, ctx) => {
+const _sfc_setup$n = _sfc_main$n.setup;
+_sfc_main$n.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsStartupOverview.vue");
-  return _sfc_setup$o ? _sfc_setup$o(props, ctx) : void 0;
+  return _sfc_setup$n ? _sfc_setup$n(props, ctx) : void 0;
 };
-const SettingsStartupOverview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$o, [["__scopeId", "data-v-25604a27"]]), { __name: "StudioSettingsStartupOverview" });
+const SettingsStartupOverview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$n, [["__scopeId", "data-v-25604a27"]]), { __name: "StudioSettingsStartupOverview" });
 const SAFE_SUMMARY_KEYS = /* @__PURE__ */ new Set([
   "startup.targetMode.unknown",
   "startup.path.unreadable",
@@ -54164,7 +54927,7 @@ const projectStartupSetup = ({
     starterPacksExecuting: executingStarterPacks
   });
 };
-const _sfc_main$n = /* @__PURE__ */ defineComponent({
+const _sfc_main$m = /* @__PURE__ */ defineComponent({
   __name: "SettingsOperationsConsole",
   __ssrInlineRender: true,
   props: {
@@ -54217,14 +54980,14 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$n = _sfc_main$n.setup;
-_sfc_main$n.setup = (props, ctx) => {
+const _sfc_setup$m = _sfc_main$m.setup;
+_sfc_main$m.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsOperationsConsole.vue");
-  return _sfc_setup$n ? _sfc_setup$n(props, ctx) : void 0;
+  return _sfc_setup$m ? _sfc_setup$m(props, ctx) : void 0;
 };
-const SettingsOperationsConsole = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$n, [["__scopeId", "data-v-3c4d415d"]]), { __name: "StudioSettingsOperationsConsole" });
-const _sfc_main$m = /* @__PURE__ */ defineComponent({
+const SettingsOperationsConsole = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$m, [["__scopeId", "data-v-3c4d415d"]]), { __name: "StudioSettingsOperationsConsole" });
+const _sfc_main$l = /* @__PURE__ */ defineComponent({
   __name: "SettingsRuntimeTool",
   __ssrInlineRender: true,
   props: {
@@ -54274,14 +55037,14 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$m = _sfc_main$m.setup;
-_sfc_main$m.setup = (props, ctx) => {
+const _sfc_setup$l = _sfc_main$l.setup;
+_sfc_main$l.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsRuntimeTool.vue");
-  return _sfc_setup$m ? _sfc_setup$m(props, ctx) : void 0;
+  return _sfc_setup$l ? _sfc_setup$l(props, ctx) : void 0;
 };
-const SettingsRuntimeTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$m, [["__scopeId", "data-v-0f37fe0b"]]), { __name: "StudioSettingsRuntimeTool" });
-const _sfc_main$l = /* @__PURE__ */ defineComponent({
+const SettingsRuntimeTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$l, [["__scopeId", "data-v-0f37fe0b"]]), { __name: "StudioSettingsRuntimeTool" });
+const _sfc_main$k = /* @__PURE__ */ defineComponent({
   __name: "SettingsModelAssetsTool",
   __ssrInlineRender: true,
   props: {
@@ -54360,14 +55123,14 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$l = _sfc_main$l.setup;
-_sfc_main$l.setup = (props, ctx) => {
+const _sfc_setup$k = _sfc_main$k.setup;
+_sfc_main$k.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsModelAssetsTool.vue");
-  return _sfc_setup$l ? _sfc_setup$l(props, ctx) : void 0;
+  return _sfc_setup$k ? _sfc_setup$k(props, ctx) : void 0;
 };
-const SettingsModelAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$l, [["__scopeId", "data-v-c638f45e"]]), { __name: "StudioSettingsModelAssetsTool" });
-const _sfc_main$k = /* @__PURE__ */ defineComponent({
+const SettingsModelAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$k, [["__scopeId", "data-v-c638f45e"]]), { __name: "StudioSettingsModelAssetsTool" });
+const _sfc_main$j = /* @__PURE__ */ defineComponent({
   __name: "SettingsExternalModelLibraries",
   __ssrInlineRender: true,
   props: {
@@ -54478,14 +55241,14 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$k = _sfc_main$k.setup;
-_sfc_main$k.setup = (props, ctx) => {
+const _sfc_setup$j = _sfc_main$j.setup;
+_sfc_main$j.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsExternalModelLibraries.vue");
-  return _sfc_setup$k ? _sfc_setup$k(props, ctx) : void 0;
+  return _sfc_setup$j ? _sfc_setup$j(props, ctx) : void 0;
 };
-const SettingsExternalModelLibraries = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$k, [["__scopeId", "data-v-df7326ed"]]), { __name: "StudioSettingsExternalModelLibraries" });
-const _sfc_main$j = /* @__PURE__ */ defineComponent({
+const SettingsExternalModelLibraries = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$j, [["__scopeId", "data-v-df7326ed"]]), { __name: "StudioSettingsExternalModelLibraries" });
+const _sfc_main$i = /* @__PURE__ */ defineComponent({
   __name: "SettingsIntegrationsTool",
   __ssrInlineRender: true,
   props: {
@@ -54552,13 +55315,13 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$j = _sfc_main$j.setup;
-_sfc_main$j.setup = (props, ctx) => {
+const _sfc_setup$i = _sfc_main$i.setup;
+_sfc_main$i.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsIntegrationsTool.vue");
-  return _sfc_setup$j ? _sfc_setup$j(props, ctx) : void 0;
+  return _sfc_setup$i ? _sfc_setup$i(props, ctx) : void 0;
 };
-const SettingsIntegrationsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$j, [["__scopeId", "data-v-5b7d5429"]]), { __name: "StudioSettingsIntegrationsTool" });
+const SettingsIntegrationsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$i, [["__scopeId", "data-v-5b7d5429"]]), { __name: "StudioSettingsIntegrationsTool" });
 const lanHttpsReady = (value) => Boolean(value.certificate_path?.trim() && value.private_key_path?.trim());
 const lanSelectedFileName = (value) => value?.trim().split(/[\\/]/).pop() || "";
 const registrationRemainingSeconds = (expiresAt, now) => Math.max(0, Math.ceil(expiresAt - now / 1e3));
@@ -54569,7 +55332,7 @@ const lanErrorKey = (code) => ({
   lan_not_running: "lan.error.stopped",
   lan_certificate_unavailable: "lan.error.certificate"
 })[code || ""] || "lan.error.request";
-const _sfc_main$i = /* @__PURE__ */ defineComponent({
+const _sfc_main$h = /* @__PURE__ */ defineComponent({
   __name: "SettingsLanTool",
   __ssrInlineRender: true,
   setup(__props) {
@@ -54680,420 +55443,13 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$i = _sfc_main$i.setup;
-_sfc_main$i.setup = (props, ctx) => {
-  const ssrContext = useSSRContext();
-  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsLanTool.vue");
-  return _sfc_setup$i ? _sfc_setup$i(props, ctx) : void 0;
-};
-const SettingsLanTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$i, [["__scopeId", "data-v-d7827de9"]]), { __name: "StudioSettingsLanTool" });
-const projectSettingsRefreshIntent = ({
-  hasDirtySections,
-  requestType
-}) => {
-  if (requestType === "confirm") {
-    return "refresh";
-  }
-  if (requestType === "request") {
-    return hasDirtySections ? "confirm" : "refresh";
-  }
-  if (requestType === "keep" || requestType === "escape" || requestType === "cancel") {
-    return "stay";
-  }
-  return "stay";
-};
-const normalizeFilenameField = (field) => field.split(/[!:]/, 1)[0]?.split(".", 1)[0]?.split("[", 1)[0] ?? "";
-const projectSettingsFilenameState = (template, allowedFields) => {
-  const value = template.trim();
-  if (!value) {
-    return Object.freeze({ state: "empty", unknownFields: Object.freeze([]), canSave: false });
-  }
-  const fields = [];
-  for (let index = 0; index < value.length; index += 1) {
-    const character = value[index];
-    if (character === "{") {
-      if (value[index + 1] === "{") {
-        index += 1;
-        continue;
-      }
-      const closingIndex = value.indexOf("}", index + 1);
-      if (closingIndex < 0) {
-        return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
-      }
-      const expression = value.slice(index + 1, closingIndex);
-      if (!expression || expression.includes("{")) {
-        return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
-      }
-      const field = normalizeFilenameField(expression);
-      if (!field) {
-        return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
-      }
-      fields.push(field);
-      index = closingIndex;
-      continue;
-    }
-    if (character === "}") {
-      if (value[index + 1] === "}") {
-        index += 1;
-        continue;
-      }
-      return Object.freeze({ state: "invalid", unknownFields: Object.freeze([]), canSave: false });
-    }
-  }
-  const allowed = new Set(allowedFields);
-  const unknownFields = Array.from(new Set(fields.filter((field) => !allowed.has(field)))).sort();
-  if (unknownFields.length) {
-    return Object.freeze({
-      state: "unknown-field",
-      unknownFields: Object.freeze(unknownFields),
-      canSave: false
-    });
-  }
-  return Object.freeze({ state: "valid", unknownFields: Object.freeze([]), canSave: true });
-};
-const projectSettingsImageMetadataState = (imageFormat) => imageFormat.toLowerCase() === "png" ? "embedded-and-sidecar" : "sidecar-only";
-const projectSettingsWritablePathState = ({
-  code,
-  operationStatus
-}) => {
-  if (operationStatus === "saving") {
-    return "saving";
-  }
-  if (operationStatus === "save-error") {
-    return "save-error";
-  }
-  if (operationStatus === "saved-needs-review") {
-    return "saved-needs-review";
-  }
-  if (operationStatus === "dirty" || operationStatus === "stale-validation" || operationStatus === "saving-stale") {
-    return "unchecked";
-  }
-  if (code === "directory_writable") {
-    return "writable";
-  }
-  if (code === "directory_missing") {
-    return "missing";
-  }
-  if (code === "not_directory") {
-    return "not-directory";
-  }
-  if (code === "directory_not_writable") {
-    return "not-writable";
-  }
-  return "unchecked";
-};
-const projectSettingsModelRootState = ({
-  exists,
-  operationStatus
-}) => {
-  if (operationStatus === "saving") {
-    return "saving";
-  }
-  if (operationStatus === "save-error") {
-    return "save-error";
-  }
-  if (operationStatus === "saved-needs-review") {
-    return "saved-needs-review";
-  }
-  if (operationStatus === "dirty" || operationStatus === "stale-validation" || operationStatus === "saving-stale") {
-    return "unchecked";
-  }
-  return exists ? "exists" : "missing";
-};
-const isWindowsDrivePath = (path) => /^[a-zA-Z]:[\\/]/.test(path);
-const isWindowsUncPath = (path) => /^(?:\\\\|\/\/)[^\\/]+[\\/][^\\/]+/.test(path);
-const isWindowsAbsolutePath = (path) => isWindowsDrivePath(path) || isWindowsUncPath(path);
-const isPosixAbsolutePath = (path) => path === "/" || /^\/[^/]/.test(path);
-const normalizeSettingsAbsolutePath = (path) => {
-  const trimmed = path.trim();
-  if (!trimmed) {
-    return "";
-  }
-  if (isWindowsDrivePath(trimmed)) {
-    const withBackslash = trimmed.replaceAll("/", "\\");
-    const normalized2 = withBackslash.replace(/^([a-zA-Z]:)\\+/, "$1\\").replace(/\\+/g, "\\");
-    return normalized2.length > 3 ? normalized2.replace(/\\+$/, "") : normalized2;
-  }
-  if (isWindowsUncPath(trimmed)) {
-    const withBackslash = trimmed.replaceAll("/", "\\");
-    const segments = withBackslash.replace(/^\\+/, "").split(/\\+/).filter(Boolean);
-    return segments.length >= 2 ? `\\\\${segments.join("\\")}` : "";
-  }
-  if (!isPosixAbsolutePath(trimmed)) {
-    return "";
-  }
-  const normalized = trimmed.replace(/\/+/g, "/");
-  return normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
-};
-const projectSettingsPathCandidates = (candidates) => {
-  const seen = /* @__PURE__ */ new Set();
-  const projected = [];
-  for (const candidate of candidates) {
-    const normalizedPath2 = normalizeSettingsAbsolutePath(candidate.path);
-    if (!normalizedPath2) {
-      continue;
-    }
-    const dedupeKey = isWindowsAbsolutePath(normalizedPath2) ? normalizedPath2.toLowerCase() : normalizedPath2;
-    if (seen.has(dedupeKey)) {
-      continue;
-    }
-    seen.add(dedupeKey);
-    projected.push(Object.freeze({
-      label: candidate.label,
-      path: normalizedPath2,
-      note: candidate.note
-    }));
-  }
-  return Object.freeze(projected);
-};
-const projectSettingsPathSelectionIntent = (input) => {
-  const normalizedPath2 = normalizeSettingsAbsolutePath(input.path);
-  if (!normalizedPath2) {
-    return null;
-  }
-  return Object.freeze({
-    kind: "draft-only",
-    target: input.target,
-    path: normalizedPath2
-  });
-};
-const clonePlainValue = (value) => {
-  if (value === null || typeof value !== "object") {
-    return value;
-  }
-  return JSON.parse(JSON.stringify(value));
-};
-const deepFreeze = (value) => {
-  if (value && typeof value === "object" && !Object.isFrozen(value)) {
-    for (const child of Object.values(value)) {
-      deepFreeze(child);
-    }
-    Object.freeze(value);
-  }
-  return value;
-};
-const freezeSection = (value) => deepFreeze(clonePlainValue(value));
-const captureSettingsSnapshot = (input) => {
-  const result = {
-    output: freezeSection({
-      root: input.outputRoot ?? "",
-      filename_template: input.filenameTemplate ?? "",
-      organize_by_date: Boolean(input.organizeByDate),
-      image_format: input.imageFormat ?? "png"
-    }),
-    storage: freezeSection({
-      merge_preset_dir: input.mergePresetDir ?? ""
-    }),
-    modelRoot: freezeSection({
-      path: input.modelRoot ?? ""
-    }),
-    topaz: freezeSection({
-      executable_path: input.topazExecutablePath ?? ""
-    }),
-    eagle: freezeSection({
-      base_url: input.eagleBaseUrl ?? "",
-      folder_id: input.eagleFolderId ?? "",
-      auto_send: Boolean(input.eagleAutoSend)
-    }),
-    ai: freezeSection({
-      default_caption_provider_id: input.defaultCaptionProviderId ?? "",
-      providers: (input.aiProviders ?? []).map((provider) => freezeSection(provider))
-    })
-  };
-  return deepFreeze(result);
-};
-const settingsSectionsEqual = (lhs, rhs) => JSON.stringify(clonePlainValue(lhs)) === JSON.stringify(clonePlainValue(rhs));
-const applySettingsSectionSaveCompletion = (input) => {
-  if (!input.saveSucceeded) {
-    return input.persistedSnapshot;
-  }
-  const authoritativeSection = input.responseSection;
-  if (!authoritativeSection) {
-    return input.persistedSnapshot;
-  }
-  const updated = {
-    ...input.persistedSnapshot,
-    [input.section]: freezeSection(authoritativeSection)
-  };
-  return deepFreeze(updated);
-};
-const projectSettingsSectionState = (section, persistedSnapshot, draftSnapshot, operation, validation) => {
-  const persistedSection = persistedSnapshot[section];
-  const draftSection = draftSnapshot[section];
-  const validationEvidence = validation ?? {
-    code: "",
-    message: "",
-    stale: false,
-    needsReview: false
-  };
-  const activeOperation = operation ?? {
-    phase: "idle",
-    submittedSection: null,
-    error: ""
-  };
-  const dirty = !settingsSectionsEqual(persistedSection, draftSection);
-  const newerEditWhileSaving = activeOperation.phase === "saving" ? activeOperation.submittedSection !== null && !settingsSectionsEqual(activeOperation.submittedSection, draftSection) : false;
-  let status = "clean";
-  let persistence = dirty ? "dirty" : "clean";
-  if (activeOperation.phase === "error" && activeOperation.error) {
-    status = "save-error";
-    persistence = dirty ? "dirty" : "clean";
-  } else if (activeOperation.phase === "saving") {
-    status = newerEditWhileSaving ? "saving-stale" : "saving";
-    persistence = "saving";
-  } else if (validationEvidence.stale) {
-    status = "stale-validation";
-    persistence = dirty ? "dirty" : "clean";
-  } else if (activeOperation.phase === "saved") {
-    status = dirty ? "dirty" : validationEvidence.needsReview ? "saved-needs-review" : "saved";
-    persistence = dirty ? "dirty" : "saved";
-  } else if (dirty) {
-    status = "dirty";
-    persistence = "dirty";
-  } else {
-    status = "clean";
-    persistence = "clean";
-  }
-  return deepFreeze({
-    section,
-    status,
-    dirty,
-    persistence,
-    validation: validationEvidence,
-    operation: {
-      phase: activeOperation.phase,
-      submittedSection: activeOperation.submittedSection === null ? null : deepFreeze(clonePlainValue(activeOperation.submittedSection)),
-      error: activeOperation.error,
-      newerEditWhileSaving
-    },
-    persistenceEvidence: {
-      persisted: persistedSection,
-      draft: draftSection
-    }
-  });
-};
-const projectSettingsDraftState = ({
-  persistedSnapshot,
-  draftSnapshot,
-  operation,
-  validation
-}) => {
-  const sections = {
-    output: projectSettingsSectionState(
-      "output",
-      persistedSnapshot,
-      draftSnapshot,
-      operation?.output ?? null,
-      validation.output
-    ),
-    storage: projectSettingsSectionState(
-      "storage",
-      persistedSnapshot,
-      draftSnapshot,
-      operation?.storage ?? null,
-      validation.storage
-    ),
-    modelRoot: projectSettingsSectionState(
-      "modelRoot",
-      persistedSnapshot,
-      draftSnapshot,
-      operation?.modelRoot ?? null,
-      validation.modelRoot
-    ),
-    topaz: projectSettingsSectionState(
-      "topaz",
-      persistedSnapshot,
-      draftSnapshot,
-      operation?.topaz ?? null,
-      validation.topaz
-    ),
-    eagle: projectSettingsSectionState(
-      "eagle",
-      persistedSnapshot,
-      draftSnapshot,
-      operation?.eagle ?? null,
-      validation.eagle
-    ),
-    ai: projectSettingsSectionState(
-      "ai",
-      persistedSnapshot,
-      draftSnapshot,
-      operation?.ai ?? null,
-      validation.ai
-    )
-  };
-  const dirtySections = Object.entries(sections).filter(([, state]) => state.dirty).map(([id]) => id);
-  return deepFreeze({
-    sections,
-    dirtySections,
-    isDirty: dirtySections.length > 0
-  });
-};
-const _sfc_main$h = /* @__PURE__ */ defineComponent({
-  __name: "SettingsLanPathPicker",
-  __ssrInlineRender: true,
-  props: {
-    config: {},
-    initialPath: {}
-  },
-  emits: ["close", "select"],
-  setup(__props, { emit: __emit }) {
-    const props = __props;
-    const emit = __emit;
-    const { t } = useAsteriaI18n();
-    const data = shallowRef(null);
-    const loading = ref(false);
-    const error = ref("");
-    let request = null;
-    const roots = computed(() => projectSettingsPathCandidates([
-      ...props.config.candidates,
-      ...(data.value?.roots ?? []).map((root) => ({ label: root.label, path: root.path, note: root.kind }))
-    ]).slice(props.config.candidates.length).map((root) => ({ label: root.label, path: root.path, kind: root.note })));
-    const browse = async (path) => {
-      request?.abort();
-      const current = new AbortController();
-      request = current;
-      loading.value = true;
-      error.value = "";
-      try {
-        const next = await $fetch("/api/filesystem/browse", {
-          baseURL: useApiBase(),
-          query: { target: props.config.target, extensions: props.config.extensions, path: path || void 0 },
-          signal: current.signal
-        });
-        if (current.signal.aborted) return;
-        data.value = next;
-        if (next.error) error.value = t("common.error.filesystemBrowser");
-      } catch {
-        if (!current.signal.aborted) error.value = t("common.error.filesystemBrowser");
-      } finally {
-        if (request === current) loading.value = false;
-      }
-    };
-    return (_ctx, _push, _parent, _attrs) => {
-      _push(ssrRenderComponent(SettingsPathPicker, mergeProps({
-        config: __props.config,
-        "current-path": unref(data)?.current_path ?? "",
-        "parent-path": unref(data)?.parent_path,
-        roots: unref(roots),
-        entries: unref(data)?.entries ?? [],
-        loading: unref(loading),
-        error: unref(error),
-        onClose: ($event) => emit("close"),
-        onSelect: ($event) => emit("select", $event),
-        onBrowse: browse,
-        onOpenEntry: ($event) => $event.kind === "directory" && browse($event.path)
-      }, _attrs), null, _parent));
-    };
-  }
-});
 const _sfc_setup$h = _sfc_main$h.setup;
 _sfc_main$h.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
-  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsLanPathPicker.vue");
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsLanTool.vue");
   return _sfc_setup$h ? _sfc_setup$h(props, ctx) : void 0;
 };
-const SettingsLanPathPicker = Object.assign(_sfc_main$h, { __name: "StudioSettingsLanPathPicker" });
+const SettingsLanTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$h, [["__scopeId", "data-v-d7827de9"]]), { __name: "StudioSettingsLanTool" });
 const _sfc_main$g = /* @__PURE__ */ defineComponent({
   __name: "SettingsMcpTool",
   __ssrInlineRender: true,
@@ -55508,34 +55864,34 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "image-check-settings",
         "aria-label": unref(t)("imageCheck.title")
-      }, _attrs))} data-v-02db3874><h2 data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.title"))}</h2><p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.description"))}</p><label class="check-field" data-v-02db3874><input${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.enabled) ? ssrLooseContain(unref(settings).imageCheck.enabled, null) : unref(settings).imageCheck.enabled) ? " checked" : ""} type="checkbox" data-v-02db3874><span data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.defaultEnabled"))}</span></label><label class="field" data-v-02db3874><span data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.method"))}</span><select data-v-02db3874><option value="llm" data-v-02db3874${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.method) ? ssrLooseContain(unref(settings).imageCheck.method, "llm") : ssrLooseEqual(unref(settings).imageCheck.method, "llm")) ? " selected" : ""}>${ssrInterpolate(unref(t)("imageCheck.methodLLM"))}</option><option value="codex" data-v-02db3874${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.method) ? ssrLooseContain(unref(settings).imageCheck.method, "codex") : ssrLooseEqual(unref(settings).imageCheck.method, "codex")) ? " selected" : ""}>Codex</option></select></label>`);
+      }, _attrs))} data-v-306340e3><h2 data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.title"))}</h2><p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.description"))}</p><label class="check-field" data-v-306340e3><input${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.enabled) ? ssrLooseContain(unref(settings).imageCheck.enabled, null) : unref(settings).imageCheck.enabled) ? " checked" : ""} type="checkbox" data-v-306340e3><span data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.defaultEnabled"))}</span></label><label class="field" data-v-306340e3><span data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.method"))}</span><select data-v-306340e3><option value="llm" data-v-306340e3${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.method) ? ssrLooseContain(unref(settings).imageCheck.method, "llm") : ssrLooseEqual(unref(settings).imageCheck.method, "llm")) ? " selected" : ""}>${ssrInterpolate(unref(t)("imageCheck.methodLLM"))}</option><option value="codex" data-v-306340e3${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.method) ? ssrLooseContain(unref(settings).imageCheck.method, "codex") : ssrLooseEqual(unref(settings).imageCheck.method, "codex")) ? " selected" : ""}>Codex</option></select></label>`);
       if (unref(settings).imageCheck.method === "codex") {
-        _push(`<!--[--><p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.codexHelp"))}</p><div class="image-check-settings__actions" data-v-02db3874><span role="status" data-v-02db3874>${ssrInterpolate(unref(t)(unref(checkingCodex) ? "imageCheck.codexChecking" : unref(codex)?.available ? "imageCheck.codexAvailable" : "imageCheck.codexSetupRequired"))}</span><button type="button"${ssrIncludeBooleanAttr(unref(checkingCodex)) ? " disabled" : ""} data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.codexRefresh"))}</button><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer" data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.codexGuide"))}</a></div><label class="field" data-v-02db3874><span data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.codexModel"))}</span><input${ssrRenderAttr("value", unref(settings).imageCheck.codex_model)} list="image-check-codex-models" type="text" maxlength="128" spellcheck="false" data-v-02db3874><datalist id="image-check-codex-models" data-v-02db3874><!--[-->`);
+        _push(`<!--[--><p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.codexHelp"))}</p><div class="image-check-settings__actions" data-v-306340e3><span role="status" data-v-306340e3>${ssrInterpolate(unref(t)(unref(checkingCodex) ? "imageCheck.codexChecking" : unref(codex)?.available ? "imageCheck.codexAvailable" : "imageCheck.codexSetupRequired"))}</span><button type="button"${ssrIncludeBooleanAttr(unref(checkingCodex)) ? " disabled" : ""} data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.codexRefresh"))}</button><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer" data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.codexGuide"))}</a></div><label class="field" data-v-306340e3><span data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.codexModel"))}</span><input${ssrRenderAttr("value", unref(settings).imageCheck.codex_model)} list="image-check-codex-models" type="text" maxlength="128" spellcheck="false" data-v-306340e3><datalist id="image-check-codex-models" data-v-306340e3><!--[-->`);
         ssrRenderList(unref(codex)?.models ?? [], (model) => {
-          _push(`<option${ssrRenderAttr("value", model)} data-v-02db3874></option>`);
+          _push(`<option${ssrRenderAttr("value", model)} data-v-306340e3></option>`);
         });
-        _push(`<!--]--></datalist></label><p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.codexModelsHelp"))}</p><label class="field" data-v-02db3874><span data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.codexTimeout"))}</span><input${ssrRenderAttr("value", unref(settings).imageCheck.codex_timeout_seconds)} type="number" min="10" max="300" step="1" data-v-02db3874></label><!--]-->`);
+        _push(`<!--]--></datalist></label><p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.codexModelsHelp"))}</p><label class="field" data-v-306340e3><span data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.codexTimeout"))}</span><input${ssrRenderAttr("value", unref(settings).imageCheck.codex_timeout_seconds)} type="number" min="10" max="300" step="1" data-v-306340e3></label><!--]-->`);
       } else {
-        _push(`<!--[--><label class="field" data-v-02db3874><span data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.provider"))}</span><select data-v-02db3874><option value="" data-v-02db3874${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.provider_id) ? ssrLooseContain(unref(settings).imageCheck.provider_id, "") : ssrLooseEqual(unref(settings).imageCheck.provider_id, "")) ? " selected" : ""}>${ssrInterpolate(unref(t)("imageCheck.selectProvider"))}</option><!--[-->`);
+        _push(`<!--[--><label class="field" data-v-306340e3><span data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.provider"))}</span><select data-v-306340e3><option value="" data-v-306340e3${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.provider_id) ? ssrLooseContain(unref(settings).imageCheck.provider_id, "") : ssrLooseEqual(unref(settings).imageCheck.provider_id, "")) ? " selected" : ""}>${ssrInterpolate(unref(t)("imageCheck.selectProvider"))}</option><!--[-->`);
         ssrRenderList(unref(providers), (provider) => {
-          _push(`<option${ssrRenderAttr("value", provider.id)} data-v-02db3874${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.provider_id) ? ssrLooseContain(unref(settings).imageCheck.provider_id, provider.id) : ssrLooseEqual(unref(settings).imageCheck.provider_id, provider.id)) ? " selected" : ""}>${ssrInterpolate(provider.name || provider.id)} · ${ssrInterpolate(provider.model)}</option>`);
+          _push(`<option${ssrRenderAttr("value", provider.id)} data-v-306340e3${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.provider_id) ? ssrLooseContain(unref(settings).imageCheck.provider_id, provider.id) : ssrLooseEqual(unref(settings).imageCheck.provider_id, provider.id)) ? " selected" : ""}>${ssrInterpolate(provider.name || provider.id)} · ${ssrInterpolate(provider.model)}</option>`);
         });
-        _push(`<!--]--></select></label><p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.providerHelp"))}</p>`);
+        _push(`<!--]--></select></label><p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.providerHelp"))}</p>`);
         if (!unref(providers).length) {
-          _push(`<p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.noProvider"))}</p>`);
+          _push(`<p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.noProvider"))}</p>`);
         } else {
           _push(`<!---->`);
         }
         _push(`<!--]-->`);
       }
-      _push(`<label class="check-field" data-v-02db3874><input${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.save_rejected) ? ssrLooseContain(unref(settings).imageCheck.save_rejected, null) : unref(settings).imageCheck.save_rejected) ? " checked" : ""} type="checkbox" data-v-02db3874><span data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.saveRejected"))}</span></label><p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.saveHelp"))}</p><p data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.privacy"))}</p><div class="image-check-settings__actions" data-v-02db3874><button type="button"${ssrIncludeBooleanAttr(unref(settings).loading || !unref(valid)) ? " disabled" : ""} data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.saveSettings"))}</button>`);
+      _push(`<label class="check-field" data-v-306340e3><input${ssrIncludeBooleanAttr(Array.isArray(unref(settings).imageCheck.save_rejected) ? ssrLooseContain(unref(settings).imageCheck.save_rejected, null) : unref(settings).imageCheck.save_rejected) ? " checked" : ""} type="checkbox" data-v-306340e3><span data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.saveRejected"))}</span></label><p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.saveHelp"))}</p><p data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.privacy"))}</p><div class="image-check-settings__actions" data-v-306340e3><button type="button"${ssrIncludeBooleanAttr(unref(settings).loading || !unref(valid)) ? " disabled" : ""} data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.saveSettings"))}</button>`);
       if (unref(saved)) {
-        _push(`<span role="status" data-v-02db3874>${ssrInterpolate(unref(t)("imageCheck.saved"))}</span>`);
+        _push(`<span role="status" data-v-306340e3>${ssrInterpolate(unref(t)("imageCheck.saved"))}</span>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(settings).error) {
-        _push(`<span role="alert" data-v-02db3874>${ssrInterpolate(unref(settings).error)}</span>`);
+        _push(`<span role="alert" data-v-306340e3>${ssrInterpolate(unref(settings).error)}</span>`);
       } else {
         _push(`<!---->`);
       }
@@ -55551,7 +55907,7 @@ _sfc_main$d.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsImageCheckTool.vue");
   return _sfc_setup$d ? _sfc_setup$d(props, ctx) : void 0;
 };
-const SettingsImageCheckTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$d, [["__scopeId", "data-v-02db3874"]]), { __name: "StudioSettingsImageCheckTool" });
+const SettingsImageCheckTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$d, [["__scopeId", "data-v-306340e3"]]), { __name: "StudioSettingsImageCheckTool" });
 const projectMaintenanceStatus = (input) => {
   const state = input.loading ? "loading" : input.error ? "error" : input.status ? "ready" : "unknown";
   const schemas = input.status?.schemas;
@@ -56408,12 +56764,12 @@ const useExternalModelLibrariesStore = defineStore("externalModelLibraries", {
         await this.loadRegistry("/api/external-model-libraries/rescan", "POST");
       });
     },
-    async rebindRoot(rootId, path) {
+    async rebindRoot(rootId, path, layout) {
       return this.run(async () => {
         await $fetch(`/api/external-model-libraries/${rootId}/rebind`, {
           baseURL: useApiBase(),
           method: "POST",
-          body: { path }
+          body: layout ? { path, layout } : { path }
         });
         await this.loadRegistry("/api/external-model-libraries/rescan", "POST");
       });
@@ -56917,6 +57273,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     const aiProviderTestError = ref("");
     const aiProviderTestLatency = ref(null);
     const aiProviderTestStatus = ref("");
+    let aiProviderTestRequestId = 0;
     const aiProviderModelIds = ref([]);
     const aiProviderModelDiscoveryState = ref("idle");
     let aiProviderModelDiscoveryRequestId = 0;
@@ -56935,7 +57292,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     const topazIntegrationOperation = ref(null);
     const eagleIntegrationOperation = ref(null);
     const runtimeSettingsMessageKey = ref("");
-    const runtimeSettingsMessage = computed(() => runtimeSettingsMessageKey.value ? t(runtimeSettingsMessageKey.value) : "");
+    const runtimeSettingsMessage = computed(() => {
+      const key = runtimeSettingsMessageKey.value;
+      if (key === "settings.runtime.startupOptionsSaved" && !settingsSectionsEqual(appSettings.launcherForm, appSettings.confirmedFormSections.launcher)) return "";
+      return key ? t(key) : "";
+    });
     const runtimeLifecycleOperation = ref(null);
     const runtimeSetupOperation = ref(null);
     const runtimeSetupFailedOperation = ref(null);
@@ -56950,7 +57311,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       ai: storageSectionValidationFromCode("")
     }));
     const workspaceDraftState = computed(() => projectSettingsDraftState({
-      persistedSnapshot: persistedSettingsSnapshot.value,
+      persistedSnapshot: { ...persistedSettingsSnapshot.value, ...appSettings.confirmedFormSections },
       draftSnapshot: captureCurrentSettingsSnapshot(),
       operation: settingsOperationEvidence.value,
       validation: settingsValidationEvidence.value
@@ -57017,6 +57378,8 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       if (section === "ai") {
         return t("settings.refreshDialog.ai");
       }
+      if (section === "launcher") return t("settings.runtime.startupOptionsTitle");
+      if (section === "image_check") return t("imageCheck.title");
       return section;
     };
     const settingsValidationMessage = (code) => {
@@ -57396,15 +57759,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       setActiveSettingsCategory(categoryId);
     };
     const captureSection = (section) => {
-      const snapshot2 = captureCurrentSettingsSnapshot();
-      return {
-        output: snapshot2.output,
-        storage: snapshot2.storage,
-        modelRoot: snapshot2.modelRoot,
-        topaz: snapshot2.topaz,
-        eagle: snapshot2.eagle,
-        ai: snapshot2.ai
-      }[section];
+      return captureCurrentSettingsSnapshot()[section];
     };
     const markSectionSaving = (section, submittedSection) => {
       settingsOperationEvidence.value = {
@@ -57467,7 +57822,9 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
         eagleFolderId: externalIntegrations.eagleFolderId,
         eagleAutoSend: externalIntegrations.eagleAutoSend,
         defaultCaptionProviderId: appSettings.defaultCaptionProviderId,
-        aiProviders: appSettings.aiProviders
+        aiProviders: appSettings.aiProviders,
+        launcher: appSettings.launcherForm,
+        image_check: appSettings.imageCheck
       });
     }
     const storageSectionValidationFromCode = (code) => ({
@@ -57697,10 +58054,17 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       void openPathPicker("topazExecutable", trigger);
     };
     const clearAIProviderTestResult = () => {
+      aiProviderTestRequestId += 1;
+      aiProviderTestLoading.value = false;
       aiProviderTestError.value = "";
       aiProviderTestLatency.value = null;
       aiProviderTestStatus.value = "";
     };
+    watch(
+      ["id", "name", "provider_mode", "endpoint", "model", "api_key_env_var", "timeout_seconds", "enabled"].map((field) => () => selectedAIProvider.value?.[field]),
+      clearAIProviderTestResult,
+      { flush: "sync" }
+    );
     const clearAIProviderModelDiscovery = () => {
       aiProviderModelDiscoveryRequestId += 1;
       aiProviderModelIds.value = [];
@@ -57926,7 +58290,6 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     };
     const selectAIProvider = (providerId) => {
       selectedAIProviderId.value = resolveSettingsAIProviderSelection(providerId, appSettings.aiProviders);
-      clearAIProviderTestResult();
       clearAIProviderModelDiscovery();
     };
     const setDefaultAIProvider = (providerId) => {
@@ -57934,7 +58297,6 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     };
     const updateAIProvider = (providerId, patch) => {
       appSettings.aiProviders = appSettings.aiProviders.map((provider) => provider.id === providerId ? { ...provider, ...patch } : provider);
-      clearAIProviderTestResult();
       if ("provider_mode" in patch || "endpoint" in patch || "api_key_env_var" in patch || "timeout_seconds" in patch) {
         clearAIProviderModelDiscovery();
       }
@@ -57943,7 +58305,6 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       const result = addSettingsAIProvider(appSettings.aiProviders);
       appSettings.aiProviders = result.providers.map((provider) => ({ ...provider }));
       selectedAIProviderId.value = result.providerId;
-      clearAIProviderTestResult();
       clearAIProviderModelDiscovery();
     };
     const removeAIProviderDraft = (providerId) => {
@@ -57956,7 +58317,6 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       appSettings.aiProviders = result.providers.map((provider) => ({ ...provider }));
       appSettings.defaultCaptionProviderId = result.defaultProviderId;
       selectedAIProviderId.value = result.selectedProviderId;
-      clearAIProviderTestResult();
       clearAIProviderModelDiscovery();
     };
     const saveAISettings = async () => {
@@ -57980,20 +58340,18 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       aiSettingsError.value = appSettings.error;
     };
     const testSelectedAIProvider = async () => {
+      clearAIProviderTestResult();
+      const requestId = aiProviderTestRequestId;
       const provider = selectedAIProvider.value;
       if (!provider) {
         return;
       }
       if (!aiProviderCollection.value.canTestSelected) {
         aiProviderTestStatus.value = "validation-error";
-        aiProviderTestLatency.value = null;
         aiProviderTestError.value = t("settings.ai.fixSelectedValidationBeforeTest");
         return;
       }
       aiProviderTestLoading.value = true;
-      aiProviderTestError.value = "";
-      aiProviderTestLatency.value = null;
-      aiProviderTestStatus.value = "";
       try {
         const result = await $fetch("/api/prompt-assist/providers/test", {
           baseURL: useApiBase(),
@@ -58006,13 +58364,15 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
             provider_timeout_seconds: provider.timeout_seconds
           }
         });
+        if (requestId !== aiProviderTestRequestId) return;
         aiProviderTestStatus.value = "success";
         aiProviderTestLatency.value = result.latency_ms;
       } catch (error) {
+        if (requestId !== aiProviderTestRequestId) return;
         aiProviderTestStatus.value = "connection-error";
         aiProviderTestError.value = userFacingErrorMessage(error, "settings.ai.connectionFailed");
       } finally {
-        aiProviderTestLoading.value = false;
+        if (requestId === aiProviderTestRequestId) aiProviderTestLoading.value = false;
       }
     };
     const refreshSelectedAIProviderModels = async () => {
@@ -58206,11 +58566,9 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       if (result.status !== "selected" || !result.path) return;
       const preview = await externalModelLibraries.previewRoot(result.path, rootId);
       if (!preview) return;
-      const rebound = await externalModelLibraries.rebindRoot(rootId, preview.path);
+      const layout = root?.layout !== "custom" && preview.detected_layout !== root?.layout ? preview.detected_layout ?? void 0 : void 0;
+      const rebound = await externalModelLibraries.rebindRoot(rootId, preview.path, layout);
       if (!rebound) return;
-      if (preview.detected_layout && preview.detected_layout !== root?.layout) {
-        await externalModelLibraries.updateRoot(rootId, { layout: preview.detected_layout });
-      }
       externalModelLibraries.clearPreview();
     };
     const removeExternalModelRoot = (rootId) => {
@@ -58232,9 +58590,9 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       }, _attrs), {
         header: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<header class="settings-workspace__header" data-v-f0a7355d${_scopeId}><div data-v-f0a7355d${_scopeId}><p class="eyebrow" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.eyebrow"))}</p><h1 data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.title"))}</h1></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || unref(runtime).loading || unref(modelDependencies).loading || unref(externalModelLibraries).loading) ? " disabled" : ""} data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refresh"))}</button></header>`);
+            _push2(`<header class="settings-workspace__header" data-v-952842fa${_scopeId}><div data-v-952842fa${_scopeId}><p class="eyebrow" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.eyebrow"))}</p><h1 data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.title"))}</h1></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || unref(runtime).loading || unref(modelDependencies).loading || unref(externalModelLibraries).loading) ? " disabled" : ""} data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refresh"))}</button></header>`);
             if (unref(settingsRefreshError)) {
-              _push2(`<p class="error" aria-live="assertive" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(settingsRefreshError))}</p>`);
+              _push2(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(settingsRefreshError))}</p>`);
             } else {
               _push2(`<!---->`);
             }
@@ -58282,18 +58640,18 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
         }),
         content: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="settings-workspace__grid" data-v-f0a7355d${_scopeId}>`);
+            _push2(`<div class="settings-workspace__grid" data-v-952842fa${_scopeId}>`);
             _push2(ssrRenderComponent(SettingsOutputStorageWorkbench, {
               "active-area": unref(activeSettingsG220Area),
               "aria-label": unref(t)("settings.g2.outputStorageAria")
             }, {
               language: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<section id="settings-language" class="settings-panel settings-panel--language"${ssrRenderAttr("aria-label", unref(t)("settings.language.aria"))} data-v-f0a7355d${_scopeId2}><div class="pane-title pane-title--static" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.title"))}</span><small data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</small></div><p class="settings-message" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.description"))}</p><label class="field" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.interfaceLanguage"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.language.interfaceLanguageAria"))} data-v-f0a7355d${_scopeId2}><!--[-->`);
+                  _push3(`<section id="settings-language" class="settings-panel settings-panel--language"${ssrRenderAttr("aria-label", unref(t)("settings.language.aria"))} data-v-952842fa${_scopeId2}><div class="pane-title pane-title--static" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.title"))}</span><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</small></div><p class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.description"))}</p><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.interfaceLanguage"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.language.interfaceLanguageAria"))} data-v-952842fa${_scopeId2}><!--[-->`);
                   ssrRenderList(unref(localeOptions), (option) => {
-                    _push3(`<option${ssrRenderAttr("value", option.id)} data-v-f0a7355d${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLocale)) ? ssrLooseContain(unref(selectedLocale), option.id) : ssrLooseEqual(unref(selectedLocale), option.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(option.name)}</option>`);
+                    _push3(`<option${ssrRenderAttr("value", option.id)} data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLocale)) ? ssrLooseContain(unref(selectedLocale), option.id) : ssrLooseEqual(unref(selectedLocale), option.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(option.name)}</option>`);
                   });
-                  _push3(`<!--]--></select></label><div class="settings-language-summary" data-v-f0a7355d${_scopeId2}><div class="settings-next-action" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.activeLocale"))}</span><strong data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</strong><small data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.persisted"))}</small></div></div></section>`);
+                  _push3(`<!--]--></select></label><div class="settings-language-summary" data-v-952842fa${_scopeId2}><div class="settings-next-action" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.activeLocale"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</strong><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.persisted"))}</small></div></div></section>`);
                 } else {
                   return [
                     createVNode("section", {
@@ -58335,15 +58693,15 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               }),
               output: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<section id="settings-output" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.output.aria"))} data-v-f0a7355d${_scopeId2}><div class="pane-title pane-title--static" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.categories.output"))}</span><small data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(appSettings).imageFormat.toUpperCase())}</small></div><label class="field" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.directory"))}</span><div class="path-input-row" data-v-f0a7355d${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).outputRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.output.directory"))}${ssrRenderAttr("placeholder", unref(t)("settings.output.directoryPlaceholder"))} data-v-f0a7355d${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "outputRoot")} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
+                  _push3(`<section id="settings-output" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.output.aria"))} data-v-952842fa${_scopeId2}><div class="pane-title pane-title--static" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.categories.output"))}</span><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(appSettings).imageFormat.toUpperCase())}</small></div><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.directory"))}</span><div class="path-input-row" data-v-952842fa${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).outputRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.output.directory"))}${ssrRenderAttr("placeholder", unref(t)("settings.output.directoryPlaceholder"))} data-v-952842fa${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "outputRoot")} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
                   if (pathPickerNotice("outputRoot")) {
-                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "outputRoot" ? "error" : "settings-message")}" role="status" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(pathPickerNotice("outputRoot"))}</small>`);
+                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "outputRoot" ? "error" : "settings-message")}" role="status" data-v-952842fa${_scopeId2}>${ssrInterpolate(pathPickerNotice("outputRoot"))}</small>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`</label><div class="settings-status-row" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.resolvedRoot"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentOutputPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentOutputPathState)}`))}</span></div><small class="settings-path" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedOutputRoot || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(outputRootValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).title)}</strong><small data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).detail)}</small></div><div class="field-grid" data-v-f0a7355d${_scopeId2}><label class="field" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.imageFormat"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.output.imageFormatAria"))} data-v-f0a7355d${_scopeId2}><option value="png" data-v-f0a7355d${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "png") : ssrLooseEqual(unref(appSettings).imageFormat, "png")) ? " selected" : ""}${_scopeId2}>PNG</option><option value="jpg" data-v-f0a7355d${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "jpg") : ssrLooseEqual(unref(appSettings).imageFormat, "jpg")) ? " selected" : ""}${_scopeId2}>JPG</option><option value="webp" data-v-f0a7355d${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "webp") : ssrLooseEqual(unref(appSettings).imageFormat, "webp")) ? " selected" : ""}${_scopeId2}>WEBP</option></select></label><label class="field" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><input${ssrRenderAttr("value", unref(appSettings).filenameTemplate)}${ssrRenderAttr("aria-label", unref(t)("settings.output.filenameTemplateAria"))} data-v-f0a7355d${_scopeId2}></label></div><div class="settings-status-row" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentFilenameState).canSave ? "status-pill--installed" : "status-pill--missing"])}" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)(`settings.filenameState.${unref(currentFilenameState).state}`))}</span></div><small class="settings-message" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(currentFilenameValidationMessage) || unref(t)("settings.output.allowedFieldsPending"))}</small><small class="settings-path" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.allowedFields", { fields: unref(appSettings).filenameTemplateAllowedFields.join(", ") || "profile, seed, id, index, sampler, scheduler" }))}</small><div class="settings-format-truth" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.inspector.metadata"))}</span><strong data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)(`settings.metadata.${unref(currentImageMetadataState)}`))}</strong></div><label class="check-field" data-v-f0a7355d${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).organizeByDate) ? ssrLooseContain(unref(appSettings).organizeByDate, null) : unref(appSettings).organizeByDate) ? " checked" : ""} type="checkbox" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.organizeByDate"))}</span></label><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || !unref(currentFilenameState).canSave) ? " disabled" : ""} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.save"))}</button>`);
+                  _push3(`</label><div class="settings-status-row" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.resolvedRoot"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentOutputPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentOutputPathState)}`))}</span></div><small class="settings-path" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedOutputRoot || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputRootValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).title)}</strong><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).detail)}</small></div><div class="field-grid" data-v-952842fa${_scopeId2}><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.imageFormat"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.output.imageFormatAria"))} data-v-952842fa${_scopeId2}><option value="png" data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "png") : ssrLooseEqual(unref(appSettings).imageFormat, "png")) ? " selected" : ""}${_scopeId2}>PNG</option><option value="jpg" data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "jpg") : ssrLooseEqual(unref(appSettings).imageFormat, "jpg")) ? " selected" : ""}${_scopeId2}>JPG</option><option value="webp" data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "webp") : ssrLooseEqual(unref(appSettings).imageFormat, "webp")) ? " selected" : ""}${_scopeId2}>WEBP</option></select></label><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><input${ssrRenderAttr("value", unref(appSettings).filenameTemplate)}${ssrRenderAttr("aria-label", unref(t)("settings.output.filenameTemplateAria"))} data-v-952842fa${_scopeId2}></label></div><div class="settings-status-row" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentFilenameState).canSave ? "status-pill--installed" : "status-pill--missing"])}" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.filenameState.${unref(currentFilenameState).state}`))}</span></div><small class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(currentFilenameValidationMessage) || unref(t)("settings.output.allowedFieldsPending"))}</small><small class="settings-path" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.allowedFields", { fields: unref(appSettings).filenameTemplateAllowedFields.join(", ") || "profile, seed, id, index, sampler, scheduler" }))}</small><div class="settings-format-truth" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.inspector.metadata"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.metadata.${unref(currentImageMetadataState)}`))}</strong></div><label class="check-field" data-v-952842fa${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).organizeByDate) ? ssrLooseContain(unref(appSettings).organizeByDate, null) : unref(appSettings).organizeByDate) ? " checked" : ""} type="checkbox" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.organizeByDate"))}</span></label><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || !unref(currentFilenameState).canSave) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.save"))}</button>`);
                   if (unref(outputSettingsError)) {
-                    _push3(`<p class="error" aria-live="assertive" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(outputSettingsError))}</p>`);
+                    _push3(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputSettingsError))}</p>`);
                   } else {
                     _push3(`<!---->`);
                   }
@@ -58465,11 +58823,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               }),
               storage: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<section id="settings-paths" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.storage.aria"))} data-v-f0a7355d${_scopeId2}><div class="pane-title pane-title--static" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.title"))}</span><small data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)(`settings.modelRootState.${unref(currentModelRootState)}`))}</small></div>`);
+                  _push3(`<section id="settings-paths" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.storage.aria"))} data-v-952842fa${_scopeId2}><div class="pane-title pane-title--static" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.title"))}</span><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.modelRootState.${unref(currentModelRootState)}`))}</small></div>`);
                   if (!unref(isPackagedMode)) {
-                    _push3(`<label class="field" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.modelRoot"))}</span><div class="path-input-row" data-v-f0a7355d${_scopeId2}><input${ssrRenderAttr("value", unref(modelDependencies).storageRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.modelRootAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.modelRootPlaceholder"))} data-v-f0a7355d${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "modelRoot")} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
+                    _push3(`<label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.modelRoot"))}</span><div class="path-input-row" data-v-952842fa${_scopeId2}><input${ssrRenderAttr("value", unref(modelDependencies).storageRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.modelRootAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.modelRootPlaceholder"))} data-v-952842fa${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "modelRoot")} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
                     if (pathPickerNotice("modelRoot")) {
-                      _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "modelRoot" ? "error" : "settings-message")}" role="status" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(pathPickerNotice("modelRoot"))}</small>`);
+                      _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "modelRoot" ? "error" : "settings-message")}" role="status" data-v-952842fa${_scopeId2}>${ssrInterpolate(pathPickerNotice("modelRoot"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -58478,24 +58836,24 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     _push3(`<!---->`);
                   }
                   if (!unref(isPackagedMode)) {
-                    _push3(`<div class="asset-actions" data-v-f0a7355d${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).saving) ? " disabled" : ""} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.saveModelRoot"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).loading || unref(modelDependencies).saving) ? " disabled" : ""} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.refreshModels"))}</button></div>`);
+                    _push3(`<div class="asset-actions" data-v-952842fa${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).saving) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.saveModelRoot"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).loading || unref(modelDependencies).saving) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.refreshModels"))}</button></div>`);
                   } else {
-                    _push3(`<p class="settings-message" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.portableModelRootNote"))}</p>`);
+                    _push3(`<p class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.portableModelRootNote"))}</p>`);
                   }
                   if (unref(modelStorageError)) {
-                    _push3(`<p class="error" aria-live="assertive" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(modelStorageError))}</p>`);
+                    _push3(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(modelStorageError))}</p>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`<label class="field" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.mergePresetDir"))}</span><div class="path-input-row" data-v-f0a7355d${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).mergePresetDir)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.mergePresetDirAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.mergePresetDirPlaceholder"))} data-v-f0a7355d${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "mergePresetDir")} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
+                  _push3(`<label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.mergePresetDir"))}</span><div class="path-input-row" data-v-952842fa${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).mergePresetDir)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.mergePresetDirAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.mergePresetDirPlaceholder"))} data-v-952842fa${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "mergePresetDir")} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
                   if (pathPickerNotice("mergePresetDir")) {
-                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "mergePresetDir" ? "error" : "settings-message")}" role="status" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(pathPickerNotice("mergePresetDir"))}</small>`);
+                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "mergePresetDir" ? "error" : "settings-message")}" role="status" data-v-952842fa${_scopeId2}>${ssrInterpolate(pathPickerNotice("mergePresetDir"))}</small>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`</label><div class="settings-status-row" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.resolvedPresetDir"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentMergePresetPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentMergePresetPathState)}`))}</span></div><small class="settings-path" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedMergePresetDir || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(mergePresetDirValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-f0a7355d${_scopeId2}><span data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(storageNextAction).title)}</strong><small data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(storageNextAction).detail)}</small></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading) ? " disabled" : ""} data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.save"))}</button>`);
+                  _push3(`</label><div class="settings-status-row" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.resolvedPresetDir"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentMergePresetPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentMergePresetPathState)}`))}</span></div><small class="settings-path" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedMergePresetDir || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(mergePresetDirValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(storageNextAction).title)}</strong><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(storageNextAction).detail)}</small></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.save"))}</button>`);
                   if (unref(mergePresetStorageError)) {
-                    _push3(`<p class="error" aria-live="assertive" data-v-f0a7355d${_scopeId2}>${ssrInterpolate(unref(mergePresetStorageError))}</p>`);
+                    _push3(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(mergePresetStorageError))}</p>`);
                   } else {
                     _push3(`<!---->`);
                   }
@@ -59507,11 +59865,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
           if (_push2) {
             ssrRenderTeleport(_push2, (_push3) => {
               if (unref(isSettingsRefreshConfirmOpen)) {
-                _push3(`<div class="settings-refresh-confirm-backdrop" role="presentation" data-v-f0a7355d${_scopeId}><section class="settings-refresh-confirm-dialog" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-labelledby", settingsRefreshConfirmTitleId)}${ssrRenderAttr("aria-describedby", settingsRefreshConfirmDescriptionId)} data-v-f0a7355d${_scopeId}><header class="settings-refresh-confirm-dialog__header" data-v-f0a7355d${_scopeId}><p class="eyebrow" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.title"))}</p><h2${ssrRenderAttr("id", settingsRefreshConfirmTitleId)} data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.title"))}</h2></header><p${ssrRenderAttr("id", settingsRefreshConfirmDescriptionId)} class="settings-message" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.detail"))}</p><ul class="settings-refresh-confirm-list" data-v-f0a7355d${_scopeId}><!--[-->`);
+                _push3(`<div class="settings-refresh-confirm-backdrop" role="presentation" data-v-952842fa${_scopeId}><section class="settings-refresh-confirm-dialog" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-labelledby", settingsRefreshConfirmTitleId)}${ssrRenderAttr("aria-describedby", settingsRefreshConfirmDescriptionId)} data-v-952842fa${_scopeId}><header class="settings-refresh-confirm-dialog__header" data-v-952842fa${_scopeId}><h2${ssrRenderAttr("id", settingsRefreshConfirmTitleId)} data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.title"))}</h2></header><p${ssrRenderAttr("id", settingsRefreshConfirmDescriptionId)} class="settings-message" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.detail"))}</p><ul class="settings-refresh-confirm-list"${ssrRenderAttr("aria-label", unref(t)("settings.refreshDialog.changedLabel"))} data-v-952842fa${_scopeId}><!--[-->`);
                 ssrRenderList(unref(settingsRefreshConfirmSections), (section) => {
-                  _push3(`<li data-v-f0a7355d${_scopeId}><span data-v-f0a7355d${_scopeId}>${ssrInterpolate(section.label)}</span></li>`);
+                  _push3(`<li data-v-952842fa${_scopeId}><span data-v-952842fa${_scopeId}>${ssrInterpolate(section.label)}</span></li>`);
                 });
-                _push3(`<!--]--></ul><p class="settings-refresh-confirm-note" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.changedLabel"))}</p><div class="settings-refresh-confirm-actions" data-v-f0a7355d${_scopeId}><button type="button" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.keepEditing"))}</button><button class="destructive-button" type="button" data-v-f0a7355d${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.discardAndRefresh"))}</button></div></section></div>`);
+                _push3(`<!--]--></ul><div class="settings-refresh-confirm-actions" data-v-952842fa${_scopeId}><button type="button" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.keepEditing"))}</button><button class="destructive-button" type="button" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.discardAndRefresh"))}</button></div></section></div>`);
               } else if (unref(lanPathPicker)) {
                 _push3(ssrRenderComponent(SettingsLanPathPicker, {
                   config: unref(lanPathPicker).config,
@@ -59541,14 +59899,16 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     onKeydown: handleSettingsRefreshDialogKeydown
                   }, [
                     createVNode("header", { class: "settings-refresh-confirm-dialog__header" }, [
-                      createVNode("p", { class: "eyebrow" }, toDisplayString(unref(t)("settings.refreshDialog.title")), 1),
                       createVNode("h2", { id: settingsRefreshConfirmTitleId }, toDisplayString(unref(t)("settings.refreshDialog.title")), 1)
                     ]),
                     createVNode("p", {
                       id: settingsRefreshConfirmDescriptionId,
                       class: "settings-message"
                     }, toDisplayString(unref(t)("settings.refreshDialog.detail")), 1),
-                    createVNode("ul", { class: "settings-refresh-confirm-list" }, [
+                    createVNode("ul", {
+                      class: "settings-refresh-confirm-list",
+                      "aria-label": unref(t)("settings.refreshDialog.changedLabel")
+                    }, [
                       (openBlock(true), createBlock(Fragment, null, renderList(unref(settingsRefreshConfirmSections), (section) => {
                         return openBlock(), createBlock("li", {
                           key: section.section
@@ -59556,8 +59916,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                           createVNode("span", null, toDisplayString(section.label), 1)
                         ]);
                       }), 128))
-                    ]),
-                    createVNode("p", { class: "settings-refresh-confirm-note" }, toDisplayString(unref(t)("settings.refreshDialog.changedLabel")), 1),
+                    ], 8, ["aria-label"]),
                     createVNode("div", { class: "settings-refresh-confirm-actions" }, [
                       createVNode("button", {
                         ref_key: "refreshConfirmDialogKeepButton",
@@ -59596,7 +59955,7 @@ _sfc_main$8.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/SettingsView.vue");
   return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
 };
-const SettingsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$8, [["__scopeId", "data-v-f0a7355d"]]), { __name: "StudioSettingsView" });
+const SettingsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$8, [["__scopeId", "data-v-952842fa"]]), { __name: "StudioSettingsView" });
 const _sfc_main$7 = /* @__PURE__ */ defineComponent({
   __name: "StudioRail",
   __ssrInlineRender: true,

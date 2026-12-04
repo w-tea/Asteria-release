@@ -1223,6 +1223,7 @@ class VideoOperationExecutor:
     ) -> None:
         if registry is None:
             return
+        discarded: list[str] = []
         for record in records:
             try:
                 registry.retire(
@@ -1231,10 +1232,11 @@ class VideoOperationExecutor:
                     outcome="discarded",
                     operation_status="failed",
                 )
+                discarded.append(record.artifact_id)
             except GenerationWorkingArtifactError:
                 continue
         try:
-            registry.cleanup(operation_status=lambda _operation_id: "failed")
+            registry.remove_retired_payloads(operation_id, tuple(discarded))
         except GenerationWorkingArtifactError:
             pass
 

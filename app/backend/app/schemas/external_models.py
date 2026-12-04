@@ -35,6 +35,8 @@ class ExternalModelRootUpdate(BaseModel):
 
 class ExternalModelRootRebind(BaseModel):
     path: str = Field(min_length=1)
+    layout: ExternalModelLayout | None = None
+    mappings: dict[str, list[str]] | None = None
 
 
 class ExternalModelRootPreviewRequest(BaseModel):

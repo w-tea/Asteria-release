@@ -1,3 +1,4 @@
+import os
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException
@@ -880,9 +881,11 @@ def interrupt() -> dict:
 def _tail(path: str, max_bytes: int = 20000) -> str:
     log_path = AppConfig().comfy_dir / path
     try:
-        if not log_path.exists():
-            return ""
-        data = log_path.read_bytes()[-max_bytes:]
+        with log_path.open("rb") as stream:
+            size = stream.seek(0, os.SEEK_END)
+            start = slice(-max_bytes, None).indices(size)[0]
+            stream.seek(start)
+            data = stream.read(size - start)
     except OSError:
         return ""
     return data.decode("utf-8", errors="replace")

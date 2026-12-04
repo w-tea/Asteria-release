@@ -58,10 +58,10 @@ class _SpatialPromptPreviewState:
 
 
 def build_image_metadata_preview(
-    path: Path,
+    path: Path | None,
     *,
-    preview_token: str,
-    expires_at: datetime,
+    preview_token: str | None,
+    expires_at: datetime | None,
     history_payload: dict[str, object] | None = None,
     model_library: ModelLibrary | None = None,
     model_slot_types_by_profile: dict[str, dict[str, str]] | None = None,
@@ -71,7 +71,6 @@ def build_image_metadata_preview(
     sidecar_path: Path | None = None,
     data_dir: Path | None = None,
 ) -> ImageMetadataPreview:
-    image_info, metadata_values, image_format, width, height = read_image_metadata_values(path)
     warnings: list[str] = []
     unsupported: list[str] = []
     sources: list[tuple[str, dict[str, Any]]] = []
@@ -79,47 +78,10 @@ def build_image_metadata_preview(
     if isinstance(history_payload, dict):
         sources.append(("asteria", _canonical_payload(history_payload)))
 
-    sidecar = _read_associated_sidecar(path, warnings, sidecar_path=sidecar_path)
-    if sidecar is not None:
-        sources.append(("asteria", _canonical_payload(sidecar)))
-
-    embedded_asteria = _json_object(
-        image_info.get("Asteria"),
-        warnings,
-        warning_prefix="embedded_asteria",
-    )
-    if embedded_asteria is not None:
-        sources.append(("asteria", _canonical_payload(embedded_asteria)))
-
-    parameters_text = first_generation_parameters_text(image_info, metadata_values)
-    if parameters_text:
-        parsed = parse_generation_parameters_text(parameters_text)
-        if parsed is not None:
-            parsed_settings = parsed.get("settings", {})
-            if parsed_settings.get("freeu_enabled") and str(parsed_settings.get("freeu_version", "")).upper() != "V2":
-                unsupported.append("freeu_version_unknown")
-                parsed_settings.pop("freeu_enabled")
-            parsed["_negative_present"] = "Negative prompt:" in parameters_text
-            sources.append(("a1111_forge", _canonical_payload(parsed)))
-
-    comfy_graph = _json_object(
-        image_info.get("prompt"),
-        warnings,
-        warning_prefix="embedded_comfy",
-    )
-    if comfy_graph is None:
-        comfy_graph = _json_object(
-            image_info.get("workflow"),
-            warnings,
-            warning_prefix="embedded_comfy",
-        )
-    if comfy_graph is not None:
-        mapped, comfy_warnings = _map_comfy_graph(comfy_graph)
-        warnings.extend(comfy_warnings)
-        if mapped:
-            sources.append(("comfyui", mapped))
-        else:
-            unsupported.append("comfy_graph_unrecognized")
+    if path is None and history_payload is None:
+        raise ValueError("Missing image and history")
+    source = (_collect_image_sources(path, sidecar_path, sources, warnings, unsupported)
+              if path is not None else None)
 
     merged = _merge_sources(sources)
     positive_selection = _select_positive_prompt_state(sources, data_dir=data_dir)
@@ -171,12 +133,7 @@ def build_image_metadata_preview(
     return ImageMetadataPreview(
         preview_token=preview_token,
         expires_at=expires_at,
-        source=ImageMetadataSource(
-            filename=path.name,
-            format=image_format,
-            width=width,
-            height=height,
-        ),
+        source=source,
         source_family=family,
         status=status,
         positive_prompt=positive,
@@ -193,6 +150,76 @@ def build_image_metadata_preview(
         warning_codes=list(dict.fromkeys(warnings)),
         unsupported_codes=list(dict.fromkeys(unsupported)),
     )
+
+
+def read_generation_parameters_from_image(path: Path) -> dict[str, Any] | None:
+    try:
+        info, values, image_format, _, _ = read_image_metadata_values(path)
+    except (OSError, ValueError):
+        return None
+    parsed = parse_generation_parameters_text(first_generation_parameters_text(info, values))
+    if parsed is None or image_format != "png" or "Asteria" not in info:
+        return parsed
+
+    # The compatibility text uses one label for two stages. Preserve its other
+    # fields (and the scanned file's identity); recover only the named strengths.
+    embedded = _json_object(info["Asteria"], [], warning_prefix="embedded_asteria")
+    settings = embedded.get("settings") if embedded else None
+    if isinstance(settings, dict):
+        for key in ("denoising_strength", "hires_denoising_strength"):
+            strength = _finite_metadata_number(settings.get(key))
+            if strength is not None:
+                parsed["settings"][key] = strength
+    return parsed
+
+
+def _collect_image_sources(
+    path: Path, sidecar_path: Path | None, sources: list[tuple[str, dict[str, Any]]],
+    warnings: list[str], unsupported: list[str],
+) -> ImageMetadataSource:
+    image_info, metadata_values, image_format, width, height = read_image_metadata_values(path)
+    sidecar = _read_associated_sidecar(path, warnings, sidecar_path=sidecar_path)
+    if sidecar is not None:
+        sources.append(("asteria", _canonical_payload(sidecar)))
+
+    embedded_asteria = _json_object(
+        image_info.get("Asteria"),
+        warnings,
+        warning_prefix="embedded_asteria",
+    )
+    if embedded_asteria is not None:
+        sources.append(("asteria", _canonical_payload(embedded_asteria)))
+
+    parameters_text = first_generation_parameters_text(image_info, metadata_values)
+    if parameters_text:
+        parsed = parse_generation_parameters_text(parameters_text)
+        if parsed is not None:
+            parsed_settings = parsed.get("settings", {})
+            if parsed_settings.get("freeu_enabled") and str(parsed_settings.get("freeu_version", "")).upper() != "V2":
+                unsupported.append("freeu_version_unknown")
+                parsed_settings.pop("freeu_enabled")
+            parsed["_negative_present"] = "Negative prompt:" in parameters_text
+            sources.append(("a1111_forge", _canonical_payload(parsed)))
+
+    comfy_graph = _json_object(
+        image_info.get("prompt"),
+        warnings,
+        warning_prefix="embedded_comfy",
+    )
+    if comfy_graph is None:
+        comfy_graph = _json_object(
+            image_info.get("workflow"),
+            warnings,
+            warning_prefix="embedded_comfy",
+        )
+    if comfy_graph is not None:
+        mapped, comfy_warnings = _map_comfy_graph(comfy_graph)
+        warnings.extend(comfy_warnings)
+        if mapped:
+            sources.append(("comfyui", mapped))
+        else:
+            unsupported.append("comfy_graph_unrecognized")
+    return ImageMetadataSource(filename=path.name, format=image_format, width=width, height=height)
 
 
 def _json_object(
@@ -508,11 +535,7 @@ def _resource_references(
             name = str(item.get("name") or "").strip()
             if not name:
                 continue
-            weight = _metadata_weight(
-                item["weight"] if "weight" in item else 1.0,
-                minimum=-10.0,
-                maximum=10.0,
-            )
+            weight = _finite_metadata_number(item.get("weight", 1.0))
             if weight is None:
                 warnings.append("resource_invalid_lora_weight")
                 continue
@@ -522,11 +545,7 @@ def _resource_references(
                 clip_weight_value = item["clipWeight"]
             else:
                 clip_weight_value = weight
-            clip_weight = _metadata_weight(
-                clip_weight_value,
-                minimum=-10.0,
-                maximum=10.0,
-            )
+            clip_weight = _finite_metadata_number(clip_weight_value)
             if clip_weight is None:
                 warnings.append("resource_invalid_lora_clip_weight")
                 continue
@@ -565,7 +584,7 @@ def _resource_references(
                 continue
             style_id = str(item.get("id") or item.get("name") or "").strip()
             if style_id:
-                weight = _metadata_weight(item["weight"] if "weight" in item else 1.0)
+                weight = _finite_metadata_number(item["weight"] if "weight" in item else 1.0)
                 if weight is None:
                     warnings.append("resource_invalid_advanced_style_weight")
                     continue
@@ -597,25 +616,14 @@ def _resource_references(
     return resources
 
 
-def _metadata_weight(
-    value: object,
-    *,
-    minimum: float | None = None,
-    maximum: float | None = None,
-) -> float | None:
+def _finite_metadata_number(value: object) -> float | None:
     if value is None or isinstance(value, bool):
         return None
     try:
         parsed = float(value)
     except (TypeError, ValueError, OverflowError):
         return None
-    if not isfinite(parsed):
-        return None
-    if minimum is not None and parsed < minimum:
-        return None
-    if maximum is not None and parsed > maximum:
-        return None
-    return parsed
+    return parsed if isfinite(parsed) else None
 
 
 def resolve_resource_references(

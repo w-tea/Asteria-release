@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
+from app.core.config import AppConfig
 from app.services.external_model_libraries import ExternalModelItem
 from app.services.model_library import ModelLibraryItem
 from app.services.model_fingerprints import ModelFingerprintService
+from app.services.model_profiles import ModelProfileRepository
 
 
 class ModelReferenceError(ValueError):
@@ -21,7 +22,7 @@ def _normalized(value: str) -> str:
 def migrate_legacy_model_reference(
     value: str | dict[str, Any],
     candidates: Iterable[ExternalModelItem],
-    model_type: str,
+    model_type: str | None,
 ) -> dict[str, Any]:
     if isinstance(value, dict):
         if value.get("stable_model_id"):
@@ -34,10 +35,15 @@ def migrate_legacy_model_reference(
         )
     else:
         legacy = str(value)
+    # A qualified stored path can identify a file even if its former slot no
+    # longer exists. A bare name cannot tell an encoder from a checkpoint.
+    if model_type is None and len(PurePosixPath(legacy.replace("\\", "/")).parts) <= 1:
+        return {"reference_schema_version": 1, "unresolved_legacy_reference": legacy, "reason": "slot_type_unknown"}
     needle = _normalized(legacy)
+    normalized_absolute = os.path.normcase(os.path.abspath(legacy)).replace("\\", "/")
     matches: list[ExternalModelItem] = []
     for item in candidates:
-        if item.model_type != model_type:
+        if model_type is not None and item.model_type != model_type:
             continue
         aliases = {
             _normalized(item.normalized_relative_path),
@@ -45,13 +51,12 @@ def migrate_legacy_model_reference(
             _normalized(item.execution_path.name),
             os.path.normcase(os.path.abspath(os.fspath(item.execution_path))).replace("\\", "/"),
         }
-        normalized_absolute = os.path.normcase(os.path.abspath(legacy)).replace("\\", "/")
         if needle in aliases or normalized_absolute in aliases:
             matches.append(item)
     if len(matches) != 1:
         return {
             "reference_schema_version": 1,
-            "model_type": model_type,
+            **({"model_type": model_type} if model_type is not None else {}),
             "unresolved_legacy_reference": legacy,
             "reason": "ambiguous" if len(matches) > 1 else "offline_or_missing",
         }
@@ -71,12 +76,16 @@ def migrate_legacy_model_reference(
 def migrate_generation_reference_metadata(
     payload: dict[str, Any],
     candidates: Iterable[ExternalModelItem],
+    *,
+    slot_types: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     migrated = dict(payload)
     materialized = list(candidates)
     existing_slots = _snapshots_by_key(payload.get("model_reference_snapshots"), "slot_id")
     model_slots = payload.get("model_slots")
     if isinstance(model_slots, dict):
+        if slot_types is None:
+            slot_types = slot_types_for_profile(generation_slot_types(), str(payload.get("profile") or ""))
         snapshots: list[dict[str, Any]] = []
         for slot_id, value in sorted(model_slots.items()):
             if not isinstance(value, (str, dict)) or not value:
@@ -85,7 +94,7 @@ def migrate_generation_reference_metadata(
             reference = migrate_legacy_model_reference(
                 existing or value,
                 materialized,
-                _model_type_for_slot(str(slot_id)),
+                slot_types.get(str(slot_id)),
             )
             snapshots.append({"slot_id": str(slot_id), **reference})
         if snapshots:
@@ -172,9 +181,10 @@ def migrate_persisted_model_references(
     from app.services.presets import PresetRepository
 
     materialized = list(candidates)
+    slot_types = generation_slot_types()
     return {
-        "history": HistoryRepository(data_dir / "asteria.db").migrate_model_references(materialized),
-        "presets": PresetRepository(data_dir / "presets.json").migrate_model_references(materialized),
+        "history": HistoryRepository(data_dir / "asteria.db").migrate_model_references(materialized, slot_types),
+        "presets": PresetRepository(data_dir / "presets.json").migrate_model_references(materialized, slot_types),
         "merge_recipes": MergeRecipeRepository(
             data_dir / "merge-recipes.json"
         ).migrate_model_references(materialized),
@@ -213,23 +223,26 @@ def model_library_reference_candidates(
     return candidates
 
 
-def _model_type_for_slot(slot_id: str) -> str:
-    normalized = slot_id.strip().casefold().replace("-", "_")
-    if normalized in {"vae"} or normalized.endswith("_vae"):
-        return "vae"
-    if normalized in {"clip", "text_encoder", "text_encoders"} or normalized.endswith(
-        "_text_encoder"
-    ):
-        return "text_encoder"
-    if "lora" in normalized:
-        return "lora"
-    if "embedding" in normalized:
-        return "embedding"
-    if "control" in normalized:
-        return "controlnet"
-    if "upscal" in normalized:
-        return "upscaler"
-    return "checkpoint"
+def generation_slot_types() -> dict[str, dict[str, str]]:
+    profiles = ModelProfileRepository(AppConfig().model_profiles_path).list()
+    by_profile = {p.id: {s.id: s.type for s in p.model_slots} for p in profiles}
+    if not by_profile:
+        return {}
+    # Presets predating the profile field may use a slot only if all definitions agree.
+    kinds: dict[str, set[str]] = {}
+    for slots in by_profile.values():
+        for slot, kind in slots.items():
+            kinds.setdefault(slot, set()).add(kind)
+    by_profile[""] = {slot: next(iter(values)) for slot, values in kinds.items() if len(values) == 1}
+    return by_profile
+
+
+def slot_types_for_profile(tables: dict[str, dict[str, str]], profile: str) -> dict[str, str]:
+    if tables:
+        return tables.get(profile, {})
+    # Older installations may not have profile definitions. These literal slot
+    # names already identify a kind; do not guess one for a component alias.
+    return {kind: kind for kind in ("checkpoint", "text_encoder", "vae")}
 
 
 def _snapshots_by_key(value: object, key: str) -> dict[object, dict[str, Any]]:

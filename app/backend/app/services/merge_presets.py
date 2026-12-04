@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+from hashlib import sha256
 import json
 import os
 import re
@@ -411,26 +412,24 @@ class MergePresetRepository:
             deduped[preset.id] = preset
         return list(deduped.values())
 
-    def save_user_preset(self, preset: MergeBlockPreset) -> MergeBlockPreset:
+    def save_user_preset(self, preset: MergeBlockPreset, *, by_name: bool = False) -> MergeBlockPreset:
         self.user_path.parent.mkdir(parents=True, exist_ok=True)
-        presets = [
-            item
-            for item in [
-                *_json_presets(self.legacy_user_path, strict=True),
-                *_json_presets(self.user_path, strict=True),
-            ]
-            if item.id != preset.id
-        ]
+        stored = {item.id: item for item in self._saved_user_presets()}
+        if by_name:
+            preset = preset.model_copy(update={"id": user_preset_id(preset.family, preset.name, stored, preset.id)})
+        presets = [item for item in stored.values() if item.id != preset.id]
         presets.append(preset)
         presets.sort(key=lambda item: (item.family, item.name.lower(), item.id))
         write_json_atomic(self.user_path, {"items": [item.model_dump() for item in presets]})
         return preset
 
+    def _saved_user_presets(self) -> list[MergeBlockPreset]:
+        # Once migrated, user.json is authoritative, including deletions.
+        path = self.user_path if self.user_path.exists() else self.legacy_user_path
+        return _json_presets(path, strict=True)
+
     def delete_user_preset(self, preset_id: str) -> bool:
-        presets = [
-            *_json_presets(self.legacy_user_path, strict=True),
-            *_json_presets(self.user_path, strict=True),
-        ]
+        presets = self._saved_user_presets()
         kept = [preset for preset in presets if preset.id != preset_id]
         if len(kept) == len(presets):
             return False
@@ -439,6 +438,24 @@ class MergePresetRepository:
         return True
 
 
-def user_preset_id(family: str, name: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", name.strip().lower()).strip("-")
-    return f"user:{family}:{slug or 'preset'}"
+def user_preset_id(family: str, name: str, stored: dict[str, MergeBlockPreset] | None = None,
+                   preferred_id: str = "") -> str:
+    name = name.strip()
+    stored = stored or {}
+    for item in stored.values():
+        if item.id.startswith("user:") and item.family == family and item.name == name:
+            return item.id  # Existing recipes refer to this ID, including old Japanese names.
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    legacy = f"user:{family}:{slug or 'preset'}"
+    exact = f"user:{family}:~{sha256(name.encode('utf-8')).hexdigest()}"
+    candidate = legacy if name.isascii() and slug else exact
+    if preferred_id in {legacy, exact}:
+        candidate = preferred_id
+    if candidate not in stored:
+        return candidate
+    suffix = 0
+    candidate = exact
+    while candidate in stored:
+        suffix += 1
+        candidate = f"{exact}-{suffix}"
+    return candidate

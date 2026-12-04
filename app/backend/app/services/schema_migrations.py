@@ -146,9 +146,7 @@ def migrate_history_database_schema(
             connection.execute("begin immediate")
         else:
             connection.execute(f"savepoint {savepoint}")
-        version = _database_version(connection)
-        if version > CURRENT_SCHEMA_VERSIONS.database:
-            raise SchemaMigrationError("newer database schema is not supported")
+        version = supported_database_version(connection)
 
         applied: list[str] = []
         while version < CURRENT_SCHEMA_VERSIONS.database:
@@ -257,7 +255,7 @@ def _settings_version(payload: dict, *, source_version: str, existed: bool) -> i
         raise SchemaMigrationError(f"unsupported source version: {source_version}") from exc
 
 
-def _database_version(connection: sqlite3.Connection) -> int:
+def supported_database_version(connection: sqlite3.Connection) -> int:
     if not _table_exists(connection, "asteria_schema_metadata"):
         return 0
     row = connection.execute(
@@ -268,6 +266,8 @@ def _database_version(connection: sqlite3.Connection) -> int:
     value = row[0]
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise SchemaMigrationError("database migration failed: invalid schema version")
+    if value > CURRENT_SCHEMA_VERSIONS.database:
+        raise SchemaMigrationError("newer database schema is not supported")
     return value
 
 

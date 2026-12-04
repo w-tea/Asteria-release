@@ -38,7 +38,7 @@ def assess_image(operation, path: Path, cancel_requested):
 
 
 def run_checked_generation(runtime, request: dict, output_dir: Path) -> dict:
-    from app.services.runtime import RuntimeCancellationConfirmed
+    from app.services.runtime import InpaintCompositeFailure, RuntimeCancellationConfirmed
 
     operation = request["_image_check_operation"]
     if not output_dir.resolve().is_relative_to(operation.output_root.resolve()):
@@ -54,6 +54,7 @@ def run_checked_generation(runtime, request: dict, output_dir: Path) -> dict:
     seed = int(settings.get("seed", -1))
     records, paths, primary, stages, auxiliary, jobs, seeds, noises = [], [], [], [], [], [], [], []
     paused = cancelled = False
+    composition_failure = None
     unjudged = 0
     progress = request.get("progress_callback")
     for batch_index in range(batch_count):
@@ -73,8 +74,15 @@ def run_checked_generation(runtime, request: dict, output_dir: Path) -> dict:
         try:
             runtime._raise_if_generation_cancelled(request)
             runtime._prepare_spatial_runtime_masks(iteration)
-            completed = (runtime._generate_topaz_hires(iteration, output_dir) if topaz
-                         else runtime._generate(iteration, output_dir))
+            try:
+                completed = (runtime._generate_topaz_hires(iteration, output_dir) if topaz
+                             else runtime._generate(iteration, output_dir))
+            except InpaintCompositeFailure as exc:
+                composition_failure = exc
+                if not exc.partial:
+                    seeds.extend(exc.generated_seeds)
+                    break
+                completed = exc.partial
             runtime._merge_builder_runtime_settings(request, iteration)
             for key, value in iteration["settings"].items():
                 if key.startswith("topaz_"):
@@ -86,7 +94,7 @@ def run_checked_generation(runtime, request: dict, output_dir: Path) -> dict:
             for image_index, item in enumerate(completed.get("primary_outputs", [])):
                 item["output_index"] = batch_index * batch_size + image_index
             prepare = request.get("_prepare_final_image_batch")
-            if callable(prepare):
+            if callable(prepare) and not composition_failure:
                 completed = prepare(completed, iteration["settings"], output_dir)
             checked = finalize_completed_batch(operation, completed, iteration["settings"], batch_index=batch_index,
                 checker=runtime.image_checker or assess_image, cancel_requested=request.get("cancel_requested"),
@@ -111,7 +119,7 @@ def run_checked_generation(runtime, request: dict, output_dir: Path) -> dict:
             if not records:
                 raise
             cancelled = True
-        if paused or cancelled:
+        if paused or cancelled or composition_failure:
             break
         runtime._publish_generation_progress(progress, batch_index + 1, batch_count)
     passed = sum(item["status"] == "pass" for item in records)
@@ -126,8 +134,12 @@ def run_checked_generation(runtime, request: dict, output_dir: Path) -> dict:
     settings["sampler_noise_runtime"] = noises
     if seed < 0 and seeds:
         settings["seed"] = seeds[0]
-    return {"status": "cancelled" if cancelled else "completed", "output_paths": paths,
+    result = {"status": "cancelled" if cancelled else "completed", "output_paths": paths,
             "primary_outputs": primary, "enhancement_stages": stages, "image_check_finalized": True,
             "runtime_adapter": "comfy_workflow", "runtime_job_id": jobs[0] if jobs else "",
             "runtime_job_ids": jobs, "comfy_prompt_id": jobs[0] if jobs else "", "comfy_prompt_ids": jobs,
             "generated_seeds": seeds}
+    if composition_failure:
+        composition_failure.partial = {**result, "status": "failed"}
+        raise composition_failure
+    return result

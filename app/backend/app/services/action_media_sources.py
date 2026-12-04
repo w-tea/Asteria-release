@@ -139,7 +139,7 @@ def get_media_source(history: HistoryRepository, data_dir: Path, target: MediaSo
 
     item = history.get(target.generation_id)
     if item is not None:
-        roots = HistoryVideoSourceResolver(history, AppConfig(data_dir=data_dir)).accepted_roots(item)
+        roots = HistoryVideoSourceResolver(history, AppConfig(data_dir=data_dir)).accepted_roots(item, target.artifact_id)
         try:
             artifact, path = resolve_registered_media_artifact(
                 item, target.artifact_id, accepted_roots=roots, allowed_kinds={'image', 'video', 'audio'},

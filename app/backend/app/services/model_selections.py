@@ -6,9 +6,13 @@ import json
 import os
 from pathlib import Path
 import threading
+from typing import TYPE_CHECKING
 
 from app.services.atomic_json import write_json_atomic
 from app.services.model_dependencies import ModelDependencyStatus
+
+if TYPE_CHECKING:
+    from app.services.external_model_libraries import ExternalModelLibraryRepository
 
 
 _selection_locks_guard = threading.Lock()
@@ -28,8 +32,9 @@ class ModelSelection:
 
 
 class ModelSelectionRepository:
-    def __init__(self, selections_path: Path) -> None:
+    def __init__(self, selections_path: Path, *, external_libraries: ExternalModelLibraryRepository | None = None) -> None:
         self.selections_path = selections_path
+        self.external_libraries = external_libraries
 
     def get(self, profile: str) -> ModelSelection:
         raw = self._read()
@@ -80,33 +85,59 @@ class ModelSelectionRepository:
             if len(profiles) != 1:
                 continue
             profile = profiles.pop()
-            if (
-                starter_pack_id not in selected_pack_ids
-                and not self._selection_needs_portable_rebase(profile, pack_dependencies)
-            ):
-                continue
-            selections.append(self.autofill(profile, pack_dependencies, replace_missing=True))
+            if starter_pack_id in selected_pack_ids:
+                selections.append(self.autofill(profile, pack_dependencies, replace_missing=True))
+            else:
+                with _selection_lock(self.selections_path):
+                    selection = self._rebase_portable_selection(profile, pack_dependencies)
+                if selection is not None:
+                    selections.append(selection)
         return tuple(selections)
 
-    def _selection_needs_portable_rebase(
+    def _rebase_portable_selection(
         self,
         profile: str,
         dependencies: list[ModelDependencyStatus],
-    ) -> bool:
-        slots = self.get(profile).slots
+    ) -> ModelSelection | None:
+        slots = dict(self.get(profile).slots)
+        replacements: dict[str, str] = {}
         for dependency in dependencies:
             if not dependency.slot_id:
                 continue
             selected_path = slots.get(dependency.slot_id, "")
-            if not selected_path or _path_is_file_safely(Path(selected_path)):
+            if not selected_path:
                 continue
-            selected_relative = _portable_model_relative_parts(Path(selected_path))
+            old = Path(selected_path)
+            selected_relative = _portable_model_relative_parts(old)
             if (
-                selected_relative is not None
+                old.is_absolute() and old != dependency.path
+                and selected_relative is not None
                 and selected_relative == _portable_model_relative_parts(dependency.path)
             ):
-                return True
-        return False
+                replacements[dependency.slot_id] = str(dependency.path)
+        if not replacements:
+            return None
+        # A disconnected external library can use exactly the same models/... layout.
+        # Compare registered roots lexically, without resolving or scanning those volumes.
+        try:
+            libraries = self.external_libraries.list() if self.external_libraries else ()
+            external_roots = tuple(Path(os.path.normpath(r.path)) for r in libraries if r.path)
+        except (ValueError, OSError, KeyError, TypeError, AttributeError):
+            return None
+        changed = False
+        for slot, target in replacements.items():
+            old = Path(os.path.normpath(slots[slot]))
+            if any(old.is_relative_to(root) for root in external_roots):
+                continue
+            try:
+                old.stat()
+            except FileNotFoundError:
+                slots[slot] = target
+                changed = True
+            except OSError:
+                # Inaccessible is not proof that the selected path is gone.
+                continue
+        return self.save(ModelSelection(profile, slots)) if changed else None
 
     def _autofill_locked(
         self,

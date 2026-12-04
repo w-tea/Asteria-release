@@ -87,6 +87,11 @@ class ExtensionRegistry:
         self.snapshot_repository = snapshot_repository or ExtensionRegistryRepository(repository.registry_path)
 
     def scan(self) -> tuple[ExtensionRegistryRecord, ...]:
+        records = self.read_records()
+        self.snapshot_repository.write(records)
+        return records
+
+    def read_records(self) -> tuple[ExtensionRegistryRecord, ...]:
         extension_ids = self.repository.discover_extension_ids()
         folded_counts: dict[str, int] = {}
         for extension_id in extension_ids:
@@ -152,9 +157,7 @@ class ExtensionRegistry:
                 except (TypeError, ValueError):
                     public_id = next_placeholder()
                 records.append(self._error(public_id, code))
-        result = tuple(sorted(records, key=lambda record: record.extension_id.casefold()))
-        self.snapshot_repository.write(result)
-        return result
+        return tuple(sorted(records, key=lambda record: record.extension_id.casefold()))
 
     @staticmethod
     def _error(public_id: str, code: str) -> ExtensionRegistryRecord:

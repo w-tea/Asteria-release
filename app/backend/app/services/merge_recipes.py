@@ -13,13 +13,14 @@ import tempfile
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError, model_validator
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
 import scipy.ndimage
 import torch
 
 from app.services.atomic_json import write_json_atomic
+from app.services.merge_sidecar_history import ArchivedMergeRecipe, archive_previous_recipe
 from app.services.image_check_recovery import move_without_replacement
 from app.services.merge_calculation_modes import (
     ASTERIA_CALCULATION_MODES,
@@ -290,6 +291,7 @@ class MergeRecipe(BaseModel):
 
 
 class MergeRun(BaseModel):
+    _archived_recipe: ArchivedMergeRecipe | None = PrivateAttr(default=None)
     id: str = ""
     operation_id: str = ""
     recipe_id: str
@@ -472,7 +474,13 @@ class MergeRunRepository:
         return runs
 
     def save(self, run: MergeRun) -> MergeRun:
-        items = [run.model_dump(), *[item for item in self._read(strict=True) if item.get("id") != run.id]]
+        previous = [item for item in self._read(strict=True) if item.get("id") != run.id]
+        archived = run._archived_recipe
+        if archived is not None:
+            for item in previous:
+                if archived.belongs_to(item):
+                    item["metadata_path"] = str(archived.archive)
+        items = [run.model_dump(), *previous]
         self._write(items[: self.limit])
         return run
 
@@ -548,7 +556,7 @@ def _path_is_file(path: Path) -> bool:
         return False
 
 
-def _lora_to_checkpoint_sources(recipe: MergeRecipe) -> list[tuple[str, MergeSource, Path]]:
+def _ordered_lora_sources(recipe: MergeRecipe) -> list[tuple[str, MergeSource, Path]]:
     sources: list[tuple[str, MergeSource, Path]] = []
     seen: set[Path] = set()
     for source in recipe.sources:
@@ -686,10 +694,8 @@ def _source_content_fingerprints(
     return fingerprints
 
 
-def resolve_merge_source_fingerprints(
-    recipe: MergeRecipe,
-    fingerprint_service: ModelFingerprintService,
-) -> list[dict[str, object]]:
+def _merge_input_plan(recipe: MergeRecipe) -> tuple[dict[str, Path], Path | None, list[tuple[str, MergeSource, Path]]]:
+    """Use the same input paths at enqueue and execution, preserving tensor order."""
     source_a = _source(recipe, "A")
     source_b = _source(recipe, "B")
     source_c = (
@@ -702,14 +708,21 @@ def resolve_merge_source_fingerprints(
         "B": source_b,
         **({"C": source_c} if source_c is not None else {}),
     }
-    if recipe.merge_type == "lora_to_checkpoint":
-        sources.update(
-            {
-                role: path
-                for role, _source_item, path in _lora_to_checkpoint_sources(recipe)
-                if role not in sources
-            }
-        )
+    loras = _ordered_lora_sources(recipe) if recipe.merge_type in {"lora", "lora_to_checkpoint"} else []
+    if recipe.merge_type == "lora":
+        # Direct merges load each additional role once, in recipe order.
+        for role, _source_item, path in loras:
+            sources.setdefault(role, path)
+    elif recipe.merge_type == "lora_to_checkpoint":
+        sources.update({role: path for role, _source_item, path in loras if role not in sources})
+    return sources, source_c, loras
+
+
+def resolve_merge_source_fingerprints(
+    recipe: MergeRecipe,
+    fingerprint_service: ModelFingerprintService,
+) -> list[dict[str, object]]:
+    sources, _, _ = _merge_input_plan(recipe)
     return _source_content_fingerprints(
         recipe,
         sources,
@@ -2102,6 +2115,10 @@ def _remake_lora_module_with_svd(
     if clamp_quantile is not None:
         dist = torch.cat([u.flatten(), vh.flatten()])
         high = torch.quantile(dist, clamp_quantile)
+        if high < 0:
+            # SVD factors may both be negative. Only replace an inverted interval;
+            # abs(high) could still clip every weight to the same small magnitude.
+            high = torch.quantile(dist.abs(), clamp_quantile)
         u = u.clamp(-high, high)
         vh = vh.clamp(-high, high)
     if conv2d:
@@ -2872,20 +2889,23 @@ def _cpu_tensors_for_save(tensors: dict[str, torch.Tensor]) -> dict[str, torch.T
     return {key: value.detach().cpu() for key, value in tensors.items()}
 
 
-def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: bool) -> None:
+def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: bool,
+                          without_sidecar: Path | None = None) -> ArchivedMergeRecipe | None:
     """Keep overwritten files until every member of this output is published."""
     files = sorted(staging.iterdir(), key=lambda path: (path.suffix != '.safetensors', path.name))
     backups = staging / 'previous'
     backups.mkdir()
     changes: list[tuple[Path, Path | None]] = []
-    created: dict[Path, tuple[int, int]] = {}
+    published: dict[Path, tuple[int, int, int, int]] = {}
+    archived = None
     try:
         for source in files:
             target = output_directory / source.name
+            info = source.lstat()
+            identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
             if not overwrite:
-                identity = source.stat()
                 move_without_replacement(source, target)
-                created[target] = (identity.st_dev, identity.st_ino)
+                published[target] = identity
                 changes.append((target, None))
                 continue
             backup = backups / source.name if target.exists() else None
@@ -2895,17 +2915,26 @@ def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: b
                 target.replace(backup)
             changes.append((target, backup))
             source.replace(target)
+            published[target] = identity
+        # Last fallible publication step, while the previous model can still be restored.
+        backup = dict(changes).get(without_sidecar) if without_sidecar is not None else None
+        if without_sidecar is not None and backup is not None:
+            archived = archive_previous_recipe(without_sidecar, backup, move_without_replacement)
     except OSError as exc:
         rollback_errors: list[OSError] = []
         for target, backup in reversed(changes):
             try:
+                try:
+                    current = target.lstat()
+                except FileNotFoundError:
+                    current = None
+                if current is not None and published.get(target) != (
+                    current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns
+                ):
+                    raise OSError(f'merge output changed during rollback: {target}')
                 if backup is not None:
                     backup.replace(target)
                 else:
-                    if target in created and target.exists():
-                        identity = target.stat()
-                        if (identity.st_dev, identity.st_ino) != created[target]:
-                            raise OSError(f'merge output changed during rollback: {target}')
                     target.unlink(missing_ok=True)
             except OSError as rollback_exc:
                 rollback_errors.append(rollback_exc)
@@ -2915,6 +2944,7 @@ def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: b
         backups.rmdir()
         raise MergeExecutionError('merge output publish failed') from exc
     shutil.rmtree(backups, ignore_errors=True)
+    return archived
 
 
 def _materialized_checkpoint_dtype(recipe: MergeRecipe, tensor: torch.Tensor) -> torch.dtype:
@@ -2957,13 +2987,8 @@ def execute_merge_recipe(
     ]
     recipe = _apply_dice(recipe)
     recipe = _apply_prompt_ratio_source(recipe)
-    source_a = _source(recipe, "A")
-    source_b = _source(recipe, "B")
-    source_c = _source(recipe, "C") if MERGE_MODES.get(recipe.normalized_merge_mode(), {}).get("requires_c") else None
-    sources = {"A": source_a, "B": source_b, **({"C": source_c} if source_c is not None else {})}
-    lora_checkpoint_sources = _lora_to_checkpoint_sources(recipe) if recipe.merge_type == "lora_to_checkpoint" else []
-    if recipe.merge_type == "lora_to_checkpoint":
-        sources.update({role: path for role, _source_item, path in lora_checkpoint_sources if role not in sources})
+    sources, source_c, ordered_loras = _merge_input_plan(recipe)
+    source_a, source_b = sources["A"], sources["B"]
     try:
         resolved_source_fingerprints = _source_content_fingerprints(
             recipe,
@@ -3014,12 +3039,11 @@ def execute_merge_recipe(
         if tensors_c is not None and "C" in source_items_by_role:
             lora_merge_sources.append(("C", source_items_by_role["C"], tensors_c))
             seen_lora_sources.add("C")
-        for role, source_item, path in _lora_to_checkpoint_sources(recipe):
+        for role, source_item, path in ordered_loras:
             if role in seen_lora_sources:
                 continue
             logs.append(f"loading {role}: {path}")
             lora_merge_sources.append((role, source_item, _load_safetensors(path, role, merge_device)))
-            sources[role] = path
             seen_lora_sources.add(role)
     if recipe.merge_type in {"lora", "extract_lora"} and not stream_flux_extract:
         _raise_for_unsupported_lora_format("A", tensors_a)
@@ -3044,7 +3068,7 @@ def execute_merge_recipe(
         logs.append("old calc compatibility: enabled")
     if recipe.merge_type == "lora_to_checkpoint":
         applied_lora_sources = 0
-        for role, source_item, path in lora_checkpoint_sources:
+        for role, source_item, path in ordered_loras:
             if role == "B" and path == source_b:
                 lora_tensors = tensors_b
             else:
@@ -3335,11 +3359,12 @@ def execute_merge_recipe(
         else:
             metadata_path_text = ""
             logs.append("metadata skipped")
-        _publish_merge_output(staging, output_path.parent, overwrite=recipe.overwrite)
+        archived = _publish_merge_output(staging, output_path.parent, overwrite=recipe.overwrite,
+                                         without_sidecar=None if recipe.save_metadata else output_path)
     finally:
         if not (staging / 'previous').exists():
             shutil.rmtree(staging, ignore_errors=True)
-    return MergeRun(
+    run = MergeRun(
         id=uuid4().hex,
         recipe_id=recipe.id,
         status="completed",
@@ -3354,3 +3379,5 @@ def execute_merge_recipe(
         logs=[*logs, f"skipped blocks: {skipped}", f"saved: {output_path}"],
         created_at=_now(),
     )
+    run._archived_recipe = archived
+    return run

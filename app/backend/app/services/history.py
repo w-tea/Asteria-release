@@ -13,7 +13,7 @@ from app.schemas.media import MediaArtifact, MediaKind, legacy_image_artifacts
 from app.schemas.generation import PromptSyntaxGenerationRecord
 from app.services.adopted_media_inputs import adopted_artifact_owners, adopted_request_documents
 from app.services.generation_metadata import metadata_tags
-from app.services.schema_migrations import migrate_history_database_schema
+from app.services.schema_migrations import SchemaMigrationError, supported_database_version, migrate_history_database_schema
 from app.services.video_sequence_history import is_hidden_sequence_child
 
 
@@ -260,7 +260,11 @@ class HistoryRepository:
             return
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         with _history_connection(db_path) as con:
-            self._drop_legacy_table(con)
+            # SQLite does not start a transaction for DDL in legacy transaction mode.
+            if not con.in_transaction:
+                con.execute("begin immediate")
+            supported_database_version(con)
+            self._upgrade_generations_table(con)
             con.execute(GENERATIONS_TABLE_SQL)
             con.execute(HISTORY_TAG_INDEX_SQL)
             con.execute(IMAGE_PUBLICATIONS_SQL)
@@ -519,15 +523,21 @@ class HistoryRepository:
             "generated_tags": [value for kind, value, _ in rows if kind == "generated"],
         }
 
-    def migrate_model_references(self, candidates: list[object]) -> int:
-        from app.services.model_reference_migration import migrate_generation_reference_metadata
+    def migrate_model_references(
+        self, candidates: list[object], slot_types: dict[str, dict[str, str]] | None = None,
+    ) -> int:
+        from app.services.model_reference_migration import (
+            generation_slot_types, migrate_generation_reference_metadata, slot_types_for_profile,
+        )
 
+        if slot_types is None:
+            slot_types = generation_slot_types()
         changed = 0
         with _history_connection(self.db_path) as con:
             rows = con.execute(
-                "select id, settings_json, model_slots_json, loras_json from generations"
+                "select id, profile, settings_json, model_slots_json, loras_json from generations"
             ).fetchall()
-            for generation_id, settings_json, model_slots_json, loras_json in rows:
+            for generation_id, profile, settings_json, model_slots_json, loras_json in rows:
                 settings = self._json_dict(settings_json)
                 payload = {
                     **settings,
@@ -536,7 +546,9 @@ class HistoryRepository:
                         item for item in self._json_list(loras_json) if isinstance(item, dict)
                     ],
                 }
-                migrated = migrate_generation_reference_metadata(payload, candidates)
+                migrated = migrate_generation_reference_metadata(
+                    payload, candidates, slot_types=slot_types_for_profile(slot_types, profile),
+                )
                 for key in ("model_slots", "loras"):
                     if key in settings:
                         migrated[key] = settings[key]
@@ -755,6 +767,40 @@ class HistoryRepository:
                 """
             ).fetchall()
         return [self._row_to_dict(row) for row in rows]
+
+    def sequence_page_sources(self, sequence_ids: set[str]) -> tuple[list[dict], set[str]]:
+        """Read matching clip rows and historical root names, not every media artifact."""
+        if not sequence_ids:
+            return [], set()
+        with self._read_connection() as con:
+            if not con.in_transaction:
+                con.execute("BEGIN")
+            con.row_factory = sqlite3.Row
+            # Some older settings load with Python's tolerant JSON decoder but not SQLite's.
+            rows = con.execute("""
+                select g.*, f.name as folder_name from generations g
+                left join history_folders f on f.id = g.folder_id
+                where case when json_valid(g.settings_json) then
+                    json_extract(g.settings_json, '$.sequence_id') in (select value from json_each(?))
+                    else 1 end
+                """, (json.dumps(sorted(sequence_ids)),))
+            clips, roots = [], set()
+            for row in rows:
+                settings = self._json_dict(row["settings_json"])
+                sid = settings.get("sequence_id")
+                if isinstance(sid, str) and sid in sequence_ids:
+                    clips.append(self._row_to_dict(row))
+                roots.update(str(settings[k]) for k in ("output_root", "output_directory") if settings.get(k))
+            # A clip may predate per-row root recording. A different history row
+            # can be the sole record of its former output directory.
+            for root, directory in con.execute("""
+                select distinct settings_json -> '$.output_root', settings_json -> '$.output_directory'
+                from generations where json_valid(settings_json)
+                """):
+                for encoded in (root, directory):
+                    if encoded is not None and (value := json.loads(encoded)):
+                        roots.add(str(value))
+        return clips, roots
 
     def search(
         self,
@@ -1574,15 +1620,14 @@ class HistoryRepository:
                 normalized.append(value)
         return normalized[:160]
 
-    def _drop_legacy_table(self, con: sqlite3.Connection) -> None:
+    def _upgrade_generations_table(self, con: sqlite3.Connection) -> None:
         columns = con.execute("pragma table_info(generations)").fetchall()
         if not columns:
             return
         column_names = {column[1] for column in columns}
         required = {"settings_json", "model_slots_json", "output_paths_json", "created_at"}
         if not required.issubset(column_names):
-            con.execute("drop table generations")
-            return
+            raise SchemaMigrationError("unrecognized generations table; existing history was not modified")
         if "embeddings_json" not in column_names:
             con.execute("alter table generations add column embeddings_json text not null default '[]'")
         if "rating" not in column_names:
@@ -1634,6 +1679,8 @@ class HistoryRepository:
         for optional_column in ("media_kind", "artifacts_json"):
             if optional_column in legacy_columns:
                 columns.append(optional_column)
+        if legacy_columns.difference(columns):
+            raise SchemaMigrationError("cannot migrate unrecognized history columns without losing data")
         column_sql = ", ".join(columns)
         con.execute(
             f"""

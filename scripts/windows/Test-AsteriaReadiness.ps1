@@ -65,13 +65,32 @@ function Resolve-AbsolutePath {
     }
 }
 
+function Test-AsteriaLayoutRoot {
+    param([System.IO.DirectoryInfo]$Directory)
+
+    return ([System.IO.File]::Exists([System.IO.Path]::Combine($Directory.FullName, "release-layout.yaml")) -and
+            [System.IO.File]::Exists([System.IO.Path]::Combine($Directory.FullName, "release-manifest.yaml")))
+}
+
 function Test-DocumentationLocation {
     param([string]$Value)
 
-    $segments = $Value -split '[\\/]'
-    foreach ($segment in $segments) {
-        if ($segment.ToLowerInvariant() -in @("docs", "documentation", "reference", "references")) {
-            return $true
+    $names = @("docs", "documentation", "reference", "references")
+    if (-not (($Value -split '[\\/]') | Where-Object { $_ -in $names })) {
+        return $false
+    }
+    $root = [System.IO.DirectoryInfo]::new($appRootResolved)
+    $inInstallPrefix = $false
+    for ($dir = [System.IO.DirectoryInfo]::new($Value); $null -ne $dir; $dir = $dir.Parent) {
+        if ($dir.FullName.TrimEnd('\', '/') -eq $root.FullName.TrimEnd('\', '/')) {
+            $inInstallPrefix = Test-AsteriaLayoutRoot $root
+        }
+        if ($dir.Name -in $names) {
+            # Ignore user-chosen installation/parent names, never documentation
+            # inside the selected install or another Asteria layout's docs.
+            if (-not $inInstallPrefix -or ($null -ne $dir.Parent -and (Test-AsteriaLayoutRoot $dir.Parent))) {
+                return $true
+            }
         }
     }
     return $false

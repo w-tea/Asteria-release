@@ -294,6 +294,9 @@ class OperationCoordinator:
     def get(self, operation_id: str) -> OperationRecord:
         return self.repository.get(operation_id)
 
+    def latest_visible(self, kind: str) -> OperationRecord | None:
+        return self.repository.latest_visible(kind)
+
     def list(self, *, limit: int = 200, for_display: bool = False) -> list[OperationRecord]:
         return self.repository.list(limit=limit, for_display=for_display)
 

@@ -24,6 +24,7 @@ from app.services.action_images import ActionImageRepository
 from app.services.action_receipts import create_action_receipt_table, read_action_receipt, save_action_receipt
 from app.services.body_review import BodyReviewService, mask_union_png
 from app.services.history import HistoryRepository
+from app.services.saved_output_roots import derived_image_read_roots, known_output_roots
 from app.services.media_artifacts import MediaArtifactAccessError, resolve_registered_media_artifact
 from app.services.operation_repository import canonical_operation_json
 from app.services.reference_mutation import reference_mutation_coordinator
@@ -38,7 +39,6 @@ class LibraryBodyReviews:
         self.review = BodyReviewService(config.data_dir, config.model_dir)
 
     def _source(self, item: dict | None, selection: LibraryPartSource) -> Path:
-        from app.api.generation import _known_output_roots
 
         if item is None:
             raise ActionError('generation_not_found', 404, generation_id=selection.generation_id)
@@ -46,7 +46,9 @@ class LibraryBodyReviews:
             raise ActionError('body_review_source_unavailable', 404, generation_id=selection.generation_id)
         try:
             _, source = resolve_registered_media_artifact(
-                item, selection.artifact_id, accepted_roots=_known_output_roots(self.data_dir, [item]),
+                item, selection.artifact_id, accepted_roots=(
+                    known_output_roots(self.data_dir, [item]) | derived_image_read_roots(item, selection.artifact_id)
+                ),
                 allowed_kinds={'image'},
             )
         except MediaArtifactAccessError as exc:

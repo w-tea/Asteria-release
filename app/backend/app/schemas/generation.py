@@ -421,7 +421,7 @@ class VideoSequenceHistorySegment(BaseModel):
     segment_id: str
     ordinal: int = Field(ge=0)
     accepted_revision: int | None = Field(default=None, ge=1)
-    generation_id: int = Field(ge=1)
+    generation_id: int | None = Field(default=None, ge=1)
     artifact_id: str
     prompt: str
     context_method: Literal["direct_context", "reference_continuation"] | None = None
@@ -435,8 +435,10 @@ class VideoSequenceHistoryArtifact(VideoSequenceHistorySegment):
 class VideoSequenceHistoryDetails(BaseModel):
     schema_version: Literal["asteria.video.sequence.history.v1"] = "asteria.video.sequence.history.v1"
     sequence_id: str
-    sequence_revision: int = Field(ge=1)
-    active_chain_revision: int = Field(ge=1)
+    sequence_revision: int | None = Field(default=None, ge=1)
+    active_chain_revision: int | None = Field(default=None, ge=1)
+    edit_chain_revision: int | None = Field(default=None, ge=1)
+    accepted_clips_known: bool = True
     assembly_revision: int = Field(ge=0)
     status: Literal[
         "draft",

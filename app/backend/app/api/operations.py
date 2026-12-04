@@ -46,8 +46,12 @@ def _summary(record: OperationRecord) -> dict[str, Any]:
 
 
 @router.get("")
-def list_operations(limit: int = Query(default=200, ge=1, le=1000)) -> dict[str, Any]:
-    return {"items": [_summary(item) for item in get_operation_coordinator().list(limit=limit, for_display=True)]}
+def list_operations(limit: int = Query(default=200, ge=1, le=1000), latest_kind: str | None = None) -> dict[str, Any]:
+    coordinator = get_operation_coordinator()
+    if latest_kind is not None:
+        item = coordinator.latest_visible(latest_kind)
+        return {"items": [_summary(item)] if item is not None else []}
+    return {"items": [_summary(item) for item in coordinator.list(limit=limit, for_display=True)]}
 
 
 @router.get("/{operation_id}")

@@ -32,6 +32,11 @@ class ModelSlot:
     required: bool
 
 
+def generation_base_model_slot(profile: str) -> str:
+    """Slot consumed by a generation workflow for its main weights."""
+    return "checkpoint" if profile == "sdxl" else "diffusion_model"
+
+
 @dataclass(frozen=True)
 class ManagedModelBundle:
     id: str

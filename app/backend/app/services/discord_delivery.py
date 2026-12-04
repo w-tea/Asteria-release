@@ -55,6 +55,11 @@ class DiscordDeliveryService:
         try:
             with Image.open(source_path) as source:
                 source.load()
+                # Palette entries and PNG transparency keys are part of the rendered pixels.
+                if "transparency" in source.info or source.mode == "PA":
+                    source = source.convert("RGBA")
+                elif source.mode == "P":
+                    source = source.convert("RGB")
                 pixel_image = Image.frombytes(
                     source.mode,
                     source.size,
@@ -89,7 +94,8 @@ class DiscordDeliveryService:
                     pixel_image = pixel_image.resize(next_size, Image.Resampling.LANCZOS)
                     self._save_png_atomic(pixel_image, destination, optimize=True)
                 if destination.stat().st_size > self.max_upload_bytes:
-                    quantized = pixel_image.convert("RGB").quantize(colors=128)
+                    mode = "RGBA" if "A" in pixel_image.getbands() else "RGB"
+                    quantized = pixel_image.convert(mode).quantize(colors=128)
                     self._save_png_atomic(quantized, destination, optimize=True)
                 if destination.stat().st_size > self.max_upload_bytes:
                     raise DiscordDeliveryError("discord_delivery_upload_limit")
