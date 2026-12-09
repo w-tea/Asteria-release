@@ -4319,6 +4319,10 @@ def _generate_with_recording(
     primary_outputs, manifest_mapped = remap_primary_outputs(primary_outputs, before_paths, output_paths)
     if not manifest_mapped:
         settings["primary_output_manifest_warning"] = "topaz_postprocess_path_mapping_failed"
+    if image_session is None and settings.get("color_mura_enabled") and result["status"] == "completed":
+        from app.services.color_mura import finish_images
+        stages = finish_images(settings, primary_outputs, output_dir)
+        result["enhancement_stages"] = [*result.get("enhancement_stages", []), *stages]
     try:
         before_paths = output_paths
         if image_session is None:

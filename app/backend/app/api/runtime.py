@@ -680,6 +680,12 @@ def upscaler_options() -> RuntimeUpscalerResponse:
                 dependency_status=dependency_status.status if dependency_status else None,
             )
         )
+    known_files = {option.model_name for option in UPSCALERS}
+    for name in sorted(model_values - known_files, key=str.casefold):
+        upscalers.append(RuntimeUpscalerOptionResponse(
+            label=name, kind="model", runtime_name=name, model_name=name, dependency_id=None,
+            available=True, installed=True, runtime_loaded=True, dependency_status=None,
+        ))
     return RuntimeUpscalerResponse(
         base_url=app_config.comfy_base_url,
         upscalers=upscalers,

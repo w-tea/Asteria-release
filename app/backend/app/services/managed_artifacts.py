@@ -80,6 +80,7 @@ class ManagedArtifactSpec:
     allow_unverified: bool = False
     require_https: bool = False
     max_size: int | None = None
+    create_only: bool = False
 
     def __post_init__(self) -> None:
         if self.manifest_version <= 0:
@@ -185,7 +186,10 @@ class ManagedArtifactService:
             if spec.kind == "zip":
                 self._publish_zip(effective_spec, part_path, destination, receipt)
             else:
-                self._publish_file(part_path, destination)
+                if spec.create_only:
+                    self._publish_new_file(part_path, destination)
+                else:
+                    self._publish_file(part_path, destination)
                 self._validate_managed_write_path(receipt_path)
                 self._write_json_atomic(receipt_path, receipt)
         except ManagedArtifactError:
@@ -522,6 +526,19 @@ class ManagedArtifactService:
             self._remove_file_safely(self.resume_receipt_path_for(spec))
             raise ManagedArtifactError("managed artifact checksum mismatch")
         return actual_hash
+
+    def _publish_new_file(self, part_path: Path, destination: Path) -> None:
+        self._validate_managed_write_path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        self._validate_managed_write_path(destination)
+        try:
+            if os.name == "nt":
+                os.rename(part_path, destination)  # Windows rename never replaces a file.
+            else:
+                os.link(part_path, destination)
+                part_path.unlink()
+        except FileExistsError as exc:
+            raise ManagedArtifactError("destination already exists") from exc
 
     def _publish_file(self, part_path: Path, destination: Path) -> None:
         self._validate_managed_write_path(destination)

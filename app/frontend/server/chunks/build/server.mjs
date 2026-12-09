@@ -1,4 +1,4 @@
-import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { hasInjectionContext, getCurrentInstance, inject, defineComponent, createElementBlock, shallowRef, provide, cloneVNode, h, useSSRContext, nextTick, toRaw, markRaw, createApp, computed, watch, mergeProps, unref, resolveDirective, ref, withCtx, withDirectives, openBlock, createBlock, createVNode, toDisplayString, withModifiers, createTextVNode, Fragment, createCommentVNode, reactive, watchEffect, isRef, renderList, vModelSelect, vModelText, resolveDynamicComponent, renderSlot, vShow, useId, shallowReactive, Teleport, vModelCheckbox, withKeys, createSlots, onErrorCaptured, onServerPrefetch, effectScope, toRef, readonly, onScopeDispose, defineAsyncComponent, getCurrentScope, watchPostEffect, isReadonly, toValue, isShallow, isReactive } from 'vue';
+import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import { hasInjectionContext, getCurrentInstance, inject, defineComponent, createElementBlock, shallowRef, provide, cloneVNode, h, useSSRContext, nextTick, toRaw, markRaw, createApp, computed, watch, mergeProps, unref, resolveDirective, ref, withCtx, withDirectives, openBlock, createBlock, createVNode, toDisplayString, withModifiers, createTextVNode, Fragment, createCommentVNode, reactive, watchEffect, isRef, renderList, vModelSelect, vModelText, resolveDynamicComponent, renderSlot, useId, vShow, shallowReactive, Teleport, vModelCheckbox, withKeys, createSlots, onErrorCaptured, onServerPrefetch, effectScope, toRef, readonly, onScopeDispose, defineAsyncComponent, getCurrentScope, watchPostEffect, isReadonly, toValue, isShallow, isReactive } from 'vue';
 import { s as parseURL, f as encodePath, d as decodePath, l as hasProtocol, o as isScriptProtocol, q as joinURL, B as withQuery, t as sanitizeStatusCode, g as getContext, $ as $fetch$1, c as createError$1, n as isEqual, m as hash, v as stringifyParsedURL, w as stringifyQuery, r as parseQuery, b as defu } from '../_/nitro.mjs';
 import { u as useHead$1, h as headSymbol, b as baseURL } from '../routes/renderer.mjs';
 import { defineStore, setActivePinia, createPinia, shouldHydrate } from 'pinia';
@@ -1916,7 +1916,14 @@ const messages = {
   "bodyReview.title": { en: "Detect and select body parts", ja: "体の部位を検出・選択" },
   "bodyReview.help": { en: "Inspect suggested regions before editing. Duplicates, missing parts, mixed people and false detections can occur. These candidates do not judge anatomy, normality or person ownership.", ja: "編集したい部位の候補を確認します。重複、見逃し、人物の混在、誤検出があります。人体の異常・正常や、どの人物の部位かは判定しません。" },
   "bodyReview.parts": { en: "Parts to look for", ja: "探す部位" },
-  "bodyReview.part.person": { en: "Person", ja: "人物" },
+  "bodyReview.quickTitle": { en: "Make a mask from a body part", ja: "部位からマスクを作る" },
+  "bodyReview.quickHelp": { en: "Choose a part to look for in this image.", ja: "この画像で探したい部位を選んでください。" },
+  "bodyReview.advanced": { en: "More parts and detection options…", ja: "その他の部位・検出設定…" },
+  "bodyReview.choosePart": { en: "Select {part}", ja: "{part}の候補を選択" },
+  "bodyReview.pickHelp": { en: "Select boxes on the image or check candidates below. Preview the mask before adding it to your brush strokes.", ja: "画像の枠か下のチェック欄で、使いたい候補を選びます。マスクを作成して範囲を確認してから、手描きのマスクに追加できます。" },
+  "bodyReview.add": { en: "Add to editor mask", ja: "編集マスクに追加" },
+  "bodyReview.part.face": { en: "Face", ja: "顔" },
+  "bodyReview.part.person": { en: "Whole person", ja: "人物全体" },
   "bodyReview.part.head": { en: "Head", ja: "頭" },
   "bodyReview.part.arm": { en: "Arm", ja: "腕" },
   "bodyReview.part.hand": { en: "Hand", ja: "手" },
@@ -1926,13 +1933,13 @@ const messages = {
   "bodyReview.detect": { en: "Find candidates", ja: "部位候補を検出" },
   "bodyReview.stop": { en: "Stop", ja: "中止" },
   "bodyReview.working": { en: "Processing on CPU. You can stop or close this review.", ja: "CPUで処理しています。中止するか、この画面を閉じられます。" },
-  "bodyReview.noDetector": { en: "The optional detector is not installed. See the body-part selection guide for setup, or use the manual mask brush.", ja: "任意導入の検出モデルがありません。体の部位を選ぶガイドで導入方法を確認するか、手動マスクを使ってください。" },
-  "bodyReview.noSam": { en: "The optional mask model is not installed. Boxes can still be reviewed; use the manual brush to make a mask.", ja: "マスク作成用のモデルがありません。矩形の確認はできます。マスクは手動ブラシで作成してください。" },
+  "bodyReview.noDetector": { en: "The detector is missing. Run Repair to restore it, or draw the mask with the brush.", ja: "部位の検出モデルが見つかりません。修復で再取得するか、ブラシでマスクを描いてください。" },
+  "bodyReview.noSam": { en: "The mask model is missing. Run Repair to restore it. You can still review candidates or draw a mask with the brush.", ja: "マスク作成用のモデルが見つかりません。修復で再取得してください。候補の確認とブラシでのマスク作成は引き続き使えます。" },
   "bodyReview.modelsUnconfirmed": { en: "Model availability could not be checked. You can still review and save existing selections.", ja: "モデルを使えるか確認できませんでした。保存済みの候補は引き続き確認・編集できます。" },
   "bodyReview.saveBusy": { en: "This review is still processing. Try saving again when it finishes.", ja: "この画像の候補を処理中です。処理が終わってから、もう一度保存してください。" },
   "bodyReview.saveError": { en: "The selection could not be saved. Check the source image and the selected boxes, then try again.", ja: "選択範囲を保存できませんでした。元画像と選択した矩形を確認して、もう一度保存してください。" },
   "bodyReview.loadError": { en: "The image or saved review is unavailable. Reopen the image and check its saved files.", ja: "画像または保存済みの候補を読み込めません。画像を開き直し、保存先を確認してください。" },
-  "bodyReview.runError": { en: "Processing stopped or failed. Check the optional models and try again. Manual editing is still available.", ja: "処理を完了できませんでした。導入したモデルを確認し、もう一度お試しください。手動編集は引き続き使えます。" },
+  "bodyReview.runError": { en: "The operation did not finish. Try again or draw a mask with the brush.", ja: "処理を完了できませんでした。もう一度試すか、ブラシでマスクを描いてください。" },
   "bodyReview.changed": { en: "The source image changed. Reopen it and find candidates again.", ja: "元画像が変更されています。画像を開き直し、部位候補を検出し直してください。" },
   "bodyReview.transferError": { en: "The mask could not be transferred. Check the source image and selection before trying again.", ja: "マスクを転送できません。元画像と選択範囲を確認して、もう一度お試しください。" },
   "bodyReview.count": { en: "{count} box candidates. Percentages indicate detection confidence, not anatomical correctness.", ja: "矩形候補は{count}件です。パーセント表示は検出の確信度で、人体が正しく描かれている確率ではありません。" },
@@ -2151,6 +2158,29 @@ const messages = {
   "stages.kind.before_topaz": { en: "Before Topaz", ja: "Topazへ渡す画像" },
   "stages.kind.topaz": { en: "After Topaz", ja: "Topaz後" },
   "stages.kind.final": { en: "Final image", ja: "完成画像" },
+  "stages.kind.before_color_mura": { en: "Before color smoothing", ja: "色ムラ補正前" },
+  "colorMura.title": { en: "Color smoothing", ja: "色ムラ補正" },
+  "colorMura.auto": { en: "Apply after generation", ja: "生成後に自動適用" },
+  "colorMura.strength": { en: "Strength", ja: "補正の強さ" },
+  "colorMura.weak": { en: "Weak", ja: "弱" },
+  "colorMura.medium": { en: "Medium", ja: "中" },
+  "colorMura.strong": { en: "Strong", ja: "強" },
+  "colorMura.scope": { en: "Apply to", ja: "補正する範囲" },
+  "colorMura.whole": { en: "Entire image", ja: "画像全体" },
+  "colorMura.mask": { en: "Painted mask only", ja: "マスクで塗った部分だけ" },
+  "colorMura.needMask": { en: "Paint or load the area to correct in Mask first.", ja: "「マスク」で補正したい部分を塗るか、マスクを読み込んでください。" },
+  "colorMura.preview": { en: "Preview correction", ja: "補正結果をプレビュー" },
+  "colorMura.showOriginal": { en: "Show original for comparison", ja: "元画像に切り替えて比較" },
+  "colorMura.original": { en: "Original image", ja: "元画像" },
+  "colorMura.corrected": { en: "Corrected image", ja: "補正後の画像" },
+  "colorMura.save": { en: "Save corrected PNG as a copy", ja: "補正済みPNGを別名で保存" },
+  "colorMura.saved": { en: "Saved:", ja: "保存しました：" },
+  "colorMura.working": { en: "Processing image…", ja: "画像を処理しています…" },
+  "colorMura.failed": { en: "Could not process the image.", ja: "画像を処理できませんでした。" },
+  "colorMura.maskSizeMismatch": { en: "The mask and image have different sizes. Load a mask that matches the image, or paint a new one.", ja: "マスクと元画像のサイズが異なります。同じサイズのマスクを読み込むか、元画像に合わせて塗り直してください。" },
+  "colorMura.previewMissing": { en: "The preview was not found. Preview the correction again before saving.", ja: "プレビューが見つかりません。「補正結果をプレビュー」を押してから保存してください。" },
+  "colorMura.previewInvalid": { en: "The preview could not be read. Preview the correction again before saving.", ja: "プレビューを読み込めませんでした。「補正結果をプレビュー」を押してから保存してください。" },
+  "colorMura.help": { en: "Smooth small color variations in the final image. To compare the same image in Media, turn on “Save images before and after enhancement” below.", ja: "完成画像の細かな色ムラをなじませます。メディアで同じ画像の補正前後を見比べるには、下の「補正前後の画像を保存」をオンにしてください。" },
   "conditions.open": { en: "Check image conditions with AI", ja: "AIで画像の条件確認" },
   "series.open": { en: "Compare appearance with AI", ja: "AIで見た目を比較" },
   "series.title": { en: "Compare appearance with a reference", ja: "基準画像と見た目を比較" },
@@ -4788,6 +4818,134 @@ const messages = {
   "imageEditor.retryMaskImport": { en: "Choose another mask", ja: "別のマスクを選ぶ" },
   "imageEditor.maskHelp": { en: "Use Brush or Erase on the canvas, then save the mask before sending an inpaint job.", ja: "キャンバス上でブラシまたは消しゴムを使い、inpaintへ送る前にマスクを保存します。" },
   "imageEditor.importMask": { en: "Import mask", ja: "マスクを読み込む" },
+  "imageEditor.cutTitle": { en: "Remove background", ja: "背景を透過" },
+  "imageEditor.cutIntro": { en: "Preview the subject on a transparent background. The source stays unchanged.", ja: "被写体だけを残したプレビューを作ります。元の画像は変更しません。" },
+  "imageEditor.cutLine": { en: "Preserve outlines and fine hair", ja: "輪郭・細毛を残す" },
+  "imageEditor.cutColor": { en: "Reduce background color on edges", ja: "縁の背景色を弱める" },
+  "imageEditor.cutPreview": { en: "Preview cutout", ja: "透過結果をプレビュー" },
+  "imageEditor.cutAlt": { en: "Cutout on a checkerboard background", ja: "市松模様の上に表示した切り抜き結果" },
+  "imageEditor.cutSave": { en: "Save transparent PNG", ja: "透過PNGを別名で保存" },
+  "imageEditor.cutMask": { en: "Use subject as mask", ja: "被写体をマスクに使う" },
+  "imageEditor.cutReplaceHint": { en: "Replace the current mask with the subject?", ja: "現在のマスクを被写体の形に置き換えますか？" },
+  "imageEditor.cutReplace": { en: "Replace mask", ja: "マスクを置き換える" },
+  "imageEditor.cutSaved": { en: "Saved to the output folder and Media Library:", ja: "出力フォルダーとメディアに保存しました：" },
+  "imageEditor.cutWorking": { en: "Processing…", ja: "処理中…" },
+  "imageEditor.cutError": { en: "Could not complete the operation.", ja: "処理を完了できませんでした。" },
+  "imageEditor.cutModelError": { en: "Could not check the model. Close and reopen this section to retry.", ja: "モデルを確認できませんでした。この欄を閉じて開き直してください。" },
+  "imageEditor.cutRuntimeError": { en: "The image processing runtime is missing. Repair the Asteria installation.", ja: "画像処理に必要なプログラムが不足しています。Asteriaの修復を実行してください。" },
+  "civitai.open": { en: "Search Civitai", ja: "Civitaiで探す" },
+  "civitai.noImage": { en: "No preview", ja: "プレビューなし" },
+  "civitai.checkpointIntro": { en: "Search for checkpoints. Results show versions found in your model folders.", ja: "Checkpointを検索します。手元のフォルダーにある版は「所持済み」と表示されます。" },
+  "civitai.loraIntro": { en: "Search for LoRAs. Results show versions found in your model folders.", ja: "LoRAを検索します。手元のフォルダーにある版は「所持済み」と表示されます。" },
+  "civitai.site": { en: "Search site", ja: "検索先" },
+  "civitai.searchBy": { en: "Search by", ja: "検索対象" },
+  "civitai.name": { en: "Name", ja: "名前" },
+  "modelMedia.models": { en: "Models", ja: "モデル" },
+  "modelMedia.results": { en: "Images, video & audio", ja: "画像・動画・音声" },
+  "modelMedia.source": { en: "Model source", ja: "モデルの入手先" },
+  "modelMedia.local": { en: "My models", ja: "手元のモデル" },
+  "modelMedia.find": { en: "Search Civitai", ja: "Civitaiで探す" },
+  "hub.find": { en: "Search Hugging Face", ja: "Hugging Faceで探す" },
+  "hub.term": { en: "Model name or Hugging Face URL", ja: "モデル名またはHugging FaceのURL" },
+  "hub.tokenInput": { en: "Read token", ja: "読み取りトークン" },
+  "hub.count": { en: "Owned {owned} / {total}", ja: "所持済み {owned} / {total}" },
+  "hub.useAs": { en: "Use this file as", ja: "このファイルの用途" },
+  "hub.chooseKind": { en: "Choose a model type", ja: "モデルの種類を選択" },
+  "hub.website": { en: "View files on Hugging Face", ja: "Hugging Faceのファイル一覧" },
+  "hub.key": { en: "Hugging Face access token", ja: "Hugging Faceのアクセストークン" },
+  "hub.tokens": { en: "Manage tokens on Hugging Face", ja: "Hugging Faceでトークンを管理" },
+  "hub.keyHint": { en: "Public files do not require a token. For restricted files, save a read token from an account with access.", ja: "公開ファイルには不要です。限定ファイルを使う場合は、閲覧権限のあるアカウントの読み取りトークンを保存します。" },
+  "hub.access": { en: "Access denied. Check repository access on Hugging Face and the token in Settings → Integrations.", ja: "このファイルを閲覧できません。Hugging Faceの配布ページでアクセス権を、「設定」→「外部連携」でトークンを確認してください。" },
+  "hub.invalid": { en: "Check the repository URL or choose a standalone model file.", ja: "URLを確認してください。ファイルを直接指定する場合は、単体で使えるモデルを選んでください。" },
+  "hub.failed": { en: "Could not retrieve the Hugging Face model list. Try again or paste the repository URL.", ja: "Hugging Faceから一覧を取得できませんでした。再検索するか、配布ページのURLを貼ってください。" },
+  "modelMedia.filter": { en: "Filter by model name", ja: "モデル名で絞り込み" },
+  "modelMedia.all": { en: "All", ja: "すべて" },
+  "modelMedia.localEmpty": { en: "No matching local models. Change the filter or search Civitai.", ja: "該当するモデルがありません。絞り込み条件を変えるか、Civitaiで探してください。" },
+  "modelMedia.detail": { en: "Model details", ja: "モデルの詳細" },
+  "modelMedia.close": { en: "Close details", ja: "詳細を閉じる" },
+  "modelMedia.version": { en: "Version", ja: "バージョン" },
+  "modelMedia.file": { en: "File", ja: "ファイル" },
+  "modelMedia.noFile": { en: "No model files are listed for this version.", ja: "この版にはモデルファイルが掲載されていません。" },
+  "modelMedia.noHash": { en: "No SHA-256 is published for this file. Its contents cannot be verified.", ja: "このファイルには照合用のSHA-256が掲載されていないため、内容を確認して保存できません。" },
+  "modelMedia.destination": { en: "Save to", ja: "保存先" },
+  "modelMedia.website": { en: "View on Civitai", ja: "Civitaiの掲載ページ" },
+  "modelMedia.add": { en: "Add LoRA to generation", ja: "生成に追加" },
+  "modelMedia.useVae": { en: "Use this VAE", ja: "生成に使うVAEを変更" },
+  "modelMedia.useDetailer": { en: "Use in ADetailer", ja: "ADetailerで使う" },
+  "modelMedia.useControl": { en: "Use in ControlNet", ja: "ControlNetで使う" },
+  "modelMedia.useUpscaler": { en: "Use in Hires.fix", ja: "Hires.fixで使う" },
+  "modelMedia.controlImage": { en: "Choose a control image under Generate settings → ControlNet.", ja: "「生成設定を開く」→「ControlNet」で参照画像を指定します。" },
+  "modelMedia.controlProfile": { en: "Choose a compatible generation profile to use this ControlNet.", ja: "このControlNetを使うには、対応する生成プロファイルを選んでください。" },
+  "modelMedia.localFile": { en: "File to use", ja: "使用するファイル" },
+  "modelMedia.detectorArchive": { en: "Detector files from this ZIP are saved in:", ja: "ZIP内の検出モデルを次のフォルダーに保存します。" },
+  "modelMedia.detectorType": { en: "Detection method", ja: "検出方法" },
+  "modelMedia.bbox": { en: "Bounding box", ja: "矩形で検出（bbox）" },
+  "modelMedia.segm": { en: "Segmentation", ja: "輪郭で検出（segm）" },
+  "modelMedia.use": { en: "Use in txt2img", ja: "txt2imgで使う" },
+  "modelMedia.after": { en: "Download the file first to use it in generation.", ja: "ダウンロードが終わると、生成に使えます。" },
+  "modelMedia.shadowed": { en: "This file is on disk but not listed in the generation catalog. Check the model folder priority.", ja: "ファイルはありますが、生成用の一覧にありません。モデルフォルダーの優先順位を確認してください。" },
+  "modelMedia.selected": { en: "✓ Selected for generation", ja: "✓ 生成で選択中" },
+  "modelInfo.import": { en: "Import model info only", ja: "モデル情報だけ取り込む" },
+  "modelInfo.hint": { en: "Fetch the thumbnail, description and trigger words. Your model and local edits stay unchanged.", ja: "サムネイル・説明・トリガーワードが対象です。モデル本体と手動設定は変更しません。" },
+  "modelInfo.loading": { en: "Importing…", ja: "取り込み中…" },
+  "modelInfo.done": { en: "Model info is available in Local models.", ja: "「手元のモデル」に情報を反映しました。" },
+  "modelInfo.partial": { en: "Thumbnail unavailable. Other available information was saved.", ja: "サムネイルを取得できませんでした。取得できた項目は保存しました。" },
+  "modelInfo.empty": { en: "No thumbnail, description or trigger words for this version.", ja: "この版には取り込めるサムネイル・説明・トリガーワードがありません。" },
+  "modelInfo.changed": { en: "The local file no longer matches this version. Refresh the model list.", ja: "手元のファイルと選んだ版が一致しません。モデル一覧を更新してください。" },
+  "modelInfo.failed": { en: "Could not load model info. Please try again.", ja: "モデル情報を取得できませんでした。もう一度お試しください。" },
+  "modelInfo.words": { en: "Trigger words", ja: "トリガーワード" },
+  "modelInfo.description": { en: "Description", ja: "説明" },
+  "modelMedia.applied": { en: "✓ Applied · {weight}", ja: "✓ 適用中 · {weight}" },
+  "modelMedia.off": { en: "Added · off", ja: "追加済み・オフ" },
+  "modelMedia.refreshError": { en: "Could not refresh the model list. Open the model settings and refresh assets.", ja: "モデル一覧を更新できませんでした。モデル設定からアセットを更新してください。" },
+  "modelMedia.applyError": { en: "Could not apply the model. Check the generation profile and try again.", ja: "モデルを選択できませんでした。生成用のプロファイルを確認して再度お試しください。" },
+  "modelMedia.download": { en: "Download", ja: "ダウンロード" },
+  "modelMedia.registering": { en: "File saved. Updating the model list…", ja: "ファイルを保存しました。モデル一覧を更新中です…" },
+  "modelMedia.downloaded": { en: "Verified and saved.", ja: "内容を照合して保存しました。" },
+  "modelMedia.downloadFailed": { en: "Download failed. Check the connection and the model page, then try again.", ja: "ダウンロードできませんでした。接続と掲載ページを確認して再度お試しください。" },
+  "modelMedia.space": { en: "Not enough space in the destination folder.", ja: "保存先の空き容量が足りません。" },
+  "modelMedia.cancelled": { en: "Download cancelled.", ja: "ダウンロードを中止しました。" },
+  "modelMedia.cancel": { en: "Cancel download", ja: "ダウンロードを中止" },
+  "modelMedia.recheck": { en: "Check progress", ja: "進捗を再確認" },
+  "modelMedia.pollFailed": { en: "Could not check download status.", ja: "ダウンロードの状態を確認できませんでした。" },
+  "modelMedia.collision": { en: "A file with that name already exists. It was not overwritten.", ja: "保存先に同名のファイルがあります。既存ファイルは上書きしていません。" },
+  "modelMedia.hashFailed": { en: "The contents did not match the published file. No model was installed.", ja: "取得した内容が公開ファイルと一致しなかったため、モデルを保存しませんでした。" },
+  "modelMedia.key": { en: "Civitai API key", ja: "Civitai APIキー" },
+  "modelMedia.openKeySettings": { en: "Open Civitai key settings", ja: "Civitaiのキー設定を開く" },
+  "modelMedia.optionalKeyHint": { en: "An API key is only needed for downloads that require a Civitai account.", ja: "アカウントが必要なファイルだけ、APIキーを登録してください。" },
+  "modelMedia.keyMissing": { en: "Civitai denied the download. No API key was registered. Save your key, then retry the download.", ja: "Civitaiからダウンロードできませんでした。APIキーが未登録です。キーを登録してから、もう一度お試しください。" },
+  "modelMedia.keyAccount": { en: "Civitai account settings", ja: "Civitaiのアカウント設定" },
+  "modelMedia.keyInput": { en: "API key", ja: "APIキー" },
+  "modelMedia.keyNotSaved": { en: "No key saved.", ja: "キーは未登録です。" },
+  "modelMedia.keyHint": { en: "Only needed for downloads that require your Civitai account.", ja: "アカウントが必要なモデルを取得する場合だけ入力してください。" },
+  "modelMedia.keySaved": { en: "A key has been saved on this PC.", ja: "このPCにキーを保存しています。" },
+  "modelMedia.saveKey": { en: "Save key", ja: "キーを保存" },
+  "modelMedia.forgetKey": { en: "Remove saved key", ja: "保存したキーを削除" },
+  "modelMedia.keyNeeded": { en: "Civitai denied the download. Check the saved key and whether your account can download this file.", ja: "Civitaiからダウンロードできませんでした。登録したキーと、このファイルを取得する権限がアカウントにあるかを確認してください。" },
+  "modelMedia.keyError": { en: "Could not update the Civitai key settings.", ja: "Civitai APIキーの設定を確認できませんでした。" },
+  "civitai.tag": { en: "Tag", ja: "タグ" },
+  "civitai.term": { en: "Search term or Civitai model URL", ja: "検索語またはCivitaiのモデルURL" },
+  "civitai.search": { en: "Search", ja: "検索" },
+  "civitai.loading": { en: "Checking models…", ja: "モデルを確認中…" },
+  "civitai.empty": { en: "No matching models of this type. Try a different name or tag.", ja: "この種類のモデルは見つかりませんでした。別の名前やタグで検索してください。" },
+  "civitai.checking": { en: "Checking your folders…", ja: "所持状況を確認中…" },
+  "civitai.owned": { en: "Owned", ja: "所持済み" },
+  "civitai.unknown": { en: "Could not confirm ownership", ja: "所持状況を確認できません" },
+  "civitai.absent": { en: "Not owned", ja: "未所持" },
+  "civitai.unavailable": { en: "Folders not fully checked: ", ja: "照合できなかったフォルダー：" },
+  "civitai.localFolders": { en: "Model folders", ja: "モデルフォルダー" },
+  "civitai.more": { en: "Show more results", ja: "続きを表示" },
+  "civitai.access": { en: "Civitai denied this request. Check access on the Civitai website.", ja: "Civitaiへのアクセスが拒否されました。対象モデルをCivitaiで閲覧できるか確認してください。" },
+  "civitai.rate": { en: "The model site is receiving too many requests. Try again later.", ja: "検索先のリクエスト上限に達しました。少し待ってから再検索してください。" },
+  "civitai.invalid": { en: "Enter a search term or an HTTPS model URL from Civitai.com or Civitai Red.", ja: "検索語か、Civitai.comまたはCivitai RedのモデルURL（https://）を入力してください。" },
+  "civitai.failed": { en: "Could not retrieve the search results. Check your connection and try again.", ja: "検索結果を取得できませんでした。接続を確認して再検索してください。" },
+  "imageEditor.cutModelNotReady": { en: "The background removal model is not ready. Reopen this section to check its installation.", ja: "背景透過モデルを使用できません。この欄を開き直して、モデルの導入状況を確認してください。" },
+  "imageEditor.cutMissingPreview": { en: "The preview is no longer available. Create another preview.", ja: "前のプレビューが見つかりません。「透過結果をプレビュー」を押して作り直してください。" },
+  "imageEditor.cutInvalidPreview": { en: "The preview could not be read. Create another preview.", ja: "プレビューを読み取れませんでした。「透過結果をプレビュー」を押して作り直してください。" },
+  "imageEditor.cutInstallHint": { en: "This tool needs the optional BEN3 model (432 MB).", ja: "初回のみ、背景透過用のBEN3モデル（約432 MB）が必要です。" },
+  "imageEditor.cutTerms": { en: "Model terms", ja: "モデルの利用条件" },
+  "imageEditor.cutAgree": { en: "I agree to the model terms", ja: "モデルの利用条件に同意する" },
+  "imageEditor.cutInstall": { en: "Download BEN3", ja: "BEN3をダウンロード" },
   "imageEditor.maskBlur": { en: "Mask blur", ja: "マスクぼかし" },
   "imageEditor.maskedContent": { en: "Masked content", ja: "マスク部分の扱い" },
   "imageEditor.maskedOriginal": { en: "original", ja: "元画像を使用" },
@@ -7619,7 +7777,7 @@ const useAsteriaI18n = () => {
     vocabularyTerm
   };
 };
-const _sfc_main$2R = /* @__PURE__ */ defineComponent({
+const _sfc_main$2X = /* @__PURE__ */ defineComponent({
   __name: "AssetRefreshIndicator",
   __ssrInlineRender: true,
   props: {
@@ -7677,14 +7835,14 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _sfc_setup$2R = _sfc_main$2R.setup;
-_sfc_main$2R.setup = (props, ctx) => {
+const _sfc_setup$2X = _sfc_main$2X.setup;
+_sfc_main$2X.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/AssetRefreshIndicator.vue");
-  return _sfc_setup$2R ? _sfc_setup$2R(props, ctx) : void 0;
+  return _sfc_setup$2X ? _sfc_setup$2X(props, ctx) : void 0;
 };
-const AssetRefreshIndicator = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2R, [["__scopeId", "data-v-580e201b"]]), { __name: "StudioAssetRefreshIndicator" });
-const _sfc_main$2Q = /* @__PURE__ */ defineComponent({
+const AssetRefreshIndicator = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2X, [["__scopeId", "data-v-580e201b"]]), { __name: "StudioAssetRefreshIndicator" });
+const _sfc_main$2W = /* @__PURE__ */ defineComponent({
   __name: "GenerateActionStrip",
   __ssrInlineRender: true,
   props: {
@@ -7786,13 +7944,13 @@ const _sfc_main$2Q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2Q = _sfc_main$2Q.setup;
-_sfc_main$2Q.setup = (props, ctx) => {
+const _sfc_setup$2W = _sfc_main$2W.setup;
+_sfc_main$2W.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/GenerateActionStrip.vue");
-  return _sfc_setup$2Q ? _sfc_setup$2Q(props, ctx) : void 0;
+  return _sfc_setup$2W ? _sfc_setup$2W(props, ctx) : void 0;
 };
-const GenerateActionStrip = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2Q, [["__scopeId", "data-v-8d0aef49"]]), { __name: "StudioGenerateActionStrip" });
+const GenerateActionStrip = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2W, [["__scopeId", "data-v-8d0aef49"]]), { __name: "StudioGenerateActionStrip" });
 const adjustmentDefaults = {
   flux_true_cfg: 1,
   freeu_enabled: false,
@@ -8989,6 +9147,8 @@ const compatibleSettingBindings = {
   hires_distilled_cfg_scale: "hiresDistilledCfgScale",
   hires_keep_first_pass: "hiresKeepFirstPass",
   record_enhancement_stages: "recordEnhancementStages",
+  color_mura_enabled: "colorMuraEnabled",
+  color_mura_strength: "colorMuraStrength",
   record_making_video: "recordMakingVideo",
   record_word_masks: "recordWordMasks",
   record_branch_step: "recordBranchStep",
@@ -9730,6 +9890,13 @@ const useApiWebSocketUrl = (path) => {
   return `${useApiBase().replace(/^http/i, "ws")}${normalizedPath2}`;
 };
 const knownErrorCodeKeys = {
+  color_mura_mask_size_mismatch: "colorMura.maskSizeMismatch",
+  color_mura_preview_missing: "colorMura.previewMissing",
+  color_mura_preview_invalid: "colorMura.previewInvalid",
+  background_model_not_ready: "imageEditor.cutModelNotReady",
+  background_preview_missing: "imageEditor.cutMissingPreview",
+  background_preview_invalid: "imageEditor.cutInvalidPreview",
+  background_runtime_missing: "imageEditor.cutRuntimeError",
   assistant_provider_not_available: "assistant.providerUnavailable",
   assistant_provider_setup_required: "assistant.providerSetup",
   assistant_provider_request_failed: "assistant.providerRequestFailed",
@@ -10512,6 +10679,12 @@ const useModelDependenciesStore = defineStore("modelDependencies", {
       this.clearSessionModelSlotOverrides();
       this.selections = { ...this.selections, [slotId]: value };
     },
+    async reloadCatalogOnly() {
+      const result = await $fetch("/api/models/library", { baseURL: useApiBase() });
+      this.library = result.items;
+      this.linkHealth = projectLinkHealth(result.link_health);
+      this.libraryLoaded = true;
+    },
     async refresh(profile, forceLibraryRefresh = false, preserveListedSelections = false) {
       if (profile) {
         this.retainSessionModelSlotOverridesForProfile(profile);
@@ -11117,6 +11290,8 @@ const defaultBindings = {
   hires_distilled_cfg_scale: "hiresDistilledCfgScale",
   hires_keep_first_pass: "hiresKeepFirstPass",
   record_enhancement_stages: "recordEnhancementStages",
+  color_mura_enabled: "colorMuraEnabled",
+  color_mura_strength: "colorMuraStrength",
   record_making_video: "recordMakingVideo",
   record_word_masks: "recordWordMasks",
   record_branch_step: "recordBranchStep",
@@ -11403,6 +11578,8 @@ const useGenerationStore = defineStore("generation", {
     hiresDistilledCfgScale: 0,
     hiresKeepFirstPass: false,
     recordEnhancementStages: false,
+    colorMuraEnabled: false,
+    colorMuraStrength: "medium",
     recordMakingVideo: false,
     recordWordMasks: false,
     recordBranchStep: 0,
@@ -12117,6 +12294,8 @@ const useGenerationStore = defineStore("generation", {
         hires_distilled_cfg_scale: this.hiresDistilledCfgScale,
         hires_keep_first_pass: this.hiresKeepFirstPass,
         record_enhancement_stages: this.recordEnhancementStages,
+        color_mura_enabled: this.colorMuraEnabled,
+        color_mura_strength: this.colorMuraStrength,
         record_making_video: this.recordMakingVideo,
         record_word_masks: this.recordWordMasks,
         record_branch_step: this.recordBranchStep > 0 ? this.recordBranchStep : null,
@@ -13091,6 +13270,8 @@ const useGenerationStore = defineStore("generation", {
         hires_distilled_cfg_scale: this.hiresDistilledCfgScale,
         hires_keep_first_pass: this.hiresKeepFirstPass,
         record_enhancement_stages: this.recordEnhancementStages,
+        color_mura_enabled: this.colorMuraEnabled,
+        color_mura_strength: this.colorMuraStrength,
         record_making_video: this.recordMakingVideo,
         record_word_masks: this.recordWordMasks,
         record_branch_step: this.recordBranchStep > 0 ? this.recordBranchStep : null,
@@ -13461,7 +13642,7 @@ const useGenerationStore = defineStore("generation", {
         hierarchyMode: lora.hierarchyMode ?? lora.hierarchy_mode ?? "chain"
       }));
       Object.assign(this, adjustmentDefaults);
-      this.applySettings({ ...item.settings, profile });
+      this.applySettings({ color_mura_enabled: false, color_mura_strength: "medium", ...item.settings, profile });
       if (xyzInput) {
         this.promptPins = null;
         this.advancedStyles = [];
@@ -13480,7 +13661,7 @@ const useGenerationStore = defineStore("generation", {
     }
   }
 });
-const _sfc_main$2P = /* @__PURE__ */ defineComponent({
+const _sfc_main$2V = /* @__PURE__ */ defineComponent({
   __name: "PromptChoicesPreview",
   __ssrInlineRender: true,
   setup(__props) {
@@ -13535,13 +13716,13 @@ const _sfc_main$2P = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2P = _sfc_main$2P.setup;
-_sfc_main$2P.setup = (props, ctx) => {
+const _sfc_setup$2V = _sfc_main$2V.setup;
+_sfc_main$2V.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/PromptChoicesPreview.vue");
-  return _sfc_setup$2P ? _sfc_setup$2P(props, ctx) : void 0;
+  return _sfc_setup$2V ? _sfc_setup$2V(props, ctx) : void 0;
 };
-const PromptChoicesPreview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2P, [["__scopeId", "data-v-848bf7df"]]), { __name: "StudioPromptChoicesPreview" });
+const PromptChoicesPreview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2V, [["__scopeId", "data-v-848bf7df"]]), { __name: "StudioPromptChoicesPreview" });
 async function sha256Hex(bytes) {
   const subtle = globalThis.crypto?.subtle;
   const digest = subtle ? new Uint8Array(await subtle.digest("SHA-256", bytes)) : (await import('@noble/hashes/sha2.js')).sha256(
@@ -13755,8 +13936,8 @@ const modelAssetTriggerWords = (metadata) => {
 const modelAssetExplicitTriggerWords = (metadata) => {
   return unique(["trigger_words", "trained_words", "activation_text"].flatMap((key) => metadataWords(metadata[key]))).slice(0, 16);
 };
-const normalizedPath = (value) => value.trim().replaceAll("\\", "/").replace(/\/{2,}/g, "/").toLocaleLowerCase("en-US");
-const filename$1 = (value) => normalizedPath(value).split("/").pop() ?? "";
+const normalizedPath$1 = (value) => value.trim().replaceAll("\\", "/").replace(/\/{2,}/g, "/").toLocaleLowerCase("en-US");
+const filename$1 = (value) => normalizedPath$1(value).split("/").pop() ?? "";
 const normalizePromptAssistProtectedTokens = (values2) => {
   const result = [];
   const seen = /* @__PURE__ */ new Set();
@@ -13773,9 +13954,9 @@ const normalizePromptAssistProtectedTokens = (values2) => {
   return result;
 };
 const matchedLoraAsset = (selectionName, assets) => {
-  const selectedPath = normalizedPath(selectionName);
+  const selectedPath = normalizedPath$1(selectionName);
   const exact = assets.filter((asset) => {
-    return normalizedPath(asset.relative_path) === selectedPath || normalizedPath(asset.path) === selectedPath;
+    return normalizedPath$1(asset.relative_path) === selectedPath || normalizedPath$1(asset.path) === selectedPath;
   });
   if (exact.length === 1) return exact[0];
   if (exact.length > 1) return null;
@@ -13881,7 +14062,7 @@ const adjustPromptWeight = (value, selectionStart, selectionEnd, direction) => {
   }
   return replacePromptSelection(value, span.start, span.end, replacement);
 };
-const _sfc_main$2O = /* @__PURE__ */ defineComponent({
+const _sfc_main$2U = /* @__PURE__ */ defineComponent({
   __name: "ProgressiveResourceList",
   __ssrInlineRender: true,
   props: {
@@ -13924,14 +14105,14 @@ const _sfc_main$2O = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2O = _sfc_main$2O.setup;
-_sfc_main$2O.setup = (props, ctx) => {
+const _sfc_setup$2U = _sfc_main$2U.setup;
+_sfc_main$2U.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ProgressiveResourceList.vue");
-  return _sfc_setup$2O ? _sfc_setup$2O(props, ctx) : void 0;
+  return _sfc_setup$2U ? _sfc_setup$2U(props, ctx) : void 0;
 };
-const ProgressiveResourceList = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2O, [["__scopeId", "data-v-83df5fe9"]]), { __name: "StudioGenerateProgressiveResourceList" });
-const _sfc_main$2N = /* @__PURE__ */ defineComponent({
+const ProgressiveResourceList = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2U, [["__scopeId", "data-v-83df5fe9"]]), { __name: "StudioGenerateProgressiveResourceList" });
+const _sfc_main$2T = /* @__PURE__ */ defineComponent({
   __name: "StyleChain",
   __ssrInlineRender: true,
   props: {
@@ -14116,14 +14297,14 @@ const _sfc_main$2N = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2N = _sfc_main$2N.setup;
-_sfc_main$2N.setup = (props, ctx) => {
+const _sfc_setup$2T = _sfc_main$2T.setup;
+_sfc_main$2T.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/StyleChain.vue");
-  return _sfc_setup$2N ? _sfc_setup$2N(props, ctx) : void 0;
+  return _sfc_setup$2T ? _sfc_setup$2T(props, ctx) : void 0;
 };
-const StyleChain = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2N, [["__scopeId", "data-v-67132c72"]]), { __name: "StudioStyleChain" });
-const _sfc_main$2M = /* @__PURE__ */ defineComponent({
+const StyleChain = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2T, [["__scopeId", "data-v-67132c72"]]), { __name: "StudioStyleChain" });
+const _sfc_main$2S = /* @__PURE__ */ defineComponent({
   __name: "AdvancedStylesPanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -14212,13 +14393,18 @@ const _sfc_main$2M = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2M = _sfc_main$2M.setup;
-_sfc_main$2M.setup = (props, ctx) => {
+const _sfc_setup$2S = _sfc_main$2S.setup;
+_sfc_main$2S.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/AdvancedStylesPanel.vue");
-  return _sfc_setup$2M ? _sfc_setup$2M(props, ctx) : void 0;
+  return _sfc_setup$2S ? _sfc_setup$2S(props, ctx) : void 0;
 };
-const AdvancedStylesPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2M, [["__scopeId", "data-v-c7e97ed2"]]), { __name: "StudioAdvancedStylesPanel" });
+const AdvancedStylesPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2S, [["__scopeId", "data-v-c7e97ed2"]]), { __name: "StudioAdvancedStylesPanel" });
+const modelKinds = ["Checkpoint", "LORA", "TextualInversion", "VAE", "Detection", "Controlnet", "Upscaler"];
+const assetTypes = { Checkpoint: "checkpoint", LORA: "lora", TextualInversion: "embedding", VAE: "vae", Detection: "detailer", Controlnet: "controlnet", Upscaler: "upscaler" };
+const assetFolders = { Checkpoint: "checkpoints", LORA: "loras", TextualInversion: "embeddings", VAE: "vae", Detection: "adetailer", Controlnet: "controlnet", Upscaler: "upscalers" };
+const assetLabels = { Checkpoint: "Checkpoint", LORA: "LoRA", TextualInversion: "Embedding", VAE: "VAE", Detection: "ADetailer", Controlnet: "ControlNet", Upscaler: "Upscaler" };
+const openModelMediaKey = /* @__PURE__ */ Symbol("open-model-media");
 function useGenerationLoraSettings() {
   const generation = useGenerationStore();
   const models = useModelDependenciesStore();
@@ -14323,7 +14509,7 @@ function useGenerationLoraSettings() {
   };
   return { rows, find, appendPrompt, setWeight, setBlock, setHierarchy, setEnabled, remove };
 }
-const _sfc_main$2L = /* @__PURE__ */ defineComponent({
+const _sfc_main$2R = /* @__PURE__ */ defineComponent({
   __name: "SelectedLoRAStack",
   __ssrInlineRender: true,
   props: {
@@ -14616,20 +14802,21 @@ const _sfc_main$2L = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2L = _sfc_main$2L.setup;
-_sfc_main$2L.setup = (props, ctx) => {
+const _sfc_setup$2R = _sfc_main$2R.setup;
+_sfc_main$2R.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/SelectedLoRAStack.vue");
-  return _sfc_setup$2L ? _sfc_setup$2L(props, ctx) : void 0;
+  return _sfc_setup$2R ? _sfc_setup$2R(props, ctx) : void 0;
 };
-const SelectedLoRAStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2L, [["__scopeId", "data-v-b2756315"]]), { __name: "StudioSelectedLoRAStack" });
-const _sfc_main$2K = /* @__PURE__ */ defineComponent({
+const SelectedLoRAStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2R, [["__scopeId", "data-v-b2756315"]]), { __name: "StudioSelectedLoRAStack" });
+const _sfc_main$2Q = /* @__PURE__ */ defineComponent({
   __name: "LoRABrowser",
   __ssrInlineRender: true,
   props: {
     showSelectedStack: { type: Boolean, default: true }
   },
   setup(__props) {
+    const openModelMedia = inject(openModelMediaKey);
     const generation = useGenerationStore();
     const modelDependencies = useModelDependenciesStore();
     const { t } = useAsteriaI18n();
@@ -14647,7 +14834,8 @@ const _sfc_main$2K = /* @__PURE__ */ defineComponent({
     };
     const loraPreviewUrl = (item) => {
       const previewPath = item.metadata?.preview_image_path;
-      return previewPath ? useApiUrl(`/api/models/library-asset?path=${encodeURIComponent(previewPath)}`) : "";
+      if (previewPath) return useApiUrl(`/api/models/library-asset?path=${encodeURIComponent(previewPath)}`);
+      return item.stable_model_id && item.metadata?.civitai_preview ? useApiUrl("/api/civitai/local-preview?asset=" + encodeURIComponent(item.stable_model_id) + "&v=" + item.metadata.civitai_preview) : "";
     };
     const filteredLoraOptions = computed(() => {
       const query = loraQuery.value.trim().toLowerCase();
@@ -14697,53 +14885,59 @@ const _sfc_main$2K = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "asset-panel",
         "aria-label": unref(t)("loraBrowser.aria")
-      }, _attrs))} data-v-d60b04bc><div class="asset-panel__header" data-v-d60b04bc><span data-v-d60b04bc>LoRA <small data-v-d60b04bc>${ssrInterpolate(unref(loraOptions).length)}</small></span></div><div class="lora-workspace" data-v-d60b04bc><div class="lora-browser-column" data-v-d60b04bc><input${ssrRenderAttr("value", unref(loraQuery))}${ssrRenderAttr("aria-label", unref(t)("loraBrowser.search"))}${ssrRenderAttr("placeholder", unref(t)("loraBrowser.searchPlaceholder"))} data-v-d60b04bc><div class="lora-browser"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.browserAria"))} data-v-d60b04bc><!--[-->`);
+      }, _attrs))} data-v-3d345af9><div class="asset-panel__header" data-v-3d345af9><span data-v-3d345af9>LoRA <small data-v-3d345af9>${ssrInterpolate(unref(loraOptions).length)}</small></span></div><div class="lora-workspace" data-v-3d345af9><div class="lora-browser-column" data-v-3d345af9>`);
+      if (unref(openModelMedia)) {
+        _push(`<button type="button" data-v-3d345af9>${ssrInterpolate(unref(t)("modelMedia.find"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`<input${ssrRenderAttr("value", unref(loraQuery))}${ssrRenderAttr("aria-label", unref(t)("loraBrowser.search"))}${ssrRenderAttr("placeholder", unref(t)("loraBrowser.searchPlaceholder"))} data-v-3d345af9><div class="lora-browser"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.browserAria"))} data-v-3d345af9><!--[-->`);
       ssrRenderList(unref(filteredLoraOptions), (item) => {
         _push(`<button${ssrRenderAttrs(mergeProps({
           key: item.path,
           class: ["lora-card", { "lora-card--selected": unref(selectedLoraPath) === item.relative_path }],
           type: "button"
-        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.relative_path)))} data-v-d60b04bc>`);
+        }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.relative_path)))} data-v-3d345af9>`);
         if (loraPreviewUrl(item)) {
-          _push(`<img class="lora-card__thumb"${ssrRenderAttr("src", loraPreviewUrl(item))}${ssrRenderAttr("alt", loraItemDisplayName(item))} loading="lazy" decoding="async" data-v-d60b04bc>`);
+          _push(`<img class="lora-card__thumb"${ssrRenderAttr("src", loraPreviewUrl(item))}${ssrRenderAttr("alt", loraItemDisplayName(item))} loading="lazy" decoding="async" data-v-3d345af9>`);
         } else {
-          _push(`<span class="lora-card__thumb" data-v-d60b04bc>${ssrInterpolate(loraItemDisplayName(item).slice(0, 2).toUpperCase())}</span>`);
+          _push(`<span class="lora-card__thumb" data-v-3d345af9>${ssrInterpolate(loraItemDisplayName(item).slice(0, 2).toUpperCase())}</span>`);
         }
-        _push(`<span class="lora-card__name" data-v-d60b04bc>${ssrInterpolate(loraItemDisplayName(item))}</span><small data-v-d60b04bc>${ssrInterpolate(item.metadata.base_model || loraFamilyTag(item))}</small></button>`);
+        _push(`<span class="lora-card__name" data-v-3d345af9>${ssrInterpolate(loraItemDisplayName(item))}</span><small data-v-3d345af9>${ssrInterpolate(item.metadata.base_model || loraFamilyTag(item))}</small></button>`);
       });
       _push(`<!--]-->`);
       if (unref(loraQuery) && !unref(filteredLoraOptions).length) {
-        _push(`<small class="muted" data-v-d60b04bc>${ssrInterpolate(unref(t)("loraBrowser.noMatches"))}</small>`);
+        _push(`<small class="muted" data-v-3d345af9>${ssrInterpolate(unref(t)("loraBrowser.noMatches"))}</small>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</div></div><div class="lora-detail-column" data-v-d60b04bc><select${ssrRenderAttr("aria-label", unref(t)("loraBrowser.selectLora"))} data-v-d60b04bc><option value="" data-v-d60b04bc${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLoraPath)) ? ssrLooseContain(unref(selectedLoraPath), "") : ssrLooseEqual(unref(selectedLoraPath), "")) ? " selected" : ""}>${ssrInterpolate(unref(t)("loraBrowser.selectLora"))}</option><!--[-->`);
+      _push(`</div></div><div class="lora-detail-column" data-v-3d345af9><select${ssrRenderAttr("aria-label", unref(t)("loraBrowser.selectLora"))} data-v-3d345af9><option value="" data-v-3d345af9${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLoraPath)) ? ssrLooseContain(unref(selectedLoraPath), "") : ssrLooseEqual(unref(selectedLoraPath), "")) ? " selected" : ""}>${ssrInterpolate(unref(t)("loraBrowser.selectLora"))}</option><!--[-->`);
       ssrRenderList(unref(filteredLoraOptions), (item) => {
-        _push(`<option${ssrRenderAttr("value", item.relative_path)} data-v-d60b04bc${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLoraPath)) ? ssrLooseContain(unref(selectedLoraPath), item.relative_path) : ssrLooseEqual(unref(selectedLoraPath), item.relative_path)) ? " selected" : ""}>${ssrInterpolate(item.relative_path)}</option>`);
+        _push(`<option${ssrRenderAttr("value", item.relative_path)} data-v-3d345af9${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLoraPath)) ? ssrLooseContain(unref(selectedLoraPath), item.relative_path) : ssrLooseEqual(unref(selectedLoraPath), item.relative_path)) ? " selected" : ""}>${ssrInterpolate(item.relative_path)}</option>`);
       });
       _push(`<!--]--></select>`);
       if (unref(selectedLoraItem)) {
-        _push(`<aside class="lora-browser-detail"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.selectedDetails"))} data-v-d60b04bc><div class="lora-browser-detail__heading" data-v-d60b04bc><span data-v-d60b04bc><strong data-v-d60b04bc>${ssrInterpolate(loraItemDisplayName(unref(selectedLoraItem)))}</strong><small data-v-d60b04bc>${ssrInterpolate(unref(selectedLoraItem).relative_path)}</small>`);
+        _push(`<aside class="lora-browser-detail"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.selectedDetails"))} data-v-3d345af9><div class="lora-browser-detail__heading" data-v-3d345af9><span data-v-3d345af9><strong data-v-3d345af9>${ssrInterpolate(loraItemDisplayName(unref(selectedLoraItem)))}</strong><small data-v-3d345af9>${ssrInterpolate(unref(selectedLoraItem).relative_path)}</small>`);
         if (unref(selectedLoraDetail)?.fromPrompt) {
-          _push(`<small data-v-d60b04bc>${ssrInterpolate(unref(t)("selectedLora.fromPrompt"))}</small>`);
+          _push(`<small data-v-3d345af9>${ssrInterpolate(unref(t)("selectedLora.fromPrompt"))}</small>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</span><small class="${ssrRenderClass(`lora-browser-detail__compatibility lora-browser-detail__compatibility--${unref(selectedLoraCompatibility)}`)}" data-v-d60b04bc>${ssrInterpolate(unref(t)(`loraBrowser.compatibility.${unref(selectedLoraCompatibility)}`, { model: unref(selectedLoraCompatibilityModel) }))}</small></div><div class="field-grid" data-v-d60b04bc><label class="field" data-v-d60b04bc><span data-v-d60b04bc>${ssrInterpolate(unref(t)("selectedLora.modelWeight"))}</span><input${ssrRenderAttr("value", unref(selectedLoraWeight))} type="number" step="any" data-v-d60b04bc></label><label${ssrRenderAttrs(mergeProps({ class: "check-field" }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(selectedLoraDetail)?.fromPrompt ? unref(t)("selectedLora.disablePromptLora") : "")))} data-v-d60b04bc><input${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLoraEnabled)) ? ssrLooseContain(unref(selectedLoraEnabled), null) : unref(selectedLoraEnabled)) ? " checked" : ""} type="checkbox" data-v-d60b04bc><span data-v-d60b04bc>${ssrInterpolate(unref(t)("selectedLora.enableThisLora"))}</span></label></div><section data-v-d60b04bc><small data-v-d60b04bc>${ssrInterpolate(unref(t)("selectedLora.triggerWords"))}</small>`);
+        _push(`</span><small class="${ssrRenderClass(`lora-browser-detail__compatibility lora-browser-detail__compatibility--${unref(selectedLoraCompatibility)}`)}" data-v-3d345af9>${ssrInterpolate(unref(t)(`loraBrowser.compatibility.${unref(selectedLoraCompatibility)}`, { model: unref(selectedLoraCompatibilityModel) }))}</small></div><div class="field-grid" data-v-3d345af9><label class="field" data-v-3d345af9><span data-v-3d345af9>${ssrInterpolate(unref(t)("selectedLora.modelWeight"))}</span><input${ssrRenderAttr("value", unref(selectedLoraWeight))} type="number" step="any" data-v-3d345af9></label><label${ssrRenderAttrs(mergeProps({ class: "check-field" }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(selectedLoraDetail)?.fromPrompt ? unref(t)("selectedLora.disablePromptLora") : "")))} data-v-3d345af9><input${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLoraEnabled)) ? ssrLooseContain(unref(selectedLoraEnabled), null) : unref(selectedLoraEnabled)) ? " checked" : ""} type="checkbox" data-v-3d345af9><span data-v-3d345af9>${ssrInterpolate(unref(t)("selectedLora.enableThisLora"))}</span></label></div><section data-v-3d345af9><small data-v-3d345af9>${ssrInterpolate(unref(t)("selectedLora.triggerWords"))}</small>`);
         if (unref(selectedLoraTriggerWords).length) {
-          _push(`<div class="trigger-word-list" data-v-d60b04bc><!--[-->`);
+          _push(`<div class="trigger-word-list" data-v-3d345af9><!--[-->`);
           ssrRenderList(unref(selectedLoraTriggerWords), (word) => {
-            _push(`<button class="setting-chip" type="button" data-v-d60b04bc>${ssrInterpolate(word)}</button>`);
+            _push(`<button class="setting-chip" type="button" data-v-3d345af9>${ssrInterpolate(word)}</button>`);
           });
           _push(`<!--]--></div>`);
         } else {
-          _push(`<small class="muted" data-v-d60b04bc>${ssrInterpolate(unref(t)("selectedLora.noTriggerWords"))}</small>`);
+          _push(`<small class="muted" data-v-3d345af9>${ssrInterpolate(unref(t)("selectedLora.noTriggerWords"))}</small>`);
         }
-        _push(`</section><div class="asset-actions" data-v-d60b04bc>`);
+        _push(`</section><div class="asset-actions" data-v-3d345af9>`);
         if (!unref(selectedLoraDetail)) {
-          _push(`<button type="button" data-v-d60b04bc>${ssrInterpolate(unref(t)("loraBrowser.addSelected"))}</button>`);
+          _push(`<button type="button" data-v-3d345af9>${ssrInterpolate(unref(t)("loraBrowser.addSelected"))}</button>`);
         } else {
-          _push(`<button class="destructive-button" type="button" data-v-d60b04bc>${ssrInterpolate(unref(t)("selectedLora.removeLora"))}</button>`);
+          _push(`<button class="destructive-button" type="button" data-v-3d345af9>${ssrInterpolate(unref(t)("selectedLora.removeLora"))}</button>`);
         }
         _push(`</div></aside>`);
       } else {
@@ -14758,14 +14952,14 @@ const _sfc_main$2K = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2K = _sfc_main$2K.setup;
-_sfc_main$2K.setup = (props, ctx) => {
+const _sfc_setup$2Q = _sfc_main$2Q.setup;
+_sfc_main$2Q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/LoRABrowser.vue");
-  return _sfc_setup$2K ? _sfc_setup$2K(props, ctx) : void 0;
+  return _sfc_setup$2Q ? _sfc_setup$2Q(props, ctx) : void 0;
 };
-const LoRABrowser = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2K, [["__scopeId", "data-v-d60b04bc"]]), { __name: "StudioLoRABrowser" });
-const _sfc_main$2J = /* @__PURE__ */ defineComponent({
+const LoRABrowser = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2Q, [["__scopeId", "data-v-3d345af9"]]), { __name: "StudioLoRABrowser" });
+const _sfc_main$2P = /* @__PURE__ */ defineComponent({
   __name: "PromptAssetsDrawer",
   __ssrInlineRender: true,
   props: {
@@ -14819,14 +15013,14 @@ const _sfc_main$2J = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2J = _sfc_main$2J.setup;
-_sfc_main$2J.setup = (props, ctx) => {
+const _sfc_setup$2P = _sfc_main$2P.setup;
+_sfc_main$2P.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptAssetsDrawer.vue");
-  return _sfc_setup$2J ? _sfc_setup$2J(props, ctx) : void 0;
+  return _sfc_setup$2P ? _sfc_setup$2P(props, ctx) : void 0;
 };
-const PromptAssetsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2J, [["__scopeId", "data-v-af30c1ba"]]), { __name: "StudioGeneratePromptAssetsDrawer" });
-const _sfc_main$2I = /* @__PURE__ */ defineComponent({
+const PromptAssetsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2P, [["__scopeId", "data-v-af30c1ba"]]), { __name: "StudioGeneratePromptAssetsDrawer" });
+const _sfc_main$2O = /* @__PURE__ */ defineComponent({
   __name: "PromptSectionsEditor",
   __ssrInlineRender: true,
   props: {
@@ -14868,13 +15062,13 @@ const _sfc_main$2I = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2I = _sfc_main$2I.setup;
-_sfc_main$2I.setup = (props, ctx) => {
+const _sfc_setup$2O = _sfc_main$2O.setup;
+_sfc_main$2O.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptSectionsEditor.vue");
-  return _sfc_setup$2I ? _sfc_setup$2I(props, ctx) : void 0;
+  return _sfc_setup$2O ? _sfc_setup$2O(props, ctx) : void 0;
 };
-const PromptSectionsEditor = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2I, [["__scopeId", "data-v-b5d45062"]]), { __name: "StudioGeneratePromptSectionsEditor" });
+const PromptSectionsEditor = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2O, [["__scopeId", "data-v-b5d45062"]]), { __name: "StudioGeneratePromptSectionsEditor" });
 const defaultImageCheckSettings = () => ({
   enabled: false,
   method: "llm",
@@ -15439,7 +15633,7 @@ const usePromptMaterialsStore = defineStore("prompt-materials", {
     }
   }
 });
-const _sfc_main$2H = /* @__PURE__ */ defineComponent({
+const _sfc_main$2N = /* @__PURE__ */ defineComponent({
   __name: "PromptWorkshopPanel",
   __ssrInlineRender: true,
   props: {
@@ -15583,14 +15777,14 @@ const _sfc_main$2H = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2H = _sfc_main$2H.setup;
-_sfc_main$2H.setup = (props, ctx) => {
+const _sfc_setup$2N = _sfc_main$2N.setup;
+_sfc_main$2N.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptWorkshopPanel.vue");
-  return _sfc_setup$2H ? _sfc_setup$2H(props, ctx) : void 0;
+  return _sfc_setup$2N ? _sfc_setup$2N(props, ctx) : void 0;
 };
-const PromptWorkshopPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2H, [["__scopeId", "data-v-d9dd8e6e"]]), { __name: "StudioGeneratePromptWorkshopPanel" });
-const _sfc_main$2G = /* @__PURE__ */ defineComponent({
+const PromptWorkshopPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2N, [["__scopeId", "data-v-d9dd8e6e"]]), { __name: "StudioGeneratePromptWorkshopPanel" });
+const _sfc_main$2M = /* @__PURE__ */ defineComponent({
   __name: "PromptMaterialsPanel",
   __ssrInlineRender: true,
   emits: ["scene"],
@@ -15763,13 +15957,13 @@ const _sfc_main$2G = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2G = _sfc_main$2G.setup;
-_sfc_main$2G.setup = (props, ctx) => {
+const _sfc_setup$2M = _sfc_main$2M.setup;
+_sfc_main$2M.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptMaterialsPanel.vue");
-  return _sfc_setup$2G ? _sfc_setup$2G(props, ctx) : void 0;
+  return _sfc_setup$2M ? _sfc_setup$2M(props, ctx) : void 0;
 };
-const PromptMaterialsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2G, [["__scopeId", "data-v-14403795"]]), { __name: "StudioGeneratePromptMaterialsPanel" });
+const PromptMaterialsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2M, [["__scopeId", "data-v-14403795"]]), { __name: "StudioGeneratePromptMaterialsPanel" });
 const modeSourceState = (mode, initImagePath, maskImagePath) => {
   if (mode === "txt2img") {
     return "not-required";
@@ -15793,7 +15987,7 @@ const modeSourceSummaryKey = (state) => ({
   "mask-ready": "modeSource.maskReady"
 })[state];
 const modeSourceSummary = (mode, initImagePath, maskImagePath, translate) => `${mode} · ${translate(modeSourceSummaryKey(modeSourceState(mode, initImagePath, maskImagePath)))}`;
-const _sfc_main$2F = /* @__PURE__ */ defineComponent({
+const _sfc_main$2L = /* @__PURE__ */ defineComponent({
   __name: "AppliedGenerationSummary",
   __ssrInlineRender: true,
   setup(__props) {
@@ -15836,14 +16030,14 @@ const _sfc_main$2F = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2F = _sfc_main$2F.setup;
-_sfc_main$2F.setup = (props, ctx) => {
+const _sfc_setup$2L = _sfc_main$2L.setup;
+_sfc_main$2L.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/AppliedGenerationSummary.vue");
-  return _sfc_setup$2F ? _sfc_setup$2F(props, ctx) : void 0;
+  return _sfc_setup$2L ? _sfc_setup$2L(props, ctx) : void 0;
 };
-const AppliedGenerationSummary = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2F, [["__scopeId", "data-v-c3dcf6c2"]]), { __name: "StudioGenerateAppliedGenerationSummary" });
-const _sfc_main$2E = /* @__PURE__ */ defineComponent({
+const AppliedGenerationSummary = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2L, [["__scopeId", "data-v-c3dcf6c2"]]), { __name: "StudioGenerateAppliedGenerationSummary" });
+const _sfc_main$2K = /* @__PURE__ */ defineComponent({
   __name: "GenerationPresetBar",
   __ssrInlineRender: true,
   props: {
@@ -15907,14 +16101,14 @@ const _sfc_main$2E = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2E = _sfc_main$2E.setup;
-_sfc_main$2E.setup = (props, ctx) => {
+const _sfc_setup$2K = _sfc_main$2K.setup;
+_sfc_main$2K.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/GenerationPresetBar.vue");
-  return _sfc_setup$2E ? _sfc_setup$2E(props, ctx) : void 0;
+  return _sfc_setup$2K ? _sfc_setup$2K(props, ctx) : void 0;
 };
-const GenerationPresetBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2E, [["__scopeId", "data-v-63133139"]]), { __name: "StudioGenerateGenerationPresetBar" });
-const _sfc_main$2D = /* @__PURE__ */ defineComponent({
+const GenerationPresetBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2K, [["__scopeId", "data-v-63133139"]]), { __name: "StudioGenerateGenerationPresetBar" });
+const _sfc_main$2J = /* @__PURE__ */ defineComponent({
   __name: "PromptPane",
   __ssrInlineRender: true,
   props: {
@@ -15931,6 +16125,11 @@ const _sfc_main$2D = /* @__PURE__ */ defineComponent({
     const selectedEmbeddingPath = ref("");
     const selectedQuickLoraPath = ref("");
     const promptAssetsOpen = ref(false);
+    const goToModelMedia = inject(openModelMediaKey);
+    if (goToModelMedia) provide(openModelMediaKey, (kind) => {
+      promptAssetsOpen.value = false;
+      goToModelMedia(kind);
+    });
     const promptAssetsTab = ref("advanced-styles");
     const openPromptHelp = () => {
       promptAssetsOpen.value = false;
@@ -16434,30 +16633,30 @@ ${generation.negativePrompt}`;
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "pane pane-left prompt-composer",
         "aria-label": unref(t)("prompt.editorAria")
-      }, _attrs))} data-v-53d0a9af>`);
+      }, _attrs))} data-v-1a02e3b5>`);
       _push(ssrRenderComponent(GenerationPresetBar, { compact: "" }, null, _parent));
-      _push(`<div class="prompt-input-mode" role="group"${ssrRenderAttr("aria-label", unref(t)("prompt.inputMode.label"))} data-v-53d0a9af><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "single" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "single")} data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.inputMode.single"))}</button><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "sections" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "sections")} data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.inputMode.sections"))}</button></div>`);
+      _push(`<div class="prompt-input-mode" role="group"${ssrRenderAttr("aria-label", unref(t)("prompt.inputMode.label"))} data-v-1a02e3b5><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "single" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "single")} data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.inputMode.single"))}</button><button type="button" class="${ssrRenderClass({ "prompt-input-mode__option--active": unref(generation).promptInputMode === "sections" })}"${ssrRenderAttr("aria-pressed", unref(generation).promptInputMode === "sections")} data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.inputMode.sections"))}</button></div>`);
       if (unref(promptInputNoticeText)) {
-        _push(`<small class="prompt-input-notice" aria-live="polite" data-v-53d0a9af>${ssrInterpolate(unref(promptInputNoticeText))}</small>`);
+        _push(`<small class="prompt-input-notice" aria-live="polite" data-v-1a02e3b5>${ssrInterpolate(unref(promptInputNoticeText))}</small>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="prompt-positive-editor" data-v-53d0a9af><div class="prompt-editor-heading" data-v-53d0a9af>`);
+      _push(`<div class="prompt-positive-editor" data-v-1a02e3b5><div class="prompt-editor-heading" data-v-1a02e3b5>`);
       if (unref(generation).promptInputMode === "single") {
-        _push(`<label for="generation-prompt" data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.prompt"))}</label>`);
+        _push(`<label for="generation-prompt" data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.prompt"))}</label>`);
       } else {
-        _push(`<span data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.prompt"))}</span>`);
+        _push(`<span data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.prompt"))}</span>`);
       }
-      _push(`<div class="prompt-editor-heading__actions" data-v-53d0a9af><button data-image-metadata-picker type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("imageMetadata.chooseImage"))}</button><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div></div>`);
+      _push(`<div class="prompt-editor-heading__actions" data-v-1a02e3b5><button data-image-metadata-picker type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("imageMetadata.chooseImage"))}</button><button type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div></div>`);
       if (unref(generation).promptInputMode === "single") {
-        _push(`<div class="field prompt-primary-editor" data-v-53d0a9af><textarea id="generation-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.prompt"))} rows="6" data-v-53d0a9af>${ssrInterpolate(unref(generation).prompt)}</textarea></div>`);
+        _push(`<div class="field prompt-primary-editor" data-v-1a02e3b5><textarea id="generation-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.prompt"))} rows="6" data-v-1a02e3b5>${ssrInterpolate(unref(generation).prompt)}</textarea></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(generation).promptInputMode === "sections") {
-        _push(`<div class="prompt-primary-editor prompt-primary-editor--sections" data-v-53d0a9af>`);
+        _push(`<div class="prompt-primary-editor prompt-primary-editor--sections" data-v-1a02e3b5>`);
         if (unref(promptSectionsEmptyText)) {
-          _push(`<small class="prompt-input-notice" aria-live="polite" data-v-53d0a9af>${ssrInterpolate(unref(promptSectionsEmptyText))}</small>`);
+          _push(`<small class="prompt-input-notice" aria-live="polite" data-v-1a02e3b5>${ssrInterpolate(unref(promptSectionsEmptyText))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -16479,18 +16678,18 @@ ${generation.negativePrompt}`;
       }
       _push(`</div>`);
       if (unref(supportsNegativePrompt)) {
-        _push(`<div class="field prompt-negative-editor" data-v-53d0a9af><div class="prompt-editor-heading" data-v-53d0a9af><label for="generation-negative-prompt" data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.negative"))}</label><button type="button"${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div><textarea id="generation-negative-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.negative"))}${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} rows="4" data-v-53d0a9af>${ssrInterpolate(unref(generation).negativePrompt)}</textarea></div>`);
+        _push(`<div class="field prompt-negative-editor" data-v-1a02e3b5><div class="prompt-editor-heading" data-v-1a02e3b5><label for="generation-negative-prompt" data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.negative"))}</label><button type="button"${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.notation.open"))}</button></div><textarea id="generation-negative-prompt"${ssrRenderAttr("aria-label", unref(t)("prompt.negative"))}${ssrIncludeBooleanAttr(!unref(supportsNegativePrompt)) ? " disabled" : ""} rows="4" data-v-1a02e3b5>${ssrInterpolate(unref(generation).negativePrompt)}</textarea></div>`);
       } else {
-        _push(`<small class="field-hint" data-v-53d0a9af>${ssrInterpolate(unref(t)(unref(generation).profile === "krea2" ? "prompt.negativeKreaGuidance" : "prompt.negativeFluxGuidance"))}</small>`);
+        _push(`<small class="field-hint" data-v-1a02e3b5>${ssrInterpolate(unref(t)(unref(generation).profile === "krea2" ? "prompt.negativeKreaGuidance" : "prompt.negativeFluxGuidance"))}</small>`);
       }
       if (unref(notationMenuTarget)) {
-        _push(`<section class="prompt-notation-menu"${ssrRenderAttr("aria-label", unref(t)("prompt.notation.menuAria"))} data-v-53d0a9af><div class="prompt-notation-menu__header" data-v-53d0a9af><strong data-v-53d0a9af>${ssrInterpolate(editorTargetLabel(unref(notationMenuTarget)))}</strong><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("common.close"))}</button></div><div class="prompt-notation-menu__actions" data-v-53d0a9af><!--[-->`);
+        _push(`<section class="prompt-notation-menu"${ssrRenderAttr("aria-label", unref(t)("prompt.notation.menuAria"))} data-v-1a02e3b5><div class="prompt-notation-menu__header" data-v-1a02e3b5><strong data-v-1a02e3b5>${ssrInterpolate(editorTargetLabel(unref(notationMenuTarget)))}</strong><button type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("common.close"))}</button></div><div class="prompt-notation-menu__actions" data-v-1a02e3b5><!--[-->`);
         ssrRenderList(unref(notationActions), (action) => {
-          _push(`<button type="button" data-v-53d0a9af>${ssrInterpolate(action.label)}</button>`);
+          _push(`<button type="button" data-v-1a02e3b5>${ssrInterpolate(action.label)}</button>`);
         });
-        _push(`<!--]--></div><small data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.shortcut"))}</small>`);
+        _push(`<!--]--></div><small data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.notation.shortcut"))}</small>`);
         if (unref(notationMessage)) {
-          _push(`<small class="prompt-notation-menu__message" aria-live="polite" data-v-53d0a9af>${ssrInterpolate(unref(notationMessage))}</small>`);
+          _push(`<small class="prompt-notation-menu__message" aria-live="polite" data-v-1a02e3b5>${ssrInterpolate(unref(notationMessage))}</small>`);
         } else {
           _push(`<!---->`);
         }
@@ -16499,34 +16698,34 @@ ${generation.negativePrompt}`;
         _push(`<!---->`);
       }
       if (unref(notationDialog)) {
-        _push(`<div class="prompt-notation-dialog-backdrop" role="presentation" data-v-53d0a9af><section class="prompt-notation-dialog" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)(`prompt.notation.${unref(notationDialog)}`))} data-v-53d0a9af><strong data-v-53d0a9af>${ssrInterpolate(unref(t)(`prompt.notation.${unref(notationDialog)}`))}</strong>`);
+        _push(`<div class="prompt-notation-dialog-backdrop" role="presentation" data-v-1a02e3b5><section class="prompt-notation-dialog" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)(`prompt.notation.${unref(notationDialog)}`))} data-v-1a02e3b5><strong data-v-1a02e3b5>${ssrInterpolate(unref(t)(`prompt.notation.${unref(notationDialog)}`))}</strong>`);
         if (unref(notationDialog) === "weight") {
-          _push(`<label class="field" data-v-53d0a9af><span data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.targetText"))}</span><input${ssrRenderAttr("value", unref(notationDraft).text)} data-v-53d0a9af></label>`);
+          _push(`<label class="field" data-v-1a02e3b5><span data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.notation.targetText"))}</span><input${ssrRenderAttr("value", unref(notationDraft).text)} data-v-1a02e3b5></label>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(notationDialog) === "weight") {
-          _push(`<label class="field" data-v-53d0a9af><span data-v-53d0a9af>${ssrInterpolate(unref(t)("prompt.notation.weightValue"))}</span><input${ssrRenderAttr("value", unref(notationDraft).value)} type="number" step="any" data-v-53d0a9af></label>`);
+          _push(`<label class="field" data-v-1a02e3b5><span data-v-1a02e3b5>${ssrInterpolate(unref(t)("prompt.notation.weightValue"))}</span><input${ssrRenderAttr("value", unref(notationDraft).value)} type="number" step="any" data-v-1a02e3b5></label>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="prompt-notation-dialog__actions" data-v-53d0a9af><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("common.cancel"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(notationDraftValid)) ? " disabled" : ""} data-v-53d0a9af>${ssrInterpolate(unref(t)("common.apply"))}</button></div></section></div>`);
+        _push(`<div class="prompt-notation-dialog__actions" data-v-1a02e3b5><button type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("common.cancel"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(notationDraftValid)) ? " disabled" : ""} data-v-1a02e3b5>${ssrInterpolate(unref(t)("common.apply"))}</button></div></section></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<section class="${ssrRenderClass([{ "prompt-asset-summary--empty": unref(selectedLoraRows).length === 0 }, "prompt-asset-summary prompt-asset-summary--lora"])}"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.aria"))} data-v-53d0a9af><div class="asset-panel__header" data-v-53d0a9af><span data-v-53d0a9af>LoRA <small data-v-53d0a9af>${ssrInterpolate(unref(t)("generationOverview.appliedCount", { enabled: unref(selectedLoraRows).filter((lora) => lora.enabled !== false).length, total: unref(selectedLoraRows).length }))}</small></span><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("promptAssets.openLoraBrowser"))}</button></div>`);
+      _push(`<section class="${ssrRenderClass([{ "prompt-asset-summary--empty": unref(selectedLoraRows).length === 0 }, "prompt-asset-summary prompt-asset-summary--lora"])}"${ssrRenderAttr("aria-label", unref(t)("loraBrowser.aria"))} data-v-1a02e3b5><div class="asset-panel__header" data-v-1a02e3b5><span data-v-1a02e3b5>LoRA <small data-v-1a02e3b5>${ssrInterpolate(unref(t)("generationOverview.appliedCount", { enabled: unref(selectedLoraRows).filter((lora) => lora.enabled !== false).length, total: unref(selectedLoraRows).length }))}</small></span><button type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("promptAssets.openLoraBrowser"))}</button></div>`);
       _push(ssrRenderComponent(SelectedLoRAStack, {
         style: unref(selectedLoraRows).length ? null : { display: "none" },
         compact: ""
       }, null, _parent));
-      _push(`</section><section class="prompt-asset-summary prompt-asset-summary--styles"${ssrRenderAttr("aria-label", unref(t)("advancedStyles.aria"))} data-v-53d0a9af><div class="asset-panel__header" data-v-53d0a9af><span data-v-53d0a9af>${ssrInterpolate(unref(t)("advancedStyles.title"))} <small data-v-53d0a9af>${ssrInterpolate(unref(advancedStyles).activeChain.length)}</small></span><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("promptAssets.openStyleGallery"))}</button></div>`);
+      _push(`</section><section class="prompt-asset-summary prompt-asset-summary--styles"${ssrRenderAttr("aria-label", unref(t)("advancedStyles.aria"))} data-v-1a02e3b5><div class="asset-panel__header" data-v-1a02e3b5><span data-v-1a02e3b5>${ssrInterpolate(unref(t)("advancedStyles.title"))} <small data-v-1a02e3b5>${ssrInterpolate(unref(advancedStyles).activeChain.length)}</small></span><button type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("promptAssets.openStyleGallery"))}</button></div>`);
       _push(ssrRenderComponent(StyleChain, {
         compact: "",
         onOpenDetails: ($event) => openPromptAssets("advanced-styles")
       }, null, _parent));
       _push(`</section>`);
       _push(ssrRenderComponent(AppliedGenerationSummary, null, null, _parent));
-      _push(`<div class="prompt-composer__tools" data-v-53d0a9af><button type="button"${ssrRenderAttr("aria-expanded", __props.settingsOpen)} data-v-53d0a9af>${ssrInterpolate(__props.settingsOpen ? unref(t)("generationOverview.closeSettings") : unref(t)("generationOverview.openSettings"))}</button><button type="button" data-v-53d0a9af>${ssrInterpolate(unref(t)("promptAssets.drawerTitle"))}</button></div>`);
+      _push(`<div class="prompt-composer__tools" data-v-1a02e3b5><button type="button"${ssrRenderAttr("aria-expanded", __props.settingsOpen)} data-v-1a02e3b5>${ssrInterpolate(__props.settingsOpen ? unref(t)("generationOverview.closeSettings") : unref(t)("generationOverview.openSettings"))}</button><button type="button" data-v-1a02e3b5>${ssrInterpolate(unref(t)("promptAssets.drawerTitle"))}</button></div>`);
       _push(ssrRenderComponent(PromptAssetsDrawer, {
         open: unref(promptAssetsOpen),
         "active-tab": unref(promptAssetsTab),
@@ -16566,58 +16765,58 @@ ${generation.negativePrompt}`;
         }),
         "prompt-assist": withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="asset-panel prompt-assist-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.assist.title"))} data-v-53d0a9af${_scopeId}><div class="asset-panel__header" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.title"))}</span><div class="prompt-assist-header-actions" data-v-53d0a9af${_scopeId}><small data-v-53d0a9af${_scopeId}>${ssrInterpolate(promptAssistTargetLabel(unref(promptAssist)?.target ?? unref(promptAssistTarget)))}</small><button class="prompt-assist-guide-link" type="button" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.guide"))}</button></div></div><div class="prompt-assist-provider-draft" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.purpose"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.purpose"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}><!--[-->`);
+            _push2(`<section class="asset-panel prompt-assist-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.assist.title"))} data-v-1a02e3b5${_scopeId}><div class="asset-panel__header" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.title"))}</span><div class="prompt-assist-header-actions" data-v-1a02e3b5${_scopeId}><small data-v-1a02e3b5${_scopeId}>${ssrInterpolate(promptAssistTargetLabel(unref(promptAssist)?.target ?? unref(promptAssistTarget)))}</small><button class="prompt-assist-guide-link" type="button" data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.guide"))}</button></div></div><div class="prompt-assist-provider-draft" data-v-1a02e3b5${_scopeId}><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.purpose"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.purpose"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider)) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistPurposeOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistPurposePreset)) ? ssrLooseContain(unref(promptAssistPurposePreset), option.id) : ssrLooseEqual(unref(promptAssistPurposePreset), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistPurposePreset)) ? ssrLooseContain(unref(promptAssistPurposePreset), option.id) : ssrLooseEqual(unref(promptAssistPurposePreset), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select><small class="field-hint" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistPurposeHelp))}</small></label><div class="field-grid" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.target"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.target"))} data-v-53d0a9af${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select><small class="field-hint" data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssistPurposeHelp))}</small></label><div class="field-grid" data-v-1a02e3b5${_scopeId}><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.target"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.target"))} data-v-1a02e3b5${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistTargetOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistTarget)) ? ssrLooseContain(unref(promptAssistTarget), option.id) : ssrLooseEqual(unref(promptAssistTarget), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistTarget)) ? ssrLooseContain(unref(promptAssistTarget), option.id) : ssrLooseEqual(unref(promptAssistTarget), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.language"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.language"))} data-v-53d0a9af${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select></label><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.language"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.language"))} data-v-1a02e3b5${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistLanguageOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistLanguage)) ? ssrLooseContain(unref(promptAssistLanguage), option.id) : ssrLooseEqual(unref(promptAssistLanguage), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistLanguage)) ? ssrLooseContain(unref(promptAssistLanguage), option.id) : ssrLooseEqual(unref(promptAssistLanguage), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select></label></div><div class="field-grid" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.provider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.provider"))} data-v-53d0a9af${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select></label></div><div class="field-grid" data-v-1a02e3b5${_scopeId}><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.provider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.provider"))} data-v-1a02e3b5${_scopeId}><!--[-->`);
             ssrRenderList(unref(promptAssistProviderModeOptions), (option) => {
-              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderMode)) ? ssrLooseContain(unref(promptAssistProviderMode), option.id) : ssrLooseEqual(unref(promptAssistProviderMode), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", option.id)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderMode)) ? ssrLooseContain(unref(promptAssistProviderMode), option.id) : ssrLooseEqual(unref(promptAssistProviderMode), option.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(option.label)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="${ssrRenderClass([{ "field--disabled": !unref(promptAssistUsesProvider) }, "field"])}" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.model"))}</span><input${ssrRenderAttr("value", unref(promptAssistModelInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.model"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.modelPlaceholder"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider) || Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label></div>`);
+            _push2(`<!--]--></select></label><label class="${ssrRenderClass([{ "field--disabled": !unref(promptAssistUsesProvider) }, "field"])}" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.model"))}</span><input${ssrRenderAttr("value", unref(promptAssistModelInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.model"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.modelPlaceholder"))}${ssrIncludeBooleanAttr(!unref(promptAssistUsesProvider) || Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}></label></div>`);
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<div class="field-grid" data-v-53d0a9af${_scopeId}><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.savedProvider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.savedProvider"))} data-v-53d0a9af${_scopeId}><option value="" data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), "") : ssrLooseEqual(unref(promptAssistProviderPresetId), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.manualPerRequest"))}</option><!--[-->`);
+              _push2(`<div class="field-grid" data-v-1a02e3b5${_scopeId}><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.savedProvider"))}</span><select${ssrRenderAttr("aria-label", unref(t)("prompt.assist.savedProvider"))} data-v-1a02e3b5${_scopeId}><option value="" data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), "") : ssrLooseEqual(unref(promptAssistProviderPresetId), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.manualPerRequest"))}</option><!--[-->`);
               ssrRenderList(unref(promptAssistProviders), (provider) => {
-                _push2(`<option${ssrRenderAttr("value", provider.id)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), provider.id) : ssrLooseEqual(unref(promptAssistProviderPresetId), provider.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(provider.name)} / ${ssrInterpolate(provider.model)}</option>`);
+                _push2(`<option${ssrRenderAttr("value", provider.id)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(promptAssistProviderPresetId)) ? ssrLooseContain(unref(promptAssistProviderPresetId), provider.id) : ssrLooseEqual(unref(promptAssistProviderPresetId), provider.id)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(provider.name)} / ${ssrInterpolate(provider.model)}</option>`);
               });
-              _push2(`<!--]--></select></label><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKey"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKey))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKey"))} type="password"${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyPlaceholder"))} autocomplete="off" data-v-53d0a9af${_scopeId}></label></div>`);
+              _push2(`<!--]--></select></label><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKey"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKey))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKey"))} type="password"${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyPlaceholder"))} autocomplete="off" data-v-1a02e3b5${_scopeId}></label></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<div class="field-grid" data-v-53d0a9af${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKeyEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVar))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKeyEnvVar"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyEnvVarPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label><label class="field field--disabled" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVarValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEnvVar"))} disabled data-v-53d0a9af${_scopeId}></label></div>`);
+              _push2(`<div class="field-grid" data-v-1a02e3b5${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.apiKeyEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVar))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.apiKeyEnvVar"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.apiKeyEnvVarPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}></label><label class="field field--disabled" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEnvVar"))}</span><input${ssrRenderAttr("value", unref(promptAssistApiKeyEnvVarValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEnvVar"))} disabled data-v-1a02e3b5${_scopeId}></label></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<div class="field-grid" data-v-53d0a9af${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.endpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpoint))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.endpoint"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.endpointPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label><label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.timeout"))}</span><input${ssrRenderAttr("value", unref(promptAssistTimeoutInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.timeout"))} type="number" min="1" max="300"${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-53d0a9af${_scopeId}></label></div>`);
+              _push2(`<div class="field-grid" data-v-1a02e3b5${_scopeId}><label class="${ssrRenderClass([{ "field--disabled": Boolean(unref(selectedPromptAssistProvider)) }, "field"])}" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.endpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpoint))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.endpoint"))}${ssrRenderAttr("placeholder", unref(t)("prompt.assist.endpointPlaceholder"))}${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}></label><label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.timeout"))}</span><input${ssrRenderAttr("value", unref(promptAssistTimeoutInput))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.timeout"))} type="number" min="1" max="300"${ssrIncludeBooleanAttr(Boolean(unref(selectedPromptAssistProvider))) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}></label></div>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistUsesProvider)) {
-              _push2(`<label class="field field--disabled" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEndpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpointValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEndpoint"))} disabled data-v-53d0a9af${_scopeId}></label>`);
+              _push2(`<label class="field field--disabled" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.selectedEndpoint"))}</span><input${ssrRenderAttr("value", unref(promptAssistEndpointValue))}${ssrRenderAttr("aria-label", unref(t)("prompt.assist.selectedEndpoint"))} disabled data-v-1a02e3b5${_scopeId}></label>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<label class="field" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.extraInstruction"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("prompt.assist.extraInstruction"))} rows="2" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistInstruction))}</textarea></label></div><div class="asset-actions" data-v-53d0a9af${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(promptAssistLoading)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistActionLabel))}</button></div>`);
+            _push2(`<label class="field" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.extraInstruction"))}</span><textarea${ssrRenderAttr("aria-label", unref(t)("prompt.assist.extraInstruction"))} rows="2" data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssistInstruction))}</textarea></label></div><div class="asset-actions" data-v-1a02e3b5${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(promptAssistLoading)) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssistActionLabel))}</button></div>`);
             if (unref(promptAssist)) {
-              _push2(`<div class="prompt-assist-output" data-v-53d0a9af${_scopeId}><div class="runtime-log" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedPrompt"))}</span><pre data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_prompt)}</pre></div><div class="runtime-log" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedNegative"))}</span><pre data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_negative_prompt || unref(t)("prompt.assist.negativeUnavailable"))}</pre></div><div class="tag-suggestion-list" data-v-53d0a9af${_scopeId}><!--[-->`);
+              _push2(`<div class="prompt-assist-output" data-v-1a02e3b5${_scopeId}><div class="runtime-log" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedPrompt"))}</span><pre data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_prompt)}</pre></div><div class="runtime-log" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.suggestedNegative"))}</span><pre data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssist).suggested_negative_prompt || unref(t)("prompt.assist.negativeUnavailable"))}</pre></div><div class="tag-suggestion-list" data-v-1a02e3b5${_scopeId}><!--[-->`);
               ssrRenderList(unref(promptAssist).suggested_tags, (tag) => {
-                _push2(`<small data-v-53d0a9af${_scopeId}>${ssrInterpolate(tag)}</small>`);
+                _push2(`<small data-v-1a02e3b5${_scopeId}>${ssrInterpolate(tag)}</small>`);
               });
               _push2(`<!--]--></div>`);
               if (unref(promptAssistWarningMessages).length) {
-                _push2(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-53d0a9af${_scopeId}><!--[-->`);
+                _push2(`<div class="tag-suggestion-list tag-suggestion-list--warning" data-v-1a02e3b5${_scopeId}><!--[-->`);
                 ssrRenderList(unref(promptAssistWarningMessages), (warning) => {
-                  _push2(`<small data-v-53d0a9af${_scopeId}>${ssrInterpolate(warning)}</small>`);
+                  _push2(`<small data-v-1a02e3b5${_scopeId}>${ssrInterpolate(warning)}</small>`);
                 });
                 _push2(`<!--]--></div>`);
               } else {
@@ -16627,23 +16826,23 @@ ${generation.negativePrompt}`;
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<div class="asset-actions prompt-assist-apply-actions" data-v-53d0a9af${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(promptAssistResultState).canApplyPrompt) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyPrompt"))}</button>`);
+            _push2(`<div class="asset-actions prompt-assist-apply-actions" data-v-1a02e3b5${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(promptAssistResultState).canApplyPrompt) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyPrompt"))}</button>`);
             if (unref(supportsNegativePrompt)) {
               _push2(`<button${ssrRenderAttrs(mergeProps({
                 type: "button",
                 disabled: !unref(promptAssistResultState).canApplyNegative
-              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(promptAssistResultState).canApplyNegative ? "" : unref(promptAssistStateMessage))))} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyNegative"))}</button>`);
+              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(promptAssistResultState).canApplyNegative ? "" : unref(promptAssistStateMessage))))} data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.applyNegative"))}</button>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</div><div class="${ssrRenderClass([`prompt-assist-state--${unref(promptAssistResultState).id}`, "prompt-assist-state"])}"${ssrRenderAttr("aria-live", unref(promptAssistError) ? "assertive" : "polite")} data-v-53d0a9af${_scopeId}><strong data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistStateMessage))}</strong>`);
+            _push2(`</div><div class="${ssrRenderClass([`prompt-assist-state--${unref(promptAssistResultState).id}`, "prompt-assist-state"])}"${ssrRenderAttr("aria-live", unref(promptAssistError) ? "assertive" : "polite")} data-v-1a02e3b5${_scopeId}><strong data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssistStateMessage))}</strong>`);
             if (unref(promptAssistError)) {
-              _push2(`<small class="error" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(promptAssistError))}</small>`);
+              _push2(`<small class="error" data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(promptAssistError))}</small>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(promptAssistError) && unref(promptAssistRequestContext)) {
-              _push2(`<small data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.requestContext"))}: ${ssrInterpolate(unref(promptAssistRequestContext))}</small>`);
+              _push2(`<small data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.assist.requestContext"))}: ${ssrInterpolate(unref(promptAssistRequestContext))}</small>`);
             } else {
               _push2(`<!---->`);
             }
@@ -16953,25 +17152,25 @@ ${generation.negativePrompt}`;
         }),
         embeddings: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-53d0a9af${_scopeId}><div class="asset-panel__header prompt-asset-embedding__header" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.title"))} <small data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(embeddingOptions).length)}</small></span></div><div class="prompt-asset-embedding__content" data-v-53d0a9af${_scopeId}><select${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-53d0a9af${_scopeId}><option value="" data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), "") : ssrLooseEqual(unref(selectedEmbeddingPath), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.select"))}</option><!--[-->`);
+            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-1a02e3b5${_scopeId}><div class="asset-panel__header prompt-asset-embedding__header" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.title"))} <small data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(embeddingOptions).length)}</small></span></div><div class="prompt-asset-embedding__content" data-v-1a02e3b5${_scopeId}><select${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.title"))} data-v-1a02e3b5${_scopeId}><option value="" data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), "") : ssrLooseEqual(unref(selectedEmbeddingPath), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.embedding.select"))}</option><!--[-->`);
             ssrRenderList(unref(embeddingOptions), (item) => {
-              _push2(`<option${ssrRenderAttr("value", item.relative_path)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), item.relative_path) : ssrLooseEqual(unref(selectedEmbeddingPath), item.relative_path)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.relative_path)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", item.relative_path)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(selectedEmbeddingPath)) ? ssrLooseContain(unref(selectedEmbeddingPath), item.relative_path) : ssrLooseEqual(unref(selectedEmbeddingPath), item.relative_path)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.relative_path)}</option>`);
             });
-            _push2(`<!--]--></select><div class="embedding-browser"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.browserAria"))} data-v-53d0a9af${_scopeId}><!--[-->`);
+            _push2(`<!--]--></select><div class="embedding-browser"${ssrRenderAttr("aria-label", unref(t)("prompt.embedding.browserAria"))} data-v-1a02e3b5${_scopeId}><!--[-->`);
             ssrRenderList(unref(embeddingOptions), (item) => {
               _push2(`<button${ssrRenderAttrs(mergeProps({
                 key: item.path,
                 class: "embedding-row",
                 type: "button"
-              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.relative_path)))} data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(embeddingToken(String(item.relative_path)))}</span><small data-v-53d0a9af${_scopeId}>${ssrInterpolate(item.relative_path)}</small></button>`);
+              }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, item.relative_path)))} data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(embeddingToken(String(item.relative_path)))}</span><small data-v-1a02e3b5${_scopeId}>${ssrInterpolate(item.relative_path)}</small></button>`);
             });
-            _push2(`<!--]--></div></div><div class="asset-actions prompt-asset-embedding__actions" data-v-53d0a9af${_scopeId}>`);
+            _push2(`<!--]--></div></div><div class="asset-actions prompt-asset-embedding__actions" data-v-1a02e3b5${_scopeId}>`);
             if (unref(supportsNegativePrompt)) {
-              _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
+              _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button></div></section>`);
+            _push2(`<button type="button"${ssrIncludeBooleanAttr(!unref(selectedEmbeddingPath)) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button></div></section>`);
           } else {
             return [
               createVNode("section", {
@@ -17037,13 +17236,13 @@ ${generation.negativePrompt}`;
         }),
         wildcards: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-53d0a9af${_scopeId}><div class="asset-panel__header" data-v-53d0a9af${_scopeId}><span data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.title"))}</span></div><select${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-53d0a9af${_scopeId}><option value="" data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), "") : ssrLooseEqual(unref(selectedWildcard), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.select"))}</option><!--[-->`);
+            _push2(`<section class="asset-panel"${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-1a02e3b5${_scopeId}><div class="asset-panel__header" data-v-1a02e3b5${_scopeId}><span data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.title"))}</span></div><select${ssrRenderAttr("aria-label", unref(t)("prompt.wildcards.title"))} data-v-1a02e3b5${_scopeId}><option value="" data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), "") : ssrLooseEqual(unref(selectedWildcard), "")) ? " selected" : ""}${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.select"))}</option><!--[-->`);
             ssrRenderList(unref(wildcards), (item) => {
-              _push2(`<option${ssrRenderAttr("value", item.name)} data-v-53d0a9af${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), item.name) : ssrLooseEqual(unref(selectedWildcard), item.name)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.name)} (${ssrInterpolate(item.option_count)}) </option>`);
+              _push2(`<option${ssrRenderAttr("value", item.name)} data-v-1a02e3b5${ssrIncludeBooleanAttr(Array.isArray(unref(selectedWildcard)) ? ssrLooseContain(unref(selectedWildcard), item.name) : ssrLooseEqual(unref(selectedWildcard), item.name)) ? " selected" : ""}${_scopeId}>${ssrInterpolate(item.name)} (${ssrInterpolate(item.option_count)}) </option>`);
             });
-            _push2(`<!--]--></select><div class="asset-actions" data-v-53d0a9af${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(selectedWildcard)) ? " disabled" : ""} data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button><button type="button" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.refresh"))}</button></div>`);
+            _push2(`<!--]--></select><div class="asset-actions" data-v-1a02e3b5${_scopeId}><button type="button"${ssrIncludeBooleanAttr(!unref(selectedWildcard)) ? " disabled" : ""} data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button><button type="button" data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(t)("prompt.wildcards.refresh"))}</button></div>`);
             if (unref(wildcardError)) {
-              _push2(`<small class="error" aria-live="assertive" data-v-53d0a9af${_scopeId}>${ssrInterpolate(unref(wildcardError))}</small>`);
+              _push2(`<small class="error" aria-live="assertive" data-v-1a02e3b5${_scopeId}>${ssrInterpolate(unref(wildcardError))}</small>`);
             } else {
               _push2(`<!---->`);
             }
@@ -17099,13 +17298,13 @@ ${generation.negativePrompt}`;
     };
   }
 });
-const _sfc_setup$2D = _sfc_main$2D.setup;
-_sfc_main$2D.setup = (props, ctx) => {
+const _sfc_setup$2J = _sfc_main$2J.setup;
+_sfc_main$2J.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/PromptPane.vue");
-  return _sfc_setup$2D ? _sfc_setup$2D(props, ctx) : void 0;
+  return _sfc_setup$2J ? _sfc_setup$2J(props, ctx) : void 0;
 };
-const PromptPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2D, [["__scopeId", "data-v-53d0a9af"]]), { __name: "StudioPromptPane" });
+const PromptPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2J, [["__scopeId", "data-v-1a02e3b5"]]), { __name: "StudioPromptPane" });
 const normalizeEagleFolderSelection = (folders, selectedId) => selectedId && folders.some((folder) => folder.id === selectedId) ? selectedId : "";
 const errorMessage$2 = (error) => {
   return userFacingErrorMessage(error, "common.error.external");
@@ -17411,7 +17610,7 @@ const useExternalIntegrationsStore = defineStore("externalIntegrations", {
     }
   }
 });
-const _sfc_main$2C = /* @__PURE__ */ defineComponent({
+const _sfc_main$2I = /* @__PURE__ */ defineComponent({
   __name: "EagleFolderSelect",
   __ssrInlineRender: true,
   props: {
@@ -17523,13 +17722,13 @@ const _sfc_main$2C = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2C = _sfc_main$2C.setup;
-_sfc_main$2C.setup = (props, ctx) => {
+const _sfc_setup$2I = _sfc_main$2I.setup;
+_sfc_main$2I.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/EagleFolderSelect.vue");
-  return _sfc_setup$2C ? _sfc_setup$2C(props, ctx) : void 0;
+  return _sfc_setup$2I ? _sfc_setup$2I(props, ctx) : void 0;
 };
-const __nuxt_component_0$1 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2C, [["__scopeId", "data-v-5f988f5a"]]), { __name: "StudioEagleFolderSelect" });
+const __nuxt_component_0$1 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2I, [["__scopeId", "data-v-5f988f5a"]]), { __name: "StudioEagleFolderSelect" });
 const object$1 = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 const list = (value) => Array.isArray(value) ? value : [];
 const string = (value) => typeof value === "string" ? value : "";
@@ -17579,7 +17778,7 @@ function promptInterpretation(settings) {
   }));
   return { partial: Boolean(settings.prompt_execution_truncated) || records.some((x) => x.status === "partial"), encodings };
 }
-const _sfc_main$2B = /* @__PURE__ */ defineComponent({
+const _sfc_main$2H = /* @__PURE__ */ defineComponent({
   __name: "PromptInterpretation",
   __ssrInlineRender: true,
   props: {
@@ -17704,14 +17903,14 @@ const _sfc_main$2B = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2B = _sfc_main$2B.setup;
-_sfc_main$2B.setup = (props, ctx) => {
+const _sfc_setup$2H = _sfc_main$2H.setup;
+_sfc_main$2H.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/PromptInterpretation.vue");
-  return _sfc_setup$2B ? _sfc_setup$2B(props, ctx) : void 0;
+  return _sfc_setup$2H ? _sfc_setup$2H(props, ctx) : void 0;
 };
-const PromptInterpretation = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2B, [["__scopeId", "data-v-8bdc27f8"]]), { __name: "StudioPromptInterpretation" });
-const _sfc_main$2A = /* @__PURE__ */ defineComponent({
+const PromptInterpretation = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2H, [["__scopeId", "data-v-8bdc27f8"]]), { __name: "StudioPromptInterpretation" });
+const _sfc_main$2G = /* @__PURE__ */ defineComponent({
   __name: "GenerationReproduction",
   __ssrInlineRender: true,
   props: {
@@ -17822,14 +18021,14 @@ const _sfc_main$2A = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2A = _sfc_main$2A.setup;
-_sfc_main$2A.setup = (props, ctx) => {
+const _sfc_setup$2G = _sfc_main$2G.setup;
+_sfc_main$2G.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/GenerationReproduction.vue");
-  return _sfc_setup$2A ? _sfc_setup$2A(props, ctx) : void 0;
+  return _sfc_setup$2G ? _sfc_setup$2G(props, ctx) : void 0;
 };
-const GenerationReproduction = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2A, [["__scopeId", "data-v-300aac79"]]), { __name: "StudioGenerationReproduction" });
-const _sfc_main$2z = /* @__PURE__ */ defineComponent({
+const GenerationReproduction = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2G, [["__scopeId", "data-v-300aac79"]]), { __name: "StudioGenerationReproduction" });
+const _sfc_main$2F = /* @__PURE__ */ defineComponent({
   __name: "InpaintRecovery",
   __ssrInlineRender: true,
   props: {
@@ -17864,13 +18063,13 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2z = _sfc_main$2z.setup;
-_sfc_main$2z.setup = (props, ctx) => {
+const _sfc_setup$2F = _sfc_main$2F.setup;
+_sfc_main$2F.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/InpaintRecovery.vue");
-  return _sfc_setup$2z ? _sfc_setup$2z(props, ctx) : void 0;
+  return _sfc_setup$2F ? _sfc_setup$2F(props, ctx) : void 0;
 };
-const InpaintRecovery = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2z, [["__scopeId", "data-v-bebc3857"]]), { __name: "StudioInpaintRecovery" });
+const InpaintRecovery = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2F, [["__scopeId", "data-v-bebc3857"]]), { __name: "StudioInpaintRecovery" });
 const notSent = () => ({ status: "not_sent", createdAt: "", folderId: "" });
 const normalizedArtifactPath = (path) => path.trim().replace(/\\/g, "/").replace(/\/{2,}/g, "/").toLocaleLowerCase();
 const resolveEagleRegistration = (settings, selectedPath, selectedSha256 = "") => {
@@ -17903,7 +18102,7 @@ const imageHistoryProfileOptions = [
   { id: "krea2", label: "Krea 2 Turbo" },
   { id: "moss_image", label: "MOSS-Image SFT" }
 ];
-const _sfc_main$2y = /* @__PURE__ */ defineComponent({
+const _sfc_main$2E = /* @__PURE__ */ defineComponent({
   __name: "HistoryPanel",
   __ssrInlineRender: true,
   emits: ["openImage"],
@@ -18090,13 +18289,13 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2y = _sfc_main$2y.setup;
-_sfc_main$2y.setup = (props, ctx) => {
+const _sfc_setup$2E = _sfc_main$2E.setup;
+_sfc_main$2E.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/HistoryPanel.vue");
-  return _sfc_setup$2y ? _sfc_setup$2y(props, ctx) : void 0;
+  return _sfc_setup$2E ? _sfc_setup$2E(props, ctx) : void 0;
 };
-const HistoryPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2y, [["__scopeId", "data-v-4daf8ab1"]]), { __name: "StudioHistoryPanel" });
+const HistoryPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2E, [["__scopeId", "data-v-4daf8ab1"]]), { __name: "StudioHistoryPanel" });
 const object = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 function makingVideo(item) {
   const settings = item.settings ?? {};
@@ -18120,7 +18319,7 @@ function makingVideo(item) {
   };
 }
 const makingArtifactUrl = (base, id, artifact, download = false) => `${base}/api/generations/history/${id}/artifacts/${encodeURIComponent(artifact)}${download ? "?download=true" : ""}`;
-const _sfc_main$2x = /* @__PURE__ */ defineComponent({
+const _sfc_main$2D = /* @__PURE__ */ defineComponent({
   __name: "MakingVideo",
   __ssrInlineRender: true,
   props: {
@@ -18179,13 +18378,13 @@ const _sfc_main$2x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2x = _sfc_main$2x.setup;
-_sfc_main$2x.setup = (props, ctx) => {
+const _sfc_setup$2D = _sfc_main$2D.setup;
+_sfc_main$2D.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/MakingVideo.vue");
-  return _sfc_setup$2x ? _sfc_setup$2x(props, ctx) : void 0;
+  return _sfc_setup$2D ? _sfc_setup$2D(props, ctx) : void 0;
 };
-const MakingVideo = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2x, [["__scopeId", "data-v-d1463e28"]]), { __name: "StudioMakingVideo" });
+const MakingVideo = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2D, [["__scopeId", "data-v-d1463e28"]]), { __name: "StudioMakingVideo" });
 function branchInfo(item) {
   const value = item.settings?.generation_branch;
   const receipt = value && typeof value === "object" ? value : {};
@@ -18201,7 +18400,7 @@ function branchInfo(item) {
 function branchCaptureSupported(state) {
   return ["sdxl", "anima"].includes(state.profile) && state.mode === "txt2img" && state.batchSize === 1 && state.batchCount === 1 && state.steps > 1 && ["Euler", "Euler a", "DPM++ 2M", "DPM++ 2M SDE", "DPM++ 3M SDE", "ER SDE"].includes(state.sampler);
 }
-const _sfc_main$2w = /* @__PURE__ */ defineComponent({
+const _sfc_main$2C = /* @__PURE__ */ defineComponent({
   __name: "GenerationBranch",
   __ssrInlineRender: true,
   props: {
@@ -18272,13 +18471,13 @@ const _sfc_main$2w = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2w = _sfc_main$2w.setup;
-_sfc_main$2w.setup = (props, ctx) => {
+const _sfc_setup$2C = _sfc_main$2C.setup;
+_sfc_main$2C.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/GenerationBranch.vue");
-  return _sfc_setup$2w ? _sfc_setup$2w(props, ctx) : void 0;
+  return _sfc_setup$2C ? _sfc_setup$2C(props, ctx) : void 0;
 };
-const GenerationBranch = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2w, [["__scopeId", "data-v-6d56ca5a"]]), { __name: "StudioGenerationBranch" });
+const GenerationBranch = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2C, [["__scopeId", "data-v-6d56ca5a"]]), { __name: "StudioGenerationBranch" });
 const wordMaskInfo = (item) => {
   const record = item.settings?.word_masks;
   return { available: record?.status === "recorded", failed: record?.status === "not_saved" };
@@ -18287,7 +18486,7 @@ const wordLabel = (column) => {
   const values2 = Object.values(column.labels);
   return new Set(values2).size === 1 ? values2[0] ?? "" : Object.entries(column.labels).map(([encoder, text]) => `${encoder.toUpperCase()}: ${text}`).join(" / ");
 };
-const _sfc_main$2v = /* @__PURE__ */ defineComponent({
+const _sfc_main$2B = /* @__PURE__ */ defineComponent({
   __name: "WordMaskEdit",
   __ssrInlineRender: true,
   props: {
@@ -18392,13 +18591,13 @@ const _sfc_main$2v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2v = _sfc_main$2v.setup;
-_sfc_main$2v.setup = (props, ctx) => {
+const _sfc_setup$2B = _sfc_main$2B.setup;
+_sfc_main$2B.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/WordMaskEdit.vue");
-  return _sfc_setup$2v ? _sfc_setup$2v(props, ctx) : void 0;
+  return _sfc_setup$2B ? _sfc_setup$2B(props, ctx) : void 0;
 };
-const WordMaskEdit = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2v, [["__scopeId", "data-v-33b8a7ad"]]), { __name: "StudioWordMaskEdit" });
+const WordMaskEdit = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2B, [["__scopeId", "data-v-33b8a7ad"]]), { __name: "StudioWordMaskEdit" });
 const showGenerationProgress = (status, imageCheckStatus) => Boolean(status) && (status !== "completed" || imageCheckStatus === "unknown" || imageCheckStatus === "reject");
 const savedText = (value) => typeof value === "string" ? value.trim() : "";
 const storedGenerationModel = (result) => {
@@ -18415,7 +18614,7 @@ const storedGenerationModel = (result) => {
 };
 const storedGenerationCreatedAt = (result, history) => savedText(result.created_at) || savedText(history.find((item) => item.id === result.id && result.id != null)?.created_at) || "—";
 const loadedGenerationSize = (image) => image?.complete && image.naturalWidth > 0 && image.naturalHeight > 0 ? `${image.naturalWidth} × ${image.naturalHeight}` : "—";
-const _sfc_main$2u = /* @__PURE__ */ defineComponent({
+const _sfc_main$2A = /* @__PURE__ */ defineComponent({
   __name: "ResultPane",
   __ssrInlineRender: true,
   emits: ["openImage", "openImageMask", "openDetails", "openSettings"],
@@ -18797,14 +18996,14 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2u = _sfc_main$2u.setup;
-_sfc_main$2u.setup = (props, ctx) => {
+const _sfc_setup$2A = _sfc_main$2A.setup;
+_sfc_main$2A.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ResultPane.vue");
-  return _sfc_setup$2u ? _sfc_setup$2u(props, ctx) : void 0;
+  return _sfc_setup$2A ? _sfc_setup$2A(props, ctx) : void 0;
 };
-const ResultPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2u, [["__scopeId", "data-v-985747cd"]]), { __name: "StudioResultPane" });
-const _sfc_main$2t = /* @__PURE__ */ defineComponent({
+const ResultPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2A, [["__scopeId", "data-v-985747cd"]]), { __name: "StudioResultPane" });
+const _sfc_main$2z = /* @__PURE__ */ defineComponent({
   __name: "AnimaLLLitePanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -18884,14 +19083,14 @@ const _sfc_main$2t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2t = _sfc_main$2t.setup;
-_sfc_main$2t.setup = (props, ctx) => {
+const _sfc_setup$2z = _sfc_main$2z.setup;
+_sfc_main$2z.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/AnimaLLLitePanel.vue");
-  return _sfc_setup$2t ? _sfc_setup$2t(props, ctx) : void 0;
+  return _sfc_setup$2z ? _sfc_setup$2z(props, ctx) : void 0;
 };
-const AnimaLLLitePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2t, [["__scopeId", "data-v-604b2c4b"]]), { __name: "StudioAnimaLLLitePanel" });
-const _sfc_main$2s = /* @__PURE__ */ defineComponent({
+const AnimaLLLitePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2z, [["__scopeId", "data-v-604b2c4b"]]), { __name: "StudioAnimaLLLitePanel" });
+const _sfc_main$2y = /* @__PURE__ */ defineComponent({
   __name: "ControlNetPanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -19049,14 +19248,14 @@ const _sfc_main$2s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2s = _sfc_main$2s.setup;
-_sfc_main$2s.setup = (props, ctx) => {
+const _sfc_setup$2y = _sfc_main$2y.setup;
+_sfc_main$2y.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ControlNetPanel.vue");
-  return _sfc_setup$2s ? _sfc_setup$2s(props, ctx) : void 0;
+  return _sfc_setup$2y ? _sfc_setup$2y(props, ctx) : void 0;
 };
-const ControlNetPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2s, [["__scopeId", "data-v-2bc37f6c"]]), { __name: "StudioControlNetPanel" });
-const _sfc_main$2r = /* @__PURE__ */ defineComponent({
+const ControlNetPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2y, [["__scopeId", "data-v-2bc37f6c"]]), { __name: "StudioControlNetPanel" });
+const _sfc_main$2x = /* @__PURE__ */ defineComponent({
   __name: "DetailerPanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -19203,14 +19402,14 @@ const _sfc_main$2r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2r = _sfc_main$2r.setup;
-_sfc_main$2r.setup = (props, ctx) => {
+const _sfc_setup$2x = _sfc_main$2x.setup;
+_sfc_main$2x.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/DetailerPanel.vue");
-  return _sfc_setup$2r ? _sfc_setup$2r(props, ctx) : void 0;
+  return _sfc_setup$2x ? _sfc_setup$2x(props, ctx) : void 0;
 };
-const DetailerPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2r, [["__scopeId", "data-v-dc3a27e2"]]), { __name: "StudioDetailerPanel" });
-const _sfc_main$2q = /* @__PURE__ */ defineComponent({
+const DetailerPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2x, [["__scopeId", "data-v-dc3a27e2"]]), { __name: "StudioDetailerPanel" });
+const _sfc_main$2w = /* @__PURE__ */ defineComponent({
   __name: "ControlModulesInspector",
   __ssrInlineRender: true,
   props: {
@@ -19303,14 +19502,14 @@ const _sfc_main$2q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2q = _sfc_main$2q.setup;
-_sfc_main$2q.setup = (props, ctx) => {
+const _sfc_setup$2w = _sfc_main$2w.setup;
+_sfc_main$2w.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ControlModulesInspector.vue");
-  return _sfc_setup$2q ? _sfc_setup$2q(props, ctx) : void 0;
+  return _sfc_setup$2w ? _sfc_setup$2w(props, ctx) : void 0;
 };
-const ControlModulesInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2q, [["__scopeId", "data-v-dea710b3"]]), { __name: "StudioGenerateControlModulesInspector" });
-const _sfc_main$2p = /* @__PURE__ */ defineComponent({
+const ControlModulesInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2w, [["__scopeId", "data-v-dea710b3"]]), { __name: "StudioGenerateControlModulesInspector" });
+const _sfc_main$2v = /* @__PURE__ */ defineComponent({
   __name: "EnhancementInspector",
   __ssrInlineRender: true,
   props: {
@@ -19339,14 +19538,14 @@ const _sfc_main$2p = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2p = _sfc_main$2p.setup;
-_sfc_main$2p.setup = (props, ctx) => {
+const _sfc_setup$2v = _sfc_main$2v.setup;
+_sfc_main$2v.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/EnhancementInspector.vue");
-  return _sfc_setup$2p ? _sfc_setup$2p(props, ctx) : void 0;
+  return _sfc_setup$2v ? _sfc_setup$2v(props, ctx) : void 0;
 };
-const EnhancementInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2p, [["__scopeId", "data-v-4235174e"]]), { __name: "StudioGenerateEnhancementInspector" });
-const _sfc_main$2o = /* @__PURE__ */ defineComponent({
+const EnhancementInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2v, [["__scopeId", "data-v-4235174e"]]), { __name: "StudioGenerateEnhancementInspector" });
+const _sfc_main$2u = /* @__PURE__ */ defineComponent({
   __name: "RemasterSettingsPanel",
   __ssrInlineRender: true,
   props: {
@@ -19409,13 +19608,13 @@ const _sfc_main$2o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2o = _sfc_main$2o.setup;
-_sfc_main$2o.setup = (props, ctx) => {
+const _sfc_setup$2u = _sfc_main$2u.setup;
+_sfc_main$2u.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/RemasterSettingsPanel.vue");
-  return _sfc_setup$2o ? _sfc_setup$2o(props, ctx) : void 0;
+  return _sfc_setup$2u ? _sfc_setup$2u(props, ctx) : void 0;
 };
-const RemasterSettingsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2o, [["__scopeId", "data-v-f7e129f9"]]), { __name: "StudioRemasterSettingsPanel" });
+const RemasterSettingsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2u, [["__scopeId", "data-v-f7e129f9"]]), { __name: "StudioRemasterSettingsPanel" });
 const comparisonIsActive = (status) => ["queued", "running"].includes(status);
 const comparisonPair = (plan, pair) => (plan.display_orders[pair] ?? []).map((arm) => plan.cells.find((cell) => cell.pair === pair && cell.arm === arm)).filter((cell) => Boolean(cell));
 const comparisonImage = (cell) => cell.output_paths?.filter((path) => /\.(png|jpe?g|webp|avif)$/i.test(path)).at(-1) ?? "";
@@ -19957,7 +20156,7 @@ const useImageLibraryStore = defineStore("imageLibrary", {
     }
   }
 });
-const _sfc_main$2n = /* @__PURE__ */ defineComponent({
+const _sfc_main$2t = /* @__PURE__ */ defineComponent({
   __name: "PromptComparisonPanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -20167,14 +20366,14 @@ const _sfc_main$2n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2n = _sfc_main$2n.setup;
-_sfc_main$2n.setup = (props, ctx) => {
+const _sfc_setup$2t = _sfc_main$2t.setup;
+_sfc_main$2t.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/PromptComparisonPanel.vue");
-  return _sfc_setup$2n ? _sfc_setup$2n(props, ctx) : void 0;
+  return _sfc_setup$2t ? _sfc_setup$2t(props, ctx) : void 0;
 };
-const PromptComparisonPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2n, [["__scopeId", "data-v-40c37791"]]), { __name: "StudioGeneratePromptComparisonPanel" });
-const _sfc_main$2m = /* @__PURE__ */ defineComponent({
+const PromptComparisonPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2t, [["__scopeId", "data-v-40c37791"]]), { __name: "StudioGeneratePromptComparisonPanel" });
+const _sfc_main$2s = /* @__PURE__ */ defineComponent({
   __name: "ExpertToolsInspector",
   __ssrInlineRender: true,
   setup(__props) {
@@ -20279,13 +20478,13 @@ const _sfc_main$2m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2m = _sfc_main$2m.setup;
-_sfc_main$2m.setup = (props, ctx) => {
+const _sfc_setup$2s = _sfc_main$2s.setup;
+_sfc_main$2s.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ExpertToolsInspector.vue");
-  return _sfc_setup$2m ? _sfc_setup$2m(props, ctx) : void 0;
+  return _sfc_setup$2s ? _sfc_setup$2s(props, ctx) : void 0;
 };
-const ExpertToolsInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2m, [["__scopeId", "data-v-f1ae86bb"]]), { __name: "StudioGenerateExpertToolsInspector" });
+const ExpertToolsInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2s, [["__scopeId", "data-v-f1ae86bb"]]), { __name: "StudioGenerateExpertToolsInspector" });
 const useMediaModelCatalog = (domain) => {
   const items = ref([]);
   const loading = ref(false);
@@ -20325,7 +20524,7 @@ const useMediaModelCatalog = (domain) => {
     refresh
   };
 };
-const _sfc_main$2l = /* @__PURE__ */ defineComponent({
+const _sfc_main$2r = /* @__PURE__ */ defineComponent({
   __name: "GenerateBaseControlsPanel",
   __ssrInlineRender: true,
   props: {
@@ -20427,14 +20626,14 @@ const _sfc_main$2l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2l = _sfc_main$2l.setup;
-_sfc_main$2l.setup = (props, ctx) => {
+const _sfc_setup$2r = _sfc_main$2r.setup;
+_sfc_main$2r.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/GenerateBaseControlsPanel.vue");
-  return _sfc_setup$2l ? _sfc_setup$2l(props, ctx) : void 0;
+  return _sfc_setup$2r ? _sfc_setup$2r(props, ctx) : void 0;
 };
-const GenerateBaseControlsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2l, [["__scopeId", "data-v-1a8d2117"]]), { __name: "StudioGenerateBaseControlsPanel" });
-const _sfc_main$2k = /* @__PURE__ */ defineComponent({
+const GenerateBaseControlsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2r, [["__scopeId", "data-v-1a8d2117"]]), { __name: "StudioGenerateBaseControlsPanel" });
+const _sfc_main$2q = /* @__PURE__ */ defineComponent({
   __name: "GenerateModeSourcePanel",
   __ssrInlineRender: true,
   setup(__props) {
@@ -20530,13 +20729,13 @@ const _sfc_main$2k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2k = _sfc_main$2k.setup;
-_sfc_main$2k.setup = (props, ctx) => {
+const _sfc_setup$2q = _sfc_main$2q.setup;
+_sfc_main$2q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/GenerateModeSourcePanel.vue");
-  return _sfc_setup$2k ? _sfc_setup$2k(props, ctx) : void 0;
+  return _sfc_setup$2q ? _sfc_setup$2q(props, ctx) : void 0;
 };
-const GenerateModeSourcePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2k, [["__scopeId", "data-v-12d41b53"]]), { __name: "StudioGenerateModeSourcePanel" });
+const GenerateModeSourcePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2q, [["__scopeId", "data-v-12d41b53"]]), { __name: "StudioGenerateModeSourcePanel" });
 const HIRES_TARGET_STEP = 8;
 const positiveNumber = (value, fallback) => Number.isFinite(value) && value > 0 ? value : fallback;
 const snapTargetDimension = (value) => {
@@ -20563,7 +20762,7 @@ const hiresTargetSummary = (scale, width, height) => {
 const HIRES_SAME_CHECKPOINT = "Use same checkpoint";
 const HIRES_SAME_SAMPLER = "Use same sampler";
 const HIRES_SAME_SCHEDULER = "Use same scheduler";
-const _sfc_main$2j = /* @__PURE__ */ defineComponent({
+const _sfc_main$2p = /* @__PURE__ */ defineComponent({
   __name: "RuntimeSettingsPane",
   __ssrInlineRender: true,
   props: {
@@ -20959,14 +21158,14 @@ const _sfc_main$2j = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2j = _sfc_main$2j.setup;
-_sfc_main$2j.setup = (props, ctx) => {
+const _sfc_setup$2p = _sfc_main$2p.setup;
+_sfc_main$2p.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/RuntimeSettingsPane.vue");
-  return _sfc_setup$2j ? _sfc_setup$2j(props, ctx) : void 0;
+  return _sfc_setup$2p ? _sfc_setup$2p(props, ctx) : void 0;
 };
-const RuntimeSettingsPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2j, [["__scopeId", "data-v-e6ac1ed3"]]), { __name: "StudioRuntimeSettingsPane" });
-const _sfc_main$2i = /* @__PURE__ */ defineComponent({
+const RuntimeSettingsPane = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2p, [["__scopeId", "data-v-e6ac1ed3"]]), { __name: "StudioRuntimeSettingsPane" });
+const _sfc_main$2o = /* @__PURE__ */ defineComponent({
   __name: "ModelAdjustmentPanel",
   __ssrInlineRender: true,
   props: {
@@ -21010,14 +21209,14 @@ const _sfc_main$2i = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2i = _sfc_main$2i.setup;
-_sfc_main$2i.setup = (props, ctx) => {
+const _sfc_setup$2o = _sfc_main$2o.setup;
+_sfc_main$2o.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ModelAdjustmentPanel.vue");
-  return _sfc_setup$2i ? _sfc_setup$2i(props, ctx) : void 0;
+  return _sfc_setup$2o ? _sfc_setup$2o(props, ctx) : void 0;
 };
-const ModelAdjustmentPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2i, [["__scopeId", "data-v-6b641a12"]]), { __name: "StudioGenerateModelAdjustmentPanel" });
-const _sfc_main$2h = /* @__PURE__ */ defineComponent({
+const ModelAdjustmentPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2o, [["__scopeId", "data-v-6b641a12"]]), { __name: "StudioGenerateModelAdjustmentPanel" });
+const _sfc_main$2n = /* @__PURE__ */ defineComponent({
   __name: "GenerationSettingsDrawer",
   __ssrInlineRender: true,
   props: {
@@ -21040,6 +21239,7 @@ const _sfc_main$2h = /* @__PURE__ */ defineComponent({
     const entries = computed(() => [
       { id: "base-settings", label: t("generationInspector.baseSettings"), section: "base-settings" },
       { id: "hires", label: "Hires.fix", section: "enhancements", status: generation.hiresEnabled ? "ON" : "OFF" },
+      { id: "color-mura", label: t("colorMura.title"), section: "enhancements", status: generation.colorMuraEnabled ? t("colorMura." + generation.colorMuraStrength) : "OFF" },
       ...generation.profile === "sdxl" ? [{
         id: "adjustments",
         label: "FreeU / SAG",
@@ -21085,17 +21285,17 @@ const _sfc_main$2h = /* @__PURE__ */ defineComponent({
       _push(`<aside${ssrRenderAttrs(mergeProps({
         class: "generation-settings-drawer",
         "aria-label": unref(t)("generationOverview.settings")
-      }, _attrs))} data-v-48ac95f7><header data-v-48ac95f7><h2 tabindex="-1" data-v-48ac95f7>${ssrInterpolate(unref(t)("generationOverview.settings"))}</h2><button type="button" class="icon-button icon-button--close"${ssrRenderAttr("aria-label", unref(t)("common.close"))} data-v-48ac95f7>×</button></header><nav${ssrRenderAttr("aria-label", unref(t)("generationOverview.settings"))} data-v-48ac95f7><!--[-->`);
+      }, _attrs))} data-v-399a8cab><header data-v-399a8cab><h2 tabindex="-1" data-v-399a8cab>${ssrInterpolate(unref(t)("generationOverview.settings"))}</h2><button type="button" class="icon-button icon-button--close"${ssrRenderAttr("aria-label", unref(t)("common.close"))} data-v-399a8cab>×</button></header><nav${ssrRenderAttr("aria-label", unref(t)("generationOverview.settings"))} data-v-399a8cab><!--[-->`);
       ssrRenderList(unref(entries), (entry2) => {
-        _push(`<button type="button"${ssrRenderAttr("aria-label", entry2.label)}${ssrRenderAttr("aria-pressed", unref(active) === entry2.id)} data-v-48ac95f7><span data-v-48ac95f7>${ssrInterpolate(entry2.label)}</span>`);
+        _push(`<button type="button"${ssrRenderAttr("aria-label", entry2.label)}${ssrRenderAttr("aria-pressed", unref(active) === entry2.id)} data-v-399a8cab><span data-v-399a8cab>${ssrInterpolate(entry2.label)}</span>`);
         if (entry2.status) {
-          _push(`<small data-v-48ac95f7>${ssrInterpolate(entry2.status)}</small>`);
+          _push(`<small data-v-399a8cab>${ssrInterpolate(entry2.status)}</small>`);
         } else {
           _push(`<!---->`);
         }
         _push(`</button>`);
       });
-      _push(`<!--]--></nav><div class="generation-settings-drawer__content" data-v-48ac95f7>`);
+      _push(`<!--]--></nav><div class="generation-settings-drawer__content" data-v-399a8cab>`);
       if (unref(active) === "adjustments") {
         _push(`<!--[-->`);
         _push(ssrRenderComponent(ModelAdjustmentPanel, { kind: "freeu" }, null, _parent));
@@ -21124,7 +21324,22 @@ const _sfc_main$2h = /* @__PURE__ */ defineComponent({
       } else {
         _push(`<!---->`);
       }
-      _push(`<div style="${ssrRenderStyle(unref(active) !== "adjustments" && unref(active) !== "apg" && unref(active) !== "rega" && unref(active) !== "sag" && unref(active) !== "ssg" ? null : { display: "none" })}" data-v-48ac95f7>`);
+      if (unref(active) === "color-mura") {
+        _push(`<section class="setting-section" data-v-399a8cab><h3 data-v-399a8cab>${ssrInterpolate(unref(t)("colorMura.title"))}</h3><label class="check-field" data-v-399a8cab><input${ssrIncludeBooleanAttr(Array.isArray(unref(generation).colorMuraEnabled) ? ssrLooseContain(unref(generation).colorMuraEnabled, null) : unref(generation).colorMuraEnabled) ? " checked" : ""} type="checkbox" data-v-399a8cab> ${ssrInterpolate(unref(t)("colorMura.auto"))}</label>`);
+        if (unref(generation).colorMuraEnabled) {
+          _push(`<label class="field" data-v-399a8cab><span data-v-399a8cab>${ssrInterpolate(unref(t)("colorMura.strength"))}</span><select data-v-399a8cab><!--[-->`);
+          ssrRenderList(["weak", "medium", "strong"], (s) => {
+            _push(`<option${ssrRenderAttr("value", s)} data-v-399a8cab${ssrIncludeBooleanAttr(Array.isArray(unref(generation).colorMuraStrength) ? ssrLooseContain(unref(generation).colorMuraStrength, s) : ssrLooseEqual(unref(generation).colorMuraStrength, s)) ? " selected" : ""}>${ssrInterpolate(unref(t)("colorMura." + s))}</option>`);
+          });
+          _push(`<!--]--></select></label>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`<p data-v-399a8cab>${ssrInterpolate(unref(t)("colorMura.help"))}</p><label class="check-field" data-v-399a8cab><input${ssrIncludeBooleanAttr(Array.isArray(unref(generation).recordEnhancementStages) ? ssrLooseContain(unref(generation).recordEnhancementStages, null) : unref(generation).recordEnhancementStages) ? " checked" : ""} type="checkbox" data-v-399a8cab> ${ssrInterpolate(unref(t)("stages.record"))}</label></section>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`<div style="${ssrRenderStyle(unref(active) !== "color-mura" && unref(active) !== "adjustments" && unref(active) !== "apg" && unref(active) !== "rega" && unref(active) !== "sag" && unref(active) !== "ssg" ? null : { display: "none" })}" data-v-399a8cab>`);
       _push(ssrRenderComponent(RuntimeSettingsPane, {
         ref_key: "settingsPane",
         ref: settingsPane,
@@ -21139,14 +21354,14 @@ const _sfc_main$2h = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2h = _sfc_main$2h.setup;
-_sfc_main$2h.setup = (props, ctx) => {
+const _sfc_setup$2n = _sfc_main$2n.setup;
+_sfc_main$2n.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/GenerationSettingsDrawer.vue");
-  return _sfc_setup$2h ? _sfc_setup$2h(props, ctx) : void 0;
+  return _sfc_setup$2n ? _sfc_setup$2n(props, ctx) : void 0;
 };
-const GenerationSettingsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2h, [["__scopeId", "data-v-48ac95f7"]]), { __name: "StudioGenerateGenerationSettingsDrawer" });
-const _sfc_main$2g = /* @__PURE__ */ defineComponent({
+const GenerationSettingsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2n, [["__scopeId", "data-v-399a8cab"]]), { __name: "StudioGenerateGenerationSettingsDrawer" });
+const _sfc_main$2m = /* @__PURE__ */ defineComponent({
   __name: "ResultDetailsDrawer",
   __ssrInlineRender: true,
   props: {
@@ -21232,13 +21447,13 @@ const _sfc_main$2g = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2g = _sfc_main$2g.setup;
-_sfc_main$2g.setup = (props, ctx) => {
+const _sfc_setup$2m = _sfc_main$2m.setup;
+_sfc_main$2m.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ResultDetailsDrawer.vue");
-  return _sfc_setup$2g ? _sfc_setup$2g(props, ctx) : void 0;
+  return _sfc_setup$2m ? _sfc_setup$2m(props, ctx) : void 0;
 };
-const ResultDetailsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2g, [["__scopeId", "data-v-c2e609cf"]]), { __name: "StudioGenerateResultDetailsDrawer" });
+const ResultDetailsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2m, [["__scopeId", "data-v-c2e609cf"]]), { __name: "StudioGenerateResultDetailsDrawer" });
 const ASTERIA_EXTENSION_FRONTEND_CONTRACT = "asteria.extension.frontend.v1";
 class ExtensionModuleLoadError extends Error {
   constructor(code) {
@@ -21333,7 +21548,7 @@ const STUDIO_WORKSPACE_IDS = [
   "settings"
 ];
 const isStudioWorkspaceId = (value) => STUDIO_WORKSPACE_IDS.some((id) => id === value);
-const _sfc_main$2f = /* @__PURE__ */ defineComponent({
+const _sfc_main$2l = /* @__PURE__ */ defineComponent({
   __name: "FullAccessExtensionHost",
   __ssrInlineRender: true,
   props: {
@@ -21420,13 +21635,13 @@ const _sfc_main$2f = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2f = _sfc_main$2f.setup;
-_sfc_main$2f.setup = (props, ctx) => {
+const _sfc_setup$2l = _sfc_main$2l.setup;
+_sfc_main$2l.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/FullAccessExtensionHost.vue");
-  return _sfc_setup$2f ? _sfc_setup$2f(props, ctx) : void 0;
+  return _sfc_setup$2l ? _sfc_setup$2l(props, ctx) : void 0;
 };
-const FullAccessExtensionHost = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2f, [["__scopeId", "data-v-b387b4b0"]]), { __name: "StudioExtensionsFullAccessExtensionHost" });
+const FullAccessExtensionHost = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2l, [["__scopeId", "data-v-b387b4b0"]]), { __name: "StudioExtensionsFullAccessExtensionHost" });
 const STANDARD_EXTENSION_FRAME_PATH_PREFIX = "/api/extensions/standard-frame/";
 const NONCE = /^[a-f0-9]{64}$/;
 const createStandardExtensionNonce = () => {
@@ -21475,7 +21690,7 @@ const useAsteriaTheme = () => {
     initialize
   };
 };
-const _sfc_main$2e = /* @__PURE__ */ defineComponent({
+const _sfc_main$2k = /* @__PURE__ */ defineComponent({
   __name: "StandardExtensionFrame",
   __ssrInlineRender: true,
   props: {
@@ -21557,14 +21772,14 @@ const _sfc_main$2e = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2e = _sfc_main$2e.setup;
-_sfc_main$2e.setup = (props, ctx) => {
+const _sfc_setup$2k = _sfc_main$2k.setup;
+_sfc_main$2k.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/StandardExtensionFrame.vue");
-  return _sfc_setup$2e ? _sfc_setup$2e(props, ctx) : void 0;
+  return _sfc_setup$2k ? _sfc_setup$2k(props, ctx) : void 0;
 };
-const StandardExtensionFrame = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2e, [["__scopeId", "data-v-a812e459"]]), { __name: "StudioExtensionsStandardExtensionFrame" });
-const _sfc_main$2d = /* @__PURE__ */ defineComponent({
+const StandardExtensionFrame = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2k, [["__scopeId", "data-v-a812e459"]]), { __name: "StudioExtensionsStandardExtensionFrame" });
+const _sfc_main$2j = /* @__PURE__ */ defineComponent({
   __name: "ExtensionContributionHost",
   __ssrInlineRender: true,
   props: {
@@ -21598,13 +21813,13 @@ const _sfc_main$2d = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2d = _sfc_main$2d.setup;
-_sfc_main$2d.setup = (props, ctx) => {
+const _sfc_setup$2j = _sfc_main$2j.setup;
+_sfc_main$2j.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionContributionHost.vue");
-  return _sfc_setup$2d ? _sfc_setup$2d(props, ctx) : void 0;
+  return _sfc_setup$2j ? _sfc_setup$2j(props, ctx) : void 0;
 };
-const ExtensionContributionHost = Object.assign(_sfc_main$2d, { __name: "StudioExtensionsExtensionContributionHost" });
+const ExtensionContributionHost = Object.assign(_sfc_main$2j, { __name: "StudioExtensionsExtensionContributionHost" });
 const EXTENSION_PANEL_SURFACES = [
   "generate.inspector_panel",
   "image_edit.inspector_panel",
@@ -21966,7 +22181,7 @@ const useExtensionsStore = defineStore("extensions", {
     }
   }
 });
-const _sfc_main$2c = /* @__PURE__ */ defineComponent({
+const _sfc_main$2i = /* @__PURE__ */ defineComponent({
   __name: "ExtensionSurfaceDock",
   __ssrInlineRender: true,
   props: {
@@ -21999,14 +22214,14 @@ const _sfc_main$2c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2c = _sfc_main$2c.setup;
-_sfc_main$2c.setup = (props, ctx) => {
+const _sfc_setup$2i = _sfc_main$2i.setup;
+_sfc_main$2i.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionSurfaceDock.vue");
-  return _sfc_setup$2c ? _sfc_setup$2c(props, ctx) : void 0;
+  return _sfc_setup$2i ? _sfc_setup$2i(props, ctx) : void 0;
 };
-const ExtensionSurfaceDock = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2c, [["__scopeId", "data-v-36278985"]]), { __name: "StudioExtensionsExtensionSurfaceDock" });
-const _sfc_main$2b = /* @__PURE__ */ defineComponent({
+const ExtensionSurfaceDock = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2i, [["__scopeId", "data-v-36278985"]]), { __name: "StudioExtensionsExtensionSurfaceDock" });
+const _sfc_main$2h = /* @__PURE__ */ defineComponent({
   __name: "GenerateWorkspace",
   __ssrInlineRender: true,
   emits: ["openHelp", "openImage", "openImageMask", "openSettings", "openImageMetadata", "openModelSettings"],
@@ -22086,13 +22301,13 @@ const _sfc_main$2b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2b = _sfc_main$2b.setup;
-_sfc_main$2b.setup = (props, ctx) => {
+const _sfc_setup$2h = _sfc_main$2h.setup;
+_sfc_main$2h.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/GenerateWorkspace.vue");
-  return _sfc_setup$2b ? _sfc_setup$2b(props, ctx) : void 0;
+  return _sfc_setup$2h ? _sfc_setup$2h(props, ctx) : void 0;
 };
-const GenerateWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2b, [["__scopeId", "data-v-788fabf3"]]), { __name: "StudioGenerateWorkspace" });
+const GenerateWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2h, [["__scopeId", "data-v-788fabf3"]]), { __name: "StudioGenerateWorkspace" });
 function profileModelOptions(items, profile, descriptors) {
   return items.filter((item) => {
     if (/\.json$/i.test(item.relative_path ?? item.path)) return false;
@@ -22150,7 +22365,76 @@ const buildAnimaDiffusionOptions = (library, descriptors, selectedPath) => {
   };
   return [fallback, ...verified];
 };
-const _sfc_main$2a = /* @__PURE__ */ defineComponent({
+const normalizedPath = (value) => value.replace(/\\/g, "/").toLocaleLowerCase("en-US");
+const slotForAnimaComponentRole = {
+  native_text_encoder: "text_encoder",
+  qwen35_text_encoder: "qwen35_text_encoder",
+  progressive_adapter: "progressive_adapter",
+  vae: "vae"
+};
+const resolveCatalogVerifiedAnimaSelections = (selectedDiffusionPath, library, descriptors) => {
+  const selectedItem = library.find((item) => normalizedPath(item.path) === normalizedPath(selectedDiffusionPath));
+  if (!selectedItem?.stable_model_id) return null;
+  const diffusionDescriptors = descriptors.filter((descriptor) => descriptor.stable_asset_id === selectedItem.stable_model_id && descriptor.architecture === "anima" && descriptor.component_role === "diffusion_model" && descriptor.compatibility === "supported" && Boolean(descriptor.variant));
+  if (diffusionDescriptors.length !== 1) return null;
+  const diffusionDescriptor = diffusionDescriptors[0];
+  const variant = diffusionDescriptor.variant;
+  const requiredRoles = diffusionDescriptor.required_component_roles ?? [];
+  const selections = {
+    diffusion_model: selectedDiffusionPath,
+    qwen35_text_encoder: "",
+    progressive_adapter: ""
+  };
+  for (const role of requiredRoles) {
+    const slotId = slotForAnimaComponentRole[role];
+    if (!slotId) return null;
+    const compatibleStableIds = new Set(
+      descriptors.filter((descriptor) => descriptor.architecture === "anima" && descriptor.component_role === role && descriptor.compatibility === "supported" && (descriptor.variant === variant || descriptor.compatible_variant_ids?.includes(variant))).map((descriptor) => descriptor.stable_asset_id)
+    );
+    const matchingPaths = Array.from(new Set(
+      library.filter((item) => Boolean(item.stable_model_id) && compatibleStableIds.has(item.stable_model_id)).map((item) => item.path)
+    ));
+    if (matchingPaths.length !== 1) return null;
+    selections[slotId] = matchingPaths[0];
+  }
+  return selections;
+};
+const resolveManagedAnimaBundleSelections = (selectedDiffusionPath, bundles, dependencies, library = [], descriptors = []) => {
+  const byId = new Map(dependencies.map((dependency) => [dependency.id, dependency]));
+  const matching = bundles.filter((bundle) => {
+    const dependencyId = bundle.components.diffusion_model;
+    const dependency = dependencyId ? byId.get(dependencyId) : null;
+    return Boolean(
+      dependency && dependency.status === "installed" && normalizedPath(dependency.path) === normalizedPath(selectedDiffusionPath)
+    );
+  });
+  if (matching.length !== 1) {
+    return resolveCatalogVerifiedAnimaSelections(selectedDiffusionPath, library, descriptors);
+  }
+  return {
+    qwen35_text_encoder: "",
+    progressive_adapter: "",
+    ...Object.fromEntries(
+      Object.entries(matching[0].components).map(([slotId, dependencyId]) => [slotId, byId.get(dependencyId)]).filter((entry2) => entry2[1]?.status === "installed").map(([slotId, dependency]) => [slotId, dependency.path])
+    )
+  };
+};
+function useGenerationModelSlot() {
+  const generation = useGenerationStore(), dependencies = useModelDependenciesStore();
+  return (slotId, path, catalog) => {
+    dependencies.setSelection(slotId, path);
+    if (generation.profile !== "anima" || slotId !== "diffusion_model") return;
+    const bundle = resolveManagedAnimaBundleSelections(
+      path,
+      dependencies.selectedProfile("anima")?.managed_model_bundles ?? [],
+      dependencies.dependencies,
+      dependencies.library,
+      [...catalog]
+    );
+    for (const [id, component] of Object.entries(bundle ?? {})) dependencies.setSelection(id, component);
+  };
+}
+const _sfc_main$2g = /* @__PURE__ */ defineComponent({
   __name: "ModelSettingsPanel",
   __ssrInlineRender: true,
   props: {
@@ -22158,12 +22442,14 @@ const _sfc_main$2a = /* @__PURE__ */ defineComponent({
     showPreset: { type: Boolean, default: true }
   },
   setup(__props) {
+    const openModelMedia = inject(openModelMediaKey);
     const generation = useGenerationStore();
     const modelDependencies = useModelDependenciesStore();
     const runtime = useRuntimeStore();
     const imageModelCatalog = useMediaModelCatalog("image");
     const { t } = useAsteriaI18n();
     const modelAssetError = ref("");
+    useGenerationModelSlot();
     const refreshingModelAssets = ref(false);
     const modelSearch = ref("");
     const basicNativeProfile = computed(() => isBasicNativeImageProfile(generation.profile));
@@ -22245,95 +22531,101 @@ const _sfc_main$2a = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: ["model-bar", { "model-bar--embedded": __props.embedded }],
         "aria-label": unref(t)("modelSettings.aria")
-      }, _attrs))} data-v-d907f1b0>`);
+      }, _attrs))} data-v-3bc5dc32>`);
       if (unref(basicNativeProfile)) {
-        _push(`<p class="field-hint" data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.basicNativeSupport"))}</p>`);
+        _push(`<p class="field-hint" data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.basicNativeSupport"))}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<label class="field model-bar__search" data-v-d907f1b0><span data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.searchModels"))}</span><input${ssrRenderAttr("value", unref(modelSearch))} type="search"${ssrRenderAttr("placeholder", unref(t)("modelSettings.searchModelsPlaceholder"))} data-v-d907f1b0></label><div class="model-bar__primary" data-v-d907f1b0><label class="field slot-field model-bar__field model-bar__profile" data-v-d907f1b0><span data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.modelProfile"))}</span><select${ssrRenderAttr("value", unref(generation).profile)} data-model-profile-select${ssrIncludeBooleanAttr(unref(modelDependencies).loading || unref(modelDependencies).profiles.length === 0) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("modelSettings.modelProfile"))} data-v-d907f1b0><!--[-->`);
+      _push(`<label class="field model-bar__search" data-v-3bc5dc32><span data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.searchModels"))}</span><input${ssrRenderAttr("value", unref(modelSearch))} type="search"${ssrRenderAttr("placeholder", unref(t)("modelSettings.searchModelsPlaceholder"))} data-v-3bc5dc32></label>`);
+      if (unref(openModelMedia)) {
+        _push(`<button type="button" data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelMedia.find"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`<div class="model-bar__primary" data-v-3bc5dc32><label class="field slot-field model-bar__field model-bar__profile" data-v-3bc5dc32><span data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.modelProfile"))}</span><select${ssrRenderAttr("value", unref(generation).profile)} data-model-profile-select${ssrIncludeBooleanAttr(unref(modelDependencies).loading || unref(modelDependencies).profiles.length === 0) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("modelSettings.modelProfile"))} data-v-3bc5dc32><!--[-->`);
       ssrRenderList(unref(modelDependencies).profiles, (profile) => {
-        _push(`<option${ssrRenderAttr("value", profile.id)} data-v-d907f1b0>${ssrInterpolate(profile.label)}</option>`);
+        _push(`<option${ssrRenderAttr("value", profile.id)} data-v-3bc5dc32>${ssrInterpolate(profile.label)}</option>`);
       });
       _push(`<!--]--></select></label><!--[-->`);
       ssrRenderList(unref(primaryModelSlots), (slot) => {
-        _push(`<label class="${ssrRenderClass(["field", "slot-field", "model-bar__field", `model-bar__slot--${slot.id}`])}" data-v-d907f1b0><span data-v-d907f1b0>${ssrInterpolate(slot.label)}</span>`);
+        _push(`<label class="${ssrRenderClass(["field", "slot-field", "model-bar__field", `model-bar__slot--${slot.id}`])}" data-v-3bc5dc32><span data-v-3bc5dc32>${ssrInterpolate(slot.label)}</span>`);
         if (usesModelSelect(slot)) {
-          _push(`<select${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady) || (unref(basicNativeProfile) || unref(generation).profile === "anima" && slot.id === "diffusion_model") && unref(imageModelCatalog).loading.value) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)} data-v-d907f1b0><option value="" data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.unselected"))}</option><!--[-->`);
+          _push(`<select${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady) || (unref(basicNativeProfile) || unref(generation).profile === "anima" && slot.id === "diffusion_model") && unref(imageModelCatalog).loading.value) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)} data-v-3bc5dc32><option value="" data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.unselected"))}</option><!--[-->`);
           ssrRenderList(filteredSlotOptions(slot), (item) => {
-            _push(`<option${ssrRenderAttr("value", item.path)} data-v-d907f1b0>${ssrInterpolate(modelOptionLabel(item, slot))}</option>`);
+            _push(`<option${ssrRenderAttr("value", item.path)} data-v-3bc5dc32>${ssrInterpolate(modelOptionLabel(item, slot))}</option>`);
           });
           _push(`<!--]--></select>`);
         } else {
-          _push(`<input${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady)) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)}${ssrRenderAttr("placeholder", unref(t)("modelSettings.filePathPlaceholder", { type: slot.type }))} data-v-d907f1b0>`);
+          _push(`<input${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady)) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)}${ssrRenderAttr("placeholder", unref(t)("modelSettings.filePathPlaceholder", { type: slot.type }))} data-v-3bc5dc32>`);
         }
         _push(`</label>`);
       });
       _push(`<!--]-->`);
       if (!__props.embedded) {
-        _push(`<div class="model-bar__slot-status" data-v-d907f1b0><span data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.modelSlots"))}</span><strong data-v-d907f1b0>${ssrInterpolate(unref(selectedSlotCount))} / ${ssrInterpolate(unref(activeProfile)?.model_slots.length ?? 0)}</strong></div>`);
+        _push(`<div class="model-bar__slot-status" data-v-3bc5dc32><span data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.modelSlots"))}</span><strong data-v-3bc5dc32>${ssrInterpolate(unref(selectedSlotCount))} / ${ssrInterpolate(unref(activeProfile)?.model_slots.length ?? 0)}</strong></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="model-bar__actions" data-v-d907f1b0><button${ssrRenderAttrs(mergeProps({
+      _push(`<div class="model-bar__actions" data-v-3bc5dc32><button${ssrRenderAttrs(mergeProps({
         type: "button",
         disabled: unref(refreshingModelAssets) || unref(modelDependencies).loading || unref(runtime).loading
-      }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(t)("modelSettings.refreshHelp"))))} data-v-d907f1b0>${ssrInterpolate(unref(refreshingModelAssets) ? unref(t)("modelSettings.refreshing") : unref(t)("modelSettings.refresh"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady)) ? " disabled" : ""} data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.save"))}</button></div></div>`);
+      }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(t)("modelSettings.refreshHelp"))))} data-v-3bc5dc32>${ssrInterpolate(unref(refreshingModelAssets) ? unref(t)("modelSettings.refreshing") : unref(t)("modelSettings.refresh"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady)) ? " disabled" : ""} data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.save"))}</button></div></div>`);
       if (!unref(activeProfile)) {
-        _push(`<div class="model-bar__recovery" role="status" data-v-d907f1b0><strong data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.profileUnavailable"))}</strong><small data-v-d907f1b0>${ssrInterpolate(unref(modelDependencies).error || unref(t)("modelSettings.profileUnavailableHelp"))}</small></div>`);
+        _push(`<div class="model-bar__recovery" role="status" data-v-3bc5dc32><strong data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.profileUnavailable"))}</strong><small data-v-3bc5dc32>${ssrInterpolate(unref(modelDependencies).error || unref(t)("modelSettings.profileUnavailableHelp"))}</small></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(modelAssetError)) {
-        _push(`<div class="model-bar__message-row" data-v-d907f1b0><p class="error" aria-live="assertive" data-v-d907f1b0>${ssrInterpolate(unref(modelAssetError))}</p></div>`);
+        _push(`<div class="model-bar__message-row" data-v-3bc5dc32><p class="error" aria-live="assertive" data-v-3bc5dc32>${ssrInterpolate(unref(modelAssetError))}</p></div>`);
       } else {
         _push(`<!---->`);
       }
       if ((unref(generation).profile === "anima" || unref(basicNativeProfile)) && unref(imageModelCatalog).error.value) {
-        _push(`<div class="model-bar__message-row" data-v-d907f1b0><p class="error" aria-live="assertive" data-v-d907f1b0>${ssrInterpolate(unref(imageModelCatalog).error.value)}</p></div>`);
+        _push(`<div class="model-bar__message-row" data-v-3bc5dc32><p class="error" aria-live="assertive" data-v-3bc5dc32>${ssrInterpolate(unref(imageModelCatalog).error.value)}</p></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(selectedAnimaDiffusion)) {
-        _push(`<div class="model-bar__message-row" role="status" data-v-d907f1b0><p class="muted" data-v-d907f1b0>${ssrInterpolate(animaVariantLabel(unref(selectedAnimaDiffusion).variant))}</p></div>`);
+        _push(`<div class="model-bar__message-row" role="status" data-v-3bc5dc32><p class="muted" data-v-3bc5dc32>${ssrInterpolate(animaVariantLabel(unref(selectedAnimaDiffusion).variant))}</p></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(anima38MissingComponentLabels).length) {
-        _push(`<div class="model-bar__recovery" role="status" data-v-d907f1b0><strong data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.anima38ComponentsRequired"))}</strong><small data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.anima38ComponentsHelp", { components: unref(anima38MissingComponentLabels).join(" / ") }))}</small></div>`);
+        _push(`<div class="model-bar__recovery" role="status" data-v-3bc5dc32><strong data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.anima38ComponentsRequired"))}</strong><small data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.anima38ComponentsHelp", { components: unref(anima38MissingComponentLabels).join(" / ") }))}</small></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(missingProfileDependencies).length) {
-        _push(`<div class="slot-dependency-checklist"${ssrRenderAttr("aria-label", unref(t)("modelSettings.missingAssetsAria"))} data-v-d907f1b0><div data-v-d907f1b0><strong data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.missingAssets"))}</strong><small data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.missingAssetsHelp"))}</small></div><ul data-v-d907f1b0><!--[-->`);
+        _push(`<div class="slot-dependency-checklist"${ssrRenderAttr("aria-label", unref(t)("modelSettings.missingAssetsAria"))} data-v-3bc5dc32><div data-v-3bc5dc32><strong data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.missingAssets"))}</strong><small data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.missingAssetsHelp"))}</small></div><ul data-v-3bc5dc32><!--[-->`);
         ssrRenderList(unref(missingProfileDependencies), (dependency) => {
-          _push(`<li data-v-d907f1b0><span data-v-d907f1b0><strong data-v-d907f1b0>${ssrInterpolate(dependency.label)}</strong></span></li>`);
+          _push(`<li data-v-3bc5dc32><span data-v-3bc5dc32><strong data-v-3bc5dc32>${ssrInterpolate(dependency.label)}</strong></span></li>`);
         });
         _push(`<!--]--></ul></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(missingFeatureDependencies).length) {
-        _push(`<div class="model-bar__optional-assets" data-v-d907f1b0><strong data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.optionalFeatureAssets"))}</strong><small data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.optionalFeatureAssetsHelp"))}</small><ul data-v-d907f1b0><!--[-->`);
+        _push(`<div class="model-bar__optional-assets" data-v-3bc5dc32><strong data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.optionalFeatureAssets"))}</strong><small data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.optionalFeatureAssetsHelp"))}</small><ul data-v-3bc5dc32><!--[-->`);
         ssrRenderList(unref(missingFeatureDependencies), (dependency) => {
-          _push(`<li data-v-d907f1b0>${ssrInterpolate(dependency.label)}</li>`);
+          _push(`<li data-v-3bc5dc32>${ssrInterpolate(dependency.label)}</li>`);
         });
         _push(`<!--]--></ul></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(secondaryModelSlots).length) {
-        _push(`<details class="model-bar__extra" data-v-d907f1b0><summary data-v-d907f1b0><span data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.moreSlots"))}</span><small data-v-d907f1b0>${ssrInterpolate(unref(selectedSlotCount))} / ${ssrInterpolate(unref(activeProfile)?.model_slots.length ?? 0)}</small></summary><div class="model-bar__extra-grid" data-v-d907f1b0><!--[-->`);
+        _push(`<details class="model-bar__extra" data-v-3bc5dc32><summary data-v-3bc5dc32><span data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.moreSlots"))}</span><small data-v-3bc5dc32>${ssrInterpolate(unref(selectedSlotCount))} / ${ssrInterpolate(unref(activeProfile)?.model_slots.length ?? 0)}</small></summary><div class="model-bar__extra-grid" data-v-3bc5dc32><!--[-->`);
         ssrRenderList(unref(secondaryModelSlots), (slot) => {
-          _push(`<label class="field slot-field model-bar__field" data-v-d907f1b0><span data-v-d907f1b0>${ssrInterpolate(slot.label)}</span>`);
+          _push(`<label class="field slot-field model-bar__field" data-v-3bc5dc32><span data-v-3bc5dc32>${ssrInterpolate(slot.label)}</span>`);
           if (usesModelSelect(slot)) {
-            _push(`<select${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady) || unref(basicNativeProfile) && unref(imageModelCatalog).loading.value) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)} data-v-d907f1b0><option value="" data-v-d907f1b0>${ssrInterpolate(unref(t)("modelSettings.unselected"))}</option><!--[-->`);
+            _push(`<select${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady) || unref(basicNativeProfile) && unref(imageModelCatalog).loading.value) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)} data-v-3bc5dc32><option value="" data-v-3bc5dc32>${ssrInterpolate(unref(t)("modelSettings.unselected"))}</option><!--[-->`);
             ssrRenderList(filteredSlotOptions(slot), (item) => {
-              _push(`<option${ssrRenderAttr("value", item.path)} data-v-d907f1b0>${ssrInterpolate(modelOptionLabel(item, slot))}</option>`);
+              _push(`<option${ssrRenderAttr("value", item.path)} data-v-3bc5dc32>${ssrInterpolate(modelOptionLabel(item, slot))}</option>`);
             });
             _push(`<!--]--></select>`);
           } else {
-            _push(`<input${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady)) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)}${ssrRenderAttr("placeholder", unref(t)("modelSettings.filePathPlaceholder", { type: slot.type }))} data-v-d907f1b0>`);
+            _push(`<input${ssrRenderAttr("value", unref(modelDependencies).selections[slot.id])}${ssrIncludeBooleanAttr(unref(modelDependencies).saving || !unref(modelSelectionReady)) ? " disabled" : ""}${ssrRenderAttr("aria-label", slot.label)}${ssrRenderAttr("placeholder", unref(t)("modelSettings.filePathPlaceholder", { type: slot.type }))} data-v-3bc5dc32>`);
           }
           _push(`</label>`);
         });
@@ -22350,14 +22642,14 @@ const _sfc_main$2a = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$2a = _sfc_main$2a.setup;
-_sfc_main$2a.setup = (props, ctx) => {
+const _sfc_setup$2g = _sfc_main$2g.setup;
+_sfc_main$2g.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ModelSettingsPanel.vue");
-  return _sfc_setup$2a ? _sfc_setup$2a(props, ctx) : void 0;
+  return _sfc_setup$2g ? _sfc_setup$2g(props, ctx) : void 0;
 };
-const ModelSettingsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2a, [["__scopeId", "data-v-d907f1b0"]]), { __name: "StudioModelSettingsPanel" });
-const _sfc_main$29 = /* @__PURE__ */ defineComponent({
+const ModelSettingsPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2g, [["__scopeId", "data-v-3bc5dc32"]]), { __name: "StudioModelSettingsPanel" });
+const _sfc_main$2f = /* @__PURE__ */ defineComponent({
   __name: "ModelSettingsDrawer",
   __ssrInlineRender: true,
   props: {
@@ -22385,14 +22677,14 @@ const _sfc_main$29 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$29 = _sfc_main$29.setup;
-_sfc_main$29.setup = (props, ctx) => {
+const _sfc_setup$2f = _sfc_main$2f.setup;
+_sfc_main$2f.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/ModelSettingsDrawer.vue");
-  return _sfc_setup$29 ? _sfc_setup$29(props, ctx) : void 0;
+  return _sfc_setup$2f ? _sfc_setup$2f(props, ctx) : void 0;
 };
-const ModelSettingsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$29, [["__scopeId", "data-v-6a25949e"]]), { __name: "StudioGenerateModelSettingsDrawer" });
-const _sfc_main$28 = /* @__PURE__ */ defineComponent({
+const ModelSettingsDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2f, [["__scopeId", "data-v-6a25949e"]]), { __name: "StudioGenerateModelSettingsDrawer" });
+const _sfc_main$2e = /* @__PURE__ */ defineComponent({
   __name: "RepeatLimitsDialog",
   __ssrInlineRender: true,
   props: {
@@ -22422,14 +22714,14 @@ const _sfc_main$28 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$28 = _sfc_main$28.setup;
-_sfc_main$28.setup = (props, ctx) => {
+const _sfc_setup$2e = _sfc_main$2e.setup;
+_sfc_main$2e.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/RepeatLimitsDialog.vue");
-  return _sfc_setup$28 ? _sfc_setup$28(props, ctx) : void 0;
+  return _sfc_setup$2e ? _sfc_setup$2e(props, ctx) : void 0;
 };
-const RepeatLimitsDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$28, [["__scopeId", "data-v-243640f8"]]), { __name: "StudioGenerateRepeatLimitsDialog" });
-const _sfc_main$27 = /* @__PURE__ */ defineComponent({
+const RepeatLimitsDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2e, [["__scopeId", "data-v-243640f8"]]), { __name: "StudioGenerateRepeatLimitsDialog" });
+const _sfc_main$2d = /* @__PURE__ */ defineComponent({
   __name: "HelpArticleCanvas",
   __ssrInlineRender: true,
   props: {
@@ -22484,14 +22776,14 @@ const _sfc_main$27 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$27 = _sfc_main$27.setup;
-_sfc_main$27.setup = (props, ctx) => {
+const _sfc_setup$2d = _sfc_main$2d.setup;
+_sfc_main$2d.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/help/HelpArticleCanvas.vue");
-  return _sfc_setup$27 ? _sfc_setup$27(props, ctx) : void 0;
+  return _sfc_setup$2d ? _sfc_setup$2d(props, ctx) : void 0;
 };
-const HelpArticleCanvas = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$27, [["__scopeId", "data-v-0bf1e24f"]]), { __name: "StudioHelpArticleCanvas" });
-const _sfc_main$26 = /* @__PURE__ */ defineComponent({
+const HelpArticleCanvas = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2d, [["__scopeId", "data-v-0bf1e24f"]]), { __name: "StudioHelpArticleCanvas" });
+const _sfc_main$2c = /* @__PURE__ */ defineComponent({
   __name: "HelpRelatedActions",
   __ssrInlineRender: true,
   emits: ["open-related-action"],
@@ -22505,14 +22797,14 @@ const _sfc_main$26 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$26 = _sfc_main$26.setup;
-_sfc_main$26.setup = (props, ctx) => {
+const _sfc_setup$2c = _sfc_main$2c.setup;
+_sfc_main$2c.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/help/HelpRelatedActions.vue");
-  return _sfc_setup$26 ? _sfc_setup$26(props, ctx) : void 0;
+  return _sfc_setup$2c ? _sfc_setup$2c(props, ctx) : void 0;
 };
-const HelpRelatedActions = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$26, [["__scopeId", "data-v-7f413803"]]), { __name: "StudioHelpRelatedActions" });
-const _sfc_main$25 = /* @__PURE__ */ defineComponent({
+const HelpRelatedActions = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2c, [["__scopeId", "data-v-7f413803"]]), { __name: "StudioHelpRelatedActions" });
+const _sfc_main$2b = /* @__PURE__ */ defineComponent({
   __name: "HelpTopicRail",
   __ssrInlineRender: true,
   props: {
@@ -22545,13 +22837,13 @@ const _sfc_main$25 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$25 = _sfc_main$25.setup;
-_sfc_main$25.setup = (props, ctx) => {
+const _sfc_setup$2b = _sfc_main$2b.setup;
+_sfc_main$2b.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/help/HelpTopicRail.vue");
-  return _sfc_setup$25 ? _sfc_setup$25(props, ctx) : void 0;
+  return _sfc_setup$2b ? _sfc_setup$2b(props, ctx) : void 0;
 };
-const HelpTopicRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$25, [["__scopeId", "data-v-4ba9bfc1"]]), { __name: "StudioHelpTopicRail" });
+const HelpTopicRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2b, [["__scopeId", "data-v-4ba9bfc1"]]), { __name: "StudioHelpTopicRail" });
 const generateHelp = {
   "ja": {
     id: "generate",
@@ -22797,6 +23089,19 @@ const generateHelp = {
             "caption": "Darkモードの日本語画面。選んだ生成段階の入力記録を確認します。"
           }
         ]
+      },
+      {
+        id: "generate-color-smoothing",
+        title: "生成後に色ムラを整える",
+        menuLabel: "生成後の色ムラ補正",
+        body: "肌や布など、同じ色に見える面の細かな色のばらつきをなじませます。初期設定はオフです。",
+        steps: [
+          "「生成」で「生成設定を開く」を押し、「色ムラ補正」を開きます。",
+          "「生成後に自動適用」をオンにし、「補正の強さ」を弱・中・強から選びます。",
+          "同じ一枚で効果を比べたいときは、生成する前に「補正前後の画像を保存」もオンにします。",
+          "「生成」を押します。比較用の画像を保存した場合は、「メディア」で完成画像を選び、「色ムラ補正前」と「完成画像」を比べます。"
+        ],
+        items: ["比較用の保存をオフにしても、補正した完成画像は保存されます。", "影を明るくする機能ではありません。水彩のにじみや頬紅の細い線を残したいときは、弱から試してください。"]
       },
       {
         id: "generate-process-images",
@@ -23140,6 +23445,19 @@ const generateHelp = {
         ]
       },
       {
+        id: "generate-color-smoothing",
+        title: "Smooth color after generation",
+        menuLabel: "Color smoothing",
+        body: "Soften small shifts in color across an otherwise uniform area of skin or fabric. Smoothing is off by default.",
+        steps: [
+          "In Generate, choose Open generation settings, then Color smoothing.",
+          "Turn on Apply after generation and choose Weak, Medium or Strong.",
+          "To compare the same image before and after correction, turn on Save images before and after enhancement before generating.",
+          "Select Generate. If you saved both versions, select the finished image in Media and compare Before color smoothing with Final image."
+        ],
+        items: ["Turning comparison saving off still saves the corrected final image.", "Smoothing does not brighten shadows. Start with Weak to preserve watercolor washes or fine blush strokes."]
+      },
+      {
         id: "generate-process-images",
         "menuLabel": "Keep images from generation stages",
         "title": "Keep images from generation stages",
@@ -23342,6 +23660,32 @@ const workspaceHelp = {
           ]
         },
         {
+          id: "edit-background-cutout",
+          title: "背景を透過して被写体を切り抜く",
+          menuLabel: "背景を透過する",
+          body: "背景を透明にして画像を別名で保存できます。被写体の形だけを編集用のマスクに使うこともできます。",
+          steps: [
+            "「画像編集」で元画像を読み込み、「入力画像」→「背景を透過」を開きます。",
+            "初回はモデルの利用条件を読み、同意する場合は「モデルの利用条件に同意する」にチェックして「BEN3をダウンロード」を押します。",
+            "「透過結果をプレビュー」で髪の隙間と輪郭を確認します。細い毛が消えていたら「輪郭・細毛を残す」、縁に以前の背景色が残っていたら「縁の背景色を弱める」を選び、もう一度プレビューします。",
+            "画像が欲しいときは「透過PNGを別名で保存」、被写体を編集範囲にしたいときは「被写体をマスクに使う」を押します。"
+          ],
+          items: ["2つの補正は別々に選べます。元画像は変わりません。すでにマスクがある場合は、置き換えるかどうかを確認できます。"]
+        },
+        {
+          id: "edit-color-smoothing",
+          title: "画像の一部だけ色ムラを整える",
+          menuLabel: "色ムラを部分補正",
+          body: "服だけを補正して頬の赤みを残したいときは、マスクで場所を指定します。画像を生成し直す必要はありません。",
+          steps: [
+            "「画像編集」で元画像を開き、「マスク」で補正したい部分を塗ります。",
+            "「入力画像」→「色ムラ補正」で「マスクで塗った部分だけ」を選び、「補正の強さ」を選びます。",
+            "「補正結果をプレビュー」を押し、「元画像に切り替えて比較」で違いを確認します。",
+            "「補正済みPNGを別名で保存」を押します。元画像とマスクの外側は変わりません。"
+          ],
+          items: ["画像全体に使う場合は「画像全体」を選びます。マスクは不要です。"]
+        },
+        {
           id: "edit-word",
           "title": "言葉から範囲を選ぶ",
           "body": "生成時の語句参照を記録した画像では、言葉から編集範囲の候補を取得できます。",
@@ -23401,6 +23745,47 @@ const workspaceHelp = {
           "menuLabel": "成果物を探す"
         },
         {
+          id: "library-civitai",
+          title: "Civitaiでモデルを探して生成に使う",
+          menuLabel: "Civitaiで探す",
+          body: "生成の土台になるCheckpointのほか、LoRA、参照画像を使うControlNet、画像を拡大するモデルなどを探せます。モデルの種類によって、生成画面で使う場所が変わります。",
+          steps: [
+            "「メディア」→「モデル」→「Civitaiで探す」を開きます。名前・タグで探すときは「検索先」でCivitai.comかCivitai Redを選びます。モデルのURLがあるときはそのまま貼って「検索」を押してください。URLに合ったサイトとバージョンが開きます。",
+            "カードを選び、詳細でバージョンとファイルを確認します。「所持済み」は手元に同じ内容のファイルがある印です。登録した外部フォルダーのファイルも、名前を変えていても照合されます。",
+            "未所持のファイルは、表示された保存先を確認して「ダウンロード」を押します。所持済みならそのまま使えます。サムネイル・説明・トリガーワードだけ欲しい場合は「モデル情報だけ取り込む」を押します。",
+            "Checkpointはモデルプロファイルを確認して「txt2imgで使う」を押すと生成画面に戻ります。LoRAは「生成に追加」を押します。色枠と「生成で選択中」「適用中」で確認できます。",
+            "Embeddingは通常かネガティブの挿入先を選びます。VAEは「生成に使うVAEを変更」を押してもCheckpointは変わりません。ADetailerは検出方法を選び「ADetailerで使う」を押します。",
+            "ControlNetは「ControlNetで使う」を押し、生成画面の「生成設定を開く」→「ControlNet」で参照画像を選びます。アップスケーラーは「Hires.fixで使う」を押すとHires.fixが有効になります。「Hires.fix」で倍率を調整してから生成できます。"
+          ],
+          items: ["カードを開くこと、ダウンロードすること、生成に使うことは別の操作です。画像は「生成」を押すまで作られません。"]
+        },
+        {
+          id: "library-civitai-key",
+          title: "CivitaiのAPIキーを設定する",
+          menuLabel: "CivitaiのAPIキー",
+          body: "公開モデルの検索にはキーは不要です。取得にアカウントが必要なときは、Civitai.comとCivitai Redで共通のキーを1つ登録します。",
+          steps: [
+            "下のリンクからCivitaiにログインし、アカウント設定の「API Keys」で「Add API key」を選びます。",
+            "「Name」にAsteria用と分かる名前を入力します。権限を選べる場合はモデルの読み取りだけを許可し、「Save」を押して表示されたキーをコピーします。",
+            "Asteriaの「設定」→「外部連携」にある「Civitai APIキー」にキーを貼り、「キーを保存」を押します。キーの変更・削除もここで行います。",
+            "「メディア」→「モデル」で対象のファイルを選び、「ダウンロード」を押します。キーはダウンロード前でも、ボタンの下の「Civitaiのキー設定を開く」から登録できます。登録しても取得を断られる場合は、Civitaiの掲載ページでアカウントの利用条件を確認してください。"
+          ],
+          items: ["キーは他人に渡したり、チャットやモデルURLに貼ったりしないでください。不要になったキーはCivitaiのアカウント設定で失効させられます。"],
+          links: [{ label: "Civitaiのアカウント設定", url: "https://civitai.com/user/account" }]
+        },
+        {
+          id: "library-huggingface",
+          title: "Hugging Faceでモデルの版を選ぶ",
+          menuLabel: "Hugging Faceで探す",
+          body: "同じモデルのページでも、FP8版とINT8版などは別々のファイルです。「所持済み 1 / 4」は、対象ファイル4個のうち1個が手元にあるという意味です。",
+          steps: [
+            "「メディア」→「モデル」→「Hugging Faceで探す」を開き、名前か配布ページのURLを入力して「検索」を押します。使いたいファイルのURLがあれば、直接貼って選べます。",
+            "カードを開いて「ファイル」を選びます。登録済みの外部フォルダーに同じ内容のファイルがあれば、改名していても「所持済み」と表示されます。",
+            "所持済みのCheckpointは「txt2imgで使う」を押し、生成画面で「生成」を押します。未所持なら、用途と保存先を確認して「ダウンロード」を押します。"
+          ],
+          items: ["公開ファイルにトークンは不要です。限定ファイルは配布元でアクセス権を確認し、「設定」→「外部連携」→「Hugging Faceのアクセストークン」に読み取りトークンを登録してください。"]
+        },
+        {
           id: "library-organize",
           "title": "評価・タグ・メモで整理する",
           "body": "お気に入りや評価を付け、後から成果物を探しやすくします。",
@@ -23449,14 +23834,14 @@ const workspaceHelp = {
           "title": "人体部位の検出候補を確認する",
           "body": "画像に描かれた部位を探し、矩形候補を確認・修正する機能です。人体異常の判定はしません。",
           "steps": [
-            "画像詳細、または画像編集のマスク欄から「体の部位を検出・選択」を開きます。",
+            "画像詳細で「体の部位を検出・選択」を開きます。画像編集の「マスク」からは「その他の部位・検出設定…」で同じ操作ができます。",
             "「探す部位」を選び、「部位候補を検出」を押します。元画像の矩形と、拡大された候補を見比べます。",
             "使う候補を選び、必要なら矩形を修正します。不要なものは「除外」、再び使うものは「戻す」を押します。",
             "「修正・選択を保存」で確認結果を残します。マスクが必要な場合は、別の手順「部位候補から編集マスクを作る」へ進みます。"
           ],
           "items": [
             "候補には重複・誤検出・見逃し・人物混合があります。人物所属、余分な腕、正常性は自動判定しません。",
-            "Grounding DINO tinyは任意導入です。自動取得UIはありません。利用できない環境でも、既存の手動編集は使えます。",
+            "検出モデルは標準セットアップで取得します。検出できない場合でも、ブラシで編集できます。",
             "生成ごとに自動で実行する機能ではありません。必要な画像で検出を開始してください。"
           ],
           "images": [
@@ -23478,12 +23863,12 @@ const workspaceHelp = {
           "title": "部位候補から編集マスクを作る",
           "body": "SAMが利用できる場合、選んだ部位候補をマスクにして画像編集へ渡せます。",
           "steps": [
-            "「体の部位を検出・選択」で使う候補を選び、矩形の位置を確認します。",
+            "画像編集の「マスク」で「顔」「手」など、探したい部位を押します。複数の人物がいるときは、使いたい人の枠を選びます。",
             "SAMによるマスク作成を実行し、画像に重なった色付きの範囲を確認します。",
-            "マスクを画像編集へ送り、ブラシと消しゴムで修正して保存します。inpaintに使う場合は、生成へ渡してから入力を確認します。"
+            "「編集マスクに追加」を押します。手描きの部分は消えず、「戻す」で追加を取り消せます。色ムラ補正でマスク範囲を選ぶか、「マスクを保存」してインペイントに使います。"
           ],
           "items": [
-            "SAM ViT-Bは任意導入で、自動取得UIはありません。使えない場合は手動マスク編集を利用してください。",
+            "画像を開いただけでは検出されません。マスク作成用モデルも標準セットアップで取得します。",
             "矩形だけの候補は輪郭マスクではありません。SAMでマスク化した場合も、対象や境界が正しいか利用者が確認してください。"
           ],
           "menuLabel": "部位をマスクにする"
@@ -23700,6 +24085,32 @@ const workspaceHelp = {
           ]
         },
         {
+          id: "edit-background-cutout",
+          title: "Cut out a subject on a transparent background",
+          menuLabel: "Remove a background",
+          body: "Save a cutout as a separate transparent PNG, or use the subject’s shape as an editing mask.",
+          steps: [
+            "Load an image in Image Edit and open Source → Remove background.",
+            "On first use, read the terms. If you agree, select I agree to the model terms, then Download BEN3.",
+            "Choose Preview cutout and inspect gaps in the hair and edges. For missing strands, try Preserve outlines and fine hair. For a fringe of the old background color, try Reduce background color on edges. Preview again.",
+            "Select Save transparent PNG for an image, or Use subject as mask to mark the subject for editing."
+          ],
+          items: ["The two adjustments are independent. Neither replaces the original image. If you already have a mask, you can confirm or cancel replacing it."]
+        },
+        {
+          id: "edit-color-smoothing",
+          title: "Smooth color in part of an image",
+          menuLabel: "Smooth a masked area",
+          body: "Paint a mask to smooth fabric without changing nearby skin or blush. This does not regenerate the image.",
+          steps: [
+            "Open the original in Image Edit. Under Mask, paint the area to correct.",
+            "Open Source → Color smoothing. Select Painted mask only and choose a strength.",
+            "Select Preview correction, then use Show original for comparison to inspect the same area.",
+            "Select Save corrected PNG as a copy. The source file and the pixels outside the mask are unchanged."
+          ],
+          items: ["To smooth the whole image instead, select Entire image. No mask is needed."]
+        },
+        {
           id: "edit-word",
           "title": "Select an edit region using words",
           "body": "An image with saved word-reference maps can provide region candidates from text.",
@@ -23759,6 +24170,47 @@ const workspaceHelp = {
           "menuLabel": "Find and open an output"
         },
         {
+          id: "library-civitai",
+          title: "Find a Civitai model and use it",
+          menuLabel: "Find models on Civitai",
+          body: "Find a base checkpoint, a LoRA, a ControlNet model for a reference image, or an upscaler, among other resources. The file type determines where you use it in Generate.",
+          steps: [
+            "Open Media → Models → Search Civitai. To search by name or tag, choose Civitai.com or Civitai Red under Search site. If you have a model URL, paste it and select Search. Asteria uses the site and version from the link.",
+            "Select a card and check the version and file. Owned means the file matches one on your PC, including renamed files in registered external folders.",
+            "For a missing file, check the displayed destination and select Download. Owned files are ready to use; select Import model info only if you just want the available thumbnail, description and trigger words.",
+            "For a checkpoint, check the model profile and select Use in txt2img to return to Generate. For a LoRA, select Add LoRA to generation. Look for the colored border and the Selected for generation or Applied label.",
+            "For an embedding, choose the positive or negative prompt. Use this VAE changes only the decoder. For an ADetailer detector, choose a detection method and select Use in ADetailer.",
+            "Select Use in ControlNet, then choose a reference image under Open generation settings → ControlNet. Use in Hires.fix enables Hires.fix and selects that upscaler. Adjust the scale in Hires.fix before generating."
+          ],
+          items: ["Opening a card or downloading a file does not select it for generation. An image is only created when you select Generate."]
+        },
+        {
+          id: "library-civitai-key",
+          title: "Set up a Civitai API key",
+          menuLabel: "Civitai API key",
+          body: "Public searches do not need a key. For downloads that require your account, register one API key for both Civitai.com and Civitai Red.",
+          steps: [
+            "Use the link below to sign in to Civitai. In your account settings, open API Keys and choose Add API key.",
+            "Enter a Name such as Asteria. If permissions are shown, allow only model reads. Select Save and copy the displayed key.",
+            "In Asteria, open Settings → Integrations. Paste the key under Civitai API key and select Save key. You can also replace or remove it here.",
+            "In Media → Models, select the file and choose Download. You can also register your key before downloading: choose Open Civitai key settings below the Download button. If access is denied even with a saved key, choose View on Civitai and check whether your account can download the file."
+          ],
+          items: ["Do not share the key or paste it into a chat or model URL. You can revoke it in your Civitai account settings."],
+          links: [{ label: "Civitai account settings", url: "https://civitai.com/user/account" }]
+        },
+        {
+          id: "library-huggingface",
+          title: "Choose a Hugging Face model file",
+          menuLabel: "Search Hugging Face",
+          body: "FP8 and INT8 are separate files, even on the same model page. Owned 1 / 4 means you have one of the four eligible files.",
+          steps: [
+            "Open Media → Models → Search Hugging Face. Enter a name or paste a model page URL, then select Search. A file URL selects that exact file.",
+            "Open a card and select a file. An identical file in a registered external folder shows as Owned even if it was renamed.",
+            "For a checkpoint you own, select Use in txt2img, then Generate in the generation screen. For a missing file, check its type and destination before selecting Download."
+          ],
+          items: ["Public files need no token. For restricted files, check your access on Hugging Face and enter a read token under Settings → Integrations → Hugging Face access token."]
+        },
+        {
           id: "library-organize",
           "title": "Organize outputs with ratings, tags and notes",
           "body": "Mark favorites and add information that helps you find outputs later.",
@@ -23807,14 +24259,14 @@ const workspaceHelp = {
           "title": "Review detected body-part candidates",
           "body": "Find, inspect and correct rectangular candidates. This does not judge anatomical defects.",
           "steps": [
-            "Open Detect and select body parts from image details or the mask area in Image Edit.",
+            "Open Detect and select body parts from image details, or More parts and detection options from Image Edit → Mask.",
             "Choose the part and select Detect part candidates. Compare the rectangles with the enlarged candidates and original image.",
             "Select candidates and adjust their rectangles if needed. Exclude unwanted ones or Restore them.",
             "Save corrections and selection. To make a mask, use the separate procedure for creating an editing mask from a candidate."
           ],
           "items": [
             "Candidates may be duplicated, incorrect, missing or mixed across people. They do not establish ownership, extra limbs or anatomical normality.",
-            "Grounding DINO tiny is optional, and no automatic download UI is provided. Manual editing remains available when detection is unavailable.",
+            "Standard setup installs the detector. Manual editing remains available without it.",
             "Detection runs only when you request it, not after every generation."
           ],
           "images": [
@@ -23836,12 +24288,12 @@ const workspaceHelp = {
           "title": "Make an editing mask from a part candidate",
           "body": "With SAM available, turn a selected candidate into a mask and send it to Image Edit.",
           "steps": [
-            "Select a candidate in Detect and select body parts and check its rectangle.",
+            "In Image Edit → Mask, choose the part to find. Select the box on the person you want to edit.",
             "Run SAM mask creation and inspect the colored area over the image.",
-            "Send the mask to Image Edit, correct it with the brush and eraser, and save. For inpaint, transfer it to Generate and review the inputs."
+            "Choose Add to editor mask. Existing strokes are kept; Undo removes the addition. Use the mask for color correction, or save it for inpainting."
           ],
           "items": [
-            "SAM ViT-B is optional and has no automatic download UI. Use manual mask editing when it is unavailable.",
+            "Opening an image never starts detection. Standard setup installs the segmentation model.",
             "A rectangle alone is not a contour mask. Even with SAM, check the target and boundary yourself."
           ],
           "menuLabel": "Make an editing mask from a part candidate"
@@ -25355,7 +25807,7 @@ const useAsteriaHelpTopics = () => {
   const topics = computed(() => helpTopicsByLocale[locale.value]);
   return { topics };
 };
-const _sfc_main$24 = /* @__PURE__ */ defineComponent({
+const _sfc_main$2a = /* @__PURE__ */ defineComponent({
   __name: "HelpView",
   __ssrInlineRender: true,
   props: {
@@ -25404,14 +25856,14 @@ const _sfc_main$24 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$24 = _sfc_main$24.setup;
-_sfc_main$24.setup = (props, ctx) => {
+const _sfc_setup$2a = _sfc_main$2a.setup;
+_sfc_main$2a.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/HelpView.vue");
-  return _sfc_setup$24 ? _sfc_setup$24(props, ctx) : void 0;
+  return _sfc_setup$2a ? _sfc_setup$2a(props, ctx) : void 0;
 };
-const HelpView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$24, [["__scopeId", "data-v-bf82be08"]]), { __name: "StudioHelpView" });
-const _sfc_main$23 = /* @__PURE__ */ defineComponent({
+const HelpView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$2a, [["__scopeId", "data-v-bf82be08"]]), { __name: "StudioHelpView" });
+const _sfc_main$29 = /* @__PURE__ */ defineComponent({
   __name: "HelpGuideDrawer",
   __ssrInlineRender: true,
   props: {
@@ -25441,13 +25893,13 @@ const _sfc_main$23 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$23 = _sfc_main$23.setup;
-_sfc_main$23.setup = (props, ctx) => {
+const _sfc_setup$29 = _sfc_main$29.setup;
+_sfc_main$29.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/help/HelpGuideDrawer.vue");
-  return _sfc_setup$23 ? _sfc_setup$23(props, ctx) : void 0;
+  return _sfc_setup$29 ? _sfc_setup$29(props, ctx) : void 0;
 };
-const HelpGuideDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$23, [["__scopeId", "data-v-81f77f6e"]]), { __name: "StudioHelpGuideDrawer" });
+const HelpGuideDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$29, [["__scopeId", "data-v-81f77f6e"]]), { __name: "StudioHelpGuideDrawer" });
 const MIN_CANVAS_ZOOM = 0.25;
 const MAX_CANVAS_ZOOM = 4;
 const CANVAS_ZOOM_STEP = 0.25;
@@ -25479,6 +25931,14 @@ const maskPixelsToOverlay = (pixels) => {
     const opacity = alpha <= 0 ? 0 : alpha < 255 ? Math.round(luminance * (alpha / 255)) : luminance;
     pixels[index] = pixels[index + 1] = pixels[index + 2] = 255;
     pixels[index + 3] = opacity;
+  }
+};
+const addOverlayCoverage = (target, addition) => {
+  if (target.length !== addition.length) throw new RangeError("mask dimensions differ");
+  for (let i = 3; i < target.length; i += 4) {
+    if (addition[i] <= target[i]) continue;
+    target[i - 3] = target[i - 2] = target[i - 1] = 255;
+    target[i] = addition[i];
   }
 };
 const maskPixelsToGrayscale = (pixels) => {
@@ -25943,7 +26403,7 @@ const useImageCanvasInteraction = (options) => {
     onWindowBlur
   };
 };
-const _sfc_main$22 = /* @__PURE__ */ defineComponent({
+const _sfc_main$28 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditorCanvas",
   __ssrInlineRender: true,
   props: {
@@ -25990,13 +26450,13 @@ const _sfc_main$22 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$22 = _sfc_main$22.setup;
-_sfc_main$22.setup = (props, ctx) => {
+const _sfc_setup$28 = _sfc_main$28.setup;
+_sfc_main$28.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/editor/ImageEditorCanvas.vue");
-  return _sfc_setup$22 ? _sfc_setup$22(props, ctx) : void 0;
+  return _sfc_setup$28 ? _sfc_setup$28(props, ctx) : void 0;
 };
-const ImageEditorCanvas = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$22, [["__scopeId", "data-v-0061773a"]]), { __name: "EditorImageEditorCanvas" });
+const ImageEditorCanvas = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$28, [["__scopeId", "data-v-0061773a"]]), { __name: "EditorImageEditorCanvas" });
 const IMAGE_EDIT_INSPECTOR_IDS = [
   "source",
   "source-remaster",
@@ -26482,7 +26942,7 @@ function drawPoseMap(context, people, width, height) {
     context.fill();
   }
 }
-const _sfc_main$21 = /* @__PURE__ */ defineComponent({
+const _sfc_main$27 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditWorkspaceBody",
   __ssrInlineRender: true,
   props: {
@@ -26508,14 +26968,14 @@ const _sfc_main$21 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$21 = _sfc_main$21.setup;
-_sfc_main$21.setup = (props, ctx) => {
+const _sfc_setup$27 = _sfc_main$27.setup;
+_sfc_main$27.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditWorkspaceBody.vue");
-  return _sfc_setup$21 ? _sfc_setup$21(props, ctx) : void 0;
+  return _sfc_setup$27 ? _sfc_setup$27(props, ctx) : void 0;
 };
-const ImageEditWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$21, [["__scopeId", "data-v-e317dd14"]]), { __name: "StudioImageEditWorkspaceBody" });
-const _sfc_main$20 = /* @__PURE__ */ defineComponent({
+const ImageEditWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$27, [["__scopeId", "data-v-e317dd14"]]), { __name: "StudioImageEditWorkspaceBody" });
+const _sfc_main$26 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditSummaryBar",
   __ssrInlineRender: true,
   props: {
@@ -26561,14 +27021,14 @@ const _sfc_main$20 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$20 = _sfc_main$20.setup;
-_sfc_main$20.setup = (props, ctx) => {
+const _sfc_setup$26 = _sfc_main$26.setup;
+_sfc_main$26.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditSummaryBar.vue");
-  return _sfc_setup$20 ? _sfc_setup$20(props, ctx) : void 0;
+  return _sfc_setup$26 ? _sfc_setup$26(props, ctx) : void 0;
 };
-const ImageEditSummaryBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$20, [["__scopeId", "data-v-4f09584e"]]), { __name: "StudioImageEditSummaryBar" });
-const _sfc_main$1$ = /* @__PURE__ */ defineComponent({
+const ImageEditSummaryBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$26, [["__scopeId", "data-v-4f09584e"]]), { __name: "StudioImageEditSummaryBar" });
+const _sfc_main$25 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditSourceInspector",
   __ssrInlineRender: true,
   props: {
@@ -26596,42 +27056,180 @@ const _sfc_main$1$ = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "source-inspector",
         "aria-label": unref(t)("imageEditor.sourceAria")
-      }, _attrs))} data-v-c5925457><header class="source-inspector__header" data-v-c5925457><div data-v-c5925457><span data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.source"))}</span><h2 data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.sourceImage"))}</h2></div><span class="${ssrRenderClass([{ "source-requirement--optional": !__props.sourceRequired }, "source-requirement"])}" data-v-c5925457>${ssrInterpolate(__props.sourceRequired ? unref(t)("imageEditor.sourceRequired") : unref(t)("imageEditor.sourceOptional"))}</span></header><fieldset class="source-task-picker" data-v-c5925457><legend data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.editTask"))}</legend><!--[-->`);
+      }, _attrs))} data-v-1598ba58><header class="source-inspector__header" data-v-1598ba58><div data-v-1598ba58><span data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.source"))}</span><h2 data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.sourceImage"))}</h2></div><span class="${ssrRenderClass([{ "source-requirement--optional": !__props.sourceRequired }, "source-requirement"])}" data-v-1598ba58>${ssrInterpolate(__props.sourceRequired ? unref(t)("imageEditor.sourceRequired") : unref(t)("imageEditor.sourceOptional"))}</span></header><fieldset class="source-task-picker" data-v-1598ba58><legend data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.editTask"))}</legend><!--[-->`);
       ssrRenderList(unref(taskOptions), (option) => {
-        _push(`<label class="${ssrRenderClass(["source-task", { "source-task--active": __props.mode === option.value }])}" data-v-c5925457><input type="radio" name="image-edit-task"${ssrRenderAttr("value", option.value)}${ssrIncludeBooleanAttr(__props.mode === option.value) ? " checked" : ""} data-v-c5925457><span data-v-c5925457><strong data-v-c5925457>${ssrInterpolate(option.label)}</strong><small data-v-c5925457>${ssrInterpolate(option.hint)}</small></span></label>`);
+        _push(`<label class="${ssrRenderClass(["source-task", { "source-task--active": __props.mode === option.value }])}" data-v-1598ba58><input type="radio" name="image-edit-task"${ssrRenderAttr("value", option.value)}${ssrIncludeBooleanAttr(__props.mode === option.value) ? " checked" : ""} data-v-1598ba58><span data-v-1598ba58><strong data-v-1598ba58>${ssrInterpolate(option.label)}</strong><small data-v-1598ba58>${ssrInterpolate(option.hint)}</small></span></label>`);
       });
       _push(`<!--]--></fieldset>`);
       if (__props.sourceLoading) {
-        _push(`<div class="source-state source-state--loading" aria-live="polite" data-v-c5925457><span class="source-state__spinner" aria-hidden="true" data-v-c5925457></span><span data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.sourceLoading"))}</span></div>`);
+        _push(`<div class="source-state source-state--loading" aria-live="polite" data-v-1598ba58><span class="source-state__spinner" aria-hidden="true" data-v-1598ba58></span><span data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.sourceLoading"))}</span></div>`);
       } else if (__props.sourceError && __props.sourceImageUrl) {
-        _push(`<div class="source-state source-state--error" role="alert" data-v-c5925457><strong data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.sourceLoadFailed"))}</strong><p data-v-c5925457>${ssrInterpolate(__props.sourceError)}</p><button type="button" data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.changeImage"))}</button></div>`);
+        _push(`<div class="source-state source-state--error" role="alert" data-v-1598ba58><strong data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.sourceLoadFailed"))}</strong><p data-v-1598ba58>${ssrInterpolate(__props.sourceError)}</p><button type="button" data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.changeImage"))}</button></div>`);
       } else if (__props.sourceReady) {
-        _push(`<div class="source-ready" data-v-c5925457><img${ssrRenderAttr("src", __props.sourceImageUrl)}${ssrRenderAttr("alt", unref(t)("imageEditor.sourceImage"))} data-v-c5925457><div class="source-ready__details" data-v-c5925457><strong${ssrRenderAttrs(ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, __props.sourceFilename))} data-v-c5925457>${ssrInterpolate(__props.sourceFilename)}</strong><span data-v-c5925457>${ssrInterpolate(__props.sourceDimensions)}</span><small data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.statusReady"))}</small><div class="source-ready__actions" data-v-c5925457><button type="button" data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.changeImage"))}</button><button class="destructive-button" type="button" data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.clear"))}</button></div></div></div>`);
+        _push(`<div class="source-ready" data-v-1598ba58><img${ssrRenderAttr("src", __props.sourceImageUrl)}${ssrRenderAttr("alt", unref(t)("imageEditor.sourceImage"))} data-v-1598ba58><div class="source-ready__details" data-v-1598ba58><strong${ssrRenderAttrs(ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, __props.sourceFilename))} data-v-1598ba58>${ssrInterpolate(__props.sourceFilename)}</strong><span data-v-1598ba58>${ssrInterpolate(__props.sourceDimensions)}</span><small data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.statusReady"))}</small><div class="source-ready__actions" data-v-1598ba58><button type="button" data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.changeImage"))}</button><button class="destructive-button" type="button" data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.clear"))}</button></div></div></div>`);
       } else {
-        _push(`<div class="source-empty" data-v-c5925457><strong data-v-c5925457>${ssrInterpolate(__props.sourceRequired ? unref(t)("imageEditor.noSource") : unref(t)("imageEditor.sourceNotRequired"))}</strong><p data-v-c5925457>${ssrInterpolate(__props.sourceRequired ? unref(t)("imageEditor.openToStart") : unref(t)("imageEditor.textOnlySourceHelp"))}</p><div class="source-empty__actions" data-v-c5925457><button type="button" data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.openLibrary"))}</button><button type="button" data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.uploadImage"))}</button></div></div>`);
+        _push(`<div class="source-empty" data-v-1598ba58><strong data-v-1598ba58>${ssrInterpolate(__props.sourceRequired ? unref(t)("imageEditor.noSource") : unref(t)("imageEditor.sourceNotRequired"))}</strong><p data-v-1598ba58>${ssrInterpolate(__props.sourceRequired ? unref(t)("imageEditor.openToStart") : unref(t)("imageEditor.textOnlySourceHelp"))}</p><div class="source-empty__actions" data-v-1598ba58><button type="button" data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.openLibrary"))}</button><button type="button" data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.uploadImage"))}</button></div></div>`);
       }
       if (__props.clearNotice) {
-        _push(`<p class="muted" role="status" data-v-c5925457>${ssrInterpolate(__props.clearNotice)}</p>`);
+        _push(`<p class="muted" role="status" data-v-1598ba58>${ssrInterpolate(__props.clearNotice)}</p>`);
       } else {
         _push(`<!---->`);
       }
+      ssrRenderSlot(_ctx.$slots, "background", {}, null, _push, _parent);
       if (__props.mode !== "txt2img") {
-        _push(`<label class="source-denoise" data-v-c5925457><span data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.denoisingStrength"))}</span><input${ssrRenderAttr("value", __props.denoise)} type="range" min="0" max="1" step="0.01" data-v-c5925457><output data-v-c5925457>${ssrInterpolate(__props.denoise.toFixed(2))}</output></label>`);
+        _push(`<label class="source-denoise" data-v-1598ba58><span data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.denoisingStrength"))}</span><input${ssrRenderAttr("value", __props.denoise)} type="range" min="0" max="1" step="0.01" data-v-1598ba58><output data-v-1598ba58>${ssrInterpolate(__props.denoise.toFixed(2))}</output></label>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<button class="source-remaster-link" type="button"${ssrIncludeBooleanAttr(!__props.sourceReady) ? " disabled" : ""} data-v-c5925457><span data-v-c5925457>${ssrInterpolate(unref(t)("remaster.title"))}</span><small data-v-c5925457>${ssrInterpolate(unref(t)("imageEditor.sourceRemasterHelp"))}</small><span aria-hidden="true" data-v-c5925457>→</span></button></section>`);
+      _push(`<button class="source-remaster-link" type="button"${ssrIncludeBooleanAttr(!__props.sourceReady) ? " disabled" : ""} data-v-1598ba58><span data-v-1598ba58>${ssrInterpolate(unref(t)("remaster.title"))}</span><small data-v-1598ba58>${ssrInterpolate(unref(t)("imageEditor.sourceRemasterHelp"))}</small><span aria-hidden="true" data-v-1598ba58>→</span></button></section>`);
     };
   }
 });
-const _sfc_setup$1$ = _sfc_main$1$.setup;
-_sfc_main$1$.setup = (props, ctx) => {
+const _sfc_setup$25 = _sfc_main$25.setup;
+_sfc_main$25.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditSourceInspector.vue");
-  return _sfc_setup$1$ ? _sfc_setup$1$(props, ctx) : void 0;
+  return _sfc_setup$25 ? _sfc_setup$25(props, ctx) : void 0;
 };
-const ImageEditSourceInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1$, [["__scopeId", "data-v-c5925457"]]), { __name: "StudioImageEditSourceInspector" });
-const _sfc_main$1_ = /* @__PURE__ */ defineComponent({
+const ImageEditSourceInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$25, [["__scopeId", "data-v-1598ba58"]]), { __name: "StudioImageEditSourceInspector" });
+const _sfc_main$24 = /* @__PURE__ */ defineComponent({
+  __name: "ImageEditBackgroundCutout",
+  __ssrInlineRender: true,
+  props: {
+    sourcePath: {},
+    hasMask: { type: Boolean }
+  },
+  emits: ["mask"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const { t } = useAsteriaI18n();
+    const baseURL2 = useApiBase();
+    const line = ref(false), color = ref(false), checked = ref(false);
+    const model = ref(null);
+    const busy = ref(""), error = ref(""), notice = ref(""), filename2 = ref(""), replacing = ref(false);
+    watch([() => props.sourcePath, line, color], () => {
+      filename2.value = notice.value = error.value = "";
+      replacing.value = false;
+    }, { flush: "sync" });
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<details${ssrRenderAttrs(mergeProps({ class: "cutout" }, _attrs))} data-v-fd80657b><summary data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutTitle"))}</summary><div class="cutout-body" data-v-fd80657b><p data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutIntro"))}</p>`);
+      if (!__props.sourcePath) {
+        _push(`<p data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.openToStart"))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(model) && !unref(model).ready) {
+        _push(`<!--[--><p data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutInstallHint"))} `);
+        if (unref(model).license_url) {
+          _push(`<a${ssrRenderAttr("href", unref(model).license_url)} target="_blank" rel="noreferrer" data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutTerms"))}</a>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`</p><label data-v-fd80657b><input${ssrIncludeBooleanAttr(Array.isArray(unref(checked)) ? ssrLooseContain(unref(checked), null) : unref(checked)) ? " checked" : ""} type="checkbox" data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutAgree"))}</label><button type="button"${ssrIncludeBooleanAttr(!!unref(busy) || !unref(checked)) ? " disabled" : ""} data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutInstall"))}</button><!--]-->`);
+      } else if (unref(model)?.ready) {
+        _push(`<!--[--><label data-v-fd80657b><input${ssrIncludeBooleanAttr(Array.isArray(unref(line)) ? ssrLooseContain(unref(line), null) : unref(line)) ? " checked" : ""} type="checkbox" data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutLine"))}</label><label data-v-fd80657b><input${ssrIncludeBooleanAttr(Array.isArray(unref(color)) ? ssrLooseContain(unref(color), null) : unref(color)) ? " checked" : ""} type="checkbox" data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutColor"))}</label><button type="button"${ssrIncludeBooleanAttr(!!unref(busy) || !__props.sourcePath) ? " disabled" : ""} data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutPreview"))}</button>`);
+        if (unref(filename2)) {
+          _push(`<!--[--><img class="cutout-preview"${ssrRenderAttr("src", unref(baseURL2) + "/api/assets/init_images/" + unref(filename2))}${ssrRenderAttr("alt", unref(t)("imageEditor.cutAlt"))} data-v-fd80657b><button type="button"${ssrIncludeBooleanAttr(!!unref(busy)) ? " disabled" : ""} data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutSave"))}</button><button type="button"${ssrIncludeBooleanAttr(!!unref(busy)) ? " disabled" : ""} data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutMask"))}</button>`);
+          if (unref(replacing)) {
+            _push(`<div class="cutout-confirm" data-v-fd80657b><p data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutReplaceHint"))}</p><button type="button" data-v-fd80657b>${ssrInterpolate(unref(t)("imageEditor.cutReplace"))}</button><button type="button" data-v-fd80657b>${ssrInterpolate(unref(t)("common.cancel"))}</button></div>`);
+          } else {
+            _push(`<!---->`);
+          }
+          _push(`<!--]-->`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`<!--]-->`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(busy) || unref(notice)) {
+        _push(`<p role="status" data-v-fd80657b>${ssrInterpolate(unref(busy) ? unref(t)("imageEditor.cutWorking") : unref(notice))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(error)) {
+        _push(`<p role="alert" data-v-fd80657b>${ssrInterpolate(unref(error))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div></details>`);
+    };
+  }
+});
+const _sfc_setup$24 = _sfc_main$24.setup;
+_sfc_main$24.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditBackgroundCutout.vue");
+  return _sfc_setup$24 ? _sfc_setup$24(props, ctx) : void 0;
+};
+const ImageEditBackgroundCutout = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$24, [["__scopeId", "data-v-fd80657b"]]), { __name: "StudioImageEditBackgroundCutout" });
+const _sfc_main$23 = /* @__PURE__ */ defineComponent({
+  __name: "ImageEditColorMura",
+  __ssrInlineRender: true,
+  props: {
+    sourcePath: {},
+    sourceUrl: {},
+    hasMask: { type: Boolean },
+    revision: {},
+    getMaskPath: { type: Function }
+  },
+  setup(__props) {
+    const props = __props;
+    const { t } = useAsteriaI18n();
+    const baseURL2 = useApiBase();
+    const strength = ref("medium"), scope = ref("whole");
+    const filename2 = ref(""), busy = ref(false), showingOriginal = ref(false);
+    const error = ref(""), saved = ref("");
+    watch([() => props.sourcePath, () => props.revision, strength, scope], () => {
+      filename2.value = saved.value = error.value = "";
+      showingOriginal.value = false;
+    }, { flush: "sync" });
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<details${ssrRenderAttrs(mergeProps({ class: "mura" }, _attrs))} data-v-8dbe528c><summary data-v-8dbe528c>${ssrInterpolate(unref(t)("colorMura.title"))}</summary><div class="mura-body" data-v-8dbe528c>`);
+      if (!__props.sourcePath) {
+        _push(`<p data-v-8dbe528c>${ssrInterpolate(unref(t)("imageEditor.openToStart"))}</p>`);
+      } else {
+        _push(`<!--[--><label class="field" data-v-8dbe528c><span data-v-8dbe528c>${ssrInterpolate(unref(t)("colorMura.scope"))}</span><select data-v-8dbe528c><option value="whole" data-v-8dbe528c${ssrIncludeBooleanAttr(Array.isArray(unref(scope)) ? ssrLooseContain(unref(scope), "whole") : ssrLooseEqual(unref(scope), "whole")) ? " selected" : ""}>${ssrInterpolate(unref(t)("colorMura.whole"))}</option><option value="mask" data-v-8dbe528c${ssrIncludeBooleanAttr(Array.isArray(unref(scope)) ? ssrLooseContain(unref(scope), "mask") : ssrLooseEqual(unref(scope), "mask")) ? " selected" : ""}>${ssrInterpolate(unref(t)("colorMura.mask"))}</option></select></label><label class="field" data-v-8dbe528c><span data-v-8dbe528c>${ssrInterpolate(unref(t)("colorMura.strength"))}</span><select data-v-8dbe528c><!--[-->`);
+        ssrRenderList(["weak", "medium", "strong"], (s) => {
+          _push(`<option${ssrRenderAttr("value", s)} data-v-8dbe528c${ssrIncludeBooleanAttr(Array.isArray(unref(strength)) ? ssrLooseContain(unref(strength), s) : ssrLooseEqual(unref(strength), s)) ? " selected" : ""}>${ssrInterpolate(unref(t)("colorMura." + s))}</option>`);
+        });
+        _push(`<!--]--></select></label>`);
+        if (unref(scope) === "mask" && !__props.hasMask) {
+          _push(`<p data-v-8dbe528c>${ssrInterpolate(unref(t)("colorMura.needMask"))}</p>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`<button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(scope) === "mask" && !__props.hasMask) ? " disabled" : ""} data-v-8dbe528c>${ssrInterpolate(unref(t)("colorMura.preview"))}</button>`);
+        if (unref(filename2)) {
+          _push(`<!--[--><label data-v-8dbe528c><input${ssrIncludeBooleanAttr(Array.isArray(unref(showingOriginal)) ? ssrLooseContain(unref(showingOriginal), null) : unref(showingOriginal)) ? " checked" : ""} type="checkbox" data-v-8dbe528c> ${ssrInterpolate(unref(t)("colorMura.showOriginal"))}</label><img${ssrRenderAttr("src", unref(showingOriginal) ? __props.sourceUrl : unref(baseURL2) + "/api/assets/init_images/" + unref(filename2))}${ssrRenderAttr("alt", unref(t)(unref(showingOriginal) ? "colorMura.original" : "colorMura.corrected"))} data-v-8dbe528c><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-8dbe528c>${ssrInterpolate(unref(t)("colorMura.save"))}</button><!--]-->`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`<!--]-->`);
+      }
+      if (unref(busy) || unref(saved)) {
+        _push(`<p role="status" data-v-8dbe528c>${ssrInterpolate(unref(busy) ? unref(t)("colorMura.working") : unref(t)("colorMura.saved") + " " + unref(saved))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(error)) {
+        _push(`<p role="alert" data-v-8dbe528c>${ssrInterpolate(unref(error))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div></details>`);
+    };
+  }
+});
+const _sfc_setup$23 = _sfc_main$23.setup;
+_sfc_main$23.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditColorMura.vue");
+  return _sfc_setup$23 ? _sfc_setup$23(props, ctx) : void 0;
+};
+const ImageEditColorMura = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$23, [["__scopeId", "data-v-8dbe528c"]]), { __name: "StudioImageEditColorMura" });
+const _sfc_main$22 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditSourceRemasterInspector",
   __ssrInlineRender: true,
   props: {
@@ -26734,14 +27332,14 @@ const _sfc_main$1_ = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1_ = _sfc_main$1_.setup;
-_sfc_main$1_.setup = (props, ctx) => {
+const _sfc_setup$22 = _sfc_main$22.setup;
+_sfc_main$22.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditSourceRemasterInspector.vue");
-  return _sfc_setup$1_ ? _sfc_setup$1_(props, ctx) : void 0;
+  return _sfc_setup$22 ? _sfc_setup$22(props, ctx) : void 0;
 };
-const ImageEditSourceRemasterInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1_, [["__scopeId", "data-v-80e75218"]]), { __name: "StudioImageEditSourceRemasterInspector" });
-const _sfc_main$1Z = /* @__PURE__ */ defineComponent({
+const ImageEditSourceRemasterInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$22, [["__scopeId", "data-v-80e75218"]]), { __name: "StudioImageEditSourceRemasterInspector" });
+const _sfc_main$21 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditCanvasToolbar",
   __ssrInlineRender: true,
   props: {
@@ -26782,14 +27380,14 @@ const _sfc_main$1Z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1Z = _sfc_main$1Z.setup;
-_sfc_main$1Z.setup = (props, ctx) => {
+const _sfc_setup$21 = _sfc_main$21.setup;
+_sfc_main$21.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditCanvasToolbar.vue");
-  return _sfc_setup$1Z ? _sfc_setup$1Z(props, ctx) : void 0;
+  return _sfc_setup$21 ? _sfc_setup$21(props, ctx) : void 0;
 };
-const ImageEditCanvasToolbar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Z, [["__scopeId", "data-v-f16f426a"]]), { __name: "StudioImageEditCanvasToolbar" });
-const _sfc_main$1Y = /* @__PURE__ */ defineComponent({
+const ImageEditCanvasToolbar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$21, [["__scopeId", "data-v-f16f426a"]]), { __name: "StudioImageEditCanvasToolbar" });
+const _sfc_main$20 = /* @__PURE__ */ defineComponent({
   __name: "ImageEditToolRail",
   __ssrInlineRender: true,
   props: {
@@ -26823,14 +27421,14 @@ const _sfc_main$1Y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1Y = _sfc_main$1Y.setup;
-_sfc_main$1Y.setup = (props, ctx) => {
+const _sfc_setup$20 = _sfc_main$20.setup;
+_sfc_main$20.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditToolRail.vue");
-  return _sfc_setup$1Y ? _sfc_setup$1Y(props, ctx) : void 0;
+  return _sfc_setup$20 ? _sfc_setup$20(props, ctx) : void 0;
 };
-const ImageEditToolRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Y, [["__scopeId", "data-v-96ace31b"]]), { __name: "StudioImageEditToolRail" });
-const _sfc_main$1X = /* @__PURE__ */ defineComponent({
+const ImageEditToolRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$20, [["__scopeId", "data-v-96ace31b"]]), { __name: "StudioImageEditToolRail" });
+const _sfc_main$1$ = /* @__PURE__ */ defineComponent({
   __name: "ImageEditMaskInspector",
   __ssrInlineRender: true,
   props: {
@@ -26894,13 +27492,13 @@ const _sfc_main$1X = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1X = _sfc_main$1X.setup;
-_sfc_main$1X.setup = (props, ctx) => {
+const _sfc_setup$1$ = _sfc_main$1$.setup;
+_sfc_main$1$.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditMaskInspector.vue");
-  return _sfc_setup$1X ? _sfc_setup$1X(props, ctx) : void 0;
+  return _sfc_setup$1$ ? _sfc_setup$1$(props, ctx) : void 0;
 };
-const ImageEditMaskInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1X, [["__scopeId", "data-v-1a6bec7c"]]), { __name: "StudioImageEditMaskInspector" });
+const ImageEditMaskInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1$, [["__scopeId", "data-v-1a6bec7c"]]), { __name: "StudioImageEditMaskInspector" });
 const identity = (path) => path.replaceAll("\\", "/").toLowerCase();
 const reviewMatchesSource = (review, path) => identity(review.source_path) === identity(path);
 const validCandidateBox = (box) => box.length === 4 && box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[0] < box[2] && box[1] < box[3];
@@ -26908,7 +27506,7 @@ const candidateSelection = (rows, ids, excluded) => rows.filter((row) => ids.inc
 const cropViewBox = (box, width, height) => [box[0] * width, box[1] * height, (box[2] - box[0]) * width, (box[3] - box[1]) * height].map((v) => Number(v.toFixed(3))).join(" ");
 const comparisonCandidates = (review, part) => (review.edits?.candidates ?? review.candidates).filter((row) => row.label === part && !review.edits?.excluded.includes(row.id) && validCandidateBox(row.box));
 const initialComparisonCandidate = (review, part) => comparisonCandidates(review, part).find((row) => review.edits?.selected.includes(row.id))?.id ?? "";
-const _sfc_main$1W = /* @__PURE__ */ defineComponent({
+const _sfc_main$1_ = /* @__PURE__ */ defineComponent({
   __name: "ImageReviewStage",
   __ssrInlineRender: true,
   props: {
@@ -26933,32 +27531,36 @@ const _sfc_main$1W = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1W = _sfc_main$1W.setup;
-_sfc_main$1W.setup = (props, ctx) => {
+const _sfc_setup$1_ = _sfc_main$1_.setup;
+_sfc_main$1_.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageReviewStage.vue");
-  return _sfc_setup$1W ? _sfc_setup$1W(props, ctx) : void 0;
+  return _sfc_setup$1_ ? _sfc_setup$1_(props, ctx) : void 0;
 };
-const ImageReviewStage = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1W, [["__scopeId", "data-v-13cba0df"]]), { __name: "StudioImageReviewStage" });
-const _sfc_main$1V = /* @__PURE__ */ defineComponent({
+const ImageReviewStage = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1_, [["__scopeId", "data-v-13cba0df"]]), { __name: "StudioImageReviewStage" });
+const _sfc_main$1Z = /* @__PURE__ */ defineComponent({
   __name: "BodyPartReview",
   __ssrInlineRender: true,
   props: {
     path: {},
-    disabled: { type: Boolean }
+    disabled: { type: Boolean },
+    addMask: { type: Function }
   },
   emits: ["edit", "reviewed"],
   setup(__props, { emit: __emit }) {
     const props = __props;
     const { t } = useAsteriaI18n();
     const dialog = ref(null);
+    const headingId = useId();
     const opened = ref(false), busy = ref(false), saving = ref(false), reviewSaved = ref(false), error = ref("");
     const capability = ref(null);
     const capabilityUnconfirmed = ref(false);
     const review = ref(null);
     const rows = ref([]), selected = ref([]), excluded = ref([]);
     const parts = ref(["arm", "hand", "torso"]);
-    const partOptions = ["person", "head", "arm", "hand", "torso", "leg", "foot"];
+    const partOptions = ["person", "face", "head", "arm", "hand", "torso", "leg", "foot"];
+    const quickParts = ["person", "face", "hand", "leg", "foot"];
+    const quickPart = ref("");
     const active = ref(""), mode = ref("list"), zoom = ref(1);
     const maskUrl = ref("");
     let operation = "", controller = null;
@@ -26992,75 +27594,106 @@ const _sfc_main$1V = /* @__PURE__ */ defineComponent({
     }, { deep: true, flush: "sync" });
     watch(() => props.path, close);
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--[--><button type="button"${ssrIncludeBooleanAttr(!__props.path || __props.disabled) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.open"))}</button>`);
+      _push(`<!--[-->`);
+      if (__props.addMask) {
+        _push(`<fieldset class="quick-parts" data-v-3938a0c1><legend data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.quickTitle"))}</legend><p data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.quickHelp"))}</p><div data-v-3938a0c1><!--[-->`);
+        ssrRenderList(quickParts, (part) => {
+          _push(`<button type="button"${ssrIncludeBooleanAttr(!__props.path || __props.disabled) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)(`bodyReview.part.${part}`))}</button>`);
+        });
+        _push(`<!--]--></div></fieldset>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`<button type="button"${ssrIncludeBooleanAttr(!__props.path || __props.disabled) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)(__props.addMask ? "bodyReview.advanced" : "bodyReview.open"))}</button>`);
       ssrRenderTeleport(_push, (_push2) => {
-        _push2(`<dialog class="body-review"${ssrRenderAttr("aria-label", unref(t)("bodyReview.title"))} data-v-518c54f5>`);
+        _push2(`<dialog class="body-review"${ssrRenderAttr("aria-labelledby", unref(headingId))} data-v-3938a0c1>`);
         if (unref(opened)) {
-          _push2(`<!--[--><header data-v-518c54f5><h2 data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.title"))}</h2><button type="button"${ssrIncludeBooleanAttr(unref(saving)) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("promptInterpretation.close"))} data-v-518c54f5>×</button></header><p data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.help"))}</p>`);
+          _push2(`<!--[--><header data-v-3938a0c1><h2${ssrRenderAttr("id", unref(headingId))} data-v-3938a0c1>${ssrInterpolate(unref(quickPart) ? unref(t)("bodyReview.choosePart", { part: unref(t)(`bodyReview.part.${unref(quickPart)}`) }) : unref(t)("bodyReview.title"))}</h2><button type="button"${ssrIncludeBooleanAttr(unref(saving)) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("promptInterpretation.close"))} data-v-3938a0c1>×</button></header><p data-v-3938a0c1>${ssrInterpolate(unref(t)(unref(quickPart) ? "bodyReview.pickHelp" : "bodyReview.help"))}</p>`);
           if (unref(error)) {
-            _push2(`<p role="alert" data-v-518c54f5>${ssrInterpolate(unref(error))}</p>`);
+            _push2(`<p role="alert" data-v-3938a0c1>${ssrInterpolate(unref(error))}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (unref(capabilityUnconfirmed)) {
-            _push2(`<p role="status" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.modelsUnconfirmed"))}</p>`);
+            _push2(`<p role="status" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.modelsUnconfirmed"))}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (unref(capability) && !unref(capability).detector) {
-            _push2(`<p role="status" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.noDetector"))}</p>`);
+            _push2(`<p role="status" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.noDetector"))}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (unref(capability) && !unref(capability).sam) {
-            _push2(`<p role="status" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.noSam"))}</p>`);
+            _push2(`<p role="status" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.noSam"))}</p>`);
           } else {
             _push2(`<!---->`);
           }
-          _push2(`<fieldset${ssrIncludeBooleanAttr(unref(busy) || unref(saving)) ? " disabled" : ""} data-v-518c54f5><legend data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.parts"))}</legend><!--[-->`);
-          ssrRenderList(partOptions, (part) => {
-            _push2(`<label data-v-518c54f5><input${ssrIncludeBooleanAttr(Array.isArray(unref(parts)) ? ssrLooseContain(unref(parts), part) : unref(parts)) ? " checked" : ""} type="checkbox"${ssrRenderAttr("value", part)} data-v-518c54f5>${ssrInterpolate(unref(t)(`bodyReview.part.${part}`))}</label>`);
-          });
-          _push2(`<!--]--></fieldset><div class="body-review-actions" data-v-518c54f5><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || __props.disabled || unref(capability)?.detector === false || !unref(parts).length) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.detect"))}</button>`);
+          if (!unref(quickPart)) {
+            _push2(`<fieldset${ssrIncludeBooleanAttr(unref(busy) || unref(saving)) ? " disabled" : ""} data-v-3938a0c1><legend data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.parts"))}</legend><!--[-->`);
+            ssrRenderList(partOptions, (part) => {
+              _push2(`<label data-v-3938a0c1><input${ssrIncludeBooleanAttr(Array.isArray(unref(parts)) ? ssrLooseContain(unref(parts), part) : unref(parts)) ? " checked" : ""} type="checkbox"${ssrRenderAttr("value", part)} data-v-3938a0c1>${ssrInterpolate(unref(t)(`bodyReview.part.${part}`))}</label>`);
+            });
+            _push2(`<!--]--></fieldset>`);
+          } else {
+            _push2(`<!---->`);
+          }
+          _push2(`<div class="body-review-actions" data-v-3938a0c1>`);
+          if (!unref(quickPart) || !unref(busy) && !unref(review)) {
+            _push2(`<button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || __props.disabled || unref(capability)?.detector === false || !unref(quickPart) && !unref(parts).length) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.detect"))}</button>`);
+          } else {
+            _push2(`<!---->`);
+          }
           if (unref(busy)) {
-            _push2(`<button type="button" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.stop"))}</button>`);
+            _push2(`<button type="button" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.stop"))}</button>`);
           } else {
             _push2(`<!---->`);
           }
           _push2(`</div>`);
           if (unref(busy)) {
-            _push2(`<p role="status" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.working"))}</p>`);
+            _push2(`<p role="status" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.working"))}</p>`);
           } else {
             _push2(`<!---->`);
           }
           if (unref(review)) {
-            _push2(`<!--[--><p data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.count", { count: unref(rows).length }))} `);
+            _push2(`<!--[--><p data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.count", { count: unref(rows).length }))} `);
             if (unref(review).truncated) {
-              _push2(`<span data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.limit"))}</span>`);
+              _push2(`<span data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.limit"))}</span>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</p><div class="body-review-stage" data-v-518c54f5><img${ssrRenderAttr("src", unref(sourceUrl))}${ssrRenderAttr("alt", unref(t)("bodyReview.source"))} data-v-518c54f5><svg${ssrRenderAttr("viewBox", `0 0 ${unref(review).width} ${unref(review).height}`)}${ssrRenderAttr("aria-label", unref(t)("bodyReview.candidates"))} data-v-518c54f5><!--[-->`);
+            _push2(`</p><div class="body-review-stage" data-v-3938a0c1><img${ssrRenderAttr("src", unref(sourceUrl))}${ssrRenderAttr("alt", unref(t)("bodyReview.source"))} data-v-3938a0c1><svg${ssrRenderAttr("viewBox", `0 0 ${unref(review).width} ${unref(review).height}`)}${ssrRenderAttr("aria-label", unref(t)("bodyReview.candidates"))} data-v-3938a0c1><!--[-->`);
             ssrRenderList(unref(rows), (row) => {
-              _push2(`<g${ssrRenderAttr("opacity", unref(excluded).includes(row.id) ? 0.18 : 1)} data-v-518c54f5><rect${ssrRenderAttr("x", row.box[0] * unref(review).width)}${ssrRenderAttr("y", row.box[1] * unref(review).height)}${ssrRenderAttr("width", Math.max(0, (row.box[2] - row.box[0]) * unref(review).width))}${ssrRenderAttr("height", Math.max(0, (row.box[3] - row.box[1]) * unref(review).height))} class="${ssrRenderClass({ chosen: unref(selected).includes(row.id), active: unref(active) === row.id })}" data-v-518c54f5></rect><text${ssrRenderAttr("x", row.box[0] * unref(review).width)}${ssrRenderAttr("y", row.box[1] * unref(review).height + 16)} data-v-518c54f5>${ssrInterpolate(unref(rows).indexOf(row) + 1)}</text></g>`);
+              _push2(`<g${ssrRenderAttr("opacity", unref(excluded).includes(row.id) ? 0.18 : 1)} data-v-3938a0c1><rect${ssrRenderAttr("x", row.box[0] * unref(review).width)}${ssrRenderAttr("y", row.box[1] * unref(review).height)}${ssrRenderAttr("width", Math.max(0, (row.box[2] - row.box[0]) * unref(review).width))}${ssrRenderAttr("height", Math.max(0, (row.box[3] - row.box[1]) * unref(review).height))} class="${ssrRenderClass({ chosen: unref(selected).includes(row.id), active: !unref(quickPart) && unref(active) === row.id })}" data-v-3938a0c1></rect><text${ssrRenderAttr("x", row.box[0] * unref(review).width)}${ssrRenderAttr("y", row.box[1] * unref(review).height + 16)} data-v-3938a0c1>${ssrInterpolate(unref(rows).indexOf(row) + 1)}</text></g>`);
             });
             _push2(`<!--]--></svg>`);
             if (unref(maskUrl)) {
-              _push2(`<div class="body-review-mask" style="${ssrRenderStyle({ maskImage: `url('${unref(maskUrl)}')` })}" data-v-518c54f5></div>`);
+              _push2(`<div class="body-review-mask" style="${ssrRenderStyle({ maskImage: `url('${unref(maskUrl)}')` })}" data-v-3938a0c1></div>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</div><div class="body-review-actions" data-v-518c54f5><button type="button"${ssrRenderAttr("aria-pressed", unref(mode) === "list")} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.list"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(mode) === "compare")}${ssrIncludeBooleanAttr(unref(selection).length < 2) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.compare"))}</button></div>`);
+            _push2(`</div>`);
+            if (!unref(quickPart)) {
+              _push2(`<div class="body-review-actions" data-v-3938a0c1><button type="button"${ssrRenderAttr("aria-pressed", unref(mode) === "list")} data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.list"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(mode) === "compare")}${ssrIncludeBooleanAttr(unref(selection).length < 2) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.compare"))}</button></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
             if (unref(mode) === "list") {
-              _push2(`<div class="body-review-candidates" data-v-518c54f5><!--[-->`);
+              _push2(`<div class="body-review-candidates" data-v-3938a0c1><!--[-->`);
               ssrRenderList(unref(rows), (row, index) => {
-                _push2(`<article class="${ssrRenderClass({ excluded: unref(excluded).includes(row.id), active: unref(active) === row.id })}" data-v-518c54f5><button type="button"${ssrRenderAttr("aria-label", `${index + 1} ${unref(t)(`bodyReview.part.${row.label}`)}`)} data-v-518c54f5><svg${ssrRenderAttr("viewBox", unref(cropViewBox)(row.box, unref(review).width, unref(review).height))} data-v-518c54f5><image${ssrRenderAttr("href", unref(sourceUrl))}${ssrRenderAttr("width", unref(review).width)}${ssrRenderAttr("height", unref(review).height)} data-v-518c54f5></image></svg></button><label data-v-518c54f5><input${ssrIncludeBooleanAttr(Array.isArray(unref(selected)) ? ssrLooseContain(unref(selected), row.id) : unref(selected)) ? " checked" : ""} type="checkbox"${ssrRenderAttr("value", row.id)}${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || unref(excluded).includes(row.id)) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(index + 1)} · ${ssrInterpolate(unref(t)(`bodyReview.part.${row.label}`))} ${ssrInterpolate(row.score == null ? "" : Math.round(row.score * 100) + "%")}</label><button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving)) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)(unref(excluded).includes(row.id) ? "bodyReview.restore" : "bodyReview.exclude"))}</button></article>`);
+                _push2(`<article class="${ssrRenderClass({ excluded: unref(excluded).includes(row.id), active: unref(active) === row.id })}" data-v-3938a0c1><button type="button"${ssrRenderAttr("aria-label", `${index + 1} ${unref(t)(`bodyReview.part.${row.label}`)}`)} data-v-3938a0c1><svg${ssrRenderAttr("viewBox", unref(cropViewBox)(row.box, unref(review).width, unref(review).height))} data-v-3938a0c1><image${ssrRenderAttr("href", unref(sourceUrl))}${ssrRenderAttr("width", unref(review).width)}${ssrRenderAttr("height", unref(review).height)} data-v-3938a0c1></image></svg></button><label data-v-3938a0c1><input${ssrIncludeBooleanAttr(Array.isArray(unref(selected)) ? ssrLooseContain(unref(selected), row.id) : unref(selected)) ? " checked" : ""} type="checkbox"${ssrRenderAttr("value", row.id)}${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || unref(excluded).includes(row.id)) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(index + 1)} · ${ssrInterpolate(unref(t)(`bodyReview.part.${row.label}`))} ${ssrInterpolate(row.score == null ? "" : Math.round(row.score * 100) + "%")}</label>`);
+                if (!unref(quickPart)) {
+                  _push2(`<button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving)) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)(unref(excluded).includes(row.id) ? "bodyReview.restore" : "bodyReview.exclude"))}</button>`);
+                } else {
+                  _push2(`<!---->`);
+                }
+                _push2(`</article>`);
               });
               _push2(`<!--]--></div>`);
             } else {
-              _push2(`<!--[--><label class="field" data-v-518c54f5><span data-v-518c54f5>${ssrInterpolate(unref(t)("library.zoom"))}</span><input${ssrRenderAttr("value", unref(zoom))} type="range" min=".5" max="3" step=".1" data-v-518c54f5></label><div class="body-review-comparison" data-v-518c54f5><!--[-->`);
+              _push2(`<!--[--><label class="field" data-v-3938a0c1><span data-v-3938a0c1>${ssrInterpolate(unref(t)("library.zoom"))}</span><input${ssrRenderAttr("value", unref(zoom))} type="range" min=".5" max="3" step=".1" data-v-3938a0c1></label><div class="body-review-comparison" data-v-3938a0c1><!--[-->`);
               ssrRenderList(unref(selection).slice(0, 2), (row) => {
-                _push2(`<article data-v-518c54f5><strong data-v-518c54f5>${ssrInterpolate(unref(rows).findIndex((c) => c.id === row.id) + 1)} · ${ssrInterpolate(unref(t)(`bodyReview.part.${row.label}`))}</strong>`);
+                _push2(`<article data-v-3938a0c1><strong data-v-3938a0c1>${ssrInterpolate(unref(rows).findIndex((c) => c.id === row.id) + 1)} · ${ssrInterpolate(unref(t)(`bodyReview.part.${row.label}`))}</strong>`);
                 _push2(ssrRenderComponent(ImageReviewStage, {
                   src: unref(sourceUrl),
                   label: unref(t)(`bodyReview.part.${row.label}`),
@@ -27073,26 +27706,38 @@ const _sfc_main$1V = /* @__PURE__ */ defineComponent({
               });
               _push2(`<!--]--></div><!--]-->`);
             }
-            if (unref(current)) {
-              _push2(`<fieldset${ssrIncludeBooleanAttr(unref(busy) || unref(saving)) ? " disabled" : ""} data-v-518c54f5><legend data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.rectangle"))} · ${ssrInterpolate(unref(rows).findIndex((row) => row.id === unref(current)?.id) + 1)}</legend><!--[-->`);
+            if (!unref(quickPart) && unref(current)) {
+              _push2(`<fieldset${ssrIncludeBooleanAttr(unref(busy) || unref(saving)) ? " disabled" : ""} data-v-3938a0c1><legend data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.rectangle"))} · ${ssrInterpolate(unref(rows).findIndex((row) => row.id === unref(current)?.id) + 1)}</legend><!--[-->`);
               ssrRenderList(["left", "top", "right", "bottom"], (name, index) => {
-                _push2(`<label data-v-518c54f5>${ssrInterpolate(unref(t)(`bodyReview.${name}`))}<input type="number" min="0" max="100" step=".1"${ssrRenderAttr("value", Number((unref(current).box[index] * 100).toFixed(1)))} data-v-518c54f5>%</label>`);
+                _push2(`<label data-v-3938a0c1>${ssrInterpolate(unref(t)(`bodyReview.${name}`))}<input type="number" min="0" max="100" step=".1"${ssrRenderAttr("value", Number((unref(current).box[index] * 100).toFixed(1)))} data-v-3938a0c1>%</label>`);
               });
               _push2(`<!--]--></fieldset>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(selection).length > 16) {
-              _push2(`<p role="alert" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.selectionLimit"))}</p>`);
+              _push2(`<p role="alert" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.selectionLimit"))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(reviewSaved)) {
-              _push2(`<p role="status" data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.saved"))}</p>`);
+              _push2(`<p role="status" data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.saved"))}</p>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<footer data-v-518c54f5><button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || unref(selection).length > 16) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.save"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || __props.disabled || unref(capability)?.sam === false || !unref(selection).length || unref(selection).length > 16) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.makeMask"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || __props.disabled || !unref(maskUrl)) ? " disabled" : ""} data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.edit"))}</button></footer><p data-v-518c54f5>${ssrInterpolate(unref(t)("bodyReview.maskHelp"))}</p><!--]-->`);
+            _push2(`<footer data-v-3938a0c1>`);
+            if (!unref(quickPart)) {
+              _push2(`<button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || unref(selection).length > 16) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.save"))}</button>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`<button type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || __props.disabled || unref(capability)?.sam === false || !unref(selection).length || unref(selection).length > 16) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.makeMask"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(busy) || unref(saving) || __props.disabled || !unref(maskUrl)) ? " disabled" : ""} data-v-3938a0c1>${ssrInterpolate(unref(t)(__props.addMask ? "bodyReview.add" : "bodyReview.edit"))}</button></footer>`);
+            if (!unref(quickPart)) {
+              _push2(`<p data-v-3938a0c1>${ssrInterpolate(unref(t)("bodyReview.maskHelp"))}</p>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`<!--]-->`);
           } else {
             _push2(`<!---->`);
           }
@@ -27106,14 +27751,14 @@ const _sfc_main$1V = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1V = _sfc_main$1V.setup;
-_sfc_main$1V.setup = (props, ctx) => {
+const _sfc_setup$1Z = _sfc_main$1Z.setup;
+_sfc_main$1Z.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/BodyPartReview.vue");
-  return _sfc_setup$1V ? _sfc_setup$1V(props, ctx) : void 0;
+  return _sfc_setup$1Z ? _sfc_setup$1Z(props, ctx) : void 0;
 };
-const BodyPartReview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1V, [["__scopeId", "data-v-518c54f5"]]), { __name: "StudioBodyPartReview" });
-const _sfc_main$1U = /* @__PURE__ */ defineComponent({
+const BodyPartReview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Z, [["__scopeId", "data-v-3938a0c1"]]), { __name: "StudioBodyPartReview" });
+const _sfc_main$1Y = /* @__PURE__ */ defineComponent({
   __name: "ImageEditCropInspector",
   __ssrInlineRender: true,
   props: {
@@ -27157,14 +27802,14 @@ const _sfc_main$1U = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1U = _sfc_main$1U.setup;
-_sfc_main$1U.setup = (props, ctx) => {
+const _sfc_setup$1Y = _sfc_main$1Y.setup;
+_sfc_main$1Y.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditCropInspector.vue");
-  return _sfc_setup$1U ? _sfc_setup$1U(props, ctx) : void 0;
+  return _sfc_setup$1Y ? _sfc_setup$1Y(props, ctx) : void 0;
 };
-const ImageEditCropInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1U, [["__scopeId", "data-v-f137b306"]]), { __name: "StudioImageEditCropInspector" });
-const _sfc_main$1T = /* @__PURE__ */ defineComponent({
+const ImageEditCropInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Y, [["__scopeId", "data-v-f137b306"]]), { __name: "StudioImageEditCropInspector" });
+const _sfc_main$1X = /* @__PURE__ */ defineComponent({
   __name: "ImageEditReferenceInspector",
   __ssrInlineRender: true,
   props: {
@@ -27228,14 +27873,14 @@ const _sfc_main$1T = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1T = _sfc_main$1T.setup;
-_sfc_main$1T.setup = (props, ctx) => {
+const _sfc_setup$1X = _sfc_main$1X.setup;
+_sfc_main$1X.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditReferenceInspector.vue");
-  return _sfc_setup$1T ? _sfc_setup$1T(props, ctx) : void 0;
+  return _sfc_setup$1X ? _sfc_setup$1X(props, ctx) : void 0;
 };
-const ImageEditReferenceInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1T, [["__scopeId", "data-v-14f9b783"]]), { __name: "StudioImageEditReferenceInspector" });
-const _sfc_main$1S = /* @__PURE__ */ defineComponent({
+const ImageEditReferenceInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1X, [["__scopeId", "data-v-14f9b783"]]), { __name: "StudioImageEditReferenceInspector" });
+const _sfc_main$1W = /* @__PURE__ */ defineComponent({
   __name: "ImageEditOpenPoseInspector",
   __ssrInlineRender: true,
   props: {
@@ -27309,14 +27954,14 @@ const _sfc_main$1S = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1S = _sfc_main$1S.setup;
-_sfc_main$1S.setup = (props, ctx) => {
+const _sfc_setup$1W = _sfc_main$1W.setup;
+_sfc_main$1W.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditOpenPoseInspector.vue");
-  return _sfc_setup$1S ? _sfc_setup$1S(props, ctx) : void 0;
+  return _sfc_setup$1W ? _sfc_setup$1W(props, ctx) : void 0;
 };
-const ImageEditOpenPoseInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1S, [["__scopeId", "data-v-0f427267"]]), { __name: "StudioImageEditOpenPoseInspector" });
-const _sfc_main$1R = /* @__PURE__ */ defineComponent({
+const ImageEditOpenPoseInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1W, [["__scopeId", "data-v-0f427267"]]), { __name: "StudioImageEditOpenPoseInspector" });
+const _sfc_main$1V = /* @__PURE__ */ defineComponent({
   __name: "ImageEditControlNetPresets",
   __ssrInlineRender: true,
   props: {
@@ -27358,13 +28003,13 @@ const _sfc_main$1R = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1R = _sfc_main$1R.setup;
-_sfc_main$1R.setup = (props, ctx) => {
+const _sfc_setup$1V = _sfc_main$1V.setup;
+_sfc_main$1V.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditControlNetPresets.vue");
-  return _sfc_setup$1R ? _sfc_setup$1R(props, ctx) : void 0;
+  return _sfc_setup$1V ? _sfc_setup$1V(props, ctx) : void 0;
 };
-const ImageEditControlNetPresets = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1R, [["__scopeId", "data-v-823ab604"]]), { __name: "StudioImageEditControlNetPresets" });
+const ImageEditControlNetPresets = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1V, [["__scopeId", "data-v-823ab604"]]), { __name: "StudioImageEditControlNetPresets" });
 const loadImageEditorSource = async (options) => {
   const bitmap = await options.fetchBitmap(options.path);
   let accepted = false;
@@ -27417,7 +28062,7 @@ const waitForImageEditorIo = (pending, hasError) => new Promise((resolve) => {
     resolve(!hasError());
   });
 });
-const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
+const _sfc_main$1U = /* @__PURE__ */ defineComponent({
   __name: "ImageWorkspace",
   __ssrInlineRender: true,
   props: {
@@ -28118,6 +28763,71 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
       unit.model = generation.defaultControlNetModel("openpose");
       unit.preprocessor = "openpose";
     };
+    const currentMaskFile = async () => {
+      const source = maskCanvas.value;
+      if (!source || !canEdit.value) {
+        throw new Error(t("imageEditor.errorMaskCanvasUnavailable"));
+      }
+      const exportCanvas = (void 0).createElement("canvas");
+      exportCanvas.width = source.width;
+      exportCanvas.height = source.height;
+      const context = exportCanvas.getContext("2d");
+      const sourceContext = source.getContext("2d");
+      if (!context || !sourceContext) {
+        throw new Error(t("imageEditor.errorMaskCanvasUnavailable"));
+      }
+      context.fillStyle = "#000000";
+      context.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      const imageData = sourceContext.getImageData(0, 0, source.width, source.height);
+      const hasMask = maskPixelsToGrayscale(imageData.data);
+      if (!hasMask) {
+        throw new Error(t("imageEditor.errorMaskEmpty"));
+      }
+      context.putImageData(imageData, 0, 0);
+      return canvasToFile(exportCanvas, `asteria-mask-${Date.now()}.png`);
+    };
+    const colorMuraMaskPath = async () => {
+      if (maskLoading.value) throw new Error(t("imageEditor.maskLoading"));
+      const file = await currentMaskFile();
+      const asset = await $fetch("/api/assets/mask-images", {
+        baseURL: useApiBase(),
+        method: "POST",
+        retry: 0,
+        query: { filename: file.name },
+        body: await file.arrayBuffer()
+      });
+      return asset.path;
+    };
+    const addDetectedMask = async (blob, path, currentReview) => {
+      const identity2 = acceptedSourceIdentity.value;
+      const token = currentMaskLoadToken();
+      const canvas = maskCanvas.value;
+      const bitmap = await createImageBitmap(blob);
+      try {
+        if (!currentReview()) return;
+        if (!canvas || canvas !== maskCanvas.value || !canEdit.value || maskLoading.value || maskSaving.value || identity2 !== acceptedSourceIdentity.value || path !== generation.initImagePath || !isCurrentMaskLoad(token, currentMaskLoadToken()) || canvas.width !== bitmap.width || canvas.height !== bitmap.height)
+          throw new Error(t("bodyReview.changed"));
+        const staging = (void 0).createElement("canvas");
+        staging.width = canvas.width;
+        staging.height = canvas.height;
+        const input = staging.getContext("2d"), output = canvas.getContext("2d");
+        if (!input || !output) throw new Error(t("imageEditor.errorMaskCanvasUnavailable"));
+        input.drawImage(bitmap, 0, 0);
+        const addition = input.getImageData(0, 0, canvas.width, canvas.height);
+        maskPixelsToOverlay(addition.data);
+        const merged = output.getImageData(0, 0, canvas.width, canvas.height);
+        addOverlayCoverage(merged.data, addition.data);
+        beginMaskEdit();
+        pushUndo();
+        output.putImageData(merged, 0, 0);
+        maskDirty.value = true;
+        draftMaskDirty.value = true;
+        generation.mode = "inpaint";
+        markDraftEdited();
+      } finally {
+        bitmap.close();
+      }
+    };
     const saveMaskToGeneration = async () => {
       if (maskSaving.value) return false;
       beginMaskEdit();
@@ -28128,28 +28838,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
       maskSaving.value = true;
       maskError.value = "";
       const saved = await runEditorAction(async () => {
-        const source = maskCanvas.value;
-        if (!source || !canEdit.value) {
-          throw new Error(t("imageEditor.errorMaskCanvasUnavailable"));
-        }
-        const exportCanvas = (void 0).createElement("canvas");
-        exportCanvas.width = source.width;
-        exportCanvas.height = source.height;
-        const context = exportCanvas.getContext("2d");
-        const sourceContext = source.getContext("2d");
-        if (!context || !sourceContext) {
-          throw new Error(t("imageEditor.errorMaskCanvasUnavailable"));
-        }
-        context.fillStyle = "#000000";
-        context.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-        const imageData = sourceContext.getImageData(0, 0, source.width, source.height);
-        const hasMask = maskPixelsToGrayscale(imageData.data);
-        if (!hasMask) {
-          throw new Error(t("imageEditor.errorMaskEmpty"));
-        }
-        context.putImageData(imageData, 0, 0);
-        const file = await canvasToFile(exportCanvas, `asteria-mask-${Date.now()}.png`);
-        uploaded = await generation.uploadMaskImage(file, acceptsResult);
+        uploaded = await generation.uploadMaskImage(await currentMaskFile(), acceptsResult);
       }, "common.error.imageSave", maskError, acceptsResult);
       if (sourceId === acceptedSourceIdentity.value) maskSaving.value = false;
       if (saved && uploaded && sourceId === acceptedSourceIdentity.value) {
@@ -28481,7 +29170,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
       hasPendingDraft
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--[--><input hidden type="file" accept="image/*" data-v-46b2138c><input hidden type="file" accept="image/*" data-v-46b2138c>`);
+      _push(`<!--[--><input hidden type="file" accept="image/*" data-v-86ea16e9><input hidden type="file" accept="image/*" data-v-86ea16e9>`);
       _push(ssrRenderComponent(ImageEditWorkspaceBody, {
         "aria-label": unref(t)("imageEditor.workspaceAria")
       }, {
@@ -28529,7 +29218,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         inspector: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<aside class="image-workspace__panel image-workspace__panel--inspector" style="${ssrRenderStyle(!unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-46b2138c${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-46b2138c${_scopeId}><span data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.editWorkflow"))}</span><small data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(editModeLabel))}</small></div>`);
+            _push2(`<aside class="image-workspace__panel image-workspace__panel--inspector" style="${ssrRenderStyle(!unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-86ea16e9${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-86ea16e9${_scopeId}><span data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.editWorkflow"))}</span><small data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(editModeLabel))}</small></div>`);
             _push2(ssrRenderComponent(ImageEditSourceInspector, {
               style: unref(activeInspectorSection) === "source" ? null : { display: "none" },
               mode: unref(generation).mode,
@@ -28548,7 +29237,50 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               onUpload: openInitFilePicker,
               onClear: clearInitImage,
               onOpenRemaster: ($event) => activeInspectorSection.value = "source-remaster"
-            }, null, _parent2, _scopeId));
+            }, {
+              background: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(ssrRenderComponent(ImageEditBackgroundCutout, {
+                    "source-path": unref(sourceReady) ? unref(generation).initImagePath : "",
+                    "has-mask": unref(maskDirty) || Boolean(unref(generation).maskImagePath),
+                    onMask: ($event) => {
+                      unref(generation).maskImagePath = $event;
+                      unref(generation).mode = "inpaint";
+                      showMask.value = true;
+                      activeInspectorSection.value = "mask";
+                    }
+                  }, null, _parent3, _scopeId2));
+                  _push3(ssrRenderComponent(ImageEditColorMura, {
+                    "source-path": unref(sourceReady) ? unref(generation).initImagePath : "",
+                    "source-url": unref(sourceImageUrl),
+                    "has-mask": !unref(maskLoading) && (unref(maskDirty) || Boolean(unref(generation).maskImagePath)),
+                    revision: unref(draftEditRevision),
+                    "get-mask-path": colorMuraMaskPath
+                  }, null, _parent3, _scopeId2));
+                } else {
+                  return [
+                    createVNode(ImageEditBackgroundCutout, {
+                      "source-path": unref(sourceReady) ? unref(generation).initImagePath : "",
+                      "has-mask": unref(maskDirty) || Boolean(unref(generation).maskImagePath),
+                      onMask: ($event) => {
+                        unref(generation).maskImagePath = $event;
+                        unref(generation).mode = "inpaint";
+                        showMask.value = true;
+                        activeInspectorSection.value = "mask";
+                      }
+                    }, null, 8, ["source-path", "has-mask", "onMask"]),
+                    createVNode(ImageEditColorMura, {
+                      "source-path": unref(sourceReady) ? unref(generation).initImagePath : "",
+                      "source-url": unref(sourceImageUrl),
+                      "has-mask": !unref(maskLoading) && (unref(maskDirty) || Boolean(unref(generation).maskImagePath)),
+                      revision: unref(draftEditRevision),
+                      "get-mask-path": colorMuraMaskPath
+                    }, null, 8, ["source-path", "source-url", "has-mask", "revision"])
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
             _push2(ssrRenderComponent(ImageEditSourceRemasterInspector, {
               style: unref(activeInspectorSection) === "source-remaster" ? null : { display: "none" },
               "source-ready": unref(sourceReady),
@@ -28574,14 +29306,11 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               onUseAsSource: ($event) => useRemasterAsSource(false),
               onSendToGenerate: ($event) => useRemasterAsSource(true)
             }, null, _parent2, _scopeId));
-            _push2(`<div style="${ssrRenderStyle(unref(activeInspectorSection) === "mask" ? null : { display: "none" })}" data-v-46b2138c${_scopeId}>`);
+            _push2(`<div style="${ssrRenderStyle(unref(activeInspectorSection) === "mask" ? null : { display: "none" })}" data-v-86ea16e9${_scopeId}>`);
             _push2(ssrRenderComponent(BodyPartReview, {
               path: unref(generation).initImagePath,
-              disabled: !unref(canEdit) || unref(maskDirty) || unref(maskSaving) || unref(generation).isBusy,
-              onEdit: ($event) => {
-                unref(generation).maskImagePath = $event.maskPath;
-                unref(generation).mode = "inpaint";
-              }
+              disabled: !unref(canEdit) || unref(maskLoading) || unref(maskSaving) || unref(generation).isBusy,
+              "add-mask": addDetectedMask
             }, null, _parent2, _scopeId));
             _push2(`</div>`);
             _push2(ssrRenderComponent(ImageEditMaskInspector, {
@@ -28638,7 +29367,28 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
                   onUpload: openInitFilePicker,
                   onClear: clearInitImage,
                   onOpenRemaster: ($event) => activeInspectorSection.value = "source-remaster"
-                }, null, 8, ["mode", "source-required", "source-ready", "source-loading", "source-error", "clear-notice", "source-image-url", "source-filename", "source-dimensions", "denoise", "onUpdate:mode", "onUpdate:denoise", "onOpenLibrary", "onOpenRemaster"]), [
+                }, {
+                  background: withCtx(() => [
+                    createVNode(ImageEditBackgroundCutout, {
+                      "source-path": unref(sourceReady) ? unref(generation).initImagePath : "",
+                      "has-mask": unref(maskDirty) || Boolean(unref(generation).maskImagePath),
+                      onMask: ($event) => {
+                        unref(generation).maskImagePath = $event;
+                        unref(generation).mode = "inpaint";
+                        showMask.value = true;
+                        activeInspectorSection.value = "mask";
+                      }
+                    }, null, 8, ["source-path", "has-mask", "onMask"]),
+                    createVNode(ImageEditColorMura, {
+                      "source-path": unref(sourceReady) ? unref(generation).initImagePath : "",
+                      "source-url": unref(sourceImageUrl),
+                      "has-mask": !unref(maskLoading) && (unref(maskDirty) || Boolean(unref(generation).maskImagePath)),
+                      revision: unref(draftEditRevision),
+                      "get-mask-path": colorMuraMaskPath
+                    }, null, 8, ["source-path", "source-url", "has-mask", "revision"])
+                  ]),
+                  _: 1
+                }, 8, ["mode", "source-required", "source-ready", "source-loading", "source-error", "clear-notice", "source-image-url", "source-filename", "source-dimensions", "denoise", "onUpdate:mode", "onUpdate:denoise", "onOpenLibrary", "onOpenRemaster"]), [
                   [vShow, unref(activeInspectorSection) === "source"]
                 ]),
                 withDirectives(createVNode(ImageEditSourceRemasterInspector, {
@@ -28670,12 +29420,9 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
                 withDirectives(createVNode("div", null, [
                   createVNode(BodyPartReview, {
                     path: unref(generation).initImagePath,
-                    disabled: !unref(canEdit) || unref(maskDirty) || unref(maskSaving) || unref(generation).isBusy,
-                    onEdit: ($event) => {
-                      unref(generation).maskImagePath = $event.maskPath;
-                      unref(generation).mode = "inpaint";
-                    }
-                  }, null, 8, ["path", "disabled", "onEdit"])
+                    disabled: !unref(canEdit) || unref(maskLoading) || unref(maskSaving) || unref(generation).isBusy,
+                    "add-mask": addDetectedMask
+                  }, null, 8, ["path", "disabled"])
                 ], 512), [
                   [vShow, unref(activeInspectorSection) === "mask"]
                 ]),
@@ -28718,7 +29465,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         canvas: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<main class="image-workspace__preview" data-v-46b2138c${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-46b2138c${_scopeId}><span data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.canvas"))}</span><small data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(generation).initImagePath ? outputFilename(unref(generation).initImagePath) : unref(t)("imageEditor.empty"))}</small></div>`);
+            _push2(`<main class="image-workspace__preview" data-v-86ea16e9${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-86ea16e9${_scopeId}><span data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.canvas"))}</span><small data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(generation).initImagePath ? outputFilename(unref(generation).initImagePath) : unref(t)("imageEditor.empty"))}</small></div>`);
             _push2(ssrRenderComponent(ImageEditCanvasToolbar, {
               tool: unref(editTool),
               "brush-size": unref(brushSize),
@@ -28763,7 +29510,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
             }, {
               empty: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<div class="image-empty-state" data-v-46b2138c${_scopeId2}><span class="image-empty-state__label" data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.noSource"))}</span><strong data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openToStart"))}</strong><p data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.emptyHelp"))}</p><div class="image-empty-state__actions" data-v-46b2138c${_scopeId2}><button class="primary-button" type="button" data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openLibrary"))}</button><button type="button" data-v-46b2138c${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.uploadImage"))}</button></div></div>`);
+                  _push3(`<div class="image-empty-state" data-v-86ea16e9${_scopeId2}><span class="image-empty-state__label" data-v-86ea16e9${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.noSource"))}</span><strong data-v-86ea16e9${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openToStart"))}</strong><p data-v-86ea16e9${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.emptyHelp"))}</p><div class="image-empty-state__actions" data-v-86ea16e9${_scopeId2}><button class="primary-button" type="button" data-v-86ea16e9${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.openLibrary"))}</button><button type="button" data-v-86ea16e9${_scopeId2}>${ssrInterpolate(unref(t)("imageEditor.uploadImage"))}</button></div></div>`);
                 } else {
                   return [
                     createVNode("div", { class: "image-empty-state" }, [
@@ -28788,12 +29535,12 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               _: 1
             }, _parent2, _scopeId));
             if (unref(historyWarning)) {
-              _push2(`<p class="warning" aria-live="polite" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(historyWarning))}</p>`);
+              _push2(`<p class="warning" aria-live="polite" data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(historyWarning))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(editorError)) {
-              _push2(`<p class="error" aria-live="assertive" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(editorError))}</p>`);
+              _push2(`<p class="error" aria-live="assertive" data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(editorError))}</p>`);
             } else {
               _push2(`<!---->`);
             }
@@ -28883,7 +29630,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         handoff: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="image-send-panel"${ssrRenderAttr("aria-label", unref(t)("imageEditor.sendAria"))} data-v-46b2138c${_scopeId}><div class="image-workspace__actions" data-v-46b2138c${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(generation).mode !== "txt2img" && !unref(generation).initImagePath) ? " disabled" : ""} data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.sendToGenerate"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(generation).initImagePath) ? " disabled" : ""} data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.useSourceAsControlNet"))}</button></div></div>`);
+            _push2(`<div class="image-send-panel"${ssrRenderAttr("aria-label", unref(t)("imageEditor.sendAria"))} data-v-86ea16e9${_scopeId}><div class="image-workspace__actions" data-v-86ea16e9${_scopeId}><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(generation).mode !== "txt2img" && !unref(generation).initImagePath) ? " disabled" : ""} data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.sendToGenerate"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(generation).initImagePath) ? " disabled" : ""} data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.useSourceAsControlNet"))}</button></div></div>`);
           } else {
             return [
               createVNode("div", {
@@ -28909,13 +29656,13 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
         }),
         reference: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<aside class="image-workspace__panel image-workspace__panel--reference" style="${ssrRenderStyle(unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-46b2138c${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-46b2138c${_scopeId}><span data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.referenceWorkflow"))}</span>`);
+            _push2(`<aside class="image-workspace__panel image-workspace__panel--reference" style="${ssrRenderStyle(unref(referenceInspectorVisible) ? null : { display: "none" })}" data-v-86ea16e9${_scopeId}><div class="image-workspace__header image-workspace__header--sticky" data-v-86ea16e9${_scopeId}><span data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.referenceWorkflow"))}</span>`);
             if (unref(generation).controlNetUnits.length > 0) {
-              _push2(`<button type="button" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.add"))}</button>`);
+              _push2(`<button type="button" data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.add"))}</button>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</div><nav class="reference-focus-tabs"${ssrRenderAttr("aria-label", unref(t)("imageEditor.referenceTabsAria"))} data-v-46b2138c${_scopeId}><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "reference" }, "icon-button"])}" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.reference"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "openpose" }, "icon-button"])}" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.openPose"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "presets" }, "icon-button"])}" data-v-46b2138c${_scopeId}>${ssrInterpolate(unref(t)("controlNet.presets"))}</button></nav>`);
+            _push2(`</div><nav class="reference-focus-tabs"${ssrRenderAttr("aria-label", unref(t)("imageEditor.referenceTabsAria"))} data-v-86ea16e9${_scopeId}><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "reference" }, "icon-button"])}" data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.reference"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "openpose" }, "icon-button"])}" data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("imageEditor.openPose"))}</button><button type="button" class="${ssrRenderClass([{ active: unref(activeInspectorSection) === "presets" }, "icon-button"])}" data-v-86ea16e9${_scopeId}>${ssrInterpolate(unref(t)("controlNet.presets"))}</button></nav>`);
             _push2(ssrRenderComponent(ImageEditReferenceInspector, {
               style: unref(activeInspectorSection) === "reference" ? null : { display: "none" },
               units: unref(generation).controlNetUnits,
@@ -29095,14 +29842,14 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1Q = _sfc_main$1Q.setup;
-_sfc_main$1Q.setup = (props, ctx) => {
+const _sfc_setup$1U = _sfc_main$1U.setup;
+_sfc_main$1U.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageWorkspace.vue");
-  return _sfc_setup$1Q ? _sfc_setup$1Q(props, ctx) : void 0;
+  return _sfc_setup$1U ? _sfc_setup$1U(props, ctx) : void 0;
 };
-const ImageWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Q, [["__scopeId", "data-v-46b2138c"]]), { __name: "StudioImageWorkspace" });
-const _sfc_main$1P = /* @__PURE__ */ defineComponent({
+const ImageWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1U, [["__scopeId", "data-v-86ea16e9"]]), { __name: "StudioImageWorkspace" });
+const _sfc_main$1T = /* @__PURE__ */ defineComponent({
   __name: "AssistantConversationList",
   __ssrInlineRender: true,
   props: {
@@ -29130,13 +29877,13 @@ const _sfc_main$1P = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1P = _sfc_main$1P.setup;
-_sfc_main$1P.setup = (props, ctx) => {
+const _sfc_setup$1T = _sfc_main$1T.setup;
+_sfc_main$1T.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantConversationList.vue");
-  return _sfc_setup$1P ? _sfc_setup$1P(props, ctx) : void 0;
+  return _sfc_setup$1T ? _sfc_setup$1T(props, ctx) : void 0;
 };
-const AssistantConversationList = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1P, [["__scopeId", "data-v-9ebf3cc4"]]), { __name: "AssistantConversationList" });
+const AssistantConversationList = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1T, [["__scopeId", "data-v-9ebf3cc4"]]), { __name: "AssistantConversationList" });
 const imageActions = /* @__PURE__ */ new Map([
   ["generation.start", "job"],
   ["generation.jobs.get", "job"],
@@ -29307,7 +30054,7 @@ const useOperationsStore = defineStore("operations", {
     }
   }
 });
-const _sfc_main$1O = /* @__PURE__ */ defineComponent({
+const _sfc_main$1S = /* @__PURE__ */ defineComponent({
   __name: "AssistantGenerationCard",
   __ssrInlineRender: true,
   props: {
@@ -29421,13 +30168,13 @@ const _sfc_main$1O = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1O = _sfc_main$1O.setup;
-_sfc_main$1O.setup = (props, ctx) => {
+const _sfc_setup$1S = _sfc_main$1S.setup;
+_sfc_main$1S.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantGenerationCard.vue");
-  return _sfc_setup$1O ? _sfc_setup$1O(props, ctx) : void 0;
+  return _sfc_setup$1S ? _sfc_setup$1S(props, ctx) : void 0;
 };
-const AssistantGenerationCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1O, [["__scopeId", "data-v-271db92e"]]), { __name: "AssistantGenerationCard" });
+const AssistantGenerationCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1S, [["__scopeId", "data-v-271db92e"]]), { __name: "AssistantGenerationCard" });
 const mediaJobs = /* @__PURE__ */ new Set(["media.start", "media.jobs.get", "media.jobs.retry", "video.upscale.start"]);
 const sequenceJobs = /* @__PURE__ */ new Set(["video.sequences.clips.start", "video.sequences.clips.accept_finish", "video.sequences.assembly.retry"]);
 const validId = (id) => typeof id === "number" && Number.isSafeInteger(id) && id > 0;
@@ -29519,7 +30266,7 @@ function playableAssistantArtifacts(history, expected) {
     }];
   });
 }
-const _sfc_main$1N = /* @__PURE__ */ defineComponent({
+const _sfc_main$1R = /* @__PURE__ */ defineComponent({
   __name: "LibraryAudioPlayer",
   __ssrInlineRender: true,
   props: {
@@ -29541,14 +30288,14 @@ const _sfc_main$1N = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1N = _sfc_main$1N.setup;
-_sfc_main$1N.setup = (props, ctx) => {
+const _sfc_setup$1R = _sfc_main$1R.setup;
+_sfc_main$1R.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryAudioPlayer.vue");
-  return _sfc_setup$1N ? _sfc_setup$1N(props, ctx) : void 0;
+  return _sfc_setup$1R ? _sfc_setup$1R(props, ctx) : void 0;
 };
-const LibraryAudioPlayer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1N, [["__scopeId", "data-v-9d276b4b"]]), { __name: "StudioLibraryAudioPlayer" });
-const _sfc_main$1M = /* @__PURE__ */ defineComponent({
+const LibraryAudioPlayer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1R, [["__scopeId", "data-v-9d276b4b"]]), { __name: "StudioLibraryAudioPlayer" });
+const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
   __name: "LibraryVideoPlayer",
   __ssrInlineRender: true,
   props: {
@@ -29574,14 +30321,14 @@ const _sfc_main$1M = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1M = _sfc_main$1M.setup;
-_sfc_main$1M.setup = (props, ctx) => {
+const _sfc_setup$1Q = _sfc_main$1Q.setup;
+_sfc_main$1Q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryVideoPlayer.vue");
-  return _sfc_setup$1M ? _sfc_setup$1M(props, ctx) : void 0;
+  return _sfc_setup$1Q ? _sfc_setup$1Q(props, ctx) : void 0;
 };
-const LibraryVideoPlayer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1M, [["__scopeId", "data-v-28bede13"]]), { __name: "StudioLibraryVideoPlayer" });
-const _sfc_main$1L = /* @__PURE__ */ defineComponent({
+const LibraryVideoPlayer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1Q, [["__scopeId", "data-v-28bede13"]]), { __name: "StudioLibraryVideoPlayer" });
+const _sfc_main$1P = /* @__PURE__ */ defineComponent({
   __name: "AssistantFileDownload",
   __ssrInlineRender: true,
   props: {
@@ -29607,14 +30354,14 @@ const _sfc_main$1L = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1L = _sfc_main$1L.setup;
-_sfc_main$1L.setup = (props, ctx) => {
+const _sfc_setup$1P = _sfc_main$1P.setup;
+_sfc_main$1P.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantFileDownload.vue");
-  return _sfc_setup$1L ? _sfc_setup$1L(props, ctx) : void 0;
+  return _sfc_setup$1P ? _sfc_setup$1P(props, ctx) : void 0;
 };
-const AssistantFileDownload = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1L, [["__scopeId", "data-v-266efe0a"]]), { __name: "AssistantFileDownload" });
-const _sfc_main$1K = /* @__PURE__ */ defineComponent({
+const AssistantFileDownload = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1P, [["__scopeId", "data-v-266efe0a"]]), { __name: "AssistantFileDownload" });
+const _sfc_main$1O = /* @__PURE__ */ defineComponent({
   __name: "AssistantMediaCard",
   __ssrInlineRender: true,
   props: {
@@ -29767,14 +30514,14 @@ const _sfc_main$1K = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1K = _sfc_main$1K.setup;
-_sfc_main$1K.setup = (props, ctx) => {
+const _sfc_setup$1O = _sfc_main$1O.setup;
+_sfc_main$1O.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantMediaCard.vue");
-  return _sfc_setup$1K ? _sfc_setup$1K(props, ctx) : void 0;
+  return _sfc_setup$1O ? _sfc_setup$1O(props, ctx) : void 0;
 };
-const AssistantMediaCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1K, [["__scopeId", "data-v-fe8a5830"]]), { __name: "AssistantMediaCard" });
-const _sfc_main$1J = /* @__PURE__ */ defineComponent({
+const AssistantMediaCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1O, [["__scopeId", "data-v-fe8a5830"]]), { __name: "AssistantMediaCard" });
+const _sfc_main$1N = /* @__PURE__ */ defineComponent({
   __name: "AssistantLibraryPreview",
   __ssrInlineRender: true,
   props: {
@@ -29814,14 +30561,14 @@ const _sfc_main$1J = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1J = _sfc_main$1J.setup;
-_sfc_main$1J.setup = (props, ctx) => {
+const _sfc_setup$1N = _sfc_main$1N.setup;
+_sfc_main$1N.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantLibraryPreview.vue");
-  return _sfc_setup$1J ? _sfc_setup$1J(props, ctx) : void 0;
+  return _sfc_setup$1N ? _sfc_setup$1N(props, ctx) : void 0;
 };
-const AssistantLibraryPreview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1J, [["__scopeId", "data-v-34396cb4"]]), { __name: "AssistantLibraryPreview" });
-const _sfc_main$1I = /* @__PURE__ */ defineComponent({
+const AssistantLibraryPreview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1N, [["__scopeId", "data-v-34396cb4"]]), { __name: "AssistantLibraryPreview" });
+const _sfc_main$1M = /* @__PURE__ */ defineComponent({
   __name: "AssistantLibraryResults",
   __ssrInlineRender: true,
   props: {
@@ -29888,14 +30635,14 @@ const _sfc_main$1I = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1I = _sfc_main$1I.setup;
-_sfc_main$1I.setup = (props, ctx) => {
+const _sfc_setup$1M = _sfc_main$1M.setup;
+_sfc_main$1M.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantLibraryResults.vue");
-  return _sfc_setup$1I ? _sfc_setup$1I(props, ctx) : void 0;
+  return _sfc_setup$1M ? _sfc_setup$1M(props, ctx) : void 0;
 };
-const AssistantLibraryResults = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1I, [["__scopeId", "data-v-fc3f02ec"]]), { __name: "AssistantLibraryResults" });
-const _sfc_main$1H = /* @__PURE__ */ defineComponent({
+const AssistantLibraryResults = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1M, [["__scopeId", "data-v-fc3f02ec"]]), { __name: "AssistantLibraryResults" });
+const _sfc_main$1L = /* @__PURE__ */ defineComponent({
   __name: "AssistantImageSeriesCard",
   __ssrInlineRender: true,
   props: {
@@ -30034,13 +30781,13 @@ const _sfc_main$1H = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1H = _sfc_main$1H.setup;
-_sfc_main$1H.setup = (props, ctx) => {
+const _sfc_setup$1L = _sfc_main$1L.setup;
+_sfc_main$1L.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantImageSeriesCard.vue");
-  return _sfc_setup$1H ? _sfc_setup$1H(props, ctx) : void 0;
+  return _sfc_setup$1L ? _sfc_setup$1L(props, ctx) : void 0;
 };
-const AssistantImageSeriesCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1H, [["__scopeId", "data-v-d6319e72"]]), { __name: "AssistantImageSeriesCard" });
+const AssistantImageSeriesCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1L, [["__scopeId", "data-v-d6319e72"]]), { __name: "AssistantImageSeriesCard" });
 function useAssistantRepeatResult(identity2, active, updatedAt, request) {
   const record = shallowRef(null);
   const readError = shallowRef(null), stopError = shallowRef(null);
@@ -30136,7 +30883,7 @@ function useAssistantRepeatResult(identity2, active, updatedAt, request) {
   });
   return { record, error, errorKind, loading, stopping, refresh, stop };
 }
-const _sfc_main$1G = /* @__PURE__ */ defineComponent({
+const _sfc_main$1K = /* @__PURE__ */ defineComponent({
   __name: "AssistantRepeatCard",
   __ssrInlineRender: true,
   props: {
@@ -30212,13 +30959,13 @@ const _sfc_main$1G = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1G = _sfc_main$1G.setup;
-_sfc_main$1G.setup = (props, ctx) => {
+const _sfc_setup$1K = _sfc_main$1K.setup;
+_sfc_main$1K.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantRepeatCard.vue");
-  return _sfc_setup$1G ? _sfc_setup$1G(props, ctx) : void 0;
+  return _sfc_setup$1K ? _sfc_setup$1K(props, ctx) : void 0;
 };
-const AssistantRepeatCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1G, [["__scopeId", "data-v-35f11e6f"]]), { __name: "AssistantRepeatCard" });
+const AssistantRepeatCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1K, [["__scopeId", "data-v-35f11e6f"]]), { __name: "AssistantRepeatCard" });
 const assistantEditorMatches = (existing, incoming) => {
   if (existing.conversationId !== incoming.conversationId) return false;
   return incoming.draft ? existing.draft?.id === incoming.draft.id && existing.draft?.revision === incoming.draft.revision : existing.key === incoming.key;
@@ -30230,7 +30977,7 @@ const assistantImagePath = (path) => {
   }
   return `/api/generations/output-by-path?path=${encodeURIComponent(path)}`;
 };
-const _sfc_main$1F = /* @__PURE__ */ defineComponent({
+const _sfc_main$1J = /* @__PURE__ */ defineComponent({
   __name: "AssistantSavedMaskCard",
   __ssrInlineRender: true,
   props: {
@@ -30255,14 +31002,14 @@ const _sfc_main$1F = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1F = _sfc_main$1F.setup;
-_sfc_main$1F.setup = (props, ctx) => {
+const _sfc_setup$1J = _sfc_main$1J.setup;
+_sfc_main$1J.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantSavedMaskCard.vue");
-  return _sfc_setup$1F ? _sfc_setup$1F(props, ctx) : void 0;
+  return _sfc_setup$1J ? _sfc_setup$1J(props, ctx) : void 0;
 };
-const AssistantSavedMaskCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1F, [["__scopeId", "data-v-4e374467"]]), { __name: "AssistantSavedMaskCard" });
-const _sfc_main$1E = /* @__PURE__ */ defineComponent({
+const AssistantSavedMaskCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1J, [["__scopeId", "data-v-4e374467"]]), { __name: "AssistantSavedMaskCard" });
+const _sfc_main$1I = /* @__PURE__ */ defineComponent({
   __name: "AssistantImageAttachments",
   __ssrInlineRender: true,
   props: {
@@ -30307,14 +31054,14 @@ const _sfc_main$1E = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1E = _sfc_main$1E.setup;
-_sfc_main$1E.setup = (props, ctx) => {
+const _sfc_setup$1I = _sfc_main$1I.setup;
+_sfc_main$1I.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantImageAttachments.vue");
-  return _sfc_setup$1E ? _sfc_setup$1E(props, ctx) : void 0;
+  return _sfc_setup$1I ? _sfc_setup$1I(props, ctx) : void 0;
 };
-const AssistantImageAttachments = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1E, [["__scopeId", "data-v-297f60dd"]]), { __name: "AssistantImageAttachments" });
-const _sfc_main$1D = /* @__PURE__ */ defineComponent({
+const AssistantImageAttachments = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1I, [["__scopeId", "data-v-297f60dd"]]), { __name: "AssistantImageAttachments" });
+const _sfc_main$1H = /* @__PURE__ */ defineComponent({
   __name: "AssistantMediaAttachments",
   __ssrInlineRender: true,
   props: {
@@ -30356,14 +31103,14 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1D = _sfc_main$1D.setup;
-_sfc_main$1D.setup = (props, ctx) => {
+const _sfc_setup$1H = _sfc_main$1H.setup;
+_sfc_main$1H.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantMediaAttachments.vue");
-  return _sfc_setup$1D ? _sfc_setup$1D(props, ctx) : void 0;
+  return _sfc_setup$1H ? _sfc_setup$1H(props, ctx) : void 0;
 };
-const AssistantMediaAttachments = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1D, [["__scopeId", "data-v-10d15559"]]), { __name: "AssistantMediaAttachments" });
-const _sfc_main$1C = /* @__PURE__ */ defineComponent({
+const AssistantMediaAttachments = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1H, [["__scopeId", "data-v-10d15559"]]), { __name: "AssistantMediaAttachments" });
+const _sfc_main$1G = /* @__PURE__ */ defineComponent({
   __name: "AssistantTurn",
   __ssrInlineRender: true,
   props: {
@@ -30547,14 +31294,14 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1C = _sfc_main$1C.setup;
-_sfc_main$1C.setup = (props, ctx) => {
+const _sfc_setup$1G = _sfc_main$1G.setup;
+_sfc_main$1G.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantTurn.vue");
-  return _sfc_setup$1C ? _sfc_setup$1C(props, ctx) : void 0;
+  return _sfc_setup$1G ? _sfc_setup$1G(props, ctx) : void 0;
 };
-const AssistantTurn = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1C, [["__scopeId", "data-v-dd613a3e"]]), { __name: "AssistantTurn" });
-const _sfc_main$1B = /* @__PURE__ */ defineComponent({
+const AssistantTurn = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1G, [["__scopeId", "data-v-dd613a3e"]]), { __name: "AssistantTurn" });
+const _sfc_main$1F = /* @__PURE__ */ defineComponent({
   __name: "AssistantMaskEditor",
   __ssrInlineRender: true,
   props: {
@@ -30789,13 +31536,13 @@ const _sfc_main$1B = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1B = _sfc_main$1B.setup;
-_sfc_main$1B.setup = (props, ctx) => {
+const _sfc_setup$1F = _sfc_main$1F.setup;
+_sfc_main$1F.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantMaskEditor.vue");
-  return _sfc_setup$1B ? _sfc_setup$1B(props, ctx) : void 0;
+  return _sfc_setup$1F ? _sfc_setup$1F(props, ctx) : void 0;
 };
-const AssistantMaskEditor = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1B, [["__scopeId", "data-v-f511d21f"]]), { __name: "AssistantMaskEditor" });
+const AssistantMaskEditor = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1F, [["__scopeId", "data-v-f511d21f"]]), { __name: "AssistantMaskEditor" });
 const useAssistantStore = defineStore("assistant", {
   state: () => ({
     conversations: [],
@@ -31072,7 +31819,7 @@ const useAssistantStore = defineStore("assistant", {
     }
   }
 });
-const _sfc_main$1A = /* @__PURE__ */ defineComponent({
+const _sfc_main$1E = /* @__PURE__ */ defineComponent({
   __name: "AssistantWorkspace",
   __ssrInlineRender: true,
   props: {
@@ -31332,14 +32079,14 @@ const _sfc_main$1A = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1A = _sfc_main$1A.setup;
-_sfc_main$1A.setup = (props, ctx) => {
+const _sfc_setup$1E = _sfc_main$1E.setup;
+_sfc_main$1E.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/assistant/AssistantWorkspace.vue");
-  return _sfc_setup$1A ? _sfc_setup$1A(props, ctx) : void 0;
+  return _sfc_setup$1E ? _sfc_setup$1E(props, ctx) : void 0;
 };
-const AssistantWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1A, [["__scopeId", "data-v-b9b4bd1e"]]), { __name: "AssistantWorkspace" });
-const _sfc_main$1z = /* @__PURE__ */ defineComponent({
+const AssistantWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1E, [["__scopeId", "data-v-b9b4bd1e"]]), { __name: "AssistantWorkspace" });
+const _sfc_main$1D = /* @__PURE__ */ defineComponent({
   __name: "ImageEditDraftNavigationDialog",
   __ssrInlineRender: true,
   props: {
@@ -31368,14 +32115,14 @@ const _sfc_main$1z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1z = _sfc_main$1z.setup;
-_sfc_main$1z.setup = (props, ctx) => {
+const _sfc_setup$1D = _sfc_main$1D.setup;
+_sfc_main$1D.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/image-edit/ImageEditDraftNavigationDialog.vue");
-  return _sfc_setup$1z ? _sfc_setup$1z(props, ctx) : void 0;
+  return _sfc_setup$1D ? _sfc_setup$1D(props, ctx) : void 0;
 };
-const ImageEditDraftNavigationDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1z, [["__scopeId", "data-v-81770717"]]), { __name: "StudioImageEditDraftNavigationDialog" });
-const _sfc_main$1y = /* @__PURE__ */ defineComponent({
+const ImageEditDraftNavigationDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1D, [["__scopeId", "data-v-81770717"]]), { __name: "StudioImageEditDraftNavigationDialog" });
+const _sfc_main$1C = /* @__PURE__ */ defineComponent({
   __name: "ImageMetadataImportDialog",
   __ssrInlineRender: true,
   props: {
@@ -31532,14 +32279,14 @@ const _sfc_main$1y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1y = _sfc_main$1y.setup;
-_sfc_main$1y.setup = (props, ctx) => {
+const _sfc_setup$1C = _sfc_main$1C.setup;
+_sfc_main$1C.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageMetadataImportDialog.vue");
-  return _sfc_setup$1y ? _sfc_setup$1y(props, ctx) : void 0;
+  return _sfc_setup$1C ? _sfc_setup$1C(props, ctx) : void 0;
 };
-const ImageMetadataImportDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1y, [["__scopeId", "data-v-8b4416fd"]]), { __name: "StudioImageMetadataImportDialog" });
-const _sfc_main$1x = /* @__PURE__ */ defineComponent({
+const ImageMetadataImportDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1C, [["__scopeId", "data-v-8b4416fd"]]), { __name: "StudioImageMetadataImportDialog" });
+const _sfc_main$1B = /* @__PURE__ */ defineComponent({
   __name: "ImageMetadataImportFlow",
   __ssrInlineRender: true,
   emits: ["applied"],
@@ -31705,14 +32452,14 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1x = _sfc_main$1x.setup;
-_sfc_main$1x.setup = (props, ctx) => {
+const _sfc_setup$1B = _sfc_main$1B.setup;
+_sfc_main$1B.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageMetadataImportFlow.vue");
-  return _sfc_setup$1x ? _sfc_setup$1x(props, ctx) : void 0;
+  return _sfc_setup$1B ? _sfc_setup$1B(props, ctx) : void 0;
 };
-const ImageMetadataImportFlow = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1x, [["__scopeId", "data-v-2b5318df"]]), { __name: "StudioImageMetadataImportFlow" });
-const _sfc_main$1w = {};
+const ImageMetadataImportFlow = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1B, [["__scopeId", "data-v-2b5318df"]]), { __name: "StudioImageMetadataImportFlow" });
+const _sfc_main$1A = {};
 function _sfc_ssrRender$1(_ctx, _push, _parent, _attrs) {
   _push(`<div${ssrRenderAttrs(mergeProps({ class: "library-workspace-body" }, _attrs))} data-v-11fe10a6>`);
   ssrRenderSlot(_ctx.$slots, "folders", {}, null, _push, _parent);
@@ -31720,14 +32467,14 @@ function _sfc_ssrRender$1(_ctx, _push, _parent, _attrs) {
   ssrRenderSlot(_ctx.$slots, "inspector", {}, null, _push, _parent);
   _push(`</div>`);
 }
-const _sfc_setup$1w = _sfc_main$1w.setup;
-_sfc_main$1w.setup = (props, ctx) => {
+const _sfc_setup$1A = _sfc_main$1A.setup;
+_sfc_main$1A.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryWorkspaceBody.vue");
-  return _sfc_setup$1w ? _sfc_setup$1w(props, ctx) : void 0;
+  return _sfc_setup$1A ? _sfc_setup$1A(props, ctx) : void 0;
 };
-const LibraryWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1w, [["ssrRender", _sfc_ssrRender$1], ["__scopeId", "data-v-11fe10a6"]]), { __name: "StudioLibraryWorkspaceBody" });
-const _sfc_main$1v = /* @__PURE__ */ defineComponent({
+const LibraryWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1A, [["ssrRender", _sfc_ssrRender$1], ["__scopeId", "data-v-11fe10a6"]]), { __name: "StudioLibraryWorkspaceBody" });
+const _sfc_main$1z = /* @__PURE__ */ defineComponent({
   __name: "LibraryFolderRail",
   __ssrInlineRender: true,
   props: {
@@ -31771,14 +32518,14 @@ const _sfc_main$1v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1v = _sfc_main$1v.setup;
-_sfc_main$1v.setup = (props, ctx) => {
+const _sfc_setup$1z = _sfc_main$1z.setup;
+_sfc_main$1z.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryFolderRail.vue");
-  return _sfc_setup$1v ? _sfc_setup$1v(props, ctx) : void 0;
+  return _sfc_setup$1z ? _sfc_setup$1z(props, ctx) : void 0;
 };
-const LibraryFolderRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1v, [["__scopeId", "data-v-cdd1c1fc"]]), { __name: "StudioLibraryFolderRail" });
-const _sfc_main$1u = /* @__PURE__ */ defineComponent({
+const LibraryFolderRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1z, [["__scopeId", "data-v-cdd1c1fc"]]), { __name: "StudioLibraryFolderRail" });
+const _sfc_main$1y = /* @__PURE__ */ defineComponent({
   __name: "LibraryFilterBar",
   __ssrInlineRender: true,
   props: {
@@ -31917,13 +32664,13 @@ const _sfc_main$1u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1u = _sfc_main$1u.setup;
-_sfc_main$1u.setup = (props, ctx) => {
+const _sfc_setup$1y = _sfc_main$1y.setup;
+_sfc_main$1y.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryFilterBar.vue");
-  return _sfc_setup$1u ? _sfc_setup$1u(props, ctx) : void 0;
+  return _sfc_setup$1y ? _sfc_setup$1y(props, ctx) : void 0;
 };
-const LibraryFilterBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1u, [["__scopeId", "data-v-d3a9a02d"]]), { __name: "StudioLibraryFilterBar" });
+const LibraryFilterBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1y, [["__scopeId", "data-v-d3a9a02d"]]), { __name: "StudioLibraryFilterBar" });
 const MUSIC_MODEL_COMPONENT_ROLES = ["diffusion_model", "text_encoder", "audio_vae"];
 const DRAFT_FIELDS$1 = /* @__PURE__ */ new Set([
   "mode",
@@ -32373,7 +33120,7 @@ const musicRegenerationForMedia = (item) => {
     modelSelection: musicModelSelectionForMedia(request.model_selection)
   });
 };
-const _sfc_main$1t = /* @__PURE__ */ defineComponent({
+const _sfc_main$1x = /* @__PURE__ */ defineComponent({
   __name: "LibraryMediaCard",
   __ssrInlineRender: true,
   props: {
@@ -32441,14 +33188,14 @@ const _sfc_main$1t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1t = _sfc_main$1t.setup;
-_sfc_main$1t.setup = (props, ctx) => {
+const _sfc_setup$1x = _sfc_main$1x.setup;
+_sfc_main$1x.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryMediaCard.vue");
-  return _sfc_setup$1t ? _sfc_setup$1t(props, ctx) : void 0;
+  return _sfc_setup$1x ? _sfc_setup$1x(props, ctx) : void 0;
 };
-const LibraryMediaCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1t, [["__scopeId", "data-v-d6a2d3f0"]]), { __name: "StudioLibraryMediaCard" });
-const _sfc_main$1s = /* @__PURE__ */ defineComponent({
+const LibraryMediaCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1x, [["__scopeId", "data-v-d6a2d3f0"]]), { __name: "StudioLibraryMediaCard" });
+const _sfc_main$1w = /* @__PURE__ */ defineComponent({
   __name: "LibraryImageGrid",
   __ssrInlineRender: true,
   props: {
@@ -32513,13 +33260,13 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1s = _sfc_main$1s.setup;
-_sfc_main$1s.setup = (props, ctx) => {
+const _sfc_setup$1w = _sfc_main$1w.setup;
+_sfc_main$1w.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryImageGrid.vue");
-  return _sfc_setup$1s ? _sfc_setup$1s(props, ctx) : void 0;
+  return _sfc_setup$1w ? _sfc_setup$1w(props, ctx) : void 0;
 };
-const LibraryImageGrid = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1s, [["__scopeId", "data-v-93977a9d"]]), { __name: "StudioLibraryImageGrid" });
+const LibraryImageGrid = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1w, [["__scopeId", "data-v-93977a9d"]]), { __name: "StudioLibraryImageGrid" });
 function criteriaFromLines(text) {
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   if (!lines.length || lines.length > 16 || lines.some((line) => line.length > 500)) throw new Error("invalid_image_criteria");
@@ -32530,7 +33277,7 @@ function effectiveCondition(report, id) {
   const correction = report.corrections.findLast((item) => item.criterion_id === id);
   return { ...original, originalVerdict: original.verdict, verdict: correction?.verdict ?? original.verdict, correction };
 }
-const _sfc_main$1r = /* @__PURE__ */ defineComponent({
+const _sfc_main$1v = /* @__PURE__ */ defineComponent({
   __name: "ImageConditionCheck",
   __ssrInlineRender: true,
   props: {
@@ -32659,19 +33406,19 @@ const _sfc_main$1r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1r = _sfc_main$1r.setup;
-_sfc_main$1r.setup = (props, ctx) => {
+const _sfc_setup$1v = _sfc_main$1v.setup;
+_sfc_main$1v.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/ImageConditionCheck.vue");
-  return _sfc_setup$1r ? _sfc_setup$1r(props, ctx) : void 0;
+  return _sfc_setup$1v ? _sfc_setup$1v(props, ctx) : void 0;
 };
-const ImageConditionCheck = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1r, [["__scopeId", "data-v-ad0435b7"]]), { __name: "StudioLibraryImageConditionCheck" });
+const ImageConditionCheck = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1v, [["__scopeId", "data-v-ad0435b7"]]), { __name: "StudioLibraryImageConditionCheck" });
 const stageGroup = (stage) => `${stage.batch_index}:${stage.image_index}:${stage.seed}`;
 const availableStages = (settings, paths) => {
   if (!Array.isArray(settings.enhancement_stages)) return [];
   return settings.enhancement_stages.filter((x) => Boolean(x && typeof x === "object" && paths.includes(x.path) && typeof x.kind === "string" && Number.isInteger(x.batch_index) && Number.isInteger(x.image_index))).sort((a, b) => a.batch_index - b.batch_index || a.image_index - b.image_index || a.ordinal - b.ordinal);
 };
-const _sfc_main$1q = /* @__PURE__ */ defineComponent({
+const _sfc_main$1u = /* @__PURE__ */ defineComponent({
   __name: "EnhancementComparison",
   __ssrInlineRender: true,
   props: {
@@ -32699,10 +33446,11 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
       const index = choices.value.filter((x) => x.kind === "detailer").findIndex((x) => x.path === stage.path) + 1;
       return `${t(`stages.kind.${stage.kind}`)} · ${stage.kind === "detailer" ? `${index} · ` : ""}${stage.width}×${stage.height}`;
     };
-    watch(group, () => {
-      before.value = choices.value[0]?.path ?? "";
+    const resetPair = () => {
+      before.value = (choices.value.find((x) => x.kind === "before_color_mura") ?? choices.value[0])?.path ?? "";
       after.value = choices.value.at(-1)?.path ?? "";
-    });
+    };
+    watch(group, resetPair);
     watch([before, after], () => {
       difference.value = null;
       error.value = "";
@@ -32716,27 +33464,27 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
     };
     watch(() => props.item.id, close);
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<!--[--><button type="button" data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.open"))}</button>`);
+      _push(`<!--[--><button type="button" data-v-a806f3df>${ssrInterpolate(unref(t)("stages.open"))}</button>`);
       ssrRenderTeleport(_push, (_push2) => {
-        _push2(`<dialog class="stage-comparison"${ssrRenderAttr("aria-label", unref(t)("stages.title"))} data-v-b77dc0e4>`);
+        _push2(`<dialog class="stage-comparison"${ssrRenderAttr("aria-label", unref(t)("stages.title"))} data-v-a806f3df>`);
         if (unref(open)) {
-          _push2(`<!--[--><header data-v-b77dc0e4><h2 data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.title"))} #${ssrInterpolate(__props.item.id)}</h2><button type="button" data-v-b77dc0e4>${ssrInterpolate(unref(t)("promptInterpretation.close"))}</button></header><p data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.help"))}</p>`);
+          _push2(`<!--[--><header data-v-a806f3df><h2 data-v-a806f3df>${ssrInterpolate(unref(t)("stages.title"))} #${ssrInterpolate(__props.item.id)}</h2><button type="button" data-v-a806f3df>${ssrInterpolate(unref(t)("promptInterpretation.close"))}</button></header><p data-v-a806f3df>${ssrInterpolate(unref(t)("stages.help"))}</p>`);
           if (!unref(stages).length) {
-            _push2(`<p data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.empty"))}</p>`);
+            _push2(`<p data-v-a806f3df>${ssrInterpolate(unref(t)("stages.empty"))}</p>`);
           } else {
-            _push2(`<!--[--><div class="stage-comparison__controls" data-v-b77dc0e4><label class="field" data-v-b77dc0e4><span data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.image"))}</span><select data-v-b77dc0e4><!--[-->`);
+            _push2(`<!--[--><div class="stage-comparison__controls" data-v-a806f3df><label class="field" data-v-a806f3df><span data-v-a806f3df>${ssrInterpolate(unref(t)("stages.image"))}</span><select data-v-a806f3df><!--[-->`);
             ssrRenderList(unref(groups), ([key, value]) => {
-              _push2(`<option${ssrRenderAttr("value", key)} data-v-b77dc0e4${ssrIncludeBooleanAttr(Array.isArray(unref(group)) ? ssrLooseContain(unref(group), key) : ssrLooseEqual(unref(group), key)) ? " selected" : ""}>${ssrInterpolate(value.batch_index + 1)}-${ssrInterpolate(value.image_index + 1)} · Seed ${ssrInterpolate(value.seed)}</option>`);
+              _push2(`<option${ssrRenderAttr("value", key)} data-v-a806f3df${ssrIncludeBooleanAttr(Array.isArray(unref(group)) ? ssrLooseContain(unref(group), key) : ssrLooseEqual(unref(group), key)) ? " selected" : ""}>${ssrInterpolate(value.batch_index + 1)}-${ssrInterpolate(value.image_index + 1)} · Seed ${ssrInterpolate(value.seed)}</option>`);
             });
-            _push2(`<!--]--></select></label><label class="field" data-v-b77dc0e4><span data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.zoom"))} ${ssrInterpolate(unref(zoom))}%</span><input${ssrRenderAttr("value", unref(zoom))} type="range" min="100" max="250" step="25" data-v-b77dc0e4></label></div><div class="stage-comparison__pair" data-v-b77dc0e4><!--[-->`);
+            _push2(`<!--]--></select></label><label class="field" data-v-a806f3df><span data-v-a806f3df>${ssrInterpolate(unref(t)("stages.zoom"))} ${ssrInterpolate(unref(zoom))}%</span><input${ssrRenderAttr("value", unref(zoom))} type="range" min="100" max="250" step="25" data-v-a806f3df></label></div><div class="stage-comparison__pair" data-v-a806f3df><!--[-->`);
             ssrRenderList(unref(pair), (selected, index) => {
-              _push2(`<section data-v-b77dc0e4><label class="field" data-v-b77dc0e4><span data-v-b77dc0e4>${ssrInterpolate(unref(t)(index === 0 ? "stages.before" : "stages.after"))}</span><select${ssrRenderAttr("value", index === 0 ? unref(before) : unref(after))} data-v-b77dc0e4><!--[-->`);
+              _push2(`<section data-v-a806f3df><label class="field" data-v-a806f3df><span data-v-a806f3df>${ssrInterpolate(unref(t)(index === 0 ? "stages.before" : "stages.after"))}</span><select${ssrRenderAttr("value", index === 0 ? unref(before) : unref(after))} data-v-a806f3df><!--[-->`);
               ssrRenderList(unref(choices), (entry2) => {
-                _push2(`<option${ssrRenderAttr("value", entry2.path)} data-v-b77dc0e4>${ssrInterpolate(label(entry2))}</option>`);
+                _push2(`<option${ssrRenderAttr("value", entry2.path)} data-v-a806f3df>${ssrInterpolate(label(entry2))}</option>`);
               });
-              _push2(`<!--]--></select></label><div class="stage-comparison__image" data-v-b77dc0e4>`);
+              _push2(`<!--]--></select></label><div class="stage-comparison__image" data-v-a806f3df>`);
               if (selected) {
-                _push2(`<img${ssrRenderAttr("src", __props.outputUrl(selected.path))}${ssrRenderAttr("alt", label(selected))} style="${ssrRenderStyle({ width: `${unref(zoom)}%`, height: `${unref(zoom)}%` })}" data-v-b77dc0e4>`);
+                _push2(`<img${ssrRenderAttr("src", __props.outputUrl(selected.path))}${ssrRenderAttr("alt", label(selected))} style="${ssrRenderStyle({ width: `${unref(zoom)}%`, height: `${unref(zoom)}%` })}" data-v-a806f3df>`);
               } else {
                 _push2(`<!---->`);
               }
@@ -32752,20 +33500,20 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
               }
               _push2(`</section>`);
             });
-            _push2(`<!--]--></div><div class="stage-comparison__difference" data-v-b77dc0e4><p data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.differenceHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(pair).every(Boolean)) ? " disabled" : ""} data-v-b77dc0e4>${ssrInterpolate(unref(t)(unref(busy) ? "stages.comparing" : "stages.difference"))}</button>`);
+            _push2(`<!--]--></div><div class="stage-comparison__difference" data-v-a806f3df><p data-v-a806f3df>${ssrInterpolate(unref(t)("stages.differenceHelp"))}</p><button type="button"${ssrIncludeBooleanAttr(unref(busy) || !unref(pair).every(Boolean)) ? " disabled" : ""} data-v-a806f3df>${ssrInterpolate(unref(t)(unref(busy) ? "stages.comparing" : "stages.difference"))}</button>`);
             if (unref(error)) {
-              _push2(`<p role="alert" class="error" data-v-b77dc0e4>${ssrInterpolate(unref(error))}</p>`);
+              _push2(`<p role="alert" class="error" data-v-a806f3df>${ssrInterpolate(unref(error))}</p>`);
             } else {
               _push2(`<!---->`);
             }
             if (unref(difference)) {
-              _push2(`<figure data-v-b77dc0e4><figcaption data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.pixelResult", { mean: (unref(difference).mean_absolute_difference * 100).toFixed(2), changed: (unref(difference).changed_fraction * 100).toFixed(2), size: unref(difference).comparison_size.join("×") }))}</figcaption>`);
+              _push2(`<figure data-v-a806f3df><figcaption data-v-a806f3df>${ssrInterpolate(unref(t)("stages.pixelResult", { mean: (unref(difference).mean_absolute_difference * 100).toFixed(2), changed: (unref(difference).changed_fraction * 100).toFixed(2), size: unref(difference).comparison_size.join("×") }))}</figcaption>`);
               if (unref(difference).aspect_changed) {
-                _push2(`<p data-v-b77dc0e4>${ssrInterpolate(unref(t)("stages.aspectChanged"))}</p>`);
+                _push2(`<p data-v-a806f3df>${ssrInterpolate(unref(t)("stages.aspectChanged"))}</p>`);
               } else {
                 _push2(`<!---->`);
               }
-              _push2(`<img${ssrRenderAttr("src", unref(difference).preview)}${ssrRenderAttr("alt", unref(t)("stages.difference"))} data-v-b77dc0e4></figure>`);
+              _push2(`<img${ssrRenderAttr("src", unref(difference).preview)}${ssrRenderAttr("alt", unref(t)("stages.difference"))} data-v-a806f3df></figure>`);
             } else {
               _push2(`<!---->`);
             }
@@ -32781,14 +33529,14 @@ const _sfc_main$1q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1q = _sfc_main$1q.setup;
-_sfc_main$1q.setup = (props, ctx) => {
+const _sfc_setup$1u = _sfc_main$1u.setup;
+_sfc_main$1u.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/EnhancementComparison.vue");
-  return _sfc_setup$1q ? _sfc_setup$1q(props, ctx) : void 0;
+  return _sfc_setup$1u ? _sfc_setup$1u(props, ctx) : void 0;
 };
-const EnhancementComparison = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1q, [["__scopeId", "data-v-b77dc0e4"]]), { __name: "StudioLibraryEnhancementComparison" });
-const _sfc_main$1p = /* @__PURE__ */ defineComponent({
+const EnhancementComparison = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1u, [["__scopeId", "data-v-a806f3df"]]), { __name: "StudioLibraryEnhancementComparison" });
+const _sfc_main$1t = /* @__PURE__ */ defineComponent({
   __name: "LibraryVideoSequenceDetails",
   __ssrInlineRender: true,
   props: {
@@ -32866,14 +33614,14 @@ const _sfc_main$1p = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1p = _sfc_main$1p.setup;
-_sfc_main$1p.setup = (props, ctx) => {
+const _sfc_setup$1t = _sfc_main$1t.setup;
+_sfc_main$1t.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryVideoSequenceDetails.vue");
-  return _sfc_setup$1p ? _sfc_setup$1p(props, ctx) : void 0;
+  return _sfc_setup$1t ? _sfc_setup$1t(props, ctx) : void 0;
 };
-const LibraryVideoSequenceDetails = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1p, [["__scopeId", "data-v-76553386"]]), { __name: "StudioLibraryVideoSequenceDetails" });
-const _sfc_main$1o = /* @__PURE__ */ defineComponent({
+const LibraryVideoSequenceDetails = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1t, [["__scopeId", "data-v-76553386"]]), { __name: "StudioLibraryVideoSequenceDetails" });
+const _sfc_main$1s = /* @__PURE__ */ defineComponent({
   __name: "LibraryDetailsInspector",
   __ssrInlineRender: true,
   props: {
@@ -33053,14 +33801,14 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1o = _sfc_main$1o.setup;
-_sfc_main$1o.setup = (props, ctx) => {
+const _sfc_setup$1s = _sfc_main$1s.setup;
+_sfc_main$1s.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryDetailsInspector.vue");
-  return _sfc_setup$1o ? _sfc_setup$1o(props, ctx) : void 0;
+  return _sfc_setup$1s ? _sfc_setup$1s(props, ctx) : void 0;
 };
-const LibraryDetailsInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1o, [["__scopeId", "data-v-67e7aa2f"]]), { __name: "StudioLibraryDetailsInspector" });
-const _sfc_main$1n = /* @__PURE__ */ defineComponent({
+const LibraryDetailsInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1s, [["__scopeId", "data-v-67e7aa2f"]]), { __name: "StudioLibraryDetailsInspector" });
+const _sfc_main$1r = /* @__PURE__ */ defineComponent({
   __name: "LibrarySelectionInspector",
   __ssrInlineRender: true,
   props: {
@@ -33141,13 +33889,13 @@ const _sfc_main$1n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1n = _sfc_main$1n.setup;
-_sfc_main$1n.setup = (props, ctx) => {
+const _sfc_setup$1r = _sfc_main$1r.setup;
+_sfc_main$1r.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibrarySelectionInspector.vue");
-  return _sfc_setup$1n ? _sfc_setup$1n(props, ctx) : void 0;
+  return _sfc_setup$1r ? _sfc_setup$1r(props, ctx) : void 0;
 };
-const LibrarySelectionInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1n, [["__scopeId", "data-v-c794b356"]]), { __name: "StudioLibrarySelectionInspector" });
+const LibrarySelectionInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1r, [["__scopeId", "data-v-c794b356"]]), { __name: "StudioLibrarySelectionInspector" });
 function seriesRequest(images, reference, text, providerId, language) {
   if (images.length < 2 || images.length > 24 || !Number.isInteger(reference) || !images[reference] || new Set(images.map((x) => x.output_path.toLowerCase().replaceAll("\\", "/"))).size !== images.length) throw new Error("invalid_series_selection");
   return {
@@ -33158,7 +33906,7 @@ function seriesRequest(images, reference, text, providerId, language) {
     language
   };
 }
-const _sfc_main$1m = /* @__PURE__ */ defineComponent({
+const _sfc_main$1q = /* @__PURE__ */ defineComponent({
   __name: "SeriesConsistency",
   __ssrInlineRender: true,
   props: {
@@ -33298,14 +34046,14 @@ const _sfc_main$1m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1m = _sfc_main$1m.setup;
-_sfc_main$1m.setup = (props, ctx) => {
+const _sfc_setup$1q = _sfc_main$1q.setup;
+_sfc_main$1q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/SeriesConsistency.vue");
-  return _sfc_setup$1m ? _sfc_setup$1m(props, ctx) : void 0;
+  return _sfc_setup$1q ? _sfc_setup$1q(props, ctx) : void 0;
 };
-const SeriesConsistency = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1m, [["__scopeId", "data-v-44b3aa28"]]), { __name: "StudioLibrarySeriesConsistency" });
-const _sfc_main$1l = /* @__PURE__ */ defineComponent({
+const SeriesConsistency = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1q, [["__scopeId", "data-v-44b3aa28"]]), { __name: "StudioLibrarySeriesConsistency" });
+const _sfc_main$1p = /* @__PURE__ */ defineComponent({
   __name: "BodyPartComparison",
   __ssrInlineRender: true,
   props: {
@@ -33422,14 +34170,14 @@ const _sfc_main$1l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1l = _sfc_main$1l.setup;
-_sfc_main$1l.setup = (props, ctx) => {
+const _sfc_setup$1p = _sfc_main$1p.setup;
+_sfc_main$1p.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/BodyPartComparison.vue");
-  return _sfc_setup$1l ? _sfc_setup$1l(props, ctx) : void 0;
+  return _sfc_setup$1p ? _sfc_setup$1p(props, ctx) : void 0;
 };
-const BodyPartComparison = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1l, [["__scopeId", "data-v-42e968e0"]]), { __name: "StudioBodyPartComparison" });
-const _sfc_main$1k = /* @__PURE__ */ defineComponent({
+const BodyPartComparison = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1p, [["__scopeId", "data-v-42e968e0"]]), { __name: "StudioBodyPartComparison" });
+const _sfc_main$1o = /* @__PURE__ */ defineComponent({
   __name: "LibraryActionQueueDrawer",
   __ssrInlineRender: true,
   props: {
@@ -33484,14 +34232,14 @@ const _sfc_main$1k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1k = _sfc_main$1k.setup;
-_sfc_main$1k.setup = (props, ctx) => {
+const _sfc_setup$1o = _sfc_main$1o.setup;
+_sfc_main$1o.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryActionQueueDrawer.vue");
-  return _sfc_setup$1k ? _sfc_setup$1k(props, ctx) : void 0;
+  return _sfc_setup$1o ? _sfc_setup$1o(props, ctx) : void 0;
 };
-const LibraryActionQueueDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1k, [["__scopeId", "data-v-c1882929"]]), { __name: "StudioLibraryActionQueueDrawer" });
-const _sfc_main$1j = /* @__PURE__ */ defineComponent({
+const LibraryActionQueueDrawer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1o, [["__scopeId", "data-v-c1882929"]]), { __name: "StudioLibraryActionQueueDrawer" });
+const _sfc_main$1n = /* @__PURE__ */ defineComponent({
   __name: "LibraryProcessDeliverInspector",
   __ssrInlineRender: true,
   props: {
@@ -33624,14 +34372,14 @@ const _sfc_main$1j = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1j = _sfc_main$1j.setup;
-_sfc_main$1j.setup = (props, ctx) => {
+const _sfc_setup$1n = _sfc_main$1n.setup;
+_sfc_main$1n.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryProcessDeliverInspector.vue");
-  return _sfc_setup$1j ? _sfc_setup$1j(props, ctx) : void 0;
+  return _sfc_setup$1n ? _sfc_setup$1n(props, ctx) : void 0;
 };
-const LibraryProcessDeliverInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1j, [["__scopeId", "data-v-9be72340"]]), { __name: "StudioLibraryProcessDeliverInspector" });
-const _sfc_main$1i = /* @__PURE__ */ defineComponent({
+const LibraryProcessDeliverInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1n, [["__scopeId", "data-v-9be72340"]]), { __name: "StudioLibraryProcessDeliverInspector" });
+const _sfc_main$1m = /* @__PURE__ */ defineComponent({
   __name: "LibraryBoardView",
   __ssrInlineRender: true,
   props: {
@@ -33666,14 +34414,14 @@ const _sfc_main$1i = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1i = _sfc_main$1i.setup;
-_sfc_main$1i.setup = (props, ctx) => {
+const _sfc_setup$1m = _sfc_main$1m.setup;
+_sfc_main$1m.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryBoardView.vue");
-  return _sfc_setup$1i ? _sfc_setup$1i(props, ctx) : void 0;
+  return _sfc_setup$1m ? _sfc_setup$1m(props, ctx) : void 0;
 };
-const LibraryBoardView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1i, [["__scopeId", "data-v-a933ac0b"]]), { __name: "StudioLibraryBoardView" });
-const _sfc_main$1h = /* @__PURE__ */ defineComponent({
+const LibraryBoardView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1m, [["__scopeId", "data-v-a933ac0b"]]), { __name: "StudioLibraryBoardView" });
+const _sfc_main$1l = /* @__PURE__ */ defineComponent({
   __name: "LibraryCompareView",
   __ssrInlineRender: true,
   props: {
@@ -33795,13 +34543,13 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1h = _sfc_main$1h.setup;
-_sfc_main$1h.setup = (props, ctx) => {
+const _sfc_setup$1l = _sfc_main$1l.setup;
+_sfc_main$1l.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/LibraryCompareView.vue");
-  return _sfc_setup$1h ? _sfc_setup$1h(props, ctx) : void 0;
+  return _sfc_setup$1l ? _sfc_setup$1l(props, ctx) : void 0;
 };
-const LibraryCompareView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1h, [["__scopeId", "data-v-05435551"]]), { __name: "StudioLibraryCompareView" });
+const LibraryCompareView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1l, [["__scopeId", "data-v-05435551"]]), { __name: "StudioLibraryCompareView" });
 const libraryExportMessage = (result, fallbackMessage, t) => {
   if (!result) {
     return fallbackMessage;
@@ -37586,7 +38334,7 @@ const useMusicStore = defineStore("music", {
     }
   }
 });
-const _sfc_main$1g = /* @__PURE__ */ defineComponent({
+const _sfc_main$1k = /* @__PURE__ */ defineComponent({
   __name: "ImageLibraryView",
   __ssrInlineRender: true,
   props: {
@@ -37818,7 +38566,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
     });
     const outputFilename = (path) => path.split(/[\\/]/).pop() ?? path;
     const outputUrl = (path) => useApiUrl(`/api/generations/output-by-path?path=${encodeURIComponent(path)}`);
-    const thumbnailUrl = (item) => useApiUrl(`/api/generations/history/${item.id}/thumbnail`);
+    const thumbnailUrl = (item) => useApiUrl(`/api/generations/history/${item.id}/thumbnail?v=2`);
     const mediaView = (item) => libraryMediaView(item);
     const mediaUrl = (item) => {
       const artifact = primaryMediaArtifact(item);
@@ -38758,7 +39506,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         }],
         tabindex: "0",
         "aria-label": unref(t)("library.workspaceAria")
-      }, _attrs))} data-v-326c7787>`);
+      }, _attrs))} data-v-45ba40f8>`);
       _push(ssrRenderComponent(LibraryWorkspaceBody, null, {
         folders: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
@@ -38801,7 +39549,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         }),
         workspace: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<main class="${ssrRenderClass([{ "library-grid-pane--compare": unref(activeLibraryTask) === "compare" }, "library-grid-pane"])}"${ssrRenderAttr("aria-label", unref(t)("library.mediaAria"))} data-v-326c7787${_scopeId}>`);
+            _push2(`<main class="${ssrRenderClass([{ "library-grid-pane--compare": unref(activeLibraryTask) === "compare" }, "library-grid-pane"])}"${ssrRenderAttr("aria-label", unref(t)("library.mediaAria"))} data-v-45ba40f8${_scopeId}>`);
             _push2(ssrRenderComponent(LibraryFilterBar, {
               "task-options": unref(libraryTaskOptions),
               "active-task": unref(activeLibraryTask),
@@ -38861,14 +39609,14 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
               "organization-result": withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
                   if (unref(organization) && (unref(organizationRemaining) || unref(organization).saved > 1)) {
-                    _push3(`<div class="library-organization-result" data-v-326c7787${_scopeId2}><span role="status" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(organizationRemaining) ? unref(t)("library.organizationPartial", { action: unref(organizationAction), saved: unref(organization).saved, failed: unref(organization).failed.length, pending: unref(organization).unprocessed.length }) : unref(t)("library.organizationSaved", { action: unref(organizationAction), saved: unref(organization).saved }))}</span>`);
+                    _push3(`<div class="library-organization-result" data-v-45ba40f8${_scopeId2}><span role="status" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(organizationRemaining) ? unref(t)("library.organizationPartial", { action: unref(organizationAction), saved: unref(organization).saved, failed: unref(organization).failed.length, pending: unref(organization).unprocessed.length }) : unref(t)("library.organizationSaved", { action: unref(organizationAction), saved: unref(organization).saved }))}</span>`);
                     if (unref(organization).reason) {
-                      _push3(`<small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(organization).reason)}</small>`);
+                      _push3(`<small data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(organization).reason)}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(organizationRemaining)) {
-                      _push3(`<button type="button" class="icon-button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.organizationRetry", { count: unref(organizationRemaining) }))}</button>`);
+                      _push3(`<button type="button" class="icon-button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.organizationRetry", { count: unref(organizationRemaining) }))}</button>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -38898,7 +39646,7 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
               "task-actions": withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
                   if (unref(activeLibraryTask) !== "board") {
-                    _push3(`<div class="library-task-context__actions" data-v-326c7787${_scopeId2}>`);
+                    _push3(`<div class="library-task-context__actions" data-v-45ba40f8${_scopeId2}>`);
                     _push3(ssrRenderComponent(SeriesConsistency, {
                       images: unref(selectedImageItems).map((item) => ({ generation_id: item.id, output_path: selectedImageOutput(item) })),
                       "output-url": outputUrl
@@ -38908,17 +39656,17 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                       onEdit: ($event) => emit("openImageMask", $event)
                     }, null, _parent3, _scopeId2));
                     if (unref(activeLibraryTask) === "browse") {
-                      _push3(`<button class="icon-button" type="button" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.previewExternalImage"))}</button>`);
+                      _push3(`<button class="icon-button" type="button" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.previewExternalImage"))}</button>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(activeLibraryTask) === "organize") {
-                      _push3(`<!--[--><button class="icon-button" type="button" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.selectAllVisible"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedIds).length) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.clearSelection"))}</button><!--]-->`);
+                      _push3(`<!--[--><button class="icon-button" type="button" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.selectAllVisible"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedIds).length) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.clearSelection"))}</button><!--]-->`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(activeLibraryTask) === "compare") {
-                      _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(imageItems).length < 2) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.refreshPair"))}</button>`);
+                      _push3(`<button class="icon-button" type="button"${ssrIncludeBooleanAttr(unref(imageItems).length < 2) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.refreshPair"))}</button>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -38973,19 +39721,19 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
               "bulk-actions": withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
                   if (unref(activeLibraryTask) === "organize" && unref(organizeInspectorMode) === "organize") {
-                    _push3(`<!--[--><button type="button" aria-haspopup="dialog"${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving || unref(bulkCurationSelectionLimitExceeded)) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCuration"))}</button>`);
+                    _push3(`<!--[--><button type="button" aria-haspopup="dialog"${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving || unref(bulkCurationSelectionLimitExceeded)) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCuration"))}</button>`);
                     if (unref(bulkCurationSelectionLimitExceeded)) {
-                      _push3(`<small class="library-toolbar__limit error" aria-live="polite" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCurationSelectionLimit"))}</small>`);
+                      _push3(`<small class="library-toolbar__limit error" aria-live="polite" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.bulkCurationSelectionLimit"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`<select${ssrRenderAttr("value", unref(selectedRating))}${ssrRenderAttr("aria-label", unref(t)("library.bulkRating"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-326c7787${_scopeId2}><option value="" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.rating"))}</option><!--[-->`);
+                    _push3(`<select${ssrRenderAttr("value", unref(selectedRating))}${ssrRenderAttr("aria-label", unref(t)("library.bulkRating"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}><option value="" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.rating"))}</option><!--[-->`);
                     ssrRenderList([0, 1, 2, 3, 4, 5], (rating) => {
-                      _push3(`<option${ssrRenderAttr("value", rating)} data-v-326c7787${_scopeId2}>${ssrInterpolate(rating)}</option>`);
+                      _push3(`<option${ssrRenderAttr("value", rating)} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(rating)}</option>`);
                     });
-                    _push3(`<!--]--></select><select${ssrRenderAttr("aria-label", unref(t)("library.moveSelectedToFolder"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-326c7787${_scopeId2}><option value="" data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), "") : ssrLooseEqual(unref(selectedMoveFolder), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.moveTo"))}</option><!--[-->`);
+                    _push3(`<!--]--></select><select${ssrRenderAttr("aria-label", unref(t)("library.moveSelectedToFolder"))}${ssrIncludeBooleanAttr(!unref(selectedIds).length || unref(library).saving) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}><option value="" data-v-45ba40f8${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), "") : ssrLooseEqual(unref(selectedMoveFolder), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.moveTo"))}</option><!--[-->`);
                     ssrRenderList(unref(movableFolders), (folder) => {
-                      _push3(`<option${ssrRenderAttr("value", folderKey(folder))} data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), folderKey(folder)) : ssrLooseEqual(unref(selectedMoveFolder), folderKey(folder))) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(folder.name)}</option>`);
+                      _push3(`<option${ssrRenderAttr("value", folderKey(folder))} data-v-45ba40f8${ssrIncludeBooleanAttr(Array.isArray(unref(selectedMoveFolder)) ? ssrLooseContain(unref(selectedMoveFolder), folderKey(folder)) : ssrLooseEqual(unref(selectedMoveFolder), folderKey(folder))) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(folder.name)}</option>`);
                     });
                     _push3(`<!--]--></select><!--]-->`);
                   } else {
@@ -39482,53 +40230,53 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
                 actions: withCtx((_2, _push3, _parent3, _scopeId2) => {
                   if (_push3) {
                     _push3(ssrRenderComponent(ExtensionSurfaceDock, { surface: "media_library.context_action" }, null, _parent3, _scopeId2));
-                    _push3(`<div class="library-action-stack"${ssrRenderAttr("aria-label", unref(t)("library.selectedMediaActionsAria"))} data-v-326c7787${_scopeId2}><section class="library-action-group library-action-group--primary" data-v-326c7787${_scopeId2}><div data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.reuse"))}</strong><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-326c7787${_scopeId2}><button data-library-reuse="prompts" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.usePromptsFromImage"))}</button><button data-library-reuse="settings" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseSettingsFromImage"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) === null) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) ?? "—" }))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.useAsImg2Img"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.openInImage"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.expand"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedVideoHandoff)) ? " disabled" : ""}${ssrRenderAttr("aria-describedby", unref(videoImageUnavailable) ? "library-video-source-unavailable" : void 0)} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.useInVideo"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(musicRegenerationForMedia)(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.regenerateInMusic"))}</button></div>`);
+                    _push3(`<div class="library-action-stack"${ssrRenderAttr("aria-label", unref(t)("library.selectedMediaActionsAria"))} data-v-45ba40f8${_scopeId2}><section class="library-action-group library-action-group--primary" data-v-45ba40f8${_scopeId2}><div data-v-45ba40f8${_scopeId2}><strong data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.reuse"))}</strong><small data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-45ba40f8${_scopeId2}><button data-library-reuse="prompts" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.usePromptsFromImage"))}</button><button data-library-reuse="settings" type="button"${ssrIncludeBooleanAttr(!selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.reuseSettingsFromImage"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) === null) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("generation.useSeed", { seed: unref(reusableGenerationSeed)(selectedOutput(unref(primarySelection))) ?? "—" }))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.useAsImg2Img"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.openInImage"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.expand"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(selectedVideoHandoff)) ? " disabled" : ""}${ssrRenderAttr("aria-describedby", unref(videoImageUnavailable) ? "library-video-source-unavailable" : void 0)} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.useInVideo"))}</button><button class="icon-button" type="button"${ssrIncludeBooleanAttr(!unref(musicRegenerationForMedia)(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.regenerateInMusic"))}</button></div>`);
                     if (unref(videoImageUnavailable)) {
-                      _push3(`<small id="library-video-source-unavailable" class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.videoSourceUnavailable"))}</small>`);
+                      _push3(`<small id="library-video-source-unavailable" class="muted" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.videoSourceUnavailable"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (!unref(isImageGeneration)(unref(primarySelection))) {
-                      _push3(`<small class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.imageToolsUnavailableForMedia"))}</small>`);
+                      _push3(`<small class="muted" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.imageToolsUnavailableForMedia"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`</section><section class="library-action-group" data-v-326c7787${_scopeId2}><div data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.externalTools"))}</strong><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.externalToolsHelp"))}</small></div>`);
+                    _push3(`</section><section class="library-action-group" data-v-45ba40f8${_scopeId2}><div data-v-45ba40f8${_scopeId2}><strong data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.externalTools"))}</strong><small data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.externalToolsHelp"))}</small></div>`);
                     _push3(ssrRenderComponent(_component_StudioEagleFolderSelect, null, null, _parent3, _scopeId2));
-                    _push3(`<small class="${ssrRenderClass({ error: eagleRegistration(unref(primarySelection)).status === "failed" })}" data-v-326c7787${_scopeId2}>${ssrInterpolate(eagleRegistrationLabel(unref(primarySelection)))}</small><label class="field library-topaz-preset" data-v-326c7787${_scopeId2}><span data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.topazPreset"))}</span><select${ssrRenderAttr("aria-label", unref(t)("library.topazPreset"))} data-v-326c7787${_scopeId2}><option value="" data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), "") : ssrLooseEqual(unref(selectedTopazPresetId), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.defaultTopazSettings"))}</option><!--[-->`);
+                    _push3(`<small class="${ssrRenderClass({ error: eagleRegistration(unref(primarySelection)).status === "failed" })}" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(eagleRegistrationLabel(unref(primarySelection)))}</small><label class="field library-topaz-preset" data-v-45ba40f8${_scopeId2}><span data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.topazPreset"))}</span><select${ssrRenderAttr("aria-label", unref(t)("library.topazPreset"))} data-v-45ba40f8${_scopeId2}><option value="" data-v-45ba40f8${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), "") : ssrLooseEqual(unref(selectedTopazPresetId), "")) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(unref(t)("library.defaultTopazSettings"))}</option><!--[-->`);
                     ssrRenderList(unref(topazPresets), (preset) => {
-                      _push3(`<option${ssrRenderAttr("value", preset.id)} data-v-326c7787${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), preset.id) : ssrLooseEqual(unref(selectedTopazPresetId), preset.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(preset.name)}</option>`);
+                      _push3(`<option${ssrRenderAttr("value", preset.id)} data-v-45ba40f8${ssrIncludeBooleanAttr(Array.isArray(unref(selectedTopazPresetId)) ? ssrLooseContain(unref(selectedTopazPresetId), preset.id) : ssrLooseEqual(unref(selectedTopazPresetId), preset.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(preset.name)}</option>`);
                     });
-                    _push3(`<!--]--></select><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(topazPresetSummary))}</small></label><div class="asset-actions library-action-row" data-v-326c7787${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(eagleActionLabel(unref(primarySelection)))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).topazLoading || !unref(externalIntegrations).topazStatus?.installed || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(externalIntegrations).topazLoading ? unref(t)("library.processing") : unref(t)("library.sendToTopaz"))}</button></div>`);
+                    _push3(`<!--]--></select><small data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(topazPresetSummary))}</small></label><div class="asset-actions library-action-row" data-v-45ba40f8${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).eagleLoading || !unref(externalIntegrations).eagleStatus?.connected || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(eagleActionLabel(unref(primarySelection)))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(isImageGeneration)(unref(primarySelection)) || unref(externalIntegrations).topazLoading || !unref(externalIntegrations).topazStatus?.installed || !selectedImageOutput(unref(primarySelection))) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(externalIntegrations).topazLoading ? unref(t)("library.processing") : unref(t)("library.sendToTopaz"))}</button></div>`);
                     if (unref(externalIntegrations).eagleError) {
-                      _push3(`<p class="error" aria-live="assertive" data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>Eagle:</strong> ${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
+                      _push3(`<p class="error" aria-live="assertive" data-v-45ba40f8${_scopeId2}><strong data-v-45ba40f8${_scopeId2}>Eagle:</strong> ${ssrInterpolate(unref(externalIntegrations).eagleError)}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(externalIntegrations).topazError) {
-                      _push3(`<p class="error" aria-live="assertive" data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>Topaz:</strong> ${ssrInterpolate(unref(externalIntegrations).topazError)}</p>`);
+                      _push3(`<p class="error" aria-live="assertive" data-v-45ba40f8${_scopeId2}><strong data-v-45ba40f8${_scopeId2}>Topaz:</strong> ${ssrInterpolate(unref(externalIntegrations).topazError)}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`</section><section class="library-action-group" data-v-326c7787${_scopeId2}><div data-v-326c7787${_scopeId2}><strong data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.export"))}</strong><small data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.exportDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-326c7787${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(library).exportingId !== null) ? " disabled" : ""} data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(library).exportingId === unref(primarySelection).id ? unref(t)("library.exporting") : unref(t)("library.exportBundle"))}</button></div>`);
+                    _push3(`</section><section class="library-action-group" data-v-45ba40f8${_scopeId2}><div data-v-45ba40f8${_scopeId2}><strong data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.export"))}</strong><small data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.exportDetailHelp"))}</small></div><div class="asset-actions library-action-row" data-v-45ba40f8${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(library).exportingId !== null) ? " disabled" : ""} data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(library).exportingId === unref(primarySelection).id ? unref(t)("library.exporting") : unref(t)("library.exportBundle"))}</button></div>`);
                     if (unref(libraryExportError)) {
-                      _push3(`<p class="error" aria-live="assertive" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(libraryExportError))}</p>`);
+                      _push3(`<p class="error" aria-live="assertive" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(libraryExportError))}</p>`);
                     } else {
                       _push3(`<!---->`);
                     }
-                    _push3(`</section></div><small class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.eagleStatus", { status: unref(externalIntegrations).eagleStatus?.connected ? unref(t)("library.connected") : unref(t)("library.notConnected") }))}</small><small class="muted" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(t)("library.topazStatus", { status: unref(externalIntegrations).topazStatus?.installed ? unref(t)("library.installed") : unref(t)("library.notInstalled") }))}</small>`);
+                    _push3(`</section></div><small class="muted" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.eagleStatus", { status: unref(externalIntegrations).eagleStatus?.connected ? unref(t)("library.connected") : unref(t)("library.notConnected") }))}</small><small class="muted" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(t)("library.topazStatus", { status: unref(externalIntegrations).topazStatus?.installed ? unref(t)("library.installed") : unref(t)("library.notInstalled") }))}</small>`);
                     if (unref(eagleIntegrationMessage)) {
-                      _push3(`<small class="muted" aria-live="polite" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(eagleIntegrationMessage))}</small>`);
+                      _push3(`<small class="muted" aria-live="polite" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(eagleIntegrationMessage))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(topazIntegrationMessage)) {
-                      _push3(`<small class="muted" aria-live="polite" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(topazIntegrationMessage))}</small>`);
+                      _push3(`<small class="muted" aria-live="polite" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(topazIntegrationMessage))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
                     if (unref(libraryExportMessage$1)) {
-                      _push3(`<small class="muted library-export-message" data-v-326c7787${_scopeId2}>${ssrInterpolate(unref(libraryExportMessage$1))}</small>`);
+                      _push3(`<small class="muted library-export-message" data-v-45ba40f8${_scopeId2}>${ssrInterpolate(unref(libraryExportMessage$1))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -40001,75 +40749,75 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
         _: 1
       }, _parent));
       if (unref(contextMenu).open) {
-        _push(`<div class="library-context-menu" role="menu" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))} style="${ssrRenderStyle({ left: `${unref(contextMenu).x}px`, top: `${unref(contextMenu).y}px` })}" data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))}</strong><span data-v-326c7787>${ssrInterpolate(unref(t)("library.rating"))}</span><div class="library-context-menu__row" data-v-326c7787><!--[-->`);
+        _push(`<div class="library-context-menu" role="menu" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))} style="${ssrRenderStyle({ left: `${unref(contextMenu).x}px`, top: `${unref(contextMenu).y}px` })}" data-v-45ba40f8><strong data-v-45ba40f8>${ssrInterpolate(unref(t)("library.selectedCount", { count: unref(contextMenu).ids.length }))}</strong><span data-v-45ba40f8>${ssrInterpolate(unref(t)("library.rating"))}</span><div class="library-context-menu__row" data-v-45ba40f8><!--[-->`);
         ssrRenderList([0, 1, 2, 3, 4, 5], (rating) => {
-          _push(`<button role="menuitem" type="button" data-v-326c7787>${ssrInterpolate(rating)}</button>`);
+          _push(`<button role="menuitem" type="button" data-v-45ba40f8>${ssrInterpolate(rating)}</button>`);
         });
-        _push(`<!--]--></div><span data-v-326c7787>${ssrInterpolate(unref(t)("library.moveToFolder"))}</span><!--[-->`);
+        _push(`<!--]--></div><span data-v-45ba40f8>${ssrInterpolate(unref(t)("library.moveToFolder"))}</span><!--[-->`);
         ssrRenderList(unref(movableFolders), (folder) => {
-          _push(`<button class="library-context-menu__item" role="menuitem" type="button" data-v-326c7787>${ssrInterpolate(folderNameForKey(folderKey(folder)))}</button>`);
+          _push(`<button class="library-context-menu__item" role="menuitem" type="button" data-v-45ba40f8>${ssrInterpolate(folderNameForKey(folderKey(folder)))}</button>`);
         });
         _push(`<!--]--></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(bulkCurationOpen)) {
-        _push(`<div class="library-modal" data-v-326c7787><section class="library-modal__panel library-bulk-curation" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkCuration"))} aria-describedby="library-bulk-curation-status" tabindex="-1" data-v-326c7787><header class="library-modal__header" data-v-326c7787><div data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCuration"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>×</button></header><fieldset class="library-bulk-curation__group"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787><legend data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavorite"))}</legend><div class="library-bulk-curation__segments" data-v-326c7787><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "unchanged")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "unchanged" })}" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavoriteUnchanged"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "on")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "on" })}" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavoriteOn"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "off")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "off" })}" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkFavoriteOff"))}</button></div></fieldset><div class="library-bulk-curation__fields" data-v-326c7787><label class="field" data-v-326c7787><span data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkTagsAdd"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-326c7787>${ssrInterpolate(unref(bulkTagsAddDraft))}</textarea>`);
+        _push(`<div class="library-modal" data-v-45ba40f8><section class="library-modal__panel library-bulk-curation" role="dialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkCuration"))} aria-describedby="library-bulk-curation-status" tabindex="-1" data-v-45ba40f8><header class="library-modal__header" data-v-45ba40f8><div data-v-45ba40f8><strong data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCuration"))}</strong><small data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCurationSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8>×</button></header><fieldset class="library-bulk-curation__group"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8><legend data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkFavorite"))}</legend><div class="library-bulk-curation__segments" data-v-45ba40f8><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "unchanged")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "unchanged" })}" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkFavoriteUnchanged"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "on")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "on" })}" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkFavoriteOn"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(bulkFavoriteMode) === "off")} class="${ssrRenderClass({ active: unref(bulkFavoriteMode) === "off" })}" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkFavoriteOff"))}</button></div></fieldset><div class="library-bulk-curation__fields" data-v-45ba40f8><label class="field" data-v-45ba40f8><span data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkTagsAdd"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-45ba40f8>${ssrInterpolate(unref(bulkTagsAddDraft))}</textarea>`);
         if (unref(bulkTagsAdd).length) {
-          _push(`<span class="library-bulk-curation__chips" data-v-326c7787><!--[-->`);
+          _push(`<span class="library-bulk-curation__chips" data-v-45ba40f8><!--[-->`);
           ssrRenderList(unref(bulkTagsAdd), (tag) => {
-            _push(`<span data-v-326c7787>+ ${ssrInterpolate(tag)}</span>`);
+            _push(`<span data-v-45ba40f8>+ ${ssrInterpolate(tag)}</span>`);
           });
           _push(`<!--]--></span>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</label><label class="field" data-v-326c7787><span data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkTagsRemove"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-326c7787>${ssrInterpolate(unref(bulkTagsRemoveDraft))}</textarea>`);
+        _push(`</label><label class="field" data-v-45ba40f8><span data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkTagsRemove"))}</span><textarea${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} rows="3"${ssrRenderAttr("placeholder", unref(t)("library.bulkTagsPlaceholder"))}${ssrRenderAttr("aria-invalid", unref(bulkTagConflictValues).length || unref(bulkCurationOperationLimitExceeded) || unref(bulkCurationTagLimitExceeded) ? "true" : void 0)} aria-describedby="library-bulk-curation-status" data-v-45ba40f8>${ssrInterpolate(unref(bulkTagsRemoveDraft))}</textarea>`);
         if (unref(bulkTagsRemove).length) {
-          _push(`<span class="library-bulk-curation__chips library-bulk-curation__chips--remove" data-v-326c7787><!--[-->`);
+          _push(`<span class="library-bulk-curation__chips library-bulk-curation__chips--remove" data-v-45ba40f8><!--[-->`);
           ssrRenderList(unref(bulkTagsRemove), (tag) => {
-            _push(`<span data-v-326c7787>− ${ssrInterpolate(tag)}</span>`);
+            _push(`<span data-v-45ba40f8>− ${ssrInterpolate(tag)}</span>`);
           });
           _push(`<!--]--></span>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`</label></div><div id="library-bulk-curation-status" class="library-bulk-curation__status" aria-live="polite" data-v-326c7787>`);
+        _push(`</label></div><div id="library-bulk-curation-status" class="library-bulk-curation__status" aria-live="polite" data-v-45ba40f8>`);
         if (unref(bulkTagConflictValues).length) {
-          _push(`<p class="error" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationConflict", { tags: unref(bulkTagConflictValues).join(", ") }))}</p>`);
+          _push(`<p class="error" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCurationConflict", { tags: unref(bulkTagConflictValues).join(", ") }))}</p>`);
         } else if (unref(bulkCurationOperationLimitExceeded)) {
-          _push(`<p class="error" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationOperationLimit"))}</p>`);
+          _push(`<p class="error" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCurationOperationLimit"))}</p>`);
         } else if (unref(bulkCurationTagLimitExceeded)) {
-          _push(`<p class="error" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationTagLimit"))}</p>`);
+          _push(`<p class="error" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCurationTagLimit"))}</p>`);
         } else {
-          _push(`<small class="muted" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationHelp"))}</small>`);
+          _push(`<small class="muted" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCurationHelp"))}</small>`);
         }
-        _push(`<small class="muted" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkCurationPreview", { count: unref(bulkCurationPreview).length, add: unref(bulkTagsAdd).length, remove: unref(bulkTagsRemove).length }))}</small></div><footer class="library-bulk-curation__actions" data-v-326c7787><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(bulkCurationCanApply)) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(library).saving ? unref(t)("library.saving") : unref(t)("library.apply"))}</button></footer></section></div>`);
+        _push(`<small class="muted" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkCurationPreview", { count: unref(bulkCurationPreview).length, add: unref(bulkTagsAdd).length, remove: unref(bulkTagsRemove).length }))}</small></div><footer class="library-bulk-curation__actions" data-v-45ba40f8><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="primary-button" type="button"${ssrIncludeBooleanAttr(!unref(bulkCurationCanApply)) ? " disabled" : ""} data-v-45ba40f8>${ssrInterpolate(unref(library).saving ? unref(t)("library.saving") : unref(t)("library.apply"))}</button></footer></section></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(bulkDeleteOpen)) {
-        _push(`<div class="library-modal" data-v-326c7787><section class="library-modal__panel library-bulk-delete" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkDelete"))} aria-describedby="library-bulk-delete-description" tabindex="-1" data-v-326c7787><header class="library-modal__header" data-v-326c7787><div data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDelete"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>×</button></header><p id="library-bulk-delete-description" class="library-bulk-delete__description" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteDescription"))}</p><fieldset class="library-bulk-delete__modes" data-v-326c7787><legend data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteMode"))}</legend><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_only" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_only")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnly"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnlyHelp"))}</small></button><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_and_artifacts" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_and_artifacts")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787><strong data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifacts"))}</strong><small data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifactsHelp"))}</small></button></fieldset>`);
+        _push(`<div class="library-modal" data-v-45ba40f8><section class="library-modal__panel library-bulk-delete" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-label", unref(t)("library.bulkDelete"))} aria-describedby="library-bulk-delete-description" tabindex="-1" data-v-45ba40f8><header class="library-modal__header" data-v-45ba40f8><div data-v-45ba40f8><strong data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDelete"))}</strong><small data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteSelected", { count: unref(selectedIds).length }))}</small></div><button class="icon-button icon-button--close library-modal__close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8>×</button></header><p id="library-bulk-delete-description" class="library-bulk-delete__description" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteDescription"))}</p><fieldset class="library-bulk-delete__modes" data-v-45ba40f8><legend data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteMode"))}</legend><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_only" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_only")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8><strong data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnly"))}</strong><small data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteHistoryOnlyHelp"))}</small></button><button type="button" class="${ssrRenderClass({ active: unref(bulkDeleteMode) === "history_and_artifacts" })}"${ssrRenderAttr("aria-pressed", unref(bulkDeleteMode) === "history_and_artifacts")}${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8><strong data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifacts"))}</strong><small data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteWithArtifactsHelp"))}</small></button></fieldset>`);
         if (unref(bulkDeleteMode) === "history_and_artifacts") {
-          _push(`<p class="library-bulk-delete__warning" data-v-326c7787>${ssrInterpolate(unref(t)("library.bulkDeleteArtifactsWarning"))}</p>`);
+          _push(`<p class="library-bulk-delete__warning" data-v-45ba40f8>${ssrInterpolate(unref(t)("library.bulkDeleteArtifactsWarning"))}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(bulkDeleteError)) {
-          _push(`<p class="error" aria-live="assertive" data-v-326c7787>${ssrInterpolate(unref(bulkDeleteError))}</p>`);
+          _push(`<p class="error" aria-live="assertive" data-v-45ba40f8>${ssrInterpolate(unref(bulkDeleteError))}</p>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<footer class="library-bulk-delete__actions" data-v-326c7787><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="library-danger-button library-danger-button--filled" type="button"${ssrIncludeBooleanAttr(!unref(canSubmitBulkDelete)(unref(selectedIds).length, unref(library).saving)) ? " disabled" : ""} data-v-326c7787>${ssrInterpolate(unref(library).saving ? unref(t)("library.bulkDeleting") : unref(t)("library.bulkDeleteConfirm", { count: unref(selectedIds).length }))}</button></footer></section></div>`);
+        _push(`<footer class="library-bulk-delete__actions" data-v-45ba40f8><button type="button"${ssrIncludeBooleanAttr(unref(library).saving) ? " disabled" : ""} data-v-45ba40f8>${ssrInterpolate(unref(t)("library.cancel"))}</button><button class="library-danger-button library-danger-button--filled" type="button"${ssrIncludeBooleanAttr(!unref(canSubmitBulkDelete)(unref(selectedIds).length, unref(library).saving)) ? " disabled" : ""} data-v-45ba40f8>${ssrInterpolate(unref(library).saving ? unref(t)("library.bulkDeleting") : unref(t)("library.bulkDeleteConfirm", { count: unref(selectedIds).length }))}</button></footer></section></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(lightboxItem)) {
-        _push(`<div class="library-lightbox" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.mediaPreviewAria", { kind: unref(t)(`library.mediaKind.${unref(lightboxMediaView)?.kind ?? "image"}`) }))} data-v-326c7787>`);
+        _push(`<div class="library-lightbox" role="dialog" aria-modal="true" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("library.mediaPreviewAria", { kind: unref(t)(`library.mediaKind.${unref(lightboxMediaView)?.kind ?? "image"}`) }))} data-v-45ba40f8>`);
         if (unref(lightboxMediaView)?.kind === "image" && selectedImageOutput(unref(lightboxItem))) {
-          _push(`<img${ssrRenderAttr("src", outputUrl(selectedImageOutput(unref(lightboxItem))))}${ssrRenderAttr("alt", outputFilename(selectedImageOutput(unref(lightboxItem))))} data-v-326c7787>`);
+          _push(`<img${ssrRenderAttr("src", outputUrl(selectedImageOutput(unref(lightboxItem))))}${ssrRenderAttr("alt", outputFilename(selectedImageOutput(unref(lightboxItem))))} data-v-45ba40f8>`);
         } else if (unref(lightboxMediaView)?.kind === "video") {
-          _push(`<div class="library-lightbox__video" data-v-326c7787>`);
+          _push(`<div class="library-lightbox__video" data-v-45ba40f8>`);
           _push(ssrRenderComponent(LibraryVideoPlayer, {
             src: mediaUrl(unref(lightboxItem)),
             poster: posterUrl(unref(lightboxItem)),
@@ -40082,16 +40830,16 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
           _push(`<!---->`);
         }
         if (unref(lightboxMediaView)?.kind === "image") {
-          _push(`<button class="library-lightbox__nav library-lightbox__nav--previous" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[0]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.previousImage"))} data-v-326c7787> ‹ </button>`);
+          _push(`<button class="library-lightbox__nav library-lightbox__nav--previous" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[0]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.previousImage"))} data-v-45ba40f8> ‹ </button>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(lightboxMediaView)?.kind === "image") {
-          _push(`<button class="library-lightbox__nav library-lightbox__nav--next" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[unref(previewableImageItems).length - 1]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.nextImage"))} data-v-326c7787> › </button>`);
+          _push(`<button class="library-lightbox__nav library-lightbox__nav--next" type="button"${ssrIncludeBooleanAttr(unref(previewableImageItems)[unref(previewableImageItems).length - 1]?.id === unref(lightboxItem).id) ? " disabled" : ""}${ssrRenderAttr("aria-label", unref(t)("library.nextImage"))} data-v-45ba40f8> › </button>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<div class="library-lightbox__identity" data-v-326c7787><strong data-v-326c7787>#${ssrInterpolate(unref(lightboxItem).id)} / ${ssrInterpolate(unref(lightboxItem).profile)}</strong><small data-v-326c7787>${ssrInterpolate(unref(lightboxFilename))}</small></div><button class="library-lightbox__close icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))} data-v-326c7787>×</button></div>`);
+        _push(`<div class="library-lightbox__identity" data-v-45ba40f8><strong data-v-45ba40f8>#${ssrInterpolate(unref(lightboxItem).id)} / ${ssrInterpolate(unref(lightboxItem).profile)}</strong><small data-v-45ba40f8>${ssrInterpolate(unref(lightboxFilename))}</small></div><button class="library-lightbox__close icon-button icon-button--close" type="button"${ssrRenderAttr("aria-label", unref(t)("library.close"))} data-v-45ba40f8>×</button></div>`);
       } else {
         _push(`<!---->`);
       }
@@ -40099,13 +40847,708 @@ const _sfc_main$1g = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1g = _sfc_main$1g.setup;
-_sfc_main$1g.setup = (props, ctx) => {
+const _sfc_setup$1k = _sfc_main$1k.setup;
+_sfc_main$1k.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ImageLibraryView.vue");
-  return _sfc_setup$1g ? _sfc_setup$1g(props, ctx) : void 0;
+  return _sfc_setup$1k ? _sfc_setup$1k(props, ctx) : void 0;
 };
-const ImageLibraryView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1g, [["__scopeId", "data-v-326c7787"]]), { __name: "StudioImageLibraryView" });
+const ImageLibraryView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1k, [["__scopeId", "data-v-45ba40f8"]]), { __name: "StudioImageLibraryView" });
+function siteFromModelUrl(query) {
+  let url;
+  try {
+    url = new URL(query.trim());
+  } catch {
+    return;
+  }
+  if (url.protocol !== "https:" || url.username || url.password || !/^\/models\/\d+(?:\/[^/]*)?\/?$/.test(url.pathname)) return;
+  const host = url.host.replace(/^www\./, "");
+  return host === "civitai.red" ? "red" : host === "civitai.com" ? "com" : void 0;
+}
+function isHubUrl(input) {
+  try {
+    const u = new URL(input);
+    return u.origin === "https://huggingface.co" && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
+function fileCount(files, owned) {
+  return { owned: files.filter(owned).length, total: files.length };
+}
+const useCivitaiGallery = () => {
+  const baseURL2 = useApiBase();
+  const { t } = useAsteriaI18n();
+  const items = ref([]), busy = ref(false), error = ref("");
+  const checks = ref({});
+  const cursors = ref({});
+  const kinds = modelKinds;
+  let epoch = 0, controller;
+  function reset() {
+    epoch++;
+    controller?.abort();
+    items.value = [];
+    checks.value = {};
+    cursors.value = {};
+    error.value = "";
+    busy.value = false;
+  }
+  async function check(kind, rows, id = epoch) {
+    const files = Object.fromEntries(rows.flatMap((m) => m.versions.flatMap((v) => v.files.filter((f) => f.sha256).map((f) => [f.sha256, f.bytes]))));
+    try {
+      const result = await $fetch("/api/civitai/ownership", { baseURL: baseURL2, method: "POST", body: { kind, files }, signal: controller?.signal, retry: 0 });
+      if (id === epoch) checks.value[kind] = result;
+    } catch {
+      if (id === epoch) checks.value[kind] = { matches: {}, incomplete: [t("civitai.localFolders")] };
+    }
+  }
+  async function search(q, kind, field, site, more = false) {
+    if (!more) reset();
+    controller ??= new AbortController();
+    if (controller.signal.aborted) controller = new AbortController();
+    const id = epoch;
+    busy.value = true;
+    error.value = "";
+    if (site === "hf") {
+      try {
+        const cursor = cursors.value.Checkpoint;
+        const data = await $fetch("/api/huggingface/search", {
+          baseURL: baseURL2,
+          query: { q, field, ...more && cursor ? { cursor } : {} },
+          signal: controller.signal,
+          retry: 0
+        });
+        if (id !== epoch) return;
+        const rows = data.items.map((m) => ({
+          ...m,
+          kind: kind === "all" ? "Checkpoint" : kind,
+          versions: m.versions.map((v) => ({ ...v, files: v.files.filter((f) => kind === "all" || !f.kind || f.kind === kind || f.name === m.selected_file) }))
+        }));
+        items.value.push(...rows.filter((m) => m.versions.some((v) => v.files.length) && !items.value.some((o) => o.id === m.id)));
+        cursors.value.Checkpoint = data.next_cursor;
+        await Promise.all(kinds.map((k) => check(k, items.value, id)));
+      } catch (e) {
+        if (id === epoch) error.value = t(e?.response?.status === 429 ? "civitai.rate" : [401, 403].includes(e?.response?.status) ? "hub.access" : e?.response?.status === 422 ? "hub.invalid" : "hub.failed");
+      } finally {
+        if (id === epoch) busy.value = false;
+      }
+      return;
+    }
+    await Promise.all((kind === "all" ? kinds : [kind]).map(async (k) => {
+      const cursor = cursors.value[k];
+      if (more && !cursor) return;
+      try {
+        const result = await $fetch("/api/civitai/search", {
+          baseURL: baseURL2,
+          query: { kind: k, q, field, site, ...more ? { cursor } : {} },
+          signal: controller?.signal,
+          retry: 0
+        });
+        if (id !== epoch) return;
+        items.value.push(...result.items.filter((m) => !items.value.some((x) => x.id === m.id && x.kind === m.kind)));
+        cursors.value[k] = result.next_cursor;
+        await check(k, items.value.filter((m) => m.kind === k), id);
+      } catch (e) {
+        if (id === epoch) {
+          const code = e?.response?.status;
+          error.value = t(code === 429 ? "civitai.rate" : code === 422 ? "civitai.invalid" : code === 403 || code === 401 ? "civitai.access" : "civitai.failed");
+        }
+      }
+    }));
+    if (id === epoch) busy.value = false;
+  }
+  function matches(m, f) {
+    return (m.site === "hf" ? kinds : [m.kind]).flatMap((k) => checks.value[k]?.matches[f.sha256 ?? ""] ?? []);
+  }
+  function fileStatus(m, f) {
+    if (matches(m, f).length) return "owned";
+    const relevant = m.site === "hf" ? kinds : [m.kind];
+    if (!f.sha256) return "unknown";
+    if (relevant.some((k) => !checks.value[k])) return "checking";
+    return relevant.some((k) => checks.value[k]?.incomplete.length) ? "unknown" : "absent";
+  }
+  function status(m) {
+    const c = checks.value[m.kind];
+    if (!c) return "checking";
+    if (m.versions.some((v) => v.files.some((f) => matches(m, f).length))) return "owned";
+    return c.incomplete.length || !m.versions.length || m.versions.some((v) => !v.files.length || v.files.some((f) => !f.sha256)) ? "unknown" : "absent";
+  }
+  return { items, busy, error, cursors, checks, search, check, matches, fileStatus, status, reset };
+};
+const _sfc_main$1j = /* @__PURE__ */ defineComponent({
+  __name: "ModelDownloadControl",
+  __ssrInlineRender: true,
+  props: {
+    file: {},
+    kind: {},
+    site: {},
+    version: {},
+    repo: {},
+    revision: {},
+    owned: { type: Boolean },
+    refreshInstalled: { type: Function }
+  },
+  emits: ["openKeySettings"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const { t } = useAsteriaI18n(), baseURL2 = useApiBase();
+    const operation = ref(""), percent = ref(0), working = ref(false), message = ref("");
+    const accessError = ref(null);
+    let timer, epoch = 0;
+    const identity2 = computed(() => props.site === "hf" ? [props.site, props.repo, props.revision, props.file.name, props.kind, props.file.sha256].join(":") : [props.kind, props.version, props.file.sha256].join(":"));
+    const memo = (identity22) => "asteria:civitai:download:" + identity22;
+    function remember(id, op) {
+      try {
+        if (op) ;
+        else sessionStorage.removeItem(memo(id));
+      } catch {
+      }
+    }
+    function failure(code) {
+      accessError.value = code === "huggingface_access_required" || code === "civitai_key_missing" ? "modelMedia.keyMissing" : code === "model_download_access_denied" ? "modelMedia.keyNeeded" : null;
+      message.value = accessError.value ? "" : t(code === "model_destination_exists" ? "modelMedia.collision" : code === "managed_download_checksum_mismatch" ? "modelMedia.hashFailed" : code === "disk_space_insufficient" ? "modelMedia.space" : "modelMedia.downloadFailed");
+    }
+    async function observe(gen, id, op) {
+      if (gen !== epoch) return;
+      try {
+        const job = await $fetch("/api/downloads/" + op, { baseURL: baseURL2, retry: 0 });
+        if (gen !== epoch) return;
+        percent.value = job.download?.percent ?? 0;
+        if (["completed", "completed_with_warnings", "failed", "interrupted", "cancelled"].includes(job.status)) {
+          if (job.status.startsWith("completed")) {
+            message.value = t("modelMedia.registering");
+            await props.refreshInstalled(props.kind);
+            if (gen !== epoch) return;
+            message.value = t("modelMedia.downloaded");
+          } else if (job.status === "cancelled") message.value = t("modelMedia.cancelled");
+          else failure(job.error_code ?? "");
+          remember(id, "");
+          operation.value = "";
+          working.value = false;
+          return;
+        }
+        timer = setTimeout(() => observe(gen, id, op), 900);
+      } catch {
+        if (gen === epoch) {
+          working.value = false;
+          message.value = t("modelMedia.pollFailed");
+        }
+      }
+    }
+    function follow() {
+      epoch++;
+      clearTimeout(timer);
+      operation.value = "";
+      working.value = false;
+      message.value = "";
+      percent.value = 0;
+      accessError.value = null;
+      try {
+        operation.value = sessionStorage.getItem(memo(identity2.value)) ?? "";
+      } catch {
+      }
+      if (operation.value) {
+        working.value = true;
+        void observe(epoch, identity2.value, operation.value);
+      }
+    }
+    watch(identity2, follow);
+    return (_ctx, _push, _parent, _attrs) => {
+      if (!__props.owned || unref(working) || unref(message)) {
+        _push(`<div${ssrRenderAttrs(mergeProps({ class: "download-file" }, _attrs))} data-v-21d031ac>`);
+        if (unref(operation)) {
+          _push(`<!--[--><progress${ssrRenderAttr("value", unref(percent))} max="100"${ssrRenderAttr("aria-label", unref(t)("modelMedia.download"))} data-v-21d031ac></progress><span data-v-21d031ac>${ssrInterpolate(Math.round(unref(percent)))}%</span>`);
+          if (unref(working)) {
+            _push(`<button type="button" data-v-21d031ac>${ssrInterpolate(unref(t)("modelMedia.cancel"))}</button>`);
+          } else {
+            _push(`<button type="button" data-v-21d031ac>${ssrInterpolate(unref(t)("modelMedia.recheck"))}</button>`);
+          }
+          _push(`<!--]-->`);
+        } else if (!__props.owned) {
+          _push(`<button class="acquire" type="button"${ssrIncludeBooleanAttr(unref(working) || !__props.file.sha256) ? " disabled" : ""} data-v-21d031ac>${ssrInterpolate(unref(t)("modelMedia.download"))}</button>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (!__props.file.sha256) {
+          _push(`<small data-v-21d031ac>${ssrInterpolate(unref(t)("modelMedia.noHash"))}</small>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(message)) {
+          _push(`<span role="status" data-v-21d031ac>${ssrInterpolate(unref(message))}</span>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (!__props.owned && !unref(working) && !unref(operation) && !unref(message)) {
+          _push(`<p class="access-note"${ssrRenderAttr("role", unref(accessError) ? "alert" : void 0)} data-v-21d031ac>${ssrInterpolate(__props.site === "hf" ? unref(t)(unref(accessError) ? "hub.access" : "hub.keyHint") : unref(t)(unref(accessError) ?? "modelMedia.optionalKeyHint"))} `);
+          if (__props.site === "hf") {
+            _push(`<a href="#settings-huggingface" data-v-21d031ac>${ssrInterpolate(unref(t)("hub.key"))}</a>`);
+          } else {
+            _push(`<a href="#settings-civitai" data-v-21d031ac>${ssrInterpolate(unref(t)("modelMedia.openKeySettings"))}</a>`);
+          }
+          _push(`</p>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`</div>`);
+      } else {
+        _push(`<!---->`);
+      }
+    };
+  }
+});
+const _sfc_setup$1j = _sfc_main$1j.setup;
+_sfc_main$1j.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/ModelDownloadControl.vue");
+  return _sfc_setup$1j ? _sfc_setup$1j(props, ctx) : void 0;
+};
+const ModelDownloadControl = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1j, [["__scopeId", "data-v-21d031ac"]]), { __name: "StudioLibraryModelDownloadControl" });
+const _sfc_main$1i = /* @__PURE__ */ defineComponent({
+  __name: "ModelSupplementControl",
+  __ssrInlineRender: true,
+  props: {
+    asset: {},
+    kind: {},
+    site: {},
+    version: {},
+    sha: {}
+  },
+  emits: ["refreshed"],
+  setup(__props, { emit: __emit }) {
+    useModelDependenciesStore();
+    useApiBase();
+    const { t } = useAsteriaI18n();
+    const busy = ref(false), status = ref(""), error = ref(false);
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "supplement" }, _attrs))} data-v-f7315935><button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-f7315935>${ssrInterpolate(unref(t)(unref(busy) ? "modelInfo.loading" : "modelInfo.import"))}</button><small data-v-f7315935>${ssrInterpolate(unref(t)("modelInfo.hint"))}</small>`);
+      if (unref(status)) {
+        _push(`<p${ssrRenderAttr("role", unref(error) ? "alert" : "status")} data-v-f7315935>${ssrInterpolate(unref(status))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div>`);
+    };
+  }
+});
+const _sfc_setup$1i = _sfc_main$1i.setup;
+_sfc_main$1i.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/ModelSupplementControl.vue");
+  return _sfc_setup$1i ? _sfc_setup$1i(props, ctx) : void 0;
+};
+const ModelSupplementControl = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1i, [["__scopeId", "data-v-f7315935"]]), { __name: "StudioLibraryModelSupplementControl" });
+const _sfc_main$1h = /* @__PURE__ */ defineComponent({
+  __name: "ModelMediaView",
+  __ssrInlineRender: true,
+  props: {
+    entry: {}
+  },
+  emits: ["openGenerate", "openKeySettings"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit = __emit;
+    const { t } = useAsteriaI18n(), deps = useModelDependenciesStore(), generation = useGenerationStore();
+    const loraSettings = useGenerationLoraSettings(), mediaCatalog = useMediaModelCatalog("image");
+    useGenerationModelSlot();
+    const gallery = useCivitaiGallery();
+    const runtime = useRuntimeStore();
+    const source = ref("local"), kind = ref("all");
+    const query = ref(""), field = ref("name"), lastQuery = ref(""), limit = ref(24);
+    const site = ref("com"), lastField = ref("name");
+    const selected = ref(""), versionId = ref(0), fileIndex = ref(0), chosenProfile = ref("");
+    const failure = ref(""), applying = ref(false), broken = ref({});
+    ref(null);
+    const cardOwner = ref(null);
+    const normal = (p) => p.replaceAll("\\", "/").toLowerCase();
+    const localByPath = computed(() => new Map(deps.library.map((item) => [normal(item.path), item])));
+    const localKind = (type) => modelKinds.find((k) => assetTypes[k] === type);
+    const localItems = computed(() => deps.library.filter((item) => localKind(item.type) && (kind.value === "all" || item.type === assetTypes[kind.value]) && [item.name, item.relative_path, item.metadata.display_name].some((s) => s?.toLowerCase().includes(query.value.trim().toLowerCase()))));
+    const local = computed(() => source.value === "local" ? localByPath.value.get(selected.value) : void 0);
+    const remoteKey = (m) => m.kind + ":" + m.id;
+    const remote = computed(() => source.value === "remote" ? gallery.items.value.find((x) => remoteKey(x) === selected.value) : void 0);
+    const version = computed(() => remote.value?.versions.find((v) => v.id === versionId.value));
+    const file = computed(() => version.value?.files[fileIndex.value]);
+    const matches = computed(() => remote.value && file.value ? gallery.matches(remote.value, file.value) : []);
+    const matchedItems = computed(() => matches.value.flatMap((m) => {
+      const i = localByPath.value.get(normal(m.selection_path));
+      return i ? [i] : [];
+    }));
+    const chosenPath = ref("");
+    watch(matches, () => {
+      chosenPath.value = "";
+    });
+    const applicable = computed(() => local.value ?? matchedItems.value.find((i) => i.path === chosenPath.value) ?? matchedItems.value[0]);
+    const manualKind = ref("");
+    watch(file, () => {
+      manualKind.value = "";
+    }, { flush: "sync" });
+    const isHub = computed(() => remote.value?.site === "hf");
+    const displayKind = computed(() => isHub.value ? localKind(applicable.value?.type ?? "") || manualKind.value || file.value?.kind || (kind.value !== "all" ? kind.value : void 0) : remote.value?.kind ?? localKind(local.value?.type ?? ""));
+    function ownedCount(m) {
+      const files = m.versions.flatMap((v) => v.files);
+      const n = fileCount(files, (f) => gallery.matches(m, f).length > 0);
+      const states = files.map((f) => gallery.fileStatus(m, f));
+      const pending = states.includes("checking") ? "checking" : states.includes("unknown") ? "unknown" : "";
+      return t("hub.count", n) + (pending ? " · " + t("civitai." + pending) : "");
+    }
+    const canDetail = computed(() => detailerRuntimeSupport(generation.profile, observedRuntimeFeatures(runtime)?.detailer?.available));
+    const controlCapability = computed(() => controlNetCapabilityForProfile(generation.profile, observedRuntimeFeatures(runtime)));
+    const canControl = computed(() => controlNetRuntimeSupport(generation.profile, controlCapability.value?.available));
+    function weightName(item) {
+      const relative = item.metadata.external_relative_path || item.relative_path.replace(/^[^\\/]+[\\/]/, "");
+      const names = item.type === "controlnet" ? controlCapability.value?.controlnet_models : runtime.upscalers?.upscalers.flatMap((o) => o.model_name ? [o.model_name] : []);
+      return names?.find((n) => normal(n) === normal(relative)) ?? relative.replaceAll("/", "\\");
+    }
+    const detectorFamily = ref("bbox");
+    function detectorRelative(item) {
+      return (item.metadata.external_relative_path || item.relative_path.replace(/^(?:ultralytics[\\/])?(?:adetailer|bbox|segm)[\\/]/i, "")).replaceAll("\\", "/");
+    }
+    watch(applicable, (item) => {
+      detectorFamily.value = item && /(?:^|[\\/])segm[\\/]|[-_]seg(?:[._-]|$)/i.test(item.path) ? "segm" : "bbox";
+    });
+    const profileOptions = computed(() => {
+      const item = applicable.value;
+      const known = item?.stable_model_id ? mediaCatalog.items.value.filter((d) => d.stable_asset_id === item.stable_model_id && d.compatibility === "supported").flatMap((d) => d.compatible_profile_ids) : [];
+      return deps.profiles.filter((p) => p.model_slots.some((s) => ["checkpoint", "diffusion_model"].includes(s.id)) && (!known.length || known.includes(p.id)));
+    });
+    watch([applicable, profileOptions], () => {
+      chosenProfile.value = profileOptions.value.find((p) => p.id === generation.profile)?.id ?? profileOptions.value[0]?.id ?? "";
+    });
+    const loraRowsByPath = computed(() => {
+      const items = new Map(deps.libraryByType("lora").flatMap((i) => [[normal(i.path), i], [normal(i.relative_path), i]]));
+      const rows = /* @__PURE__ */ new Map();
+      for (const row of loraSettings.rows.value) {
+        const item = items.get(normal(row.name)) ?? items.get(normal(row.savedName ?? ""));
+        if (item) rows.set(normal(item.path), row);
+      }
+      return rows;
+    });
+    const activePaths = computed(() => {
+      const out = /* @__PURE__ */ new Map();
+      const profile = deps.selectedProfile(generation.profile);
+      for (const slot of profile?.model_slots ?? []) {
+        const path = deps.selections[slot.id];
+        if (path && ["checkpoint", "diffusion_model", "vae"].includes(slot.id)) out.set(normal(path), t("modelMedia.selected"));
+      }
+      for (const [path, row] of loraRowsByPath.value) {
+        if (row.enabled !== false) out.set(path, t("modelMedia.applied", { weight: row.weight }));
+      }
+      const detectors = new Set(generation.detailerUnits.filter((u) => u.enabled).map((u) => normal(u.detector).replace(/^(?:bbox|segm)\//, "")));
+      for (const i of deps.libraryByType("detailer")) if (detectors.has(normal(detectorRelative(i)))) out.set(normal(i.path), t("modelMedia.selected"));
+      const controls = new Set(generation.controlNetUnits.filter((u) => u.enabled).map((u) => normal(u.model)));
+      for (const i of deps.libraryByType("controlnet")) if (canControl.value && controls.has(normal(weightName(i)))) out.set(normal(i.path), t("modelMedia.selected"));
+      if (generation.hiresEnabled) {
+        const selected2 = runtime.upscalers?.upscalers.find((o) => o.label === generation.hiresUpscaler)?.model_name ?? generation.hiresUpscaler;
+        for (const i of deps.libraryByType("upscaler")) if (normal(weightName(i)) === normal(selected2)) out.set(normal(i.path), t("modelMedia.selected"));
+      }
+      return out;
+    });
+    function remoteActive(m) {
+      for (const v of m.versions) for (const f of v.files) for (const match of gallery.matches(m, f)) {
+        const tag = activePaths.value.get(normal(match.selection_path));
+        if (tag) return tag + " · " + v.name;
+      }
+      return "";
+    }
+    function dismiss(restore = false) {
+      selected.value = "";
+      failure.value = "";
+      if (restore) nextTick(() => cardOwner.value?.focus());
+    }
+    function runSearch() {
+      dismiss();
+      lastQuery.value = query.value.trim();
+      lastField.value = field.value;
+      site.value = isHubUrl(lastQuery.value) ? "hf" : siteFromModelUrl(lastQuery.value) ?? site.value;
+      return gallery.search(lastQuery.value, kind.value, lastField.value, site.value);
+    }
+    watch(() => props.entry, (entry2) => {
+      if (!entry2) return;
+      source.value = "remote";
+      kind.value = entry2.kind;
+      query.value = "";
+      void runSearch();
+    }, { immediate: true });
+    function localThumb(item) {
+      const path = item.metadata.preview_image_path;
+      if (path) return useApiUrl("/api/models/library-asset?path=" + encodeURIComponent(path));
+      return (item.source === "external" || item.metadata.civitai_preview) && item.stable_model_id ? useApiUrl("/api/civitai/local-preview?asset=" + encodeURIComponent(item.stable_model_id) + "&v=" + encodeURIComponent(item.metadata.civitai_preview || "")) : "";
+    }
+    async function installed(k) {
+      try {
+        await deps.reloadCatalogOnly();
+        await gallery.check(k, gallery.items.value.filter((m) => m.site === "hf" || m.kind === k));
+        if (k === "Checkpoint") await mediaCatalog.load();
+      } catch (cause) {
+        failure.value = t("modelMedia.refreshError");
+        throw cause;
+      }
+    }
+    const options = ["all", ...modelKinds];
+    const kindLabel = (k) => k === "all" ? t("modelMedia.all") : k === "Upscaler" ? t("runtimePane.upscaler") : assetLabels[k];
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<section${ssrRenderAttrs(mergeProps({
+        class: "model-media",
+        "aria-label": unref(t)("modelMedia.models")
+      }, _attrs))} data-v-3ec3f0fe><h1 data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.models"))}</h1><nav class="model-sources"${ssrRenderAttr("aria-label", unref(t)("modelMedia.source"))} data-v-3ec3f0fe><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "local")} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.local"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "remote" && unref(site) !== "hf")} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.find"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "remote" && unref(site) === "hf")} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("hub.find"))}</button></nav><div class="model-toolbar" data-v-3ec3f0fe><form data-v-3ec3f0fe>`);
+      if (unref(source) === "remote") {
+        _push(`<label class="search-site" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.site"))}<select data-v-3ec3f0fe><option value="com" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "com") : ssrLooseEqual(unref(site), "com")) ? " selected" : ""}>Civitai.com</option><option value="red" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "red") : ssrLooseEqual(unref(site), "red")) ? " selected" : ""}>Civitai Red</option><option value="hf" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "hf") : ssrLooseEqual(unref(site), "hf")) ? " selected" : ""}>Hugging Face</option></select></label>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(source) === "remote") {
+        _push(`<select${ssrRenderAttr("aria-label", unref(t)("civitai.searchBy"))} data-v-3ec3f0fe><option value="name" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(field)) ? ssrLooseContain(unref(field), "name") : ssrLooseEqual(unref(field), "name")) ? " selected" : ""}>${ssrInterpolate(unref(t)("civitai.name"))}</option><option value="tag" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(field)) ? ssrLooseContain(unref(field), "tag") : ssrLooseEqual(unref(field), "tag")) ? " selected" : ""}>${ssrInterpolate(unref(t)("civitai.tag"))}</option></select>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`<input${ssrRenderAttr("value", unref(query))} type="search"${ssrRenderAttr("aria-label", unref(t)("modelMedia.filter"))}${ssrRenderAttr("placeholder", unref(source) === "remote" ? unref(t)(unref(site) === "hf" ? "hub.term" : "civitai.term") : unref(t)("modelMedia.filter"))} data-v-3ec3f0fe>`);
+      if (unref(source) === "remote") {
+        _push(`<button type="submit" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.search"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</form><div class="type-filter" data-v-3ec3f0fe><!--[-->`);
+      ssrRenderList(options, (k) => {
+        _push(`<button type="button"${ssrRenderAttr("aria-pressed", unref(kind) === k)} data-v-3ec3f0fe>${ssrInterpolate(kindLabel(k))}</button>`);
+      });
+      _push(`<!--]--></div></div>`);
+      if (unref(source) === "remote" && unref(gallery).error.value) {
+        _push(`<p role="alert" data-v-3ec3f0fe>${ssrInterpolate(unref(gallery).error.value)}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`<div class="${ssrRenderClass([{ inspecting: unref(local) || unref(remote) }, "model-columns"])}" data-v-3ec3f0fe><div class="model-list" data-v-3ec3f0fe><div class="model-grid" data-v-3ec3f0fe>`);
+      if (unref(source) === "local") {
+        _push(`<!--[-->`);
+        ssrRenderList(unref(localItems).slice(0, unref(limit)), (item) => {
+          _push(`<button type="button" class="${ssrRenderClass([{ used: unref(activePaths).has(normal(item.path)) }, "model-card"])}"${ssrRenderAttr("aria-expanded", unref(local)?.path === item.path)} data-v-3ec3f0fe><span class="cover" data-v-3ec3f0fe>`);
+          if (localThumb(item) && !unref(broken)[item.path]) {
+            _push(`<img${ssrRenderAttr("src", localThumb(item))} loading="lazy" alt="" data-v-3ec3f0fe>`);
+          } else {
+            _push(`<span class="no-preview" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.noImage"))}</span>`);
+          }
+          _push(`<small data-v-3ec3f0fe>${ssrInterpolate(unref(assetLabels)[localKind(item.type)])}</small></span><span class="caption" data-v-3ec3f0fe><strong data-v-3ec3f0fe>${ssrInterpolate(item.metadata.display_name || item.name)}</strong><span data-v-3ec3f0fe>${ssrInterpolate(unref(activePaths).get(normal(item.path)) || (item.type === "lora" && unref(loraRowsByPath).has(normal(item.path)) ? unref(t)("modelMedia.off") : unref(t)("civitai.owned")))}</span></span></button>`);
+        });
+        _push(`<!--]-->`);
+      } else {
+        _push(`<!--[-->`);
+        ssrRenderList(unref(gallery).items.value, (m) => {
+          _push(`<button type="button"${ssrRenderAttr("data-civitai-id", m.id)} class="${ssrRenderClass([{ used: remoteActive(m) }, "model-card"])}"${ssrRenderAttr("aria-expanded", unref(selected) === remoteKey(m))} data-v-3ec3f0fe><span class="cover" data-v-3ec3f0fe>`);
+          if (m.thumbnail && !unref(broken)[m.thumbnail]) {
+            _push(`<img${ssrRenderAttr("src", m.thumbnail)} loading="lazy" referrerpolicy="no-referrer" alt="" data-v-3ec3f0fe>`);
+          } else {
+            _push(`<span class="no-preview" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.noImage"))}</span>`);
+          }
+          _push(`<small data-v-3ec3f0fe>${ssrInterpolate(m.site === "hf" ? "Hugging Face" : kindLabel(m.kind))}</small></span><span class="caption" data-v-3ec3f0fe><strong${ssrRenderAttr("title", m.name)} data-v-3ec3f0fe>${ssrInterpolate(m.name)}</strong>`);
+          if (m.site === "hf") {
+            _push(`<span data-v-3ec3f0fe>${ssrInterpolate(ownedCount(m))}</span>`);
+          } else {
+            _push(`<!---->`);
+          }
+          if (m.site !== "hf" || remoteActive(m)) {
+            _push(`<span data-v-3ec3f0fe>${ssrInterpolate(remoteActive(m) || unref(t)("civitai." + unref(gallery).status(m)))}</span>`);
+          } else {
+            _push(`<!---->`);
+          }
+          _push(`</span></button>`);
+        });
+        _push(`<!--]-->`);
+      }
+      _push(`</div>`);
+      if (unref(source) === "local" && !unref(localItems).length) {
+        _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(deps).loading ? unref(t)("civitai.loading") : unref(t)("modelMedia.localEmpty"))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(source) === "remote" && unref(gallery).busy.value) {
+        _push(`<p role="status" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.loading"))}</p>`);
+      } else if (unref(source) === "remote" && !unref(gallery).items.value.length && !unref(gallery).error.value) {
+        _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.empty"))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(source) === "local" && unref(localItems).length > unref(limit)) {
+        _push(`<button data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.more"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(source) === "remote" && Object.values(unref(gallery).cursors.value).some(Boolean)) {
+        _push(`<button${ssrIncludeBooleanAttr(unref(gallery).busy.value) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.more"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div>`);
+      if (unref(local) || unref(remote)) {
+        _push(`<aside class="model-details" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("modelMedia.detail"))} data-v-3ec3f0fe><header data-v-3ec3f0fe><span data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.detail"))}</span><button type="button"${ssrRenderAttr("aria-label", unref(t)("modelMedia.close"))} data-v-3ec3f0fe>×</button></header><h2 data-v-3ec3f0fe>${ssrInterpolate(unref(remote)?.name || unref(local)?.metadata.display_name || unref(local)?.name)}</h2>`);
+        if (unref(remote)) {
+          _push(`<!--[--><label data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.version"))}<select data-v-3ec3f0fe><!--[-->`);
+          ssrRenderList(unref(remote).versions, (v) => {
+            _push(`<option${ssrRenderAttr("value", v.id)} data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(versionId)) ? ssrLooseContain(unref(versionId), v.id) : ssrLooseEqual(unref(versionId), v.id)) ? " selected" : ""}>${ssrInterpolate(v.name)}</option>`);
+          });
+          _push(`<!--]--></select></label>`);
+          if (unref(version)?.files.length) {
+            _push(`<label data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.file"))}<select data-v-3ec3f0fe><!--[-->`);
+            ssrRenderList(unref(version).files, (f, i) => {
+              _push(`<option${ssrRenderAttr("value", i)} data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(fileIndex)) ? ssrLooseContain(unref(fileIndex), i) : ssrLooseEqual(unref(fileIndex), i)) ? " selected" : ""}>${ssrInterpolate(f.name)}${ssrInterpolate(unref(isHub) ? " · " + unref(t)("civitai." + unref(gallery).fileStatus(unref(remote), f)) : "")}</option>`);
+            });
+            _push(`<!--]--></select></label>`);
+          } else {
+            _push(`<!---->`);
+          }
+          if (!unref(file)) {
+            _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.noFile"))}</p>`);
+          } else {
+            _push(`<!--[-->`);
+            if (unref(file).bytes) {
+              _push(`<p data-v-3ec3f0fe>${ssrInterpolate(new Intl.NumberFormat(void 0, { maximumFractionDigits: 1 }).format(unref(file).bytes / 1048576))} MiB</p>`);
+            } else {
+              _push(`<!---->`);
+            }
+            if (unref(matches).length) {
+              _push(`<!--[-->`);
+              ssrRenderList(unref(matches), (m) => {
+                _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(t)("civitai.owned"))} · ${ssrInterpolate(m.library)}<br data-v-3ec3f0fe>${ssrInterpolate(m.path)}</p>`);
+              });
+              _push(`<!--]-->`);
+            } else if (unref(remote).kind === "Detection" && /\.zip$/i.test(unref(file).name)) {
+              _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.detectorArchive"))}<br data-v-3ec3f0fe>${ssrInterpolate(unref(deps).storageRoot)}/${ssrInterpolate(unref(assetFolders)[unref(remote).kind])}/</p>`);
+            } else if (unref(displayKind)) {
+              _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.destination"))}<br data-v-3ec3f0fe>${ssrInterpolate(unref(deps).storageRoot)}/${ssrInterpolate(unref(assetFolders)[unref(displayKind)])}/${ssrInterpolate(unref(isHub) ? unref(remote).id + "/" : "")}${ssrInterpolate(unref(file).name)}</p>`);
+            } else {
+              _push(`<!---->`);
+            }
+            if (unref(isHub) && !unref(applicable)) {
+              _push(`<label data-v-3ec3f0fe>${ssrInterpolate(unref(t)("hub.useAs"))}<select${ssrRenderAttr("value", unref(displayKind) || "")} data-v-3ec3f0fe><option value="" disabled data-v-3ec3f0fe>${ssrInterpolate(unref(t)("hub.chooseKind"))}</option><!--[-->`);
+              ssrRenderList(unref(modelKinds), (k) => {
+                _push(`<option${ssrRenderAttr("value", k)} data-v-3ec3f0fe>${ssrInterpolate(kindLabel(k))}</option>`);
+              });
+              _push(`<!--]--></select></label>`);
+            } else {
+              _push(`<!---->`);
+            }
+            if (unref(matchedItems).length > 1) {
+              _push(`<label data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.localFile"))}<select${ssrRenderAttr("value", unref(applicable)?.path)} data-v-3ec3f0fe><!--[-->`);
+              ssrRenderList(unref(matchedItems), (item) => {
+                _push(`<option${ssrRenderAttr("value", item.path)} data-v-3ec3f0fe>${ssrInterpolate(item.path)}</option>`);
+              });
+              _push(`<!--]--></select></label>`);
+            } else {
+              _push(`<!---->`);
+            }
+            _push(`<!--]-->`);
+          }
+          if (unref(isHub)) {
+            _push(`<a${ssrRenderAttr("href", "https://huggingface.co/" + unref(remote).id + "/tree/" + unref(remote).revision)} target="_blank" rel="noopener noreferrer" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("hub.website"))}</a>`);
+          } else {
+            _push(`<a${ssrRenderAttr("href", "https://civitai." + unref(remote).site + "/models/" + unref(remote).id + "?modelVersionId=" + unref(versionId))} target="_blank" rel="noopener noreferrer" data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.website"))}</a>`);
+          }
+          _push(`<!--]-->`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(local)) {
+          _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(local).path)}</p>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(remote) && unref(file) && unref(version) && unref(displayKind) && (!unref(isHub) || unref(gallery).fileStatus(unref(remote), unref(file)) !== "checking")) {
+          _push(ssrRenderComponent(ModelDownloadControl, {
+            file: unref(file),
+            kind: unref(displayKind),
+            site: unref(remote).site,
+            repo: String(unref(remote).id),
+            revision: unref(remote).revision,
+            version: unref(version).id,
+            owned: !!unref(matches).length,
+            "refresh-installed": installed,
+            onOpenKeySettings: ($event) => emit("openKeySettings", unref(isHub) ? "hf" : void 0)
+          }, null, _parent));
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(remote) && unref(remote).site !== "hf" && unref(version) && unref(file)?.sha256 && unref(applicable)?.stable_model_id) {
+          _push(ssrRenderComponent(ModelSupplementControl, {
+            key: unref(applicable).stable_model_id + unref(version).id + unref(file).sha256 + unref(remote).site,
+            asset: unref(applicable).stable_model_id,
+            kind: unref(remote).kind,
+            site: unref(remote).site,
+            sha: unref(file).sha256,
+            version: unref(version).id,
+            onRefreshed: ($event) => broken.value = {}
+          }, null, _parent));
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(applicable)?.metadata.trained_words || unref(applicable)?.metadata.description) {
+          _push(`<div class="model-notes" data-v-3ec3f0fe>`);
+          if (unref(applicable).metadata.trained_words) {
+            _push(`<p data-v-3ec3f0fe><strong data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelInfo.words"))}</strong><br data-v-3ec3f0fe>${ssrInterpolate(unref(applicable).metadata.trained_words)}</p>`);
+          } else {
+            _push(`<!---->`);
+          }
+          if (unref(applicable).metadata.description) {
+            _push(`<details data-v-3ec3f0fe><summary data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelInfo.description"))}</summary><p data-v-3ec3f0fe>${ssrInterpolate(unref(applicable).metadata.description)}</p></details>`);
+          } else {
+            _push(`<!---->`);
+          }
+          _push(`</div>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(applicable)?.type === "checkpoint") {
+          _push(`<label data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelSettings.modelProfile"))}<select data-v-3ec3f0fe><!--[-->`);
+          ssrRenderList(unref(profileOptions), (p) => {
+            _push(`<option${ssrRenderAttr("value", p.id)} data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(chosenProfile)) ? ssrLooseContain(unref(chosenProfile), p.id) : ssrLooseEqual(unref(chosenProfile), p.id)) ? " selected" : ""}>${ssrInterpolate(p.label)}</option>`);
+          });
+          _push(`<!--]--></select></label>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(displayKind) === "TextualInversion") {
+          _push(`<!--[--><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button>`);
+          if (unref(negativePromptRuntimeSupport)(unref(generation).profile)) {
+            _push(`<button${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
+          } else {
+            _push(`<!---->`);
+          }
+          _push(`<!--]-->`);
+        } else if (unref(displayKind) === "VAE") {
+          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(deps).selectedProfile(unref(generation).profile)?.model_slots.some((s) => s.id === "vae")) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.useVae"))}</button>`);
+        } else if (unref(displayKind) === "Upscaler") {
+          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.useUpscaler"))}</button>`);
+        } else if (unref(displayKind) === "Controlnet") {
+          _push(`<!--[--><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(canControl)) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.useControl"))}</button><small data-v-3ec3f0fe>${ssrInterpolate(unref(canControl) ? unref(t)("modelMedia.controlImage") : unref(t)("modelMedia.controlProfile"))}</small><!--]-->`);
+        } else if (unref(displayKind) === "Detection") {
+          _push(`<!--[--><label data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.detectorType"))}<select data-v-3ec3f0fe><option value="bbox" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(detectorFamily)) ? ssrLooseContain(unref(detectorFamily), "bbox") : ssrLooseEqual(unref(detectorFamily), "bbox")) ? " selected" : ""}>${ssrInterpolate(unref(t)("modelMedia.bbox"))}</option><option value="segm" data-v-3ec3f0fe${ssrIncludeBooleanAttr(Array.isArray(unref(detectorFamily)) ? ssrLooseContain(unref(detectorFamily), "segm") : ssrLooseEqual(unref(detectorFamily), "segm")) ? " selected" : ""}>${ssrInterpolate(unref(t)("modelMedia.segm"))}</option></select></label><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(canDetail)) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(t)("modelMedia.useDetailer"))}</button><!--]-->`);
+        } else {
+          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || unref(applicable).type === "checkpoint" && !unref(chosenProfile) || unref(applicable).type === "lora" && !!unref(activePaths).get(normal(unref(applicable).path))) ? " disabled" : ""} data-v-3ec3f0fe>${ssrInterpolate(unref(displayKind) === "LORA" ? unref(applicable) && unref(activePaths).has(normal(unref(applicable).path)) ? unref(activePaths).get(normal(unref(applicable).path)) : unref(t)("modelMedia.add") : unref(t)("modelMedia.use"))}</button>`);
+        }
+        if (unref(remote) && !unref(applicable)) {
+          _push(`<p data-v-3ec3f0fe>${ssrInterpolate(unref(matches).length ? unref(t)("modelMedia.shadowed") : unref(t)("modelMedia.after"))}</p>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (unref(failure)) {
+          _push(`<p role="alert" data-v-3ec3f0fe>${ssrInterpolate(unref(failure))}</p>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`</aside>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div></section>`);
+    };
+  }
+});
+const _sfc_setup$1h = _sfc_main$1h.setup;
+_sfc_main$1h.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/ModelMediaView.vue");
+  return _sfc_setup$1h ? _sfc_setup$1h(props, ctx) : void 0;
+};
+const ModelMediaView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1h, [["__scopeId", "data-v-3ec3f0fe"]]), { __name: "StudioLibraryModelMediaView" });
 const canonicalDraft = (draft) => ({
   dataset_id: draft.dataset_id,
   dataset_updated_at: draft.dataset_updated_at,
@@ -40174,7 +41617,7 @@ const projectLoRATrainingPlanState = (input) => {
   }
   return { state: "clean-draft", draft_state: draftState, inputs_locked: false, can_start: false };
 };
-const _sfc_main$1f = {};
+const _sfc_main$1g = {};
 function _sfc_ssrRender(_ctx, _push, _parent, _attrs) {
   _push(`<div${ssrRenderAttrs(mergeProps({ class: "lora-training-workspace-body" }, _attrs))} data-v-d51df664>`);
   ssrRenderSlot(_ctx.$slots, "header", {}, null, _push, _parent);
@@ -40185,13 +41628,13 @@ function _sfc_ssrRender(_ctx, _push, _parent, _attrs) {
   ssrRenderSlot(_ctx.$slots, "overlays", {}, null, _push, _parent);
   _push(`</div>`);
 }
-const _sfc_setup$1f = _sfc_main$1f.setup;
-_sfc_main$1f.setup = (props, ctx) => {
+const _sfc_setup$1g = _sfc_main$1g.setup;
+_sfc_main$1g.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRATrainingWorkspaceBody.vue");
-  return _sfc_setup$1f ? _sfc_setup$1f(props, ctx) : void 0;
+  return _sfc_setup$1g ? _sfc_setup$1g(props, ctx) : void 0;
 };
-const LoRATrainingWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1f, [["ssrRender", _sfc_ssrRender], ["__scopeId", "data-v-d51df664"]]), { __name: "StudioLoraTrainingLoRATrainingWorkspaceBody" });
+const LoRATrainingWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1g, [["ssrRender", _sfc_ssrRender], ["__scopeId", "data-v-d51df664"]]), { __name: "StudioLoraTrainingLoRATrainingWorkspaceBody" });
 const practicalCriteria = ["features", "clothing", "background", "pose", "quality"];
 const blankScores = () => ({ features: "unknown", clothing: "unknown", background: "unknown", pose: "unknown", quality: "unknown" });
 const blankPracticalRating = (pair) => ({ pair, left: blankScores(), right: blankScores(), note: "", revealed: false });
@@ -40217,7 +41660,7 @@ const practicalErrorKey = (code) => ({
   comparison_already_started: "alreadyStarted",
   comparison_interrupted: "interrupted"
 })[String(code)] ?? "requestFailed";
-const _sfc_main$1e = /* @__PURE__ */ defineComponent({
+const _sfc_main$1f = /* @__PURE__ */ defineComponent({
   __name: "LoRAPracticalTest",
   __ssrInlineRender: true,
   props: {
@@ -40425,14 +41868,14 @@ const _sfc_main$1e = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1e = _sfc_main$1e.setup;
-_sfc_main$1e.setup = (props, ctx) => {
+const _sfc_setup$1f = _sfc_main$1f.setup;
+_sfc_main$1f.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRAPracticalTest.vue");
-  return _sfc_setup$1e ? _sfc_setup$1e(props, ctx) : void 0;
+  return _sfc_setup$1f ? _sfc_setup$1f(props, ctx) : void 0;
 };
-const LoRAPracticalTest = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1e, [["__scopeId", "data-v-7c17bb27"]]), { __name: "StudioLoraTrainingLoRAPracticalTest" });
-const _sfc_main$1d = /* @__PURE__ */ defineComponent({
+const LoRAPracticalTest = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1f, [["__scopeId", "data-v-7c17bb27"]]), { __name: "StudioLoraTrainingLoRAPracticalTest" });
+const _sfc_main$1e = /* @__PURE__ */ defineComponent({
   __name: "LoRAStandardWorkspace",
   __ssrInlineRender: true,
   props: {
@@ -40680,14 +42123,14 @@ const _sfc_main$1d = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1d = _sfc_main$1d.setup;
-_sfc_main$1d.setup = (props, ctx) => {
+const _sfc_setup$1e = _sfc_main$1e.setup;
+_sfc_main$1e.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRAStandardWorkspace.vue");
-  return _sfc_setup$1d ? _sfc_setup$1d(props, ctx) : void 0;
+  return _sfc_setup$1e ? _sfc_setup$1e(props, ctx) : void 0;
 };
-const LoRAStandardWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1d, [["__scopeId", "data-v-7e68e561"]]), { __name: "StudioLoraTrainingLoRAStandardWorkspace" });
-const _sfc_main$1c = /* @__PURE__ */ defineComponent({
+const LoRAStandardWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1e, [["__scopeId", "data-v-7e68e561"]]), { __name: "StudioLoraTrainingLoRAStandardWorkspace" });
+const _sfc_main$1d = /* @__PURE__ */ defineComponent({
   __name: "LoRADatasetRail",
   __ssrInlineRender: true,
   props: {
@@ -40712,14 +42155,14 @@ const _sfc_main$1c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1c = _sfc_main$1c.setup;
-_sfc_main$1c.setup = (props, ctx) => {
+const _sfc_setup$1d = _sfc_main$1d.setup;
+_sfc_main$1d.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRADatasetRail.vue");
-  return _sfc_setup$1c ? _sfc_setup$1c(props, ctx) : void 0;
+  return _sfc_setup$1d ? _sfc_setup$1d(props, ctx) : void 0;
 };
-const LoRADatasetRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1c, [["__scopeId", "data-v-fd860a32"]]), { __name: "StudioLoraTrainingLoRADatasetRail" });
-const _sfc_main$1b = /* @__PURE__ */ defineComponent({
+const LoRADatasetRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1d, [["__scopeId", "data-v-fd860a32"]]), { __name: "StudioLoraTrainingLoRADatasetRail" });
+const _sfc_main$1c = /* @__PURE__ */ defineComponent({
   __name: "LoRACaptionReviewBoard",
   __ssrInlineRender: true,
   props: {
@@ -40778,14 +42221,14 @@ const _sfc_main$1b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1b = _sfc_main$1b.setup;
-_sfc_main$1b.setup = (props, ctx) => {
+const _sfc_setup$1c = _sfc_main$1c.setup;
+_sfc_main$1c.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRACaptionReviewBoard.vue");
-  return _sfc_setup$1b ? _sfc_setup$1b(props, ctx) : void 0;
+  return _sfc_setup$1c ? _sfc_setup$1c(props, ctx) : void 0;
 };
-const LoRACaptionReviewBoard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1b, [["__scopeId", "data-v-0508e59c"]]), { __name: "StudioLoraTrainingLoRACaptionReviewBoard" });
-const _sfc_main$1a = /* @__PURE__ */ defineComponent({
+const LoRACaptionReviewBoard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1c, [["__scopeId", "data-v-0508e59c"]]), { __name: "StudioLoraTrainingLoRACaptionReviewBoard" });
+const _sfc_main$1b = /* @__PURE__ */ defineComponent({
   __name: "LoRACaptionInspector",
   __ssrInlineRender: true,
   props: {
@@ -40853,13 +42296,13 @@ const _sfc_main$1a = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$1a = _sfc_main$1a.setup;
-_sfc_main$1a.setup = (props, ctx) => {
+const _sfc_setup$1b = _sfc_main$1b.setup;
+_sfc_main$1b.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRACaptionInspector.vue");
-  return _sfc_setup$1a ? _sfc_setup$1a(props, ctx) : void 0;
+  return _sfc_setup$1b ? _sfc_setup$1b(props, ctx) : void 0;
 };
-const LoRACaptionInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1a, [["__scopeId", "data-v-f8b08829"]]), { __name: "StudioLoraTrainingLoRACaptionInspector" });
+const LoRACaptionInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1b, [["__scopeId", "data-v-f8b08829"]]), { __name: "StudioLoraTrainingLoRACaptionInspector" });
 const blankAnnotation = () => ({ person_count: null, persons: [], background: "", caption_findings: [] });
 const cloneAnnotation = (value) => JSON.parse(JSON.stringify(value));
 const reviewImageUrl = (base, datasetId, itemId, fingerprint2) => {
@@ -40870,7 +42313,7 @@ function reviewSaveBody(fingerprint2, previousId, annotation) {
   if (!/^[a-f0-9]{64}$/.test(fingerprint2) || annotation.persons.length > 16 || annotation.person_count !== null && (!Number.isInteger(annotation.person_count) || annotation.person_count < annotation.persons.length || annotation.person_count > 100) || annotation.caption_findings.some((x) => !x.claim.trim() || !x.evidence.trim())) throw new Error("invalid_dataset_review");
   return { fingerprint: fingerprint2, previous_id: previousId, annotation: cloneAnnotation(annotation) };
 }
-const _sfc_main$19 = /* @__PURE__ */ defineComponent({
+const _sfc_main$1a = /* @__PURE__ */ defineComponent({
   __name: "LoRADatasetReview",
   __ssrInlineRender: true,
   props: {
@@ -41079,14 +42522,14 @@ const _sfc_main$19 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$19 = _sfc_main$19.setup;
-_sfc_main$19.setup = (props, ctx) => {
+const _sfc_setup$1a = _sfc_main$1a.setup;
+_sfc_main$1a.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRADatasetReview.vue");
-  return _sfc_setup$19 ? _sfc_setup$19(props, ctx) : void 0;
+  return _sfc_setup$1a ? _sfc_setup$1a(props, ctx) : void 0;
 };
-const LoRADatasetReview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$19, [["__scopeId", "data-v-e7955ce5"]]), { __name: "StudioLoraTrainingLoRADatasetReview" });
-const _sfc_main$18 = /* @__PURE__ */ defineComponent({
+const LoRADatasetReview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1a, [["__scopeId", "data-v-e7955ce5"]]), { __name: "StudioLoraTrainingLoRADatasetReview" });
+const _sfc_main$19 = /* @__PURE__ */ defineComponent({
   __name: "LoRADatasetCaptionStudio",
   __ssrInlineRender: true,
   props: {
@@ -41194,13 +42637,13 @@ const _sfc_main$18 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$18 = _sfc_main$18.setup;
-_sfc_main$18.setup = (props, ctx) => {
+const _sfc_setup$19 = _sfc_main$19.setup;
+_sfc_main$19.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRADatasetCaptionStudio.vue");
-  return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
+  return _sfc_setup$19 ? _sfc_setup$19(props, ctx) : void 0;
 };
-const LoRADatasetCaptionStudio = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$18, [["__scopeId", "data-v-32dccbbc"]]), { __name: "StudioLoraTrainingLoRADatasetCaptionStudio" });
+const LoRADatasetCaptionStudio = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$19, [["__scopeId", "data-v-32dccbbc"]]), { __name: "StudioLoraTrainingLoRADatasetCaptionStudio" });
 const sameDimensions = (left, right) => left.width === right.width && left.height === right.height;
 const pairState = (input) => {
   const session = input.session;
@@ -41239,7 +42682,7 @@ const copyMachineMechanicalQualityLabel = (status) => {
   if (status === "good" || status === "poor") return status;
   return "review";
 };
-const _sfc_main$17 = /* @__PURE__ */ defineComponent({
+const _sfc_main$18 = /* @__PURE__ */ defineComponent({
   __name: "LoRACopyMachineWorkspace",
   __ssrInlineRender: true,
   props: {
@@ -41421,13 +42864,13 @@ const _sfc_main$17 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$17 = _sfc_main$17.setup;
-_sfc_main$17.setup = (props, ctx) => {
+const _sfc_setup$18 = _sfc_main$18.setup;
+_sfc_main$18.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/lora-training/LoRACopyMachineWorkspace.vue");
-  return _sfc_setup$17 ? _sfc_setup$17(props, ctx) : void 0;
+  return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
 };
-const LoRACopyMachineWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$17, [["__scopeId", "data-v-96d5e9dd"]]), { __name: "StudioLoraTrainingLoRACopyMachineWorkspace" });
+const LoRACopyMachineWorkspace = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$18, [["__scopeId", "data-v-96d5e9dd"]]), { __name: "StudioLoraTrainingLoRACopyMachineWorkspace" });
 const compactWhitespace = (value) => value.trim().replace(/\s+/g, " ");
 const normalizeCharacterCaptionPolicy = (policy) => {
   const seen = /* @__PURE__ */ new Set();
@@ -41624,7 +43067,7 @@ ${item.caption}`.toLocaleLowerCase().includes(query)) return false;
     view: input.view
   };
 };
-const _sfc_main$16 = /* @__PURE__ */ defineComponent({
+const _sfc_main$17 = /* @__PURE__ */ defineComponent({
   __name: "LoRATrainingView",
   __ssrInlineRender: true,
   props: {
@@ -46642,14 +48085,14 @@ const _sfc_main$16 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$16 = _sfc_main$16.setup;
-_sfc_main$16.setup = (props, ctx) => {
+const _sfc_setup$17 = _sfc_main$17.setup;
+_sfc_main$17.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/LoRATrainingView.vue");
-  return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
+  return _sfc_setup$17 ? _sfc_setup$17(props, ctx) : void 0;
 };
-const LoRATrainingView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$16, [["__scopeId", "data-v-b5233915"]]), { __name: "StudioLoRATrainingView" });
-const _sfc_main$15 = /* @__PURE__ */ defineComponent({
+const LoRATrainingView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$17, [["__scopeId", "data-v-b5233915"]]), { __name: "StudioLoRATrainingView" });
+const _sfc_main$16 = /* @__PURE__ */ defineComponent({
   __name: "MergeWorkspaceBody",
   __ssrInlineRender: true,
   props: {
@@ -46677,14 +48120,14 @@ const _sfc_main$15 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$15 = _sfc_main$15.setup;
-_sfc_main$15.setup = (props, ctx) => {
+const _sfc_setup$16 = _sfc_main$16.setup;
+_sfc_main$16.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeWorkspaceBody.vue");
-  return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
+  return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
 };
-const MergeWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$15, [["__scopeId", "data-v-e4c13046"]]), { __name: "StudioMergeWorkspaceBody" });
-const _sfc_main$14 = /* @__PURE__ */ defineComponent({
+const MergeWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$16, [["__scopeId", "data-v-e4c13046"]]), { __name: "StudioMergeWorkspaceBody" });
+const _sfc_main$15 = /* @__PURE__ */ defineComponent({
   __name: "MergeRecipeConsole",
   __ssrInlineRender: true,
   props: {
@@ -46803,14 +48246,14 @@ const _sfc_main$14 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$14 = _sfc_main$14.setup;
-_sfc_main$14.setup = (props, ctx) => {
+const _sfc_setup$15 = _sfc_main$15.setup;
+_sfc_main$15.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeRecipeConsole.vue");
-  return _sfc_setup$14 ? _sfc_setup$14(props, ctx) : void 0;
+  return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
 };
-const MergeRecipeConsole = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$14, [["__scopeId", "data-v-84551fa3"]]), { __name: "StudioMergeRecipeConsole" });
-const _sfc_main$13 = /* @__PURE__ */ defineComponent({
+const MergeRecipeConsole = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$15, [["__scopeId", "data-v-84551fa3"]]), { __name: "StudioMergeRecipeConsole" });
+const _sfc_main$14 = /* @__PURE__ */ defineComponent({
   __name: "MergeExecutionBar",
   __ssrInlineRender: true,
   props: {
@@ -46847,14 +48290,14 @@ const _sfc_main$13 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$13 = _sfc_main$13.setup;
-_sfc_main$13.setup = (props, ctx) => {
+const _sfc_setup$14 = _sfc_main$14.setup;
+_sfc_main$14.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeExecutionBar.vue");
-  return _sfc_setup$13 ? _sfc_setup$13(props, ctx) : void 0;
+  return _sfc_setup$14 ? _sfc_setup$14(props, ctx) : void 0;
 };
-const MergeExecutionBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$13, [["__scopeId", "data-v-a171b4ab"]]), { __name: "StudioMergeExecutionBar" });
-const _sfc_main$12 = /* @__PURE__ */ defineComponent({
+const MergeExecutionBar = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$14, [["__scopeId", "data-v-a171b4ab"]]), { __name: "StudioMergeExecutionBar" });
+const _sfc_main$13 = /* @__PURE__ */ defineComponent({
   __name: "MergeRecipeSavePanel",
   __ssrInlineRender: true,
   props: {
@@ -46878,14 +48321,14 @@ const _sfc_main$12 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$12 = _sfc_main$12.setup;
-_sfc_main$12.setup = (props, ctx) => {
+const _sfc_setup$13 = _sfc_main$13.setup;
+_sfc_main$13.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeRecipeSavePanel.vue");
-  return _sfc_setup$12 ? _sfc_setup$12(props, ctx) : void 0;
+  return _sfc_setup$13 ? _sfc_setup$13(props, ctx) : void 0;
 };
-const MergeRecipeSavePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$12, [["__scopeId", "data-v-0312d3b1"]]), { __name: "StudioMergeRecipeSavePanel" });
-const _sfc_main$11 = /* @__PURE__ */ defineComponent({
+const MergeRecipeSavePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$13, [["__scopeId", "data-v-0312d3b1"]]), { __name: "StudioMergeRecipeSavePanel" });
+const _sfc_main$12 = /* @__PURE__ */ defineComponent({
   __name: "MergeOutputHistoryRail",
   __ssrInlineRender: true,
   props: {
@@ -46975,14 +48418,14 @@ const _sfc_main$11 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$11 = _sfc_main$11.setup;
-_sfc_main$11.setup = (props, ctx) => {
+const _sfc_setup$12 = _sfc_main$12.setup;
+_sfc_main$12.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeOutputHistoryRail.vue");
-  return _sfc_setup$11 ? _sfc_setup$11(props, ctx) : void 0;
+  return _sfc_setup$12 ? _sfc_setup$12(props, ctx) : void 0;
 };
-const MergeOutputHistoryRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$11, [["__scopeId", "data-v-60a82596"]]), { __name: "StudioMergeOutputHistoryRail" });
-const _sfc_main$10 = /* @__PURE__ */ defineComponent({
+const MergeOutputHistoryRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$12, [["__scopeId", "data-v-60a82596"]]), { __name: "StudioMergeOutputHistoryRail" });
+const _sfc_main$11 = /* @__PURE__ */ defineComponent({
   __name: "MergeOperationSetup",
   __ssrInlineRender: true,
   props: {
@@ -47093,14 +48536,14 @@ const _sfc_main$10 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$10 = _sfc_main$10.setup;
-_sfc_main$10.setup = (props, ctx) => {
+const _sfc_setup$11 = _sfc_main$11.setup;
+_sfc_main$11.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeOperationSetup.vue");
-  return _sfc_setup$10 ? _sfc_setup$10(props, ctx) : void 0;
+  return _sfc_setup$11 ? _sfc_setup$11(props, ctx) : void 0;
 };
-const MergeOperationSetup = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$10, [["__scopeId", "data-v-c23f3462"]]), { __name: "StudioMergeOperationSetup" });
-const _sfc_main$$ = /* @__PURE__ */ defineComponent({
+const MergeOperationSetup = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$11, [["__scopeId", "data-v-c23f3462"]]), { __name: "StudioMergeOperationSetup" });
+const _sfc_main$10 = /* @__PURE__ */ defineComponent({
   __name: "MergeAnalysisPanel",
   __ssrInlineRender: true,
   props: {
@@ -47235,14 +48678,14 @@ const _sfc_main$$ = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$$ = _sfc_main$$.setup;
-_sfc_main$$.setup = (props, ctx) => {
+const _sfc_setup$10 = _sfc_main$10.setup;
+_sfc_main$10.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeAnalysisPanel.vue");
-  return _sfc_setup$$ ? _sfc_setup$$(props, ctx) : void 0;
+  return _sfc_setup$10 ? _sfc_setup$10(props, ctx) : void 0;
 };
-const MergeAnalysisPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$$, [["__scopeId", "data-v-b13ed338"]]), { __name: "StudioMergeAnalysisPanel" });
-const _sfc_main$_ = /* @__PURE__ */ defineComponent({
+const MergeAnalysisPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$10, [["__scopeId", "data-v-b13ed338"]]), { __name: "StudioMergeAnalysisPanel" });
+const _sfc_main$$ = /* @__PURE__ */ defineComponent({
   __name: "MergeAdvancedWorkbench",
   __ssrInlineRender: true,
   props: {
@@ -47425,15 +48868,15 @@ const _sfc_main$_ = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$_ = _sfc_main$_.setup;
-_sfc_main$_.setup = (props, ctx) => {
+const _sfc_setup$$ = _sfc_main$$.setup;
+_sfc_main$$.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeAdvancedWorkbench.vue");
-  return _sfc_setup$_ ? _sfc_setup$_(props, ctx) : void 0;
+  return _sfc_setup$$ ? _sfc_setup$$(props, ctx) : void 0;
 };
-const MergeAdvancedWorkbench = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$_, [["__scopeId", "data-v-5f20525e"]]), { __name: "StudioMergeAdvancedWorkbench" });
+const MergeAdvancedWorkbench = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$$, [["__scopeId", "data-v-5f20525e"]]), { __name: "StudioMergeAdvancedWorkbench" });
 const schemaCompatiblePresetOptions = (presets, schema) => presets.filter((preset) => preset.compatible_schemas.includes(schema) || preset.family === schema).map(({ id, name, family }) => ({ id, name, family }));
-const _sfc_main$Z = /* @__PURE__ */ defineComponent({
+const _sfc_main$_ = /* @__PURE__ */ defineComponent({
   __name: "MergeCandidateStudio",
   __ssrInlineRender: true,
   props: {
@@ -47583,14 +49026,14 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$Z = _sfc_main$Z.setup;
-_sfc_main$Z.setup = (props, ctx) => {
+const _sfc_setup$_ = _sfc_main$_.setup;
+_sfc_main$_.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeCandidateStudio.vue");
-  return _sfc_setup$Z ? _sfc_setup$Z(props, ctx) : void 0;
+  return _sfc_setup$_ ? _sfc_setup$_(props, ctx) : void 0;
 };
-const MergeCandidateStudio = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Z, [["__scopeId", "data-v-01a61ce1"]]), { __name: "StudioMergeCandidateStudio" });
-const _sfc_main$Y = /* @__PURE__ */ defineComponent({
+const MergeCandidateStudio = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$_, [["__scopeId", "data-v-01a61ce1"]]), { __name: "StudioMergeCandidateStudio" });
+const _sfc_main$Z = /* @__PURE__ */ defineComponent({
   __name: "MergeCandidateBoard",
   __ssrInlineRender: true,
   props: {
@@ -47671,13 +49114,13 @@ const _sfc_main$Y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$Y = _sfc_main$Y.setup;
-_sfc_main$Y.setup = (props, ctx) => {
+const _sfc_setup$Z = _sfc_main$Z.setup;
+_sfc_main$Z.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/merge/MergeCandidateBoard.vue");
-  return _sfc_setup$Y ? _sfc_setup$Y(props, ctx) : void 0;
+  return _sfc_setup$Z ? _sfc_setup$Z(props, ctx) : void 0;
 };
-const MergeCandidateBoard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Y, [["__scopeId", "data-v-58dc1510"]]), { __name: "StudioMergeCandidateBoard" });
+const MergeCandidateBoard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Z, [["__scopeId", "data-v-58dc1510"]]), { __name: "StudioMergeCandidateBoard" });
 const SCHEMA_BY_VARIANT = {
   anima_base_28: "anima",
   anima_2_9b_40: "anima_2_9b_40",
@@ -48483,7 +49926,7 @@ const projectMergeCacheCleanupState = ({
     retainedCategories: ["generated-images", "history", "recipes", "promoted-models"]
   });
 };
-const _sfc_main$X = /* @__PURE__ */ defineComponent({
+const _sfc_main$Y = /* @__PURE__ */ defineComponent({
   __name: "MergeStudioView",
   __ssrInlineRender: true,
   props: {
@@ -51154,14 +52597,14 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$X = _sfc_main$X.setup;
-_sfc_main$X.setup = (props, ctx) => {
+const _sfc_setup$Y = _sfc_main$Y.setup;
+_sfc_main$Y.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/MergeStudioView.vue");
-  return _sfc_setup$X ? _sfc_setup$X(props, ctx) : void 0;
+  return _sfc_setup$Y ? _sfc_setup$Y(props, ctx) : void 0;
 };
-const MergeStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$X, [["__scopeId", "data-v-2287eb76"]]), { __name: "StudioMergeStudioView" });
-const _sfc_main$W = /* @__PURE__ */ defineComponent({
+const MergeStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Y, [["__scopeId", "data-v-2287eb76"]]), { __name: "StudioMergeStudioView" });
+const _sfc_main$X = /* @__PURE__ */ defineComponent({
   __name: "MusicGenerationForm",
   __ssrInlineRender: true,
   props: {
@@ -51213,14 +52656,14 @@ const _sfc_main$W = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$W = _sfc_main$W.setup;
-_sfc_main$W.setup = (props, ctx) => {
+const _sfc_setup$X = _sfc_main$X.setup;
+_sfc_main$X.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicGenerationForm.vue");
-  return _sfc_setup$W ? _sfc_setup$W(props, ctx) : void 0;
+  return _sfc_setup$X ? _sfc_setup$X(props, ctx) : void 0;
 };
-const MusicGenerationForm = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$W, [["__scopeId", "data-v-89fb649a"]]), { __name: "StudioMusicGenerationForm" });
-const _sfc_main$V = /* @__PURE__ */ defineComponent({
+const MusicGenerationForm = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$X, [["__scopeId", "data-v-89fb649a"]]), { __name: "StudioMusicGenerationForm" });
+const _sfc_main$W = /* @__PURE__ */ defineComponent({
   __name: "MusicLoraStack",
   __ssrInlineRender: true,
   props: {
@@ -51241,14 +52684,14 @@ const _sfc_main$V = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$V = _sfc_main$V.setup;
-_sfc_main$V.setup = (props, ctx) => {
+const _sfc_setup$W = _sfc_main$W.setup;
+_sfc_main$W.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicLoraStack.vue");
-  return _sfc_setup$V ? _sfc_setup$V(props, ctx) : void 0;
+  return _sfc_setup$W ? _sfc_setup$W(props, ctx) : void 0;
 };
-const MusicLoraStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$V, [["__scopeId", "data-v-84c45ab1"]]), { __name: "StudioMusicLoraStack" });
-const _sfc_main$U = /* @__PURE__ */ defineComponent({
+const MusicLoraStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$W, [["__scopeId", "data-v-84c45ab1"]]), { __name: "StudioMusicLoraStack" });
+const _sfc_main$V = /* @__PURE__ */ defineComponent({
   __name: "MusicModelSelector",
   __ssrInlineRender: true,
   props: {
@@ -51354,14 +52797,14 @@ const _sfc_main$U = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$U = _sfc_main$U.setup;
-_sfc_main$U.setup = (props, ctx) => {
+const _sfc_setup$V = _sfc_main$V.setup;
+_sfc_main$V.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicModelSelector.vue");
-  return _sfc_setup$U ? _sfc_setup$U(props, ctx) : void 0;
+  return _sfc_setup$V ? _sfc_setup$V(props, ctx) : void 0;
 };
-const MusicModelSelector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$U, [["__scopeId", "data-v-def1dee8"]]), { __name: "StudioMusicModelSelector" });
-const _sfc_main$T = /* @__PURE__ */ defineComponent({
+const MusicModelSelector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$V, [["__scopeId", "data-v-def1dee8"]]), { __name: "StudioMusicModelSelector" });
+const _sfc_main$U = /* @__PURE__ */ defineComponent({
   __name: "MusicSetupCard",
   __ssrInlineRender: true,
   props: {
@@ -51416,14 +52859,14 @@ const _sfc_main$T = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$T = _sfc_main$T.setup;
-_sfc_main$T.setup = (props, ctx) => {
+const _sfc_setup$U = _sfc_main$U.setup;
+_sfc_main$U.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicSetupCard.vue");
-  return _sfc_setup$T ? _sfc_setup$T(props, ctx) : void 0;
+  return _sfc_setup$U ? _sfc_setup$U(props, ctx) : void 0;
 };
-const MusicSetupCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$T, [["__scopeId", "data-v-5e2f053b"]]), { __name: "StudioMusicSetupCard" });
-const _sfc_main$S = /* @__PURE__ */ defineComponent({
+const MusicSetupCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$U, [["__scopeId", "data-v-5e2f053b"]]), { __name: "StudioMusicSetupCard" });
+const _sfc_main$T = /* @__PURE__ */ defineComponent({
   __name: "MusicJobStatus",
   __ssrInlineRender: true,
   props: {
@@ -51486,14 +52929,14 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$S = _sfc_main$S.setup;
-_sfc_main$S.setup = (props, ctx) => {
+const _sfc_setup$T = _sfc_main$T.setup;
+_sfc_main$T.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicJobStatus.vue");
-  return _sfc_setup$S ? _sfc_setup$S(props, ctx) : void 0;
+  return _sfc_setup$T ? _sfc_setup$T(props, ctx) : void 0;
 };
-const MusicJobStatus = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$S, [["__scopeId", "data-v-5ad04796"]]), { __name: "StudioMusicJobStatus" });
-const _sfc_main$R = /* @__PURE__ */ defineComponent({
+const MusicJobStatus = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$T, [["__scopeId", "data-v-5ad04796"]]), { __name: "StudioMusicJobStatus" });
+const _sfc_main$S = /* @__PURE__ */ defineComponent({
   __name: "MusicResultPlayer",
   __ssrInlineRender: true,
   props: {
@@ -51524,13 +52967,13 @@ const _sfc_main$R = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$R = _sfc_main$R.setup;
-_sfc_main$R.setup = (props, ctx) => {
+const _sfc_setup$S = _sfc_main$S.setup;
+_sfc_main$S.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/music/MusicResultPlayer.vue");
-  return _sfc_setup$R ? _sfc_setup$R(props, ctx) : void 0;
+  return _sfc_setup$S ? _sfc_setup$S(props, ctx) : void 0;
 };
-const MusicResultPlayer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$R, [["__scopeId", "data-v-0e215ce5"]]), { __name: "StudioMusicResultPlayer" });
+const MusicResultPlayer = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$S, [["__scopeId", "data-v-0e215ce5"]]), { __name: "StudioMusicResultPlayer" });
 const useMusicModelBundles = () => {
   const bundles = ref([]);
   const loading = ref(false);
@@ -51562,7 +53005,7 @@ const useMusicModelBundles = () => {
     refresh: load
   };
 };
-const _sfc_main$Q = /* @__PURE__ */ defineComponent({
+const _sfc_main$R = /* @__PURE__ */ defineComponent({
   __name: "MusicStudioView",
   __ssrInlineRender: true,
   emits: ["openLibrary"],
@@ -51699,14 +53142,14 @@ const _sfc_main$Q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$Q = _sfc_main$Q.setup;
-_sfc_main$Q.setup = (props, ctx) => {
+const _sfc_setup$R = _sfc_main$R.setup;
+_sfc_main$R.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/MusicStudioView.vue");
-  return _sfc_setup$Q ? _sfc_setup$Q(props, ctx) : void 0;
+  return _sfc_setup$R ? _sfc_setup$R(props, ctx) : void 0;
 };
-const MusicStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Q, [["__scopeId", "data-v-12b0356d"]]), { __name: "StudioMusicStudioView" });
-const _sfc_main$P = /* @__PURE__ */ defineComponent({
+const MusicStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$R, [["__scopeId", "data-v-12b0356d"]]), { __name: "StudioMusicStudioView" });
+const _sfc_main$Q = /* @__PURE__ */ defineComponent({
   __name: "VideoAdvancedControls",
   __ssrInlineRender: true,
   props: {
@@ -51764,14 +53207,14 @@ const _sfc_main$P = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$P = _sfc_main$P.setup;
-_sfc_main$P.setup = (props, ctx) => {
+const _sfc_setup$Q = _sfc_main$Q.setup;
+_sfc_main$Q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoAdvancedControls.vue");
-  return _sfc_setup$P ? _sfc_setup$P(props, ctx) : void 0;
+  return _sfc_setup$Q ? _sfc_setup$Q(props, ctx) : void 0;
 };
-const VideoAdvancedControls = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$P, [["__scopeId", "data-v-f5ad3a3a"]]), { __name: "StudioVideoAdvancedControls" });
-const _sfc_main$O = /* @__PURE__ */ defineComponent({
+const VideoAdvancedControls = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$Q, [["__scopeId", "data-v-f5ad3a3a"]]), { __name: "StudioVideoAdvancedControls" });
+const _sfc_main$P = /* @__PURE__ */ defineComponent({
   __name: "VideoCommonControls",
   __ssrInlineRender: true,
   props: {
@@ -51795,15 +53238,15 @@ const _sfc_main$O = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$O = _sfc_main$O.setup;
-_sfc_main$O.setup = (props, ctx) => {
+const _sfc_setup$P = _sfc_main$P.setup;
+_sfc_main$P.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoCommonControls.vue");
-  return _sfc_setup$O ? _sfc_setup$O(props, ctx) : void 0;
+  return _sfc_setup$P ? _sfc_setup$P(props, ctx) : void 0;
 };
-const VideoCommonControls = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$O, [["__scopeId", "data-v-b6e5dc82"]]), { __name: "StudioVideoCommonControls" });
+const VideoCommonControls = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$P, [["__scopeId", "data-v-b6e5dc82"]]), { __name: "StudioVideoCommonControls" });
 const loraRole = "lora";
-const _sfc_main$N = /* @__PURE__ */ defineComponent({
+const _sfc_main$O = /* @__PURE__ */ defineComponent({
   __name: "VideoLoraStack",
   __ssrInlineRender: true,
   props: {
@@ -51855,14 +53298,14 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$N = _sfc_main$N.setup;
-_sfc_main$N.setup = (props, ctx) => {
+const _sfc_setup$O = _sfc_main$O.setup;
+_sfc_main$O.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoLoraStack.vue");
-  return _sfc_setup$N ? _sfc_setup$N(props, ctx) : void 0;
+  return _sfc_setup$O ? _sfc_setup$O(props, ctx) : void 0;
 };
-const VideoLoraStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$N, [["__scopeId", "data-v-26d01533"]]), { __name: "StudioVideoLoraStack" });
-const _sfc_main$M = /* @__PURE__ */ defineComponent({
+const VideoLoraStack = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$O, [["__scopeId", "data-v-26d01533"]]), { __name: "StudioVideoLoraStack" });
+const _sfc_main$N = /* @__PURE__ */ defineComponent({
   __name: "VideoModelSelector",
   __ssrInlineRender: true,
   props: {
@@ -51945,14 +53388,14 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$M = _sfc_main$M.setup;
-_sfc_main$M.setup = (props, ctx) => {
+const _sfc_setup$N = _sfc_main$N.setup;
+_sfc_main$N.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoModelSelector.vue");
-  return _sfc_setup$M ? _sfc_setup$M(props, ctx) : void 0;
+  return _sfc_setup$N ? _sfc_setup$N(props, ctx) : void 0;
 };
-const VideoModelSelector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$M, [["__scopeId", "data-v-f63e5566"]]), { __name: "StudioVideoModelSelector" });
-const _sfc_main$L = /* @__PURE__ */ defineComponent({
+const VideoModelSelector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$N, [["__scopeId", "data-v-f63e5566"]]), { __name: "StudioVideoModelSelector" });
+const _sfc_main$M = /* @__PURE__ */ defineComponent({
   __name: "VideoResultActions",
   __ssrInlineRender: true,
   props: {
@@ -51986,14 +53429,14 @@ const _sfc_main$L = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$L = _sfc_main$L.setup;
-_sfc_main$L.setup = (props, ctx) => {
+const _sfc_setup$M = _sfc_main$M.setup;
+_sfc_main$M.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoResultActions.vue");
-  return _sfc_setup$L ? _sfc_setup$L(props, ctx) : void 0;
+  return _sfc_setup$M ? _sfc_setup$M(props, ctx) : void 0;
 };
-const VideoResultActions = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$L, [["__scopeId", "data-v-7b309861"]]), { __name: "StudioVideoResultActions" });
-const _sfc_main$K = /* @__PURE__ */ defineComponent({
+const VideoResultActions = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$M, [["__scopeId", "data-v-7b309861"]]), { __name: "StudioVideoResultActions" });
+const _sfc_main$L = /* @__PURE__ */ defineComponent({
   __name: "VideoResultPanel",
   __ssrInlineRender: true,
   props: {
@@ -52126,14 +53569,14 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$K = _sfc_main$K.setup;
-_sfc_main$K.setup = (props, ctx) => {
+const _sfc_setup$L = _sfc_main$L.setup;
+_sfc_main$L.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoResultPanel.vue");
-  return _sfc_setup$K ? _sfc_setup$K(props, ctx) : void 0;
+  return _sfc_setup$L ? _sfc_setup$L(props, ctx) : void 0;
 };
-const VideoResultPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$K, [["__scopeId", "data-v-26dc4dc8"]]), { __name: "StudioVideoResultPanel" });
-const _sfc_main$J = /* @__PURE__ */ defineComponent({
+const VideoResultPanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$L, [["__scopeId", "data-v-26dc4dc8"]]), { __name: "StudioVideoResultPanel" });
+const _sfc_main$K = /* @__PURE__ */ defineComponent({
   __name: "VideoSetupDialog",
   __ssrInlineRender: true,
   props: {
@@ -52220,14 +53663,14 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$J = _sfc_main$J.setup;
-_sfc_main$J.setup = (props, ctx) => {
+const _sfc_setup$K = _sfc_main$K.setup;
+_sfc_main$K.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSetupDialog.vue");
-  return _sfc_setup$J ? _sfc_setup$J(props, ctx) : void 0;
+  return _sfc_setup$K ? _sfc_setup$K(props, ctx) : void 0;
 };
-const VideoSetupDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$J, [["__scopeId", "data-v-db23c867"]]), { __name: "StudioVideoSetupDialog" });
-const _sfc_main$I = /* @__PURE__ */ defineComponent({
+const VideoSetupDialog = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$K, [["__scopeId", "data-v-db23c867"]]), { __name: "StudioVideoSetupDialog" });
+const _sfc_main$J = /* @__PURE__ */ defineComponent({
   __name: "VideoSourcePanel",
   __ssrInlineRender: true,
   props: {
@@ -52321,14 +53764,14 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$I = _sfc_main$I.setup;
-_sfc_main$I.setup = (props, ctx) => {
+const _sfc_setup$J = _sfc_main$J.setup;
+_sfc_main$J.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSourcePanel.vue");
-  return _sfc_setup$I ? _sfc_setup$I(props, ctx) : void 0;
+  return _sfc_setup$J ? _sfc_setup$J(props, ctx) : void 0;
 };
-const VideoSourcePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$I, [["__scopeId", "data-v-556149d8"]]), { __name: "StudioVideoSourcePanel" });
-const _sfc_main$H = /* @__PURE__ */ defineComponent({
+const VideoSourcePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$J, [["__scopeId", "data-v-556149d8"]]), { __name: "StudioVideoSourcePanel" });
+const _sfc_main$I = /* @__PURE__ */ defineComponent({
   __name: "VideoSequenceAssemblyResult",
   __ssrInlineRender: true,
   props: {
@@ -52379,14 +53822,14 @@ const _sfc_main$H = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$H = _sfc_main$H.setup;
-_sfc_main$H.setup = (props, ctx) => {
+const _sfc_setup$I = _sfc_main$I.setup;
+_sfc_main$I.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSequenceAssemblyResult.vue");
-  return _sfc_setup$H ? _sfc_setup$H(props, ctx) : void 0;
+  return _sfc_setup$I ? _sfc_setup$I(props, ctx) : void 0;
 };
-const VideoSequenceAssemblyResult = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$H, [["__scopeId", "data-v-83231f8a"]]), { __name: "StudioVideoSequenceAssemblyResult" });
-const _sfc_main$G = /* @__PURE__ */ defineComponent({
+const VideoSequenceAssemblyResult = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$I, [["__scopeId", "data-v-83231f8a"]]), { __name: "StudioVideoSequenceAssemblyResult" });
+const _sfc_main$H = /* @__PURE__ */ defineComponent({
   __name: "VideoSequenceClipCard",
   __ssrInlineRender: true,
   props: {
@@ -52405,14 +53848,14 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$G = _sfc_main$G.setup;
-_sfc_main$G.setup = (props, ctx) => {
+const _sfc_setup$H = _sfc_main$H.setup;
+_sfc_main$H.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSequenceClipCard.vue");
-  return _sfc_setup$G ? _sfc_setup$G(props, ctx) : void 0;
+  return _sfc_setup$H ? _sfc_setup$H(props, ctx) : void 0;
 };
-const VideoSequenceClipCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$G, [["__scopeId", "data-v-65d95207"]]), { __name: "StudioVideoSequenceClipCard" });
-const _sfc_main$F = /* @__PURE__ */ defineComponent({
+const VideoSequenceClipCard = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$H, [["__scopeId", "data-v-65d95207"]]), { __name: "StudioVideoSequenceClipCard" });
+const _sfc_main$G = /* @__PURE__ */ defineComponent({
   __name: "VideoSequenceReview",
   __ssrInlineRender: true,
   props: {
@@ -52457,14 +53900,14 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$F = _sfc_main$F.setup;
-_sfc_main$F.setup = (props, ctx) => {
+const _sfc_setup$G = _sfc_main$G.setup;
+_sfc_main$G.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSequenceReview.vue");
-  return _sfc_setup$F ? _sfc_setup$F(props, ctx) : void 0;
+  return _sfc_setup$G ? _sfc_setup$G(props, ctx) : void 0;
 };
-const VideoSequenceReview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$F, [["__scopeId", "data-v-e0888220"]]), { __name: "StudioVideoSequenceReview" });
-const _sfc_main$E = /* @__PURE__ */ defineComponent({
+const VideoSequenceReview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$G, [["__scopeId", "data-v-e0888220"]]), { __name: "StudioVideoSequenceReview" });
+const _sfc_main$F = /* @__PURE__ */ defineComponent({
   __name: "VideoSequencePanel",
   __ssrInlineRender: true,
   props: {
@@ -52594,14 +54037,14 @@ const _sfc_main$E = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$E = _sfc_main$E.setup;
-_sfc_main$E.setup = (props, ctx) => {
+const _sfc_setup$F = _sfc_main$F.setup;
+_sfc_main$F.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoSequencePanel.vue");
-  return _sfc_setup$E ? _sfc_setup$E(props, ctx) : void 0;
+  return _sfc_setup$F ? _sfc_setup$F(props, ctx) : void 0;
 };
-const VideoSequencePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$E, [["__scopeId", "data-v-ec530701"]]), { __name: "StudioVideoSequencePanel" });
-const _sfc_main$D = /* @__PURE__ */ defineComponent({
+const VideoSequencePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$F, [["__scopeId", "data-v-ec530701"]]), { __name: "StudioVideoSequencePanel" });
+const _sfc_main$E = /* @__PURE__ */ defineComponent({
   __name: "VideoTaskTabs",
   __ssrInlineRender: true,
   props: {
@@ -52631,14 +54074,14 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$D = _sfc_main$D.setup;
-_sfc_main$D.setup = (props, ctx) => {
+const _sfc_setup$E = _sfc_main$E.setup;
+_sfc_main$E.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoTaskTabs.vue");
-  return _sfc_setup$D ? _sfc_setup$D(props, ctx) : void 0;
+  return _sfc_setup$E ? _sfc_setup$E(props, ctx) : void 0;
 };
-const VideoTaskTabs = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$D, [["__scopeId", "data-v-37b467cd"]]), { __name: "StudioVideoTaskTabs" });
-const _sfc_main$C = /* @__PURE__ */ defineComponent({
+const VideoTaskTabs = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$E, [["__scopeId", "data-v-37b467cd"]]), { __name: "StudioVideoTaskTabs" });
+const _sfc_main$D = /* @__PURE__ */ defineComponent({
   __name: "VideoUpscalePanel",
   __ssrInlineRender: true,
   props: {
@@ -52850,14 +54293,14 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$C = _sfc_main$C.setup;
-_sfc_main$C.setup = (props, ctx) => {
+const _sfc_setup$D = _sfc_main$D.setup;
+_sfc_main$D.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/video/VideoUpscalePanel.vue");
-  return _sfc_setup$C ? _sfc_setup$C(props, ctx) : void 0;
+  return _sfc_setup$D ? _sfc_setup$D(props, ctx) : void 0;
 };
-const VideoUpscalePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$C, [["__scopeId", "data-v-80ba8a49"]]), { __name: "StudioVideoUpscalePanel" });
-const _sfc_main$B = /* @__PURE__ */ defineComponent({
+const VideoUpscalePanel = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$D, [["__scopeId", "data-v-80ba8a49"]]), { __name: "StudioVideoUpscalePanel" });
+const _sfc_main$C = /* @__PURE__ */ defineComponent({
   __name: "VideoStudioView",
   __ssrInlineRender: true,
   setup(__props) {
@@ -53328,14 +54771,14 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$B = _sfc_main$B.setup;
-_sfc_main$B.setup = (props, ctx) => {
+const _sfc_setup$C = _sfc_main$C.setup;
+_sfc_main$C.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/VideoStudioView.vue");
-  return _sfc_setup$B ? _sfc_setup$B(props, ctx) : void 0;
+  return _sfc_setup$C ? _sfc_setup$C(props, ctx) : void 0;
 };
-const VideoStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$B, [["__scopeId", "data-v-8273ca9c"]]), { __name: "StudioVideoStudioView" });
-const _sfc_main$A = /* @__PURE__ */ defineComponent({
+const VideoStudioView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$C, [["__scopeId", "data-v-8273ca9c"]]), { __name: "StudioVideoStudioView" });
+const _sfc_main$B = /* @__PURE__ */ defineComponent({
   __name: "SettingsPathPicker",
   __ssrInlineRender: true,
   props: {
@@ -53404,14 +54847,14 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$A = _sfc_main$A.setup;
-_sfc_main$A.setup = (props, ctx) => {
+const _sfc_setup$B = _sfc_main$B.setup;
+_sfc_main$B.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsPathPicker.vue");
-  return _sfc_setup$A ? _sfc_setup$A(props, ctx) : void 0;
+  return _sfc_setup$B ? _sfc_setup$B(props, ctx) : void 0;
 };
-const SettingsPathPicker = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$A, [["__scopeId", "data-v-a1e908af"]]), { __name: "StudioSettingsPathPicker" });
-const _sfc_main$z = /* @__PURE__ */ defineComponent({
+const SettingsPathPicker = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$B, [["__scopeId", "data-v-a1e908af"]]), { __name: "StudioSettingsPathPicker" });
+const _sfc_main$A = /* @__PURE__ */ defineComponent({
   __name: "SettingsLanPathPicker",
   __ssrInlineRender: true,
   props: {
@@ -53469,14 +54912,14 @@ const _sfc_main$z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$z = _sfc_main$z.setup;
-_sfc_main$z.setup = (props, ctx) => {
+const _sfc_setup$A = _sfc_main$A.setup;
+_sfc_main$A.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsLanPathPicker.vue");
-  return _sfc_setup$z ? _sfc_setup$z(props, ctx) : void 0;
+  return _sfc_setup$A ? _sfc_setup$A(props, ctx) : void 0;
 };
-const SettingsLanPathPicker = Object.assign(_sfc_main$z, { __name: "StudioSettingsLanPathPicker" });
-const _sfc_main$y = /* @__PURE__ */ defineComponent({
+const SettingsLanPathPicker = Object.assign(_sfc_main$A, { __name: "StudioSettingsLanPathPicker" });
+const _sfc_main$z = /* @__PURE__ */ defineComponent({
   __name: "ExtensionCatalogTab",
   __ssrInlineRender: true,
   props: {
@@ -53573,14 +55016,14 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$y = _sfc_main$y.setup;
-_sfc_main$y.setup = (props, ctx) => {
+const _sfc_setup$z = _sfc_main$z.setup;
+_sfc_main$z.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionCatalogTab.vue");
-  return _sfc_setup$y ? _sfc_setup$y(props, ctx) : void 0;
+  return _sfc_setup$z ? _sfc_setup$z(props, ctx) : void 0;
 };
-const ExtensionCatalogTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$y, [["__scopeId", "data-v-4e380609"]]), { __name: "StudioExtensionsExtensionCatalogTab" });
-const _sfc_main$x = /* @__PURE__ */ defineComponent({
+const ExtensionCatalogTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$z, [["__scopeId", "data-v-4e380609"]]), { __name: "StudioExtensionsExtensionCatalogTab" });
+const _sfc_main$y = /* @__PURE__ */ defineComponent({
   __name: "ExtensionDeveloperTab",
   __ssrInlineRender: true,
   props: {
@@ -53594,14 +55037,14 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$x = _sfc_main$x.setup;
-_sfc_main$x.setup = (props, ctx) => {
+const _sfc_setup$y = _sfc_main$y.setup;
+_sfc_main$y.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionDeveloperTab.vue");
-  return _sfc_setup$x ? _sfc_setup$x(props, ctx) : void 0;
+  return _sfc_setup$y ? _sfc_setup$y(props, ctx) : void 0;
 };
-const ExtensionDeveloperTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$x, [["__scopeId", "data-v-949ad036"]]), { __name: "StudioExtensionsExtensionDeveloperTab" });
-const _sfc_main$w = /* @__PURE__ */ defineComponent({
+const ExtensionDeveloperTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$y, [["__scopeId", "data-v-949ad036"]]), { __name: "StudioExtensionsExtensionDeveloperTab" });
+const _sfc_main$x = /* @__PURE__ */ defineComponent({
   __name: "ExtensionInstalledTab",
   __ssrInlineRender: true,
   props: {
@@ -53707,14 +55150,14 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$w = _sfc_main$w.setup;
-_sfc_main$w.setup = (props, ctx) => {
+const _sfc_setup$x = _sfc_main$x.setup;
+_sfc_main$x.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionInstalledTab.vue");
-  return _sfc_setup$w ? _sfc_setup$w(props, ctx) : void 0;
+  return _sfc_setup$x ? _sfc_setup$x(props, ctx) : void 0;
 };
-const ExtensionInstalledTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$w, [["__scopeId", "data-v-0455d943"]]), { __name: "StudioExtensionsExtensionInstalledTab" });
-const _sfc_main$v = /* @__PURE__ */ defineComponent({
+const ExtensionInstalledTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$x, [["__scopeId", "data-v-0455d943"]]), { __name: "StudioExtensionsExtensionInstalledTab" });
+const _sfc_main$w = /* @__PURE__ */ defineComponent({
   __name: "ExtensionInstallTab",
   __ssrInlineRender: true,
   props: {
@@ -53761,14 +55204,14 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$v = _sfc_main$v.setup;
-_sfc_main$v.setup = (props, ctx) => {
+const _sfc_setup$w = _sfc_main$w.setup;
+_sfc_main$w.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionInstallTab.vue");
-  return _sfc_setup$v ? _sfc_setup$v(props, ctx) : void 0;
+  return _sfc_setup$w ? _sfc_setup$w(props, ctx) : void 0;
 };
-const ExtensionInstallTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$v, [["__scopeId", "data-v-091283f8"]]), { __name: "StudioExtensionsExtensionInstallTab" });
-const _sfc_main$u = /* @__PURE__ */ defineComponent({
+const ExtensionInstallTab = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$w, [["__scopeId", "data-v-091283f8"]]), { __name: "StudioExtensionsExtensionInstallTab" });
+const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "ExtensionWorkspaceBody",
   __ssrInlineRender: true,
   props: {
@@ -53798,14 +55241,14 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$u = _sfc_main$u.setup;
-_sfc_main$u.setup = (props, ctx) => {
+const _sfc_setup$v = _sfc_main$v.setup;
+_sfc_main$v.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/extensions/ExtensionWorkspaceBody.vue");
-  return _sfc_setup$u ? _sfc_setup$u(props, ctx) : void 0;
+  return _sfc_setup$v ? _sfc_setup$v(props, ctx) : void 0;
 };
-const ExtensionWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$u, [["__scopeId", "data-v-71a7f018"]]), { __name: "StudioExtensionsExtensionWorkspaceBody" });
-const _sfc_main$t = /* @__PURE__ */ defineComponent({
+const ExtensionWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$v, [["__scopeId", "data-v-71a7f018"]]), { __name: "StudioExtensionsExtensionWorkspaceBody" });
+const _sfc_main$u = /* @__PURE__ */ defineComponent({
   __name: "ExtensionsView",
   __ssrInlineRender: true,
   setup(__props) {
@@ -54320,14 +55763,14 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$t = _sfc_main$t.setup;
-_sfc_main$t.setup = (props, ctx) => {
+const _sfc_setup$u = _sfc_main$u.setup;
+_sfc_main$u.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/ExtensionsView.vue");
-  return _sfc_setup$t ? _sfc_setup$t(props, ctx) : void 0;
+  return _sfc_setup$u ? _sfc_setup$u(props, ctx) : void 0;
 };
-const ExtensionsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$t, [["__scopeId", "data-v-901b3a7b"]]), { __name: "StudioExtensionsView" });
-const _sfc_main$s = /* @__PURE__ */ defineComponent({
+const ExtensionsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$u, [["__scopeId", "data-v-901b3a7b"]]), { __name: "StudioExtensionsView" });
+const _sfc_main$t = /* @__PURE__ */ defineComponent({
   __name: "SettingsCategoryRail",
   __ssrInlineRender: true,
   props: {
@@ -54349,14 +55792,14 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$s = _sfc_main$s.setup;
-_sfc_main$s.setup = (props, ctx) => {
+const _sfc_setup$t = _sfc_main$t.setup;
+_sfc_main$t.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsCategoryRail.vue");
-  return _sfc_setup$s ? _sfc_setup$s(props, ctx) : void 0;
+  return _sfc_setup$t ? _sfc_setup$t(props, ctx) : void 0;
 };
-const SettingsCategoryRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$s, [["__scopeId", "data-v-0a7aa75c"]]), { __name: "StudioSettingsCategoryRail" });
-const _sfc_main$r = /* @__PURE__ */ defineComponent({
+const SettingsCategoryRail = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$t, [["__scopeId", "data-v-0a7aa75c"]]), { __name: "StudioSettingsCategoryRail" });
+const _sfc_main$s = /* @__PURE__ */ defineComponent({
   __name: "SettingsWorkspaceBody",
   __ssrInlineRender: true,
   props: {
@@ -54378,14 +55821,14 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$r = _sfc_main$r.setup;
-_sfc_main$r.setup = (props, ctx) => {
+const _sfc_setup$s = _sfc_main$s.setup;
+_sfc_main$s.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsWorkspaceBody.vue");
-  return _sfc_setup$r ? _sfc_setup$r(props, ctx) : void 0;
+  return _sfc_setup$s ? _sfc_setup$s(props, ctx) : void 0;
 };
-const SettingsWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$r, [["__scopeId", "data-v-40a3129d"]]), { __name: "StudioSettingsWorkspaceBody" });
-const _sfc_main$q = /* @__PURE__ */ defineComponent({
+const SettingsWorkspaceBody = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$s, [["__scopeId", "data-v-40a3129d"]]), { __name: "StudioSettingsWorkspaceBody" });
+const _sfc_main$r = /* @__PURE__ */ defineComponent({
   __name: "SettingsOutputStorageWorkbench",
   __ssrInlineRender: true,
   props: {
@@ -54432,13 +55875,13 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$q = _sfc_main$q.setup;
-_sfc_main$q.setup = (props, ctx) => {
+const _sfc_setup$r = _sfc_main$r.setup;
+_sfc_main$r.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsOutputStorageWorkbench.vue");
-  return _sfc_setup$q ? _sfc_setup$q(props, ctx) : void 0;
+  return _sfc_setup$r ? _sfc_setup$r(props, ctx) : void 0;
 };
-const SettingsOutputStorageWorkbench = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$q, [["__scopeId", "data-v-2ed04100"]]), { __name: "StudioSettingsOutputStorageWorkbench" });
+const SettingsOutputStorageWorkbench = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$r, [["__scopeId", "data-v-2ed04100"]]), { __name: "StudioSettingsOutputStorageWorkbench" });
 const useEditAssetLifecycleStore = defineStore("editAssetLifecycle", {
   state: () => ({
     inventory: null,
@@ -54480,7 +55923,7 @@ const useEditAssetLifecycleStore = defineStore("editAssetLifecycle", {
     }
   }
 });
-const _sfc_main$p = /* @__PURE__ */ defineComponent({
+const _sfc_main$q = /* @__PURE__ */ defineComponent({
   __name: "SettingsEditAssetsTool",
   __ssrInlineRender: true,
   setup(__props) {
@@ -54524,14 +55967,14 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$p = _sfc_main$p.setup;
-_sfc_main$p.setup = (props, ctx) => {
+const _sfc_setup$q = _sfc_main$q.setup;
+_sfc_main$q.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsEditAssetsTool.vue");
-  return _sfc_setup$p ? _sfc_setup$p(props, ctx) : void 0;
+  return _sfc_setup$q ? _sfc_setup$q(props, ctx) : void 0;
 };
-const SettingsEditAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$p, [["__scopeId", "data-v-70b0e521"]]), { __name: "StudioSettingsEditAssetsTool" });
-const _sfc_main$o = /* @__PURE__ */ defineComponent({
+const SettingsEditAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$q, [["__scopeId", "data-v-70b0e521"]]), { __name: "StudioSettingsEditAssetsTool" });
+const _sfc_main$p = /* @__PURE__ */ defineComponent({
   __name: "SettingsValidationInspector",
   __ssrInlineRender: true,
   props: {
@@ -54568,14 +56011,14 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$o = _sfc_main$o.setup;
-_sfc_main$o.setup = (props, ctx) => {
+const _sfc_setup$p = _sfc_main$p.setup;
+_sfc_main$p.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsValidationInspector.vue");
-  return _sfc_setup$o ? _sfc_setup$o(props, ctx) : void 0;
+  return _sfc_setup$p ? _sfc_setup$p(props, ctx) : void 0;
 };
-const SettingsValidationInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$o, [["__scopeId", "data-v-53fd0ed9"]]), { __name: "StudioSettingsValidationInspector" });
-const _sfc_main$n = /* @__PURE__ */ defineComponent({
+const SettingsValidationInspector = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$p, [["__scopeId", "data-v-53fd0ed9"]]), { __name: "StudioSettingsValidationInspector" });
+const _sfc_main$o = /* @__PURE__ */ defineComponent({
   __name: "SettingsStartupOverview",
   __ssrInlineRender: true,
   props: {
@@ -54781,13 +56224,13 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$n = _sfc_main$n.setup;
-_sfc_main$n.setup = (props, ctx) => {
+const _sfc_setup$o = _sfc_main$o.setup;
+_sfc_main$o.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsStartupOverview.vue");
-  return _sfc_setup$n ? _sfc_setup$n(props, ctx) : void 0;
+  return _sfc_setup$o ? _sfc_setup$o(props, ctx) : void 0;
 };
-const SettingsStartupOverview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$n, [["__scopeId", "data-v-25604a27"]]), { __name: "StudioSettingsStartupOverview" });
+const SettingsStartupOverview = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$o, [["__scopeId", "data-v-25604a27"]]), { __name: "StudioSettingsStartupOverview" });
 const SAFE_SUMMARY_KEYS = /* @__PURE__ */ new Set([
   "startup.targetMode.unknown",
   "startup.path.unreadable",
@@ -54927,7 +56370,7 @@ const projectStartupSetup = ({
     starterPacksExecuting: executingStarterPacks
   });
 };
-const _sfc_main$m = /* @__PURE__ */ defineComponent({
+const _sfc_main$n = /* @__PURE__ */ defineComponent({
   __name: "SettingsOperationsConsole",
   __ssrInlineRender: true,
   props: {
@@ -54980,14 +56423,14 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$m = _sfc_main$m.setup;
-_sfc_main$m.setup = (props, ctx) => {
+const _sfc_setup$n = _sfc_main$n.setup;
+_sfc_main$n.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsOperationsConsole.vue");
-  return _sfc_setup$m ? _sfc_setup$m(props, ctx) : void 0;
+  return _sfc_setup$n ? _sfc_setup$n(props, ctx) : void 0;
 };
-const SettingsOperationsConsole = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$m, [["__scopeId", "data-v-3c4d415d"]]), { __name: "StudioSettingsOperationsConsole" });
-const _sfc_main$l = /* @__PURE__ */ defineComponent({
+const SettingsOperationsConsole = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$n, [["__scopeId", "data-v-3c4d415d"]]), { __name: "StudioSettingsOperationsConsole" });
+const _sfc_main$m = /* @__PURE__ */ defineComponent({
   __name: "SettingsRuntimeTool",
   __ssrInlineRender: true,
   props: {
@@ -55037,14 +56480,14 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$l = _sfc_main$l.setup;
-_sfc_main$l.setup = (props, ctx) => {
+const _sfc_setup$m = _sfc_main$m.setup;
+_sfc_main$m.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsRuntimeTool.vue");
-  return _sfc_setup$l ? _sfc_setup$l(props, ctx) : void 0;
+  return _sfc_setup$m ? _sfc_setup$m(props, ctx) : void 0;
 };
-const SettingsRuntimeTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$l, [["__scopeId", "data-v-0f37fe0b"]]), { __name: "StudioSettingsRuntimeTool" });
-const _sfc_main$k = /* @__PURE__ */ defineComponent({
+const SettingsRuntimeTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$m, [["__scopeId", "data-v-0f37fe0b"]]), { __name: "StudioSettingsRuntimeTool" });
+const _sfc_main$l = /* @__PURE__ */ defineComponent({
   __name: "SettingsModelAssetsTool",
   __ssrInlineRender: true,
   props: {
@@ -55123,14 +56566,14 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$k = _sfc_main$k.setup;
-_sfc_main$k.setup = (props, ctx) => {
+const _sfc_setup$l = _sfc_main$l.setup;
+_sfc_main$l.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsModelAssetsTool.vue");
-  return _sfc_setup$k ? _sfc_setup$k(props, ctx) : void 0;
+  return _sfc_setup$l ? _sfc_setup$l(props, ctx) : void 0;
 };
-const SettingsModelAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$k, [["__scopeId", "data-v-c638f45e"]]), { __name: "StudioSettingsModelAssetsTool" });
-const _sfc_main$j = /* @__PURE__ */ defineComponent({
+const SettingsModelAssetsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$l, [["__scopeId", "data-v-c638f45e"]]), { __name: "StudioSettingsModelAssetsTool" });
+const _sfc_main$k = /* @__PURE__ */ defineComponent({
   __name: "SettingsExternalModelLibraries",
   __ssrInlineRender: true,
   props: {
@@ -55241,14 +56684,14 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_setup$j = _sfc_main$j.setup;
-_sfc_main$j.setup = (props, ctx) => {
+const _sfc_setup$k = _sfc_main$k.setup;
+_sfc_main$k.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsExternalModelLibraries.vue");
-  return _sfc_setup$j ? _sfc_setup$j(props, ctx) : void 0;
+  return _sfc_setup$k ? _sfc_setup$k(props, ctx) : void 0;
 };
-const SettingsExternalModelLibraries = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$j, [["__scopeId", "data-v-df7326ed"]]), { __name: "StudioSettingsExternalModelLibraries" });
-const _sfc_main$i = /* @__PURE__ */ defineComponent({
+const SettingsExternalModelLibraries = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$k, [["__scopeId", "data-v-df7326ed"]]), { __name: "StudioSettingsExternalModelLibraries" });
+const _sfc_main$j = /* @__PURE__ */ defineComponent({
   __name: "SettingsIntegrationsTool",
   __ssrInlineRender: true,
   props: {
@@ -55315,13 +56758,63 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
     };
   }
 });
+const _sfc_setup$j = _sfc_main$j.setup;
+_sfc_main$j.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsIntegrationsTool.vue");
+  return _sfc_setup$j ? _sfc_setup$j(props, ctx) : void 0;
+};
+const SettingsIntegrationsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$j, [["__scopeId", "data-v-5b7d5429"]]), { __name: "StudioSettingsIntegrationsTool" });
+const _sfc_main$i = /* @__PURE__ */ defineComponent({
+  __name: "SettingsCivitaiKey",
+  __ssrInlineRender: true,
+  props: {
+    huggingface: { type: Boolean }
+  },
+  setup(__props) {
+    const { t } = useAsteriaI18n();
+    const props = __props;
+    props.huggingface ? "/api/huggingface/access" : "/api/civitai/access";
+    const anchor = props.huggingface ? "settings-huggingface" : "settings-civitai";
+    useApiBase();
+    const configured = ref(null);
+    const draft = ref("");
+    const busy = ref(false);
+    const error = ref(false);
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<section${ssrRenderAttrs(mergeProps({
+        id: unref(anchor),
+        class: "settings-panel civitai-key",
+        tabindex: "-1",
+        "aria-labelledby": unref(anchor) + "-title"
+      }, _attrs))} data-v-b0e5d868><h3${ssrRenderAttr("id", unref(anchor) + "-title")} data-v-b0e5d868>${ssrInterpolate(unref(t)(__props.huggingface ? "hub.key" : "modelMedia.key"))}</h3><p data-v-b0e5d868>${ssrInterpolate(unref(t)(__props.huggingface ? "hub.keyHint" : "modelMedia.keyHint"))} <a${ssrRenderAttr("href", __props.huggingface ? "https://huggingface.co/settings/tokens" : "https://civitai.com/user/account")} target="_blank" rel="noopener noreferrer" data-v-b0e5d868>${ssrInterpolate(unref(t)(__props.huggingface ? "hub.tokens" : "modelMedia.keyAccount"))}</a></p><form data-v-b0e5d868><label class="field" data-v-b0e5d868><span data-v-b0e5d868>${ssrInterpolate(unref(t)(__props.huggingface ? "hub.tokenInput" : "modelMedia.keyInput"))}</span><input${ssrRenderAttr("value", unref(draft))} type="password" autocomplete="off" autocapitalize="none"${ssrRenderAttr("spellcheck", false)}${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b0e5d868></label><div class="civitai-key__actions" data-v-b0e5d868><button type="submit"${ssrIncludeBooleanAttr(unref(busy) || !unref(draft).trim()) ? " disabled" : ""} data-v-b0e5d868>${ssrInterpolate(unref(t)("modelMedia.saveKey"))}</button>`);
+      if (unref(configured)) {
+        _push(`<button type="button"${ssrIncludeBooleanAttr(unref(busy)) ? " disabled" : ""} data-v-b0e5d868>${ssrInterpolate(unref(t)("modelMedia.forgetKey"))}</button>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div>`);
+      if (unref(configured) !== null) {
+        _push(`<p role="status" data-v-b0e5d868>${ssrInterpolate(unref(t)(unref(configured) ? "modelMedia.keySaved" : "modelMedia.keyNotSaved"))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      if (unref(error)) {
+        _push(`<p role="alert" data-v-b0e5d868>${ssrInterpolate(unref(t)("modelMedia.keyError"))}</p>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</form></section>`);
+    };
+  }
+});
 const _sfc_setup$i = _sfc_main$i.setup;
 _sfc_main$i.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
-  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsIntegrationsTool.vue");
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/settings/SettingsCivitaiKey.vue");
   return _sfc_setup$i ? _sfc_setup$i(props, ctx) : void 0;
 };
-const SettingsIntegrationsTool = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$i, [["__scopeId", "data-v-5b7d5429"]]), { __name: "StudioSettingsIntegrationsTool" });
+const SettingsCivitaiKey = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$i, [["__scopeId", "data-v-b0e5d868"]]), { __name: "StudioSettingsCivitaiKey" });
 const lanHttpsReady = (value) => Boolean(value.certificate_path?.trim() && value.private_key_path?.trim());
 const lanSelectedFileName = (value) => value?.trim().split(/[\\/]/).pop() || "";
 const registrationRemainingSeconds = (expiresAt, now) => Math.max(0, Math.ceil(expiresAt - now / 1e3));
@@ -58584,15 +60077,21 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
         }
       }
     );
+    watch(() => [props.active, props.initialCategory], async ([active, target]) => {
+      if (!active || target !== "settings-civitai" && target !== "settings-huggingface") return;
+      setActiveSettingsCategory("settings-integrations");
+      await nextTick();
+      if (props.active && props.initialCategory === target) (void 0).getElementById(target)?.focus();
+    }, { immediate: true, flush: "post" });
     return (_ctx, _push, _parent, _attrs) => {
       _push(ssrRenderComponent(SettingsWorkspaceBody, mergeProps({
         "aria-label": unref(t)("settings.workspaceAria")
       }, _attrs), {
         header: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<header class="settings-workspace__header" data-v-952842fa${_scopeId}><div data-v-952842fa${_scopeId}><p class="eyebrow" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.eyebrow"))}</p><h1 data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.title"))}</h1></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || unref(runtime).loading || unref(modelDependencies).loading || unref(externalModelLibraries).loading) ? " disabled" : ""} data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refresh"))}</button></header>`);
+            _push2(`<header class="settings-workspace__header" data-v-6ca4cd5c${_scopeId}><div data-v-6ca4cd5c${_scopeId}><p class="eyebrow" data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.eyebrow"))}</p><h1 data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.title"))}</h1></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || unref(runtime).loading || unref(modelDependencies).loading || unref(externalModelLibraries).loading) ? " disabled" : ""} data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.refresh"))}</button></header>`);
             if (unref(settingsRefreshError)) {
-              _push2(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(settingsRefreshError))}</p>`);
+              _push2(`<p class="error" aria-live="assertive" data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(settingsRefreshError))}</p>`);
             } else {
               _push2(`<!---->`);
             }
@@ -58640,18 +60139,18 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
         }),
         content: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="settings-workspace__grid" data-v-952842fa${_scopeId}>`);
+            _push2(`<div class="settings-workspace__grid" data-v-6ca4cd5c${_scopeId}>`);
             _push2(ssrRenderComponent(SettingsOutputStorageWorkbench, {
               "active-area": unref(activeSettingsG220Area),
               "aria-label": unref(t)("settings.g2.outputStorageAria")
             }, {
               language: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<section id="settings-language" class="settings-panel settings-panel--language"${ssrRenderAttr("aria-label", unref(t)("settings.language.aria"))} data-v-952842fa${_scopeId2}><div class="pane-title pane-title--static" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.title"))}</span><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</small></div><p class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.description"))}</p><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.interfaceLanguage"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.language.interfaceLanguageAria"))} data-v-952842fa${_scopeId2}><!--[-->`);
+                  _push3(`<section id="settings-language" class="settings-panel settings-panel--language"${ssrRenderAttr("aria-label", unref(t)("settings.language.aria"))} data-v-6ca4cd5c${_scopeId2}><div class="pane-title pane-title--static" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.title"))}</span><small data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</small></div><p class="settings-message" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.description"))}</p><label class="field" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.interfaceLanguage"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.language.interfaceLanguageAria"))} data-v-6ca4cd5c${_scopeId2}><!--[-->`);
                   ssrRenderList(unref(localeOptions), (option) => {
-                    _push3(`<option${ssrRenderAttr("value", option.id)} data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLocale)) ? ssrLooseContain(unref(selectedLocale), option.id) : ssrLooseEqual(unref(selectedLocale), option.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(option.name)}</option>`);
+                    _push3(`<option${ssrRenderAttr("value", option.id)} data-v-6ca4cd5c${ssrIncludeBooleanAttr(Array.isArray(unref(selectedLocale)) ? ssrLooseContain(unref(selectedLocale), option.id) : ssrLooseEqual(unref(selectedLocale), option.id)) ? " selected" : ""}${_scopeId2}>${ssrInterpolate(option.name)}</option>`);
                   });
-                  _push3(`<!--]--></select></label><div class="settings-language-summary" data-v-952842fa${_scopeId2}><div class="settings-next-action" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.activeLocale"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</strong><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.persisted"))}</small></div></div></section>`);
+                  _push3(`<!--]--></select></label><div class="settings-language-summary" data-v-6ca4cd5c${_scopeId2}><div class="settings-next-action" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.activeLocale"))}</span><strong data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(selectedLocaleLabel))}</strong><small data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.language.persisted"))}</small></div></div></section>`);
                 } else {
                   return [
                     createVNode("section", {
@@ -58693,15 +60192,15 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               }),
               output: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<section id="settings-output" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.output.aria"))} data-v-952842fa${_scopeId2}><div class="pane-title pane-title--static" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.categories.output"))}</span><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(appSettings).imageFormat.toUpperCase())}</small></div><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.directory"))}</span><div class="path-input-row" data-v-952842fa${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).outputRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.output.directory"))}${ssrRenderAttr("placeholder", unref(t)("settings.output.directoryPlaceholder"))} data-v-952842fa${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "outputRoot")} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
+                  _push3(`<section id="settings-output" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.output.aria"))} data-v-6ca4cd5c${_scopeId2}><div class="pane-title pane-title--static" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.categories.output"))}</span><small data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(appSettings).imageFormat.toUpperCase())}</small></div><label class="field" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.directory"))}</span><div class="path-input-row" data-v-6ca4cd5c${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).outputRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.output.directory"))}${ssrRenderAttr("placeholder", unref(t)("settings.output.directoryPlaceholder"))} data-v-6ca4cd5c${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "outputRoot")} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
                   if (pathPickerNotice("outputRoot")) {
-                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "outputRoot" ? "error" : "settings-message")}" role="status" data-v-952842fa${_scopeId2}>${ssrInterpolate(pathPickerNotice("outputRoot"))}</small>`);
+                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "outputRoot" ? "error" : "settings-message")}" role="status" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(pathPickerNotice("outputRoot"))}</small>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`</label><div class="settings-status-row" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.resolvedRoot"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentOutputPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentOutputPathState)}`))}</span></div><small class="settings-path" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedOutputRoot || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputRootValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).title)}</strong><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).detail)}</small></div><div class="field-grid" data-v-952842fa${_scopeId2}><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.imageFormat"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.output.imageFormatAria"))} data-v-952842fa${_scopeId2}><option value="png" data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "png") : ssrLooseEqual(unref(appSettings).imageFormat, "png")) ? " selected" : ""}${_scopeId2}>PNG</option><option value="jpg" data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "jpg") : ssrLooseEqual(unref(appSettings).imageFormat, "jpg")) ? " selected" : ""}${_scopeId2}>JPG</option><option value="webp" data-v-952842fa${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "webp") : ssrLooseEqual(unref(appSettings).imageFormat, "webp")) ? " selected" : ""}${_scopeId2}>WEBP</option></select></label><label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><input${ssrRenderAttr("value", unref(appSettings).filenameTemplate)}${ssrRenderAttr("aria-label", unref(t)("settings.output.filenameTemplateAria"))} data-v-952842fa${_scopeId2}></label></div><div class="settings-status-row" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentFilenameState).canSave ? "status-pill--installed" : "status-pill--missing"])}" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.filenameState.${unref(currentFilenameState).state}`))}</span></div><small class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(currentFilenameValidationMessage) || unref(t)("settings.output.allowedFieldsPending"))}</small><small class="settings-path" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.allowedFields", { fields: unref(appSettings).filenameTemplateAllowedFields.join(", ") || "profile, seed, id, index, sampler, scheduler" }))}</small><div class="settings-format-truth" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.inspector.metadata"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.metadata.${unref(currentImageMetadataState)}`))}</strong></div><label class="check-field" data-v-952842fa${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).organizeByDate) ? ssrLooseContain(unref(appSettings).organizeByDate, null) : unref(appSettings).organizeByDate) ? " checked" : ""} type="checkbox" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.organizeByDate"))}</span></label><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || !unref(currentFilenameState).canSave) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.save"))}</button>`);
+                  _push3(`</label><div class="settings-status-row" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.resolvedRoot"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentOutputPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentOutputPathState)}`))}</span></div><small class="settings-path" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedOutputRoot || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(outputRootValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).title)}</strong><small data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(outputPathNextAction).detail)}</small></div><div class="field-grid" data-v-6ca4cd5c${_scopeId2}><label class="field" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.imageFormat"))}</span><select${ssrRenderAttr("aria-label", unref(t)("settings.output.imageFormatAria"))} data-v-6ca4cd5c${_scopeId2}><option value="png" data-v-6ca4cd5c${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "png") : ssrLooseEqual(unref(appSettings).imageFormat, "png")) ? " selected" : ""}${_scopeId2}>PNG</option><option value="jpg" data-v-6ca4cd5c${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "jpg") : ssrLooseEqual(unref(appSettings).imageFormat, "jpg")) ? " selected" : ""}${_scopeId2}>JPG</option><option value="webp" data-v-6ca4cd5c${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).imageFormat) ? ssrLooseContain(unref(appSettings).imageFormat, "webp") : ssrLooseEqual(unref(appSettings).imageFormat, "webp")) ? " selected" : ""}${_scopeId2}>WEBP</option></select></label><label class="field" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><input${ssrRenderAttr("value", unref(appSettings).filenameTemplate)}${ssrRenderAttr("aria-label", unref(t)("settings.output.filenameTemplateAria"))} data-v-6ca4cd5c${_scopeId2}></label></div><div class="settings-status-row" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.filenameTemplate"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentFilenameState).canSave ? "status-pill--installed" : "status-pill--missing"])}" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)(`settings.filenameState.${unref(currentFilenameState).state}`))}</span></div><small class="settings-message" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(currentFilenameValidationMessage) || unref(t)("settings.output.allowedFieldsPending"))}</small><small class="settings-path" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.allowedFields", { fields: unref(appSettings).filenameTemplateAllowedFields.join(", ") || "profile, seed, id, index, sampler, scheduler" }))}</small><div class="settings-format-truth" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.inspector.metadata"))}</span><strong data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)(`settings.metadata.${unref(currentImageMetadataState)}`))}</strong></div><label class="check-field" data-v-6ca4cd5c${_scopeId2}><input${ssrIncludeBooleanAttr(Array.isArray(unref(appSettings).organizeByDate) ? ssrLooseContain(unref(appSettings).organizeByDate, null) : unref(appSettings).organizeByDate) ? " checked" : ""} type="checkbox" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.organizeByDate"))}</span></label><button class="primary-button" type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading || !unref(currentFilenameState).canSave) ? " disabled" : ""} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.output.save"))}</button>`);
                   if (unref(outputSettingsError)) {
-                    _push3(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(outputSettingsError))}</p>`);
+                    _push3(`<p class="error" aria-live="assertive" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(outputSettingsError))}</p>`);
                   } else {
                     _push3(`<!---->`);
                   }
@@ -58823,11 +60322,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               }),
               storage: withCtx((_2, _push3, _parent3, _scopeId2) => {
                 if (_push3) {
-                  _push3(`<section id="settings-paths" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.storage.aria"))} data-v-952842fa${_scopeId2}><div class="pane-title pane-title--static" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.title"))}</span><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.modelRootState.${unref(currentModelRootState)}`))}</small></div>`);
+                  _push3(`<section id="settings-paths" class="settings-panel"${ssrRenderAttr("aria-label", unref(t)("settings.storage.aria"))} data-v-6ca4cd5c${_scopeId2}><div class="pane-title pane-title--static" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.title"))}</span><small data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)(`settings.modelRootState.${unref(currentModelRootState)}`))}</small></div>`);
                   if (!unref(isPackagedMode)) {
-                    _push3(`<label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.modelRoot"))}</span><div class="path-input-row" data-v-952842fa${_scopeId2}><input${ssrRenderAttr("value", unref(modelDependencies).storageRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.modelRootAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.modelRootPlaceholder"))} data-v-952842fa${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "modelRoot")} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
+                    _push3(`<label class="field" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.modelRoot"))}</span><div class="path-input-row" data-v-6ca4cd5c${_scopeId2}><input${ssrRenderAttr("value", unref(modelDependencies).storageRoot)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.modelRootAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.modelRootPlaceholder"))} data-v-6ca4cd5c${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "modelRoot")} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
                     if (pathPickerNotice("modelRoot")) {
-                      _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "modelRoot" ? "error" : "settings-message")}" role="status" data-v-952842fa${_scopeId2}>${ssrInterpolate(pathPickerNotice("modelRoot"))}</small>`);
+                      _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "modelRoot" ? "error" : "settings-message")}" role="status" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(pathPickerNotice("modelRoot"))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -58836,24 +60335,24 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     _push3(`<!---->`);
                   }
                   if (!unref(isPackagedMode)) {
-                    _push3(`<div class="asset-actions" data-v-952842fa${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).saving) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.saveModelRoot"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).loading || unref(modelDependencies).saving) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.refreshModels"))}</button></div>`);
+                    _push3(`<div class="asset-actions" data-v-6ca4cd5c${_scopeId2}><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).saving) ? " disabled" : ""} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.saveModelRoot"))}</button><button type="button"${ssrIncludeBooleanAttr(unref(modelDependencies).loading || unref(modelDependencies).saving) ? " disabled" : ""} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.refreshModels"))}</button></div>`);
                   } else {
-                    _push3(`<p class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.portableModelRootNote"))}</p>`);
+                    _push3(`<p class="settings-message" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.portableModelRootNote"))}</p>`);
                   }
                   if (unref(modelStorageError)) {
-                    _push3(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(modelStorageError))}</p>`);
+                    _push3(`<p class="error" aria-live="assertive" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(modelStorageError))}</p>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`<label class="field" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.mergePresetDir"))}</span><div class="path-input-row" data-v-952842fa${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).mergePresetDir)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.mergePresetDirAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.mergePresetDirPlaceholder"))} data-v-952842fa${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "mergePresetDir")} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
+                  _push3(`<label class="field" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.mergePresetDir"))}</span><div class="path-input-row" data-v-6ca4cd5c${_scopeId2}><input${ssrRenderAttr("value", unref(appSettings).mergePresetDir)}${ssrRenderAttr("aria-label", unref(t)("settings.storage.mergePresetDirAria"))}${ssrRenderAttr("placeholder", unref(t)("settings.storage.mergePresetDirPlaceholder"))} data-v-6ca4cd5c${_scopeId2}><button class="path-picker-button" type="button"${ssrIncludeBooleanAttr(!!unref(activePathPicker)) ? " disabled" : ""}${ssrRenderAttr("aria-busy", unref(activePathPicker) === "mergePresetDir")} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.common.browse"))}</button></div>`);
                   if (pathPickerNotice("mergePresetDir")) {
-                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "mergePresetDir" ? "error" : "settings-message")}" role="status" data-v-952842fa${_scopeId2}>${ssrInterpolate(pathPickerNotice("mergePresetDir"))}</small>`);
+                    _push3(`<small class="${ssrRenderClass(unref(pathPickerFailure) === "mergePresetDir" ? "error" : "settings-message")}" role="status" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(pathPickerNotice("mergePresetDir"))}</small>`);
                   } else {
                     _push3(`<!---->`);
                   }
-                  _push3(`</label><div class="settings-status-row" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.resolvedPresetDir"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentMergePresetPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentMergePresetPathState)}`))}</span></div><small class="settings-path" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedMergePresetDir || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(mergePresetDirValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-952842fa${_scopeId2}><span data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(storageNextAction).title)}</strong><small data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(storageNextAction).detail)}</small></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading) ? " disabled" : ""} data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.save"))}</button>`);
+                  _push3(`</label><div class="settings-status-row" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.resolvedPresetDir"))}</span><span class="${ssrRenderClass(["status-pill", unref(currentMergePresetPathState) === "writable" ? "status-pill--installed" : "status-pill--missing"])}" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)(`settings.pathState.${unref(currentMergePresetPathState)}`))}</span></div><small class="settings-path" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(appSettings).resolvedMergePresetDir || unref(t)("settings.output.notLoaded"))}</small><small class="settings-message" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(mergePresetDirValidationMessage) || unref(t)("settings.output.validateDirectory"))}</small><div class="settings-next-action" data-v-6ca4cd5c${_scopeId2}><span data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.next.action"))}</span><strong data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(storageNextAction).title)}</strong><small data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(storageNextAction).detail)}</small></div><button type="button"${ssrIncludeBooleanAttr(unref(appSettings).loading) ? " disabled" : ""} data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(t)("settings.storage.save"))}</button>`);
                   if (unref(mergePresetStorageError)) {
-                    _push3(`<p class="error" aria-live="assertive" data-v-952842fa${_scopeId2}>${ssrInterpolate(unref(mergePresetStorageError))}</p>`);
+                    _push3(`<p class="error" aria-live="assertive" data-v-6ca4cd5c${_scopeId2}>${ssrInterpolate(unref(mergePresetStorageError))}</p>`);
                   } else {
                     _push3(`<!---->`);
                   }
@@ -59199,6 +60698,16 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     onCheckEagle: checkEagleIntegrationStatus,
                     onSaveEagle: saveEagleIntegrationSettings
                   }, null, _parent3, _scopeId2));
+                  if (__props.active) {
+                    _push3(ssrRenderComponent(SettingsCivitaiKey, null, null, _parent3, _scopeId2));
+                  } else {
+                    _push3(`<!---->`);
+                  }
+                  if (__props.active) {
+                    _push3(ssrRenderComponent(SettingsCivitaiKey, { huggingface: "" }, null, _parent3, _scopeId2));
+                  } else {
+                    _push3(`<!---->`);
+                  }
                   _push3(ssrRenderComponent(SettingsLanTool, null, null, _parent3, _scopeId2));
                   _push3(ssrRenderComponent(SettingsMcpTool, null, null, _parent3, _scopeId2));
                 } else {
@@ -59232,6 +60741,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                       onCheckEagle: checkEagleIntegrationStatus,
                       onSaveEagle: saveEagleIntegrationSettings
                     }, null, 8, ["topaz", "topaz-draft-path", "topaz-persisted-path", "topaz-error", "topaz-message", "path-picker-busy", "topaz-picker-pending", "topaz-picker-failed", "topaz-picker-notice", "eagle", "eagle-draft-base-url", "eagle-draft-folder-id", "eagle-draft-auto-send", "eagle-persisted-base-url", "eagle-persisted-folder-label", "eagle-folders", "eagle-error", "eagle-message", "onUpdate:topazPath", "onUpdate:eagleBaseUrl", "onUpdate:eagleFolderId", "onUpdate:eagleAutoSend"]),
+                    __props.active ? (openBlock(), createBlock(SettingsCivitaiKey, { key: 0 })) : createCommentVNode("", true),
+                    __props.active ? (openBlock(), createBlock(SettingsCivitaiKey, {
+                      key: 1,
+                      huggingface: ""
+                    })) : createCommentVNode("", true),
                     createVNode(SettingsLanTool),
                     createVNode(SettingsMcpTool)
                   ];
@@ -59790,6 +61304,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                       onCheckEagle: checkEagleIntegrationStatus,
                       onSaveEagle: saveEagleIntegrationSettings
                     }, null, 8, ["topaz", "topaz-draft-path", "topaz-persisted-path", "topaz-error", "topaz-message", "path-picker-busy", "topaz-picker-pending", "topaz-picker-failed", "topaz-picker-notice", "eagle", "eagle-draft-base-url", "eagle-draft-folder-id", "eagle-draft-auto-send", "eagle-persisted-base-url", "eagle-persisted-folder-label", "eagle-folders", "eagle-error", "eagle-message", "onUpdate:topazPath", "onUpdate:eagleBaseUrl", "onUpdate:eagleFolderId", "onUpdate:eagleAutoSend"]),
+                    __props.active ? (openBlock(), createBlock(SettingsCivitaiKey, { key: 0 })) : createCommentVNode("", true),
+                    __props.active ? (openBlock(), createBlock(SettingsCivitaiKey, {
+                      key: 1,
+                      huggingface: ""
+                    })) : createCommentVNode("", true),
                     createVNode(SettingsLanTool),
                     createVNode(SettingsMcpTool)
                   ]),
@@ -59865,11 +61384,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
           if (_push2) {
             ssrRenderTeleport(_push2, (_push3) => {
               if (unref(isSettingsRefreshConfirmOpen)) {
-                _push3(`<div class="settings-refresh-confirm-backdrop" role="presentation" data-v-952842fa${_scopeId}><section class="settings-refresh-confirm-dialog" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-labelledby", settingsRefreshConfirmTitleId)}${ssrRenderAttr("aria-describedby", settingsRefreshConfirmDescriptionId)} data-v-952842fa${_scopeId}><header class="settings-refresh-confirm-dialog__header" data-v-952842fa${_scopeId}><h2${ssrRenderAttr("id", settingsRefreshConfirmTitleId)} data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.title"))}</h2></header><p${ssrRenderAttr("id", settingsRefreshConfirmDescriptionId)} class="settings-message" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.detail"))}</p><ul class="settings-refresh-confirm-list"${ssrRenderAttr("aria-label", unref(t)("settings.refreshDialog.changedLabel"))} data-v-952842fa${_scopeId}><!--[-->`);
+                _push3(`<div class="settings-refresh-confirm-backdrop" role="presentation" data-v-6ca4cd5c${_scopeId}><section class="settings-refresh-confirm-dialog" role="alertdialog" aria-modal="true"${ssrRenderAttr("aria-labelledby", settingsRefreshConfirmTitleId)}${ssrRenderAttr("aria-describedby", settingsRefreshConfirmDescriptionId)} data-v-6ca4cd5c${_scopeId}><header class="settings-refresh-confirm-dialog__header" data-v-6ca4cd5c${_scopeId}><h2${ssrRenderAttr("id", settingsRefreshConfirmTitleId)} data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.title"))}</h2></header><p${ssrRenderAttr("id", settingsRefreshConfirmDescriptionId)} class="settings-message" data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.detail"))}</p><ul class="settings-refresh-confirm-list"${ssrRenderAttr("aria-label", unref(t)("settings.refreshDialog.changedLabel"))} data-v-6ca4cd5c${_scopeId}><!--[-->`);
                 ssrRenderList(unref(settingsRefreshConfirmSections), (section) => {
-                  _push3(`<li data-v-952842fa${_scopeId}><span data-v-952842fa${_scopeId}>${ssrInterpolate(section.label)}</span></li>`);
+                  _push3(`<li data-v-6ca4cd5c${_scopeId}><span data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(section.label)}</span></li>`);
                 });
-                _push3(`<!--]--></ul><div class="settings-refresh-confirm-actions" data-v-952842fa${_scopeId}><button type="button" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.keepEditing"))}</button><button class="destructive-button" type="button" data-v-952842fa${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.discardAndRefresh"))}</button></div></section></div>`);
+                _push3(`<!--]--></ul><div class="settings-refresh-confirm-actions" data-v-6ca4cd5c${_scopeId}><button type="button" data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.keepEditing"))}</button><button class="destructive-button" type="button" data-v-6ca4cd5c${_scopeId}>${ssrInterpolate(unref(t)("settings.refreshDialog.discardAndRefresh"))}</button></div></section></div>`);
               } else if (unref(lanPathPicker)) {
                 _push3(ssrRenderComponent(SettingsLanPathPicker, {
                   config: unref(lanPathPicker).config,
@@ -59955,7 +61474,7 @@ _sfc_main$8.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/SettingsView.vue");
   return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
 };
-const SettingsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$8, [["__scopeId", "data-v-952842fa"]]), { __name: "StudioSettingsView" });
+const SettingsView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$8, [["__scopeId", "data-v-6ca4cd5c"]]), { __name: "StudioSettingsView" });
 const _sfc_main$7 = /* @__PURE__ */ defineComponent({
   __name: "StudioRail",
   __ssrInlineRender: true,
@@ -60258,6 +61777,14 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     const activeWorkspace = ref("generate");
     const canvasWorkspace = computed(() => activeWorkspace.value === "generate" || activeWorkspace.value === "image");
     const modelsOpen = ref(false);
+    const mediaSection = ref("results");
+    const modelMediaEntry = ref(null);
+    provide(openModelMediaKey, (kind) => {
+      modelsOpen.value = false;
+      modelMediaEntry.value = { kind };
+      mediaSection.value = "models";
+      void requestWorkspaceNavigation("library");
+    });
     const selectedModelLabel = computed(() => {
       const selected = modelDependencies.selections.checkpoint || modelDependencies.selections.diffusion_model;
       return selected ? selected.split(/[\\/]/).pop() : t("generationOverview.chooseModel");
@@ -60513,8 +62040,12 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
       pendingWorkspace.value = id;
       draftNavigationOpen.value = true;
     };
+    const openResultLibrary = () => {
+      mediaSection.value = "results";
+      void requestWorkspaceNavigation("library");
+    };
     watch(() => library.comparisonRequest?.key, (key) => {
-      if (key) void requestWorkspaceNavigation("library");
+      if (key) openResultLibrary();
     });
     const selectWorkspace = (id) => {
       if (isStudioWorkspaceId(id)) {
@@ -60622,6 +62153,10 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
       await requestWorkspaceNavigation("settings");
       settingsEntryCategory.value = "settings-ai";
     };
+    const openCivitaiKeySettings = (provider) => {
+      completeWorkspaceNavigation("settings");
+      settingsEntryCategory.value = provider === "hf" ? "settings-huggingface" : "settings-civitai";
+    };
     const openHelpRelatedAction = (target) => {
       if (target === "settings-ai") {
         completeWorkspaceNavigation("settings");
@@ -60667,9 +62202,9 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 name: "context",
                 fn: withCtx((_2, _push3, _parent3, _scopeId2) => {
                   if (_push3) {
-                    _push3(`<button class="generate-model-switch" type="button"${ssrRenderAttr("aria-label", unref(t)("generationOverview.models"))} data-v-72079ebc${_scopeId2}><small class="generate-profile-badge" data-v-72079ebc${_scopeId2}>${ssrInterpolate(unref(activeProfileLabel))}</small><span data-v-72079ebc${_scopeId2}>${ssrInterpolate(unref(selectedModelLabel))}</span><span aria-hidden="true" data-v-72079ebc${_scopeId2}>⌄</span></button>`);
+                    _push3(`<button class="generate-model-switch" type="button"${ssrRenderAttr("aria-label", unref(t)("generationOverview.models"))} data-v-abc8953e${_scopeId2}><small class="generate-profile-badge" data-v-abc8953e${_scopeId2}>${ssrInterpolate(unref(activeProfileLabel))}</small><span data-v-abc8953e${_scopeId2}>${ssrInterpolate(unref(selectedModelLabel))}</span><span aria-hidden="true" data-v-abc8953e${_scopeId2}>⌄</span></button>`);
                     if (unref(activeWorkspace) === "generate" && unref(repeatSummary)) {
-                      _push3(`<small class="generate-header-repeat" role="status" data-v-72079ebc${_scopeId2}>${ssrInterpolate(unref(repeatSummary))}</small>`);
+                      _push3(`<small class="generate-header-repeat" role="status" data-v-abc8953e${_scopeId2}>${ssrInterpolate(unref(repeatSummary))}</small>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -60704,9 +62239,9 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                       type: "button",
                       disabled: unref(discord).publishing || !unref(discordPublishState).canPublish,
                       "aria-busy": unref(discord).publishing
-                    }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(discord).error || unref(t)("generation.discordPublish"))))} data-v-72079ebc${_scopeId2}>${ssrInterpolate(unref(discord).publishing ? unref(t)("generation.discordPublishing") : unref(discordPublishState).revision ? unref(t)("generation.discordRepublish", { revision: unref(discordPublishState).revision }) : unref(t)("generation.discordPublish"))}</button>`);
+                    }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, unref(discord).error || unref(t)("generation.discordPublish"))))} data-v-abc8953e${_scopeId2}>${ssrInterpolate(unref(discord).publishing ? unref(t)("generation.discordPublishing") : unref(discordPublishState).revision ? unref(t)("generation.discordRepublish", { revision: unref(discordPublishState).revision }) : unref(t)("generation.discordPublish"))}</button>`);
                     if (unref(discord).error) {
-                      _push3(`<span class="generate-header-error" role="alert" data-v-72079ebc${_scopeId2}>${ssrInterpolate(unref(discord).error)}</span>`);
+                      _push3(`<span class="generate-header-error" role="alert" data-v-abc8953e${_scopeId2}>${ssrInterpolate(unref(discord).error)}</span>`);
                     } else {
                       _push3(`<!---->`);
                     }
@@ -60880,13 +62415,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
               _push2(`<!---->`);
             }
             if (unref(imageWorkspaceMounted)) {
-              _push2(`<div class="image-workspace-mount" style="${ssrRenderStyle(unref(activeWorkspace) === "image" ? null : { display: "none" })}" data-v-72079ebc${_scopeId}>`);
+              _push2(`<div class="image-workspace-mount" style="${ssrRenderStyle(unref(activeWorkspace) === "image" ? null : { display: "none" })}" data-v-abc8953e${_scopeId}>`);
               _push2(ssrRenderComponent(ImageWorkspace, {
                 ref_key: "imageWorkspaceRef",
                 ref: imageWorkspaceRef,
                 active: unref(activeWorkspace) === "image",
                 onOpenGenerate: ($event) => requestWorkspaceNavigation("generate"),
-                onOpenLibrary: ($event) => requestWorkspaceNavigation("library")
+                onOpenLibrary: openResultLibrary
               }, null, _parent2, _scopeId));
               _push2(`</div>`);
             } else {
@@ -60897,16 +62432,31 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 style: unref(activeWorkspace) === "assistant" ? null : { display: "none" },
                 active: unref(activeWorkspace) === "assistant",
                 onSettings: openImageCheckSettings,
-                onLibrary: ($event) => requestWorkspaceNavigation("library"),
+                onLibrary: openResultLibrary,
                 onImage: openImageWorkspace
+              }, null, _parent2, _scopeId));
+            } else {
+              _push2(`<!---->`);
+            }
+            if (unref(activeWorkspace) === "library") {
+              _push2(`<nav class="media-sections"${ssrRenderAttr("aria-label", unref(t)("library.workspaceAria"))} data-v-abc8953e${_scopeId}><button type="button"${ssrRenderAttr("aria-pressed", unref(mediaSection) === "results")} data-v-abc8953e${_scopeId}>${ssrInterpolate(unref(t)("modelMedia.results"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(mediaSection) === "models")} data-v-abc8953e${_scopeId}>${ssrInterpolate(unref(t)("modelMedia.models"))}</button></nav>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            if (unref(mountedWorkspaces).library && (unref(mediaSection) === "models" || unref(modelMediaEntry))) {
+              _push2(ssrRenderComponent(ModelMediaView, {
+                style: unref(activeWorkspace) === "library" && unref(mediaSection) === "models" ? null : { display: "none" },
+                entry: unref(modelMediaEntry),
+                onOpenGenerate: ($event) => completeWorkspaceNavigation("generate"),
+                onOpenKeySettings: openCivitaiKeySettings
               }, null, _parent2, _scopeId));
             } else {
               _push2(`<!---->`);
             }
             if (unref(mountedWorkspaces).library) {
               _push2(ssrRenderComponent(ImageLibraryView, {
-                style: unref(activeWorkspace) === "library" ? null : { display: "none" },
-                active: unref(activeWorkspace) === "library",
+                style: unref(activeWorkspace) === "library" && unref(mediaSection) === "results" ? null : { display: "none" },
+                active: unref(activeWorkspace) === "library" && unref(mediaSection) === "results",
                 onOpenImage: openImageWorkspace,
                 onOpenImageMask: openImageMaskWorkspace,
                 onOpenGenerate: ($event) => completeWorkspaceNavigation("generate"),
@@ -60941,7 +62491,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
             if (unref(mountedWorkspaces).music) {
               _push2(ssrRenderComponent(MusicStudioView, {
                 style: unref(activeWorkspace) === "music" ? null : { display: "none" },
-                onOpenLibrary: ($event) => requestWorkspaceNavigation("library")
+                onOpenLibrary: openResultLibrary
               }, null, _parent2, _scopeId));
             } else {
               _push2(`<!---->`);
@@ -61086,8 +62636,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                   ref: imageWorkspaceRef,
                   active: unref(activeWorkspace) === "image",
                   onOpenGenerate: ($event) => requestWorkspaceNavigation("generate"),
-                  onOpenLibrary: ($event) => requestWorkspaceNavigation("library")
-                }, null, 8, ["active", "onOpenGenerate", "onOpenLibrary"])
+                  onOpenLibrary: openResultLibrary
+                }, null, 8, ["active", "onOpenGenerate"])
               ], 512)), [
                 [vShow, unref(activeWorkspace) === "image"]
               ]) : createCommentVNode("", true),
@@ -61095,14 +62645,38 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 key: 2,
                 active: unref(activeWorkspace) === "assistant",
                 onSettings: openImageCheckSettings,
-                onLibrary: ($event) => requestWorkspaceNavigation("library"),
+                onLibrary: openResultLibrary,
                 onImage: openImageWorkspace
-              }, null, 8, ["active", "onLibrary"])), [
+              }, null, 8, ["active"])), [
                 [vShow, unref(activeWorkspace) === "assistant"]
               ]) : createCommentVNode("", true),
-              unref(mountedWorkspaces).library ? withDirectives((openBlock(), createBlock(ImageLibraryView, {
+              unref(activeWorkspace) === "library" ? (openBlock(), createBlock("nav", {
                 key: 3,
-                active: unref(activeWorkspace) === "library",
+                class: "media-sections",
+                "aria-label": unref(t)("library.workspaceAria")
+              }, [
+                createVNode("button", {
+                  type: "button",
+                  "aria-pressed": unref(mediaSection) === "results",
+                  onClick: ($event) => mediaSection.value = "results"
+                }, toDisplayString(unref(t)("modelMedia.results")), 9, ["aria-pressed", "onClick"]),
+                createVNode("button", {
+                  type: "button",
+                  "aria-pressed": unref(mediaSection) === "models",
+                  onClick: ($event) => mediaSection.value = "models"
+                }, toDisplayString(unref(t)("modelMedia.models")), 9, ["aria-pressed", "onClick"])
+              ], 8, ["aria-label"])) : createCommentVNode("", true),
+              unref(mountedWorkspaces).library && (unref(mediaSection) === "models" || unref(modelMediaEntry)) ? withDirectives((openBlock(), createBlock(ModelMediaView, {
+                key: 4,
+                entry: unref(modelMediaEntry),
+                onOpenGenerate: ($event) => completeWorkspaceNavigation("generate"),
+                onOpenKeySettings: openCivitaiKeySettings
+              }, null, 8, ["entry", "onOpenGenerate"])), [
+                [vShow, unref(activeWorkspace) === "library" && unref(mediaSection) === "models"]
+              ]) : createCommentVNode("", true),
+              unref(mountedWorkspaces).library ? withDirectives((openBlock(), createBlock(ImageLibraryView, {
+                key: 5,
+                active: unref(activeWorkspace) === "library" && unref(mediaSection) === "results",
                 onOpenImage: openImageWorkspace,
                 onOpenImageMask: openImageMaskWorkspace,
                 onOpenGenerate: ($event) => completeWorkspaceNavigation("generate"),
@@ -61112,10 +62686,10 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 onOpenMetadataImage: openImageMetadataPicker,
                 onOpenLibraryMetadata: openLibraryMetadataPreview
               }, null, 8, ["active", "onOpenGenerate", "onOpenLora", "onOpenVideo", "onOpenMusic"])), [
-                [vShow, unref(activeWorkspace) === "library"]
+                [vShow, unref(activeWorkspace) === "library" && unref(mediaSection) === "results"]
               ]) : createCommentVNode("", true),
               unref(mountedWorkspaces).lora ? withDirectives((openBlock(), createBlock(LoRATrainingView, {
-                key: 4,
+                key: 6,
                 active: unref(activeWorkspace) === "lora",
                 onOpenHelp: openContextualHelp,
                 onOpenGenerate: ($event) => requestWorkspaceNavigation("generate")
@@ -61123,30 +62697,30 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 [vShow, unref(activeWorkspace) === "lora"]
               ]) : createCommentVNode("", true),
               unref(mountedWorkspaces).merge ? withDirectives((openBlock(), createBlock(MergeStudioView, {
-                key: 5,
+                key: 7,
                 active: unref(activeWorkspace) === "merge",
                 onOpenGenerate: ($event) => requestWorkspaceNavigation("generate")
               }, null, 8, ["active", "onOpenGenerate"])), [
                 [vShow, unref(activeWorkspace) === "merge"]
               ]) : createCommentVNode("", true),
               unref(mountedWorkspaces).music ? withDirectives((openBlock(), createBlock(MusicStudioView, {
-                key: 6,
-                onOpenLibrary: ($event) => requestWorkspaceNavigation("library")
-              }, null, 8, ["onOpenLibrary"])), [
+                key: 8,
+                onOpenLibrary: openResultLibrary
+              }, null, 512)), [
                 [vShow, unref(activeWorkspace) === "music"]
               ]) : createCommentVNode("", true),
-              unref(mountedWorkspaces).video ? withDirectives((openBlock(), createBlock(VideoStudioView, { key: 7 }, null, 512)), [
+              unref(mountedWorkspaces).video ? withDirectives((openBlock(), createBlock(VideoStudioView, { key: 9 }, null, 512)), [
                 [vShow, unref(activeWorkspace) === "video"]
               ]) : createCommentVNode("", true),
-              unref(activeWorkspace) === "extensions" && !unref(activeExtensionWorkspace) ? (openBlock(), createBlock(ExtensionsView, { key: 8 })) : createCommentVNode("", true),
+              unref(activeWorkspace) === "extensions" && !unref(activeExtensionWorkspace) ? (openBlock(), createBlock(ExtensionsView, { key: 10 })) : createCommentVNode("", true),
               unref(activeWorkspace) === "extensions" && unref(activeExtensionWorkspace) ? (openBlock(), createBlock(ExtensionContributionHost, {
-                key: 9,
+                key: 11,
                 item: unref(activeExtensionWorkspace),
                 onNavigate: handleExtensionNavigate,
                 onCommand: handleExtensionCommand
               }, null, 8, ["item"])) : createCommentVNode("", true),
               unref(mountedWorkspaces).help ? withDirectives((openBlock(), createBlock(HelpView, {
-                key: 10,
+                key: 12,
                 "active-topic": unref(activeHelpTopic),
                 onSelectTopic: setHelpTopic,
                 onOpenRelatedAction: openHelpRelatedAction
@@ -61154,7 +62728,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 [vShow, unref(activeWorkspace) === "help"]
               ]) : createCommentVNode("", true),
               unref(mountedWorkspaces).settings ? withDirectives((openBlock(), createBlock(SettingsView, {
-                key: 11,
+                key: 13,
                 active: unref(activeWorkspace) === "settings",
                 "initial-category": unref(settingsEntryCategory),
                 onOpenHelp: openContextualHelp
@@ -61162,7 +62736,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 [vShow, unref(activeWorkspace) === "settings"]
               ]) : createCommentVNode("", true),
               unref(contextualHelpTopic) ? (openBlock(), createBlock(HelpGuideDrawer, {
-                key: 12,
+                key: 14,
                 "active-topic": unref(contextualHelpTopic),
                 onSelectTopic: setContextualHelpTopic,
                 onClose: closeContextualHelp,
@@ -61186,7 +62760,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                 onClose: ($event) => modelsOpen.value = false
               }, null, 8, ["open", "onClose"]),
               unref(repeatLimitsOpen) ? (openBlock(), createBlock(RepeatLimitsDialog, {
-                key: 13,
+                key: 15,
                 limits: unref(generation).repeatLimits,
                 "image-check": unref(generation).imageCheckEnabled ?? unref(appSettings).imageCheck.enabled,
                 onSave: ($event) => {
@@ -61218,7 +62792,7 @@ _sfc_main$3.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/GenerateStudio.vue");
   return _sfc_setup$3 ? _sfc_setup$3(props, ctx) : void 0;
 };
-const __nuxt_component_0 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$3, [["__scopeId", "data-v-72079ebc"]]), { __name: "GenerateStudio" });
+const __nuxt_component_0 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$3, [["__scopeId", "data-v-abc8953e"]]), { __name: "GenerateStudio" });
 const _sfc_main$2 = /* @__PURE__ */ defineComponent({
   __name: "app",
   __ssrInlineRender: true,

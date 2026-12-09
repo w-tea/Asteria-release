@@ -70,6 +70,13 @@ def finalize_completed_batch(
         if path.is_symlink() or not path.resolve().is_relative_to(operation.output_root.resolve()):
             raise ValueError("image_check_candidate_outside_operation_root")
     image_format = operation.output_settings.image_format if operation.output_settings else "png"
+    if settings.get("color_mura_enabled") and result["status"] == "completed":
+        from app.services.color_mura import finish_images
+        primary = result.get("primary_outputs", [])
+        if any(item["path"] not in before for item in primary):
+            raise ValueError("image_check_final_output_manifest_invalid")
+        stages = finish_images(settings, primary, operation.output_root)
+        result = {**result, "enhancement_stages": [*result.get("enhancement_stages", []), *stages]}
     converted = apply_output_image_format(before, image_format)
     primary, mapped = remap_primary_outputs(result.get("primary_outputs", []), before, converted)
     if not mapped or not primary:

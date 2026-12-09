@@ -57,6 +57,8 @@ def managed_download_snapshot(
     }
     if requires_runtime_stop:
         snapshot["requires_runtime_stop"] = True
+    if spec.create_only:
+        snapshot["create_only"] = True
     return snapshot
 
 
@@ -231,8 +233,19 @@ class ManagedDownloadOperationExecutor:
             context.report_progress(downloaded, total, "bytes", phase="downloading")
             last_time, last_bytes = now, downloaded
 
+        options = {}
+        stage_root = self.temp_root
+        if snapshot.get("civitai") is True:
+            from app.services.civitai_download import open_model_file
+            options["opener"] = open_model_file
+            stage_root = spec.destination.parent / ".asteria-downloads"
+        elif snapshot.get("huggingface") is True:
+            from app.services.huggingface_catalog import open_model_file
+            options["opener"] = open_model_file
+            stage_root = spec.destination.parent / ".asteria-downloads"
         service = self.service_factory(
-            self.temp_root,
+            stage_root,
+            **options,
             progress_callback=progress,
             cancel_requested=lambda: context.cancel_requested,
             before_publish=self.runtime_stopper if requires_runtime_stop else None,
@@ -246,6 +259,14 @@ class ManagedDownloadOperationExecutor:
                 owner_id=context.operation.operation_id,
             ):
                 result = service.acquire(spec)
+                if snapshot.get("civitai") is True and snapshot.get("civitai_detector_archive") is True:
+                    from app.core.config import AppConfig
+                    from app.services.civitai_index import index_for
+                    from app.services.civitai_detector_archive import install_detector_archive
+                    install_detector_archive(spec.destination,spec.checksum_sha256,index_for(AppConfig()),service)
+            if snapshot.get("civitai") is True or snapshot.get("huggingface") is True:
+                from app.services.model_library_cache import clear_model_library_cache
+                clear_model_library_cache()
             completed_size = result.downloaded_bytes or spec.expected_size or bounded_size
             self.telemetry.update(
                 context.operation.operation_id,
@@ -295,7 +316,7 @@ class ManagedDownloadOperationExecutor:
                 eta=None,
                 state="failed",
             )
-            code = self._error_code(exc)
+            code = self._error_code(exc, civitai=snapshot.get("civitai") is True)
             raise OperationExecutionError(
                 code,
                 retryable=True,
@@ -320,6 +341,7 @@ class ManagedDownloadOperationExecutor:
                 else None
             ),
             kind=str(snapshot["kind"]),
+            create_only=snapshot.get("create_only") is True,
             strip_single_root=bool(snapshot.get("strip_single_root", False)),
             allow_unverified=bool(snapshot.get("allow_unverified", False)),
             require_https=bool(snapshot.get("require_https", False)),
@@ -338,8 +360,15 @@ class ManagedDownloadOperationExecutor:
             return 0
 
     @staticmethod
-    def _error_code(error: ManagedArtifactError) -> str:
+    def _error_code(error: ManagedArtifactError, *, civitai: bool = False) -> str:
         message = str(error)
+        if "destination already exists" in message:
+            return "model_destination_exists"
+        if "HTTP Error 401" in message or "HTTP Error 403" in message:
+            if civitai:
+                from app.services.civitai_download import download_denial_code
+                return download_denial_code()
+            return "model_download_access_denied"
         if "checksum" in message:
             return "managed_download_checksum_mismatch"
         if "size" in message:

@@ -4,6 +4,8 @@ name: Flux.1 txt2img
 mode: txt2img
 model_family: flux1
 fields:
+  color_mura_enabled: {type: boolean, default: false}
+  color_mura_strength: {type: enum, values: [weak, medium, strong], default: medium}
   flux_true_cfg: {type: number, default: 1.0}
   sag_enabled: {type: boolean, default: false}
   sag_scale: {type: number, default: 0.5}

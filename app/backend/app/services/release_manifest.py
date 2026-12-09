@@ -38,6 +38,9 @@ _MANDATORY_RUNTIME_IDS = {
     "comfyui-mmh3-ultimate-upscale",
 }
 _MANDATORY_MODEL_IDS = {
+    "part-mask-model-safetensors", "part-mask-config-json", "part-mask-preprocessor-config-json",
+    "part-mask-tokenizer-json", "part-mask-tokenizer-config-json", "part-mask-added-tokens-json",
+    "part-mask-special-tokens-map-json", "part-mask-vocab-txt", "part-mask-sam-vit-b-01ec64-pth",
     "realesrgan-x4plus",
     "esrgan-4x",
     "realesrgan-x4plus-anime6b",
@@ -51,6 +54,7 @@ _MANDATORY_MODEL_IDS = {
     "controlnet-openpose-dwpose",
 }
 _STARTER_ASSETS = {
+    "ben3-background-removal": (None, 431653403, "015cdaa68d4c49b190b8fa8746a10f49229f5ea4b2e6eea539b42bd79d9ee9f6"),
     "krea2-depth-control": (None, 861995928, "fb80547ed79b47c1e3fea7bb9d36297e3917b2115fab6700ca1501350f9f483c"),
     "moss-image-color-depth-control": (None, 313063368, "e5c0c3efd05e4269207a39de6005798f14c90c6687c89c54eaffe4b76c43a763"),
     "krea2-turbo-fp8": ("krea2", 13141730784, "eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1"),
@@ -401,7 +405,7 @@ def _validate_model_catalog_item(item: object) -> None:
         _validate_managed_source(item, require_commit_revision=False)
         if getattr(item, "size_bytes", None) != expected_size or getattr(item, "checksum_sha256", None) != expected_hash:
             raise ValueError("release catalog starter metadata changed")
-        if (expected_pack in {"anima", "anima-3.8b"} or item_id in {"krea2-turbo-fp8", "krea2-depth-control"}) and getattr(item, "requires_license_confirmation", None) is not True:
+        if (expected_pack in {"anima", "anima-3.8b"} or item_id in {"krea2-turbo-fp8", "krea2-depth-control", "ben3-background-removal"}) and getattr(item, "requires_license_confirmation", None) is not True:
             raise ValueError("release catalog model license confirmation is required")
         return
     if release_class == "development":

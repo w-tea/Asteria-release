@@ -16,6 +16,7 @@ from app.services.external_model_libraries import (
 from app.services.model_library import ModelLibrary, ModelLibraryScanner
 from app.services.model_library import ModelLibraryItem
 from app.services.model_fingerprints import ModelFingerprintService
+from app.services.civitai_supplements import apply_supplements
 
 
 @dataclass
@@ -138,7 +139,7 @@ def _scan_model_libraries(
     try:
         external = service.scan()
     except ExternalModelLibraryError:
-        return ModelLibrary(items=local_items, link_health=local.link_health, aliases=aliases)
+        return ModelLibrary(items=apply_supplements(config.data_dir, local_items), link_health=local.link_health, aliases=aliases)
     external_items = [
         ModelLibraryItem(
             type=item.model_type,
@@ -161,4 +162,4 @@ def _scan_model_libraries(
     ]
     items = [*local_items, *external_items]
     items.sort(key=lambda item: (item.type, item.name.casefold(), str(item.relative_path).casefold()))
-    return ModelLibrary(items=items, link_health=local.link_health, aliases=aliases)
+    return ModelLibrary(items=apply_supplements(config.data_dir, items), link_health=local.link_health, aliases=aliases)

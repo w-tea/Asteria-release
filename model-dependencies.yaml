@@ -1,4 +1,200 @@
 dependencies:
+  - id: part-mask-model-safetensors
+    label: "Grounding DINO tiny (model.safetensors)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: model.safetensors
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/model.safetensors, slot_id: null}
+    size_bytes: 689359096
+    checksum_sha256: 1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-config-json
+    label: "Grounding DINO tiny (config.json)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: config.json
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/config.json, slot_id: null}
+    size_bytes: 1644
+    checksum_sha256: eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-preprocessor-config-json
+    label: "Grounding DINO tiny (preprocessor_config.json)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: preprocessor_config.json
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/preprocessor_config.json, slot_id: null}
+    size_bytes: 457
+    checksum_sha256: 8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-tokenizer-json
+    label: "Grounding DINO tiny (tokenizer.json)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: tokenizer.json
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/tokenizer.json, slot_id: null}
+    size_bytes: 711396
+    checksum_sha256: d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-tokenizer-config-json
+    label: "Grounding DINO tiny (tokenizer_config.json)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: tokenizer_config.json
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/tokenizer_config.json, slot_id: null}
+    size_bytes: 1237
+    checksum_sha256: d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-added-tokens-json
+    label: "Grounding DINO tiny (added_tokens.json)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: added_tokens.json
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/added_tokens.json, slot_id: null}
+    size_bytes: 82
+    checksum_sha256: 909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-special-tokens-map-json
+    label: "Grounding DINO tiny (special_tokens_map.json)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: special_tokens_map.json
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/special_tokens_map.json, slot_id: null}
+    size_bytes: 125
+    checksum_sha256: b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-vocab-txt
+    label: "Grounding DINO tiny (vocab.txt)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: huggingface
+      filename: vocab.txt
+      revision: a2bb814dd30d776dcf7e30523b00659f4f141c71
+      url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt
+      verified_at: "2026-12-09"
+      provenance_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md
+    target: {relative_path: body_review/grounding-dino-tiny/vocab.txt, slot_id: null}
+    size_bytes: 231508
+    checksum_sha256: 07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/README.md, requires_confirmation: false}
+
+  - id: part-mask-sam-vit-b-01ec64-pth
+    label: "SAM ViT-B (sam_vit_b_01ec64.pth)"
+    profile: image_edit
+    type: segmentation
+    release_class: mandatory-feature
+    auto_install: true
+    source:
+      provider: direct
+      repo: facebookresearch/segment-anything
+      filename: sam_vit_b_01ec64.pth
+      revision: dca509fe793f601edb92606367a655c15ac00fdf
+      url: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
+      verified_at: "2026-12-09"
+      provenance_url: https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/README.md#model-checkpoints
+    target: {relative_path: sams/sam_vit_b_01ec64.pth, slot_id: null}
+    size_bytes: 375042383
+    checksum_sha256: ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912
+    repair_policy: replace-managed-component
+    license: {id: apache-2.0, url: https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/LICENSE, requires_confirmation: false}
+
+  - id: ben3-background-removal
+    label: BEN3 Background Removal
+    profile: image_edit
+    type: segmentation
+    release_class: optional-starter
+    selected_by_default: false
+    auto_install: false
+    source:
+      provider: huggingface
+      repo: StudioYebisu-ship-it/AlphaCut-maxxing-ONNX
+      filename: ben3-1024.onnx
+      revision: 4b95dcdb51caeb3fe01eab35a1a69029bf9a0ccc
+      url: https://huggingface.co/StudioYebisu-ship-it/AlphaCut-maxxing-ONNX/resolve/4b95dcdb51caeb3fe01eab35a1a69029bf9a0ccc/ben3-1024.onnx
+      verified_at: "2026-12-08"
+      provenance_url: https://huggingface.co/StudioYebisu-ship-it/AlphaCut-maxxing-ONNX/blob/4b95dcdb51caeb3fe01eab35a1a69029bf9a0ccc/README.md
+    target: {relative_path: background_removal/ben3-1024.onnx, slot_id: null}
+    size_bytes: 431653403
+    checksum_sha256: 015cdaa68d4c49b190b8fa8746a10f49229f5ea4b2e6eea539b42bd79d9ee9f6
+    repair_policy: replace-managed-component
+    license:
+      id: mit-and-dinov3
+      url: https://huggingface.co/StudioYebisu-ship-it/AlphaCut-maxxing-ONNX/blob/4b95dcdb51caeb3fe01eab35a1a69029bf9a0ccc/README.md
+      requires_confirmation: true
+
   - id: krea2-depth-control
     label: Krea 2 Depth Control
     profile: krea2

@@ -262,6 +262,8 @@ class Txt2ImgRequest(BaseModel):
     hires_distilled_cfg_scale: float = Field(default=0.0, allow_inf_nan=False)
     hires_keep_first_pass: bool = False
     record_enhancement_stages: bool = False
+    color_mura_enabled: bool = False
+    color_mura_strength: Literal["weak", "medium", "strong"] = "medium"
     record_making_video: bool = False
     record_branch_step: int | None = Field(default=None, ge=1, strict=True)
     record_word_masks: bool = False

@@ -13,9 +13,13 @@ from app.api.actions import router as actions_router
 from app.api.mcp_settings import router as mcp_settings_router
 from app.api.lan_settings import router as lan_settings_router
 from app.api.assets import router as assets_router
+from app.api.background_cutout import router as background_cutout_router
+from app.api.color_mura import router as color_mura_router
 from app.api.body_review import router as body_review_router
 from app.api.eagle import router as eagle_router
 from app.api.external_models import router as external_models_router
+from app.api.civitai import router as civitai_router
+from app.api.huggingface import router as huggingface_router
 from app.api.extensions import router as extensions_router
 from app.api.downloads import configure_download_operation_coordinator, router as downloads_router
 from app.api.discord import (
@@ -190,6 +194,8 @@ def create_app(*, config: AppConfig | None = None) -> FastAPI:
     app.include_router(merge_router)
     app.include_router(maintenance_router)
     app.include_router(assets_router)
+    app.include_router(background_cutout_router)
+    app.include_router(color_mura_router)
     app.include_router(body_review_router)
     app.include_router(filesystem_router)
     app.include_router(image_metadata_router)
@@ -214,6 +220,8 @@ def create_app(*, config: AppConfig | None = None) -> FastAPI:
     app.include_router(topaz_router)
     app.include_router(eagle_router)
     app.include_router(external_models_router)
+    app.include_router(civitai_router)
+    app.include_router(huggingface_router)
     app.include_router(extensions_router)
     app.include_router(downloads_router)
     app.include_router(discord_router)

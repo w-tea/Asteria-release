@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import stat
 import struct
+from app.services.model_description import plain
 
 
 COMFY_WEIGHT_EXTENSIONS = frozenset({".ckpt", ".pt", ".pt2", ".bin", ".pth", ".safetensors", ".pkl", ".sft"})
@@ -316,6 +317,8 @@ class ModelLibraryScanner:
             if isinstance(data, dict):
                 field_map = {
                     "ModelName": "display_name",
+                    "ModelDescription": "description",
+                    "Description": "description",
                     "BaseModel": "base_model",
                     "ModelType": "model_type",
                     "VersionName": "version_name",
@@ -324,7 +327,7 @@ class ModelLibraryScanner:
                 for source, target in field_map.items():
                     value = data.get(source)
                     if value is not None:
-                        metadata[target] = str(value)
+                        metadata[target] = plain(str(value)) if target == "description" else str(value)
                 trained_words = data.get("TrainedWords")
                 if isinstance(trained_words, list):
                     metadata["trained_words"] = ", ".join(str(item) for item in trained_words if item)

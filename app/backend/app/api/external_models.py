@@ -27,6 +27,7 @@ from app.services.external_model_libraries import (
     ExternalModelRoot,
 )
 from app.services.model_storage import resolve_model_root
+from app.services.civitai_index import schedule as schedule_ownership
 from app.services.model_library_cache import (
     clear_model_library_cache,
     refresh_model_library,
@@ -125,6 +126,7 @@ def import_external_model_libraries(
     except ExternalModelLibraryError as exc:
         raise _error(exc) from exc
     clear_model_library_cache()
+    schedule_ownership(AppConfig())
     return list_external_model_libraries()
 
 
@@ -141,6 +143,8 @@ def add_external_model_library(request: ExternalModelRootCreate) -> ExternalMode
     except ExternalModelLibraryError as exc:
         raise _error(exc) from exc
     clear_model_library_cache()
+    if root.enabled and root.path:
+        schedule_ownership(AppConfig(), root.path)
     return _root_response(root)
 
 
@@ -176,6 +180,8 @@ def update_external_model_library(
     except ExternalModelLibraryError as exc:
         raise _error(exc) from exc
     clear_model_library_cache()
+    if root.enabled and root.path:
+        schedule_ownership(AppConfig(), root.path)
     return _root_response(root)
 
 
@@ -189,6 +195,8 @@ def rebind_external_model_library(
     except ExternalModelLibraryError as exc:
         raise _error(exc) from exc
     clear_model_library_cache()
+    if root.enabled and root.path:
+        schedule_ownership(AppConfig(), root.path)
     return _root_response(root)
 
 
@@ -246,6 +254,7 @@ def rescan_external_model_libraries() -> ExternalModelRegistryResponse:
     config = AppConfig()
     model_root = resolve_model_root(data_dir=config.data_dir, fallback=config.model_dir)
     library = refresh_model_library(model_root)
+    schedule_ownership(config)
     migrate_persisted_model_references(
         config.data_dir,
         model_library_reference_candidates(library.items),

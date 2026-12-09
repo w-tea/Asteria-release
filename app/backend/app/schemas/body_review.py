@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-Part = Literal['person', 'head', 'arm', 'hand', 'torso', 'leg', 'foot']
+Part = Literal['person', 'face', 'head', 'arm', 'hand', 'torso', 'leg', 'foot']
 
 
 class CandidateBox(BaseModel):
@@ -25,7 +25,7 @@ class CandidateBox(BaseModel):
 class ReviewRequest(BaseModel):
     operation_id: str = Field(pattern=r'^[0-9a-f]{32}$')
     source_path: str = Field(min_length=1, max_length=4096)
-    parts: list[Part] = Field(default=['arm', 'hand', 'torso'], min_length=1, max_length=7)
+    parts: list[Part] = Field(default=['arm', 'hand', 'torso'], min_length=1, max_length=8)
 
 
 class ReviewSelection(BaseModel):
