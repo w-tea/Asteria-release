@@ -117,8 +117,8 @@ dependencies:
       provenance_url: bundled://asteria/merge-runtime/v1.2
     target:
       relative_path: custom_nodes/Asteria-Merge-Runtime
-    size_bytes: 52144
-    checksum_sha256: 6066f3d9f8c48471fdd090b8d59b30d45e4be545666dd2352a0a46dbd95ea9ab
+    size_bytes: 52888
+    checksum_sha256: da23156b5bb34540e8e25b4750ae0cabfdb0c8cb9b0fdc2805c39717be7c8927
     license:
       id: proprietary
       url: bundled://asteria/license

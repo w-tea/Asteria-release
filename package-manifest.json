@@ -3,8 +3,8 @@
   "product": "Asteria",
   "version": "1.2.3",
   "platform": "windows-x64",
-  "source_commit": "21b6aa0c77d62762515ce3afb165cc4f2feb9a46",
-  "build_timestamp_utc": "2026-12-19T06:40:41Z",
+  "source_commit": "641bcddf439feccee9bc46c120f0f10fe7a6381b",
+  "build_timestamp_utc": "2026-12-19T09:09:56Z",
   "files": [
     {
       "path": ".gitattributes",
@@ -1984,12 +1984,12 @@
     {
       "path": "app/frontend/public/_nuxt/builds/latest.json",
       "size_bytes": 71,
-      "sha256": "d40e55cf43cad7b11c79be466cacb2cbef652c874a844611eebd828b04cff34e"
+      "sha256": "9095a73acb70c45412c5570068276b1236dc088be79f1385a076d44616756df5"
     },
     {
-      "path": "app/frontend/public/_nuxt/builds/meta/7ba90dbb-382c-4eec-b13b-f6790a4265a9.json",
+      "path": "app/frontend/public/_nuxt/builds/meta/a100c0d5-741a-4135-9c0a-d93ebc09450a.json",
       "size_bytes": 88,
-      "sha256": "c77ce9fced33b33b08ac84798146ce8c8016e46d2bc0307a2fd32d8dee498826"
+      "sha256": "4ce9c334353668cf66087d49071c8cdbd0b91db069cd144af0b6716dba9812ba"
     },
     {
       "path": "app/frontend/public/_nuxt/entry.CP2sjVF3.css",
@@ -2164,7 +2164,7 @@
     {
       "path": "app/frontend/server/chunks/_/nitro.mjs",
       "size_bytes": 169520,
-      "sha256": "ca7757df7dafb02d2d7346a6b978efdd05abb61b67a75e097148796bb15cf99c"
+      "sha256": "83ec157225cea3279d8d1776f950aaa11c77e3f9a8cceb74fe46a6f97123f005"
     },
     {
       "path": "app/frontend/server/chunks/build/AdvancedStylesPanel-styles.Br3zh7eU.mjs",
@@ -3114,7 +3114,7 @@
     {
       "path": "app/frontend/server/chunks/build/styles.mjs",
       "size_bytes": 24867,
-      "sha256": "8b2b05a0deb0097af3a96fb6f337a088560d3c602175be6746f80827daa59959"
+      "sha256": "4d5da4eca8eecf1465406d6bfa828afe62a43363121cd14a88474b588ee12a39"
     },
     {
       "path": "app/frontend/server/chunks/routes/renderer.mjs",
@@ -4798,8 +4798,8 @@
     },
     {
       "path": "runtime-components/comfyui/Asteria-Merge-Runtime/nodes.py",
-      "size_bytes": 6899,
-      "sha256": "0790783b15c43dee299196ef9d0a70d8c244f6841229f8e992a4c5f6bfd73e44"
+      "size_bytes": 7643,
+      "sha256": "e983816a83994e07c066c135d9054d54555dabe691c07fb929512288f4766903"
     },
     {
       "path": "runtime-components/comfyui/Asteria-Native-Control/__init__.py",
@@ -4879,7 +4879,7 @@
     {
       "path": "runtime-dependencies.yaml",
       "size_bytes": 15347,
-      "sha256": "bc5ea7695d374767751a64db15630006580f1ff8b421fda935643a03f9d582fc"
+      "sha256": "b78b25d6619b3a5095f07fff7d3cf013069a5f9d99667aa24d427548b49d81dc"
     },
     {
       "path": "schemas/anima_txt2img.yaml",
