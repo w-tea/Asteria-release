@@ -48,6 +48,7 @@ AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音
 
 ### V1.2.3の主な不具合修正
 
+- **同じSeedでの画像生成：** SDXLで「Euler a」と「Automatic」を使うと、同じ設定でも初回と2回目以降で画像が変わることがありました。通常の画像生成とMerge XYZで、生成する順番によって各ステップのノイズ量が変わらないように修正しました。モデルを保存し直す必要はありません。
 - **Merge XYZの候補画像：** SDXLで同じSeed・同じ設定を使っても、モデルを保存してから生成すると候補画像と違う絵になることがありました。候補の生成時にも、プロンプト内の位置を表すCLIP-Lの重みにマージ結果を反映するよう修正しました。保存済みのモデルはそのまま使えます。更新前の候補を比較し直すには、「XYZ事前確認を生成」をもう一度押してください。
 - **Merge XYZの計算と保存：** 旧計算方式で候補を作るときも、モデルの保存時と同じ精度で計算します。SDXLで20個の層別重みを比較軸に指定した候補は、以前の履歴からもモデルとして保存できます。
 - **生成履歴・ZIP：** 画像の保存後に履歴への登録だけが失敗した場合は、再起動後に同じ履歴へ戻ります。再生成せずに、元の画像と設定のJSONをZIPに書き出せます。
@@ -451,6 +452,7 @@ See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for set
 
 ### Notable fixes in V1.2.3
 
+- **Generating with the same seed:** With Euler a and Automatic on SDXL, later images could differ from the first even with identical settings. In both regular generation and Merge XYZ, the noise schedule now stays consistent regardless of generation order. You don't need to save your models again.
 - **Merge XYZ candidate images:** An SDXL preview could differ from an image generated with the saved model, even with the same seed and settings. Previews now use the merged CLIP-L position weights. You can keep using your saved models. To compare earlier candidates again, select **Generate pre-check XYZ** to generate new previews.
 - **Merge XYZ calculations and saving:** Legacy calculations now use the same arithmetic precision for candidates and saved models. You can also save candidates from earlier runs that used 20 SDXL block weights on an axis.
 - **Generation history and ZIP export:** If an image is saved but its history entry cannot be finalized, restarting Asteria restores the same entry. You can export the original image and its settings JSON without generating it again.

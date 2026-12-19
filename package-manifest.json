@@ -3,8 +3,8 @@
   "product": "Asteria",
   "version": "1.2.3",
   "platform": "windows-x64",
-  "source_commit": "192ec812ccdc7085f73bd3de5a0e7797386983f6",
-  "build_timestamp_utc": "2026-12-19T10:01:09Z",
+  "source_commit": "95d2f9e918f985ff4426f10a8445555c5b5b9e31",
+  "build_timestamp_utc": "2026-12-19T14:50:42Z",
   "files": [
     {
       "path": ".gitattributes",
@@ -18,8 +18,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 92369,
-      "sha256": "8a9b0a8527611a076e52607c6e164a4d5bf9f4819138848de81c7acd20076ff8"
+      "size_bytes": 93052,
+      "sha256": "0c1de5351540e898d92efef33994dbc86465264d1706d53cac6ac84b4663365c"
     },
     {
       "path": "Repair-Asteria.cmd",
@@ -1967,34 +1967,34 @@
       "sha256": "a1dbe5fb43dc9308341cc39a74782e8aab3844e0001735e6903932bbf4f0800e"
     },
     {
-      "path": "app/frontend/public/_nuxt/4Dv9lpG4.js",
+      "path": "app/frontend/public/_nuxt/CGVM4g5B.js",
       "size_bytes": 3451,
-      "sha256": "5b67b35c07f963ebdf54278a1b3fd26eefbd8e48133da8ca8ffd1392f19d16a8"
+      "sha256": "fc51e857f9d32d1c359e93df1b82e2fcad80039abc1f42dd866e36992230dd9f"
     },
     {
-      "path": "app/frontend/public/_nuxt/BIrKPyKe.js",
-      "size_bytes": 2792370,
-      "sha256": "a9da74897bac5dbe4c587ab1547c1d0cac319ae22e4d83263723b14ac1c766ad"
+      "path": "app/frontend/public/_nuxt/C_Bfvavk.js",
+      "size_bytes": 2792546,
+      "sha256": "5080f118d9ae3f448cb300ed0f92bd803458d5a06eeb8ddce7dd4ffc1c6bd578"
     },
     {
-      "path": "app/frontend/public/_nuxt/Dr2icmU5.js",
+      "path": "app/frontend/public/_nuxt/EMh7L77W.js",
       "size_bytes": 9504,
-      "sha256": "a27923231aa9bda65a64453ece86045afac2bff02cd8c7903baa448922a91db3"
+      "sha256": "295f2ad0e3620bbcfcb69414f2b6bbd4fe60774123fa10cb09d74c022b26b4b7"
     },
     {
       "path": "app/frontend/public/_nuxt/builds/latest.json",
       "size_bytes": 71,
-      "sha256": "40f35d3d19caeb6e0007ba72d60dccf091abc46d6ba115722a4263f3df45d00a"
+      "sha256": "823ffbfd7aa522ba93d1ef23a1d86bee612c00823e3f1cf01e6997ca7b6ac1ab"
     },
     {
-      "path": "app/frontend/public/_nuxt/builds/meta/c35aa82e-bfc1-4c1a-b51b-f102abf42a44.json",
+      "path": "app/frontend/public/_nuxt/builds/meta/a86e6ad9-0eec-4a84-b673-28e5dd7d2b5e.json",
       "size_bytes": 88,
-      "sha256": "643d6864fc23f4548a5fe003d23c6c0b9c6d1912e2341b347a026b4b069bea6b"
+      "sha256": "daf4d071a2c445a2c52039f4ec20648959bfcf59e119d97256f7cfea1c040662"
     },
     {
-      "path": "app/frontend/public/_nuxt/entry.B2J-iZ_a.css",
+      "path": "app/frontend/public/_nuxt/entry.CwjmW1io.css",
       "size_bytes": 559420,
-      "sha256": "4d50f99db9d547738b60686eaf7f3f5cbb71d9c99802c6c0ae189e0ec992a0d1"
+      "sha256": "def3811dbed4701c5f256168938b71970f46c56b4bf31d5087087689a109789f"
     },
     {
       "path": "app/frontend/public/_nuxt/error-404.BBhU_iaz.css",
@@ -2164,7 +2164,7 @@
     {
       "path": "app/frontend/server/chunks/_/nitro.mjs",
       "size_bytes": 169520,
-      "sha256": "1e4cc5526436e8ecf5fabd88bed4aafeca130c06cd94fb5e7e616b1ed1ba9553"
+      "sha256": "9abae130e3187b737a279654bdb505d7fe3ce98f1cc38243b2ed35e032262f86"
     },
     {
       "path": "app/frontend/server/chunks/build/AdvancedStylesPanel-styles.Br3zh7eU.mjs",
@@ -2722,9 +2722,9 @@
       "sha256": "889f0a7194525263e5fd225f033c678a3cc1b51581b80216d1943f0a2c5acccb"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelMediaView-styles.DhE5J6bN.mjs",
+      "path": "app/frontend/server/chunks/build/ModelMediaView-styles.CuPsC9r2.mjs",
       "size_bytes": 4439,
-      "sha256": "301c6cca49d7895fb6fa6a9fde2eb123263cf0082df046073da1f2cb48731057"
+      "sha256": "6f4a2f74a8ec3d76b0f1afd6bcaa917c4c72d68185d6f3919b2808c729f884d7"
     },
     {
       "path": "app/frontend/server/chunks/build/ModelSettingsDrawer-styles.-kYsvOCl.mjs",
@@ -3084,7 +3084,7 @@
     {
       "path": "app/frontend/server/chunks/build/client.precomputed.mjs",
       "size_bytes": 3335,
-      "sha256": "51d5909f1f106928bfba2e4f2b4277938feb60f32967ed8f6a4496bb793213ed"
+      "sha256": "e284d141f83413fcc68f9c608c5c7c04872f016a9c21dbeacbf544da55b2b6df"
     },
     {
       "path": "app/frontend/server/chunks/build/error-404-7sJq_TfM.mjs",
@@ -3108,13 +3108,13 @@
     },
     {
       "path": "app/frontend/server/chunks/build/server.mjs",
-      "size_bytes": 4185161,
-      "sha256": "f9bcdec22d313be623d4392b7184a74292c777802f86b29281ddc59f43de9b0d"
+      "size_bytes": 4185449,
+      "sha256": "1aaedc082514f8f1f5ebd7702362efd2885660166b0958d07b5e71ec6178f625"
     },
     {
       "path": "app/frontend/server/chunks/build/styles.mjs",
       "size_bytes": 24867,
-      "sha256": "eb198aa7367caaf22521390bf55580d831405e403ca425db281825a29a286d3a"
+      "sha256": "242aa2664abbdf416993d90e50c343817b20a0bd3f2e49a826515813fcf0611d"
     },
     {
       "path": "app/frontend/server/chunks/routes/renderer.mjs",
@@ -4273,8 +4273,8 @@
     },
     {
       "path": "guides/ASSISTANT_MCP_LAN.md",
-      "size_bytes": 12992,
-      "sha256": "ae69912cc8b7570c1f5d55cf5ef34725c5f8fb92864c75c3f35f9e74bc09461e"
+      "size_bytes": 13085,
+      "sha256": "85ffef3f9cd2c504f480bf9030b360932c83554ad21d627a16333a8e7d0f81ce"
     },
     {
       "path": "guides/CREATIVE_WORKFLOWS.md",
@@ -4293,8 +4293,8 @@
     },
     {
       "path": "guides/IMAGE_CHECK.md",
-      "size_bytes": 9067,
-      "sha256": "34dc3fce154b8a839b6f08c335269316cfdfcf237748ca151c40070f2020b8fb"
+      "size_bytes": 9172,
+      "sha256": "17375f6c8c93447e047bdbf6b0b18ec203041900ef3f104ec4ea642aaacca171"
     },
     {
       "path": "guides/MEDIA_LIBRARY.md",
@@ -4303,8 +4303,8 @@
     },
     {
       "path": "guides/MODEL_LIBRARY.md",
-      "size_bytes": 6456,
-      "sha256": "92229da90fdc7c7e66c68616cd1876cb77e86f5c1e3d8588c792ea20f33360fd"
+      "size_bytes": 6489,
+      "sha256": "c13dfeed8f0e119c9957440b16f1abfe82c0dc8e32ab540f2d2db5e811bec3d0"
     },
     {
       "path": "guides/MUSIC_STUDIO.md",
@@ -4318,8 +4318,8 @@
     },
     {
       "path": "guides/QUICK_START.md",
-      "size_bytes": 19702,
-      "sha256": "babe37bc98ee291fba33f1f23dcc412afe2275c7f88b999b5d597b2e2df05527"
+      "size_bytes": 19901,
+      "sha256": "3aad8ec4596d6841cd1ccae56024761502cad336396fedd4657dfae712fe8a77"
     },
     {
       "path": "guides/VIDEO_STUDIO.md",
@@ -4563,8 +4563,8 @@
     },
     {
       "path": "mappings/sdxl_txt2img.yaml",
-      "size_bytes": 6099,
-      "sha256": "94f898dc46f36d83b908e0619d4d4c08c8801902a0e7a066fd4925ec4ecced1a"
+      "size_bytes": 6339,
+      "sha256": "d5d383ea161a6bd5512e9df97f5ddd6f3fed2f49e419848b29d11a518ae782b8"
     },
     {
       "path": "mappings/spatial-model-profiles.yaml",
@@ -4683,8 +4683,8 @@
     },
     {
       "path": "runtime-components/comfyui/Asteria-Generation-Stage/execution.py",
-      "size_bytes": 7102,
-      "sha256": "f7b169eede0a9f092e561e56c57da10ccf1da2fde47613ab46f79f5464a9fba6"
+      "size_bytes": 8372,
+      "sha256": "39dcc3de875997d5addbc24fd585b669e978f15e3f98471aaf98b1cd85b96944"
     },
     {
       "path": "runtime-components/comfyui/Asteria-Generation-Stage/flux_guidance.py",
@@ -4879,7 +4879,7 @@
     {
       "path": "runtime-dependencies.yaml",
       "size_bytes": 15347,
-      "sha256": "b78b25d6619b3a5095f07fff7d3cf013069a5f9d99667aa24d427548b49d81dc"
+      "sha256": "c54c475fe197a12aa58a15d0e86a1ff04c8e21265c8e3e3fd5f84f28789a87c5"
     },
     {
       "path": "schemas/anima_txt2img.yaml",

@@ -70,8 +70,8 @@ dependencies:
       provenance_url: bundled://asteria/generation-stage/v1
     target:
       relative_path: custom_nodes/Asteria-Generation-Stage
-    size_bytes: 111447
-    checksum_sha256: a7720d947f73efaf4d30eb608d409c8049097814e59180f51eaa3c4248d2910e
+    size_bytes: 112717
+    checksum_sha256: b4332ac0d5b9af21b2e47e424dcd773786e293d0181dabd61855c5a939fb48f6
     license:
       id: mit
       url: bundled://asteria/license

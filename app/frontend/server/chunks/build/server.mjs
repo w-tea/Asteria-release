@@ -4835,8 +4835,8 @@ const messages = {
   "imageEditor.cutRuntimeError": { en: "The image processing runtime is missing. Repair the Asteria installation.", ja: "画像処理に必要なプログラムが不足しています。Asteriaの修復を実行してください。" },
   "civitai.open": { en: "Search Civitai", ja: "Civitaiで探す" },
   "civitai.noImage": { en: "No preview", ja: "プレビューなし" },
-  "civitai.checkpointIntro": { en: "Search for checkpoints. Results show versions found in your model folders.", ja: "Checkpointを検索します。手元のフォルダーにある版は「所持済み」と表示されます。" },
-  "civitai.loraIntro": { en: "Search for LoRAs. Results show versions found in your model folders.", ja: "LoRAを検索します。手元のフォルダーにある版は「所持済み」と表示されます。" },
+  "civitai.checkpointIntro": { en: "Search for checkpoints. Results show versions found in your model folders.", ja: "Checkpointを検索します。すでに持っているファイルには「所持済み」と表示されます。" },
+  "civitai.loraIntro": { en: "Search for LoRAs. Results show versions found in your model folders.", ja: "LoRAを検索します。すでに持っているファイルには「所持済み」と表示されます。" },
   "civitai.site": { en: "Search site", ja: "検索先" },
   "civitai.searchBy": { en: "Search by", ja: "検索対象" },
   "civitai.name": { en: "Name", ja: "名前" },
@@ -4863,9 +4863,9 @@ const messages = {
   "modelMedia.localEmpty": { en: "No matching local models. Change the filter or search Civitai.", ja: "該当するモデルがありません。絞り込み条件を変えるか、Civitaiで探してください。" },
   "modelMedia.detail": { en: "Model details", ja: "モデルの詳細" },
   "modelMedia.close": { en: "Close details", ja: "詳細を閉じる" },
-  "modelMedia.version": { en: "Version", ja: "バージョン" },
+  "modelMedia.version": { en: "Version", ja: "Ver" },
   "modelMedia.file": { en: "File", ja: "ファイル" },
-  "modelMedia.noFile": { en: "No model files are listed for this version.", ja: "この版にはモデルファイルが掲載されていません。" },
+  "modelMedia.noFile": { en: "No model files are available to download.", ja: "ダウンロードできるモデルファイルがありません。" },
   "modelMedia.noHash": { en: "No SHA-256 is published for this file. Its contents cannot be verified.", ja: "このファイルには照合用のSHA-256が掲載されていないため、内容を確認して保存できません。" },
   "modelMedia.destination": { en: "Save to", ja: "保存先" },
   "modelMedia.website": { en: "View on Civitai", ja: "Civitaiの掲載ページ" },
@@ -4890,8 +4890,8 @@ const messages = {
   "modelInfo.loading": { en: "Importing…", ja: "取り込み中…" },
   "modelInfo.done": { en: "Model info is available in Local models.", ja: "「手元のモデル」に情報を反映しました。" },
   "modelInfo.partial": { en: "Thumbnail unavailable. Other available information was saved.", ja: "サムネイルを取得できませんでした。取得できた項目は保存しました。" },
-  "modelInfo.empty": { en: "No thumbnail, description or trigger words for this version.", ja: "この版には取り込めるサムネイル・説明・トリガーワードがありません。" },
-  "modelInfo.changed": { en: "The local file no longer matches this version. Refresh the model list.", ja: "手元のファイルと選んだ版が一致しません。モデル一覧を更新してください。" },
+  "modelInfo.empty": { en: "No thumbnail, description or trigger words for this version.", ja: "このVerには、取り込めるサムネイル、説明、トリガーワードがありません。" },
+  "modelInfo.changed": { en: "The local file no longer matches this version. Refresh the model list.", ja: "手元のファイルと選択したVerのファイルが一致しません。モデル一覧を更新してください。" },
   "modelInfo.failed": { en: "Could not load model info. Please try again.", ja: "モデル情報を取得できませんでした。もう一度お試しください。" },
   "modelInfo.words": { en: "Trigger words", ja: "トリガーワード" },
   "modelInfo.description": { en: "Description", ja: "説明" },
@@ -23746,12 +23746,12 @@ const workspaceHelp = {
         },
         {
           id: "library-civitai",
-          title: "Civitaiでモデルを探して生成に使う",
+          title: "Civitaiでモデルを探して使う",
           menuLabel: "Civitaiで探す",
           body: "生成の土台になるCheckpointのほか、LoRA、参照画像を使うControlNet、画像を拡大するモデルなどを探せます。モデルの種類によって、生成画面で使う場所が変わります。",
           steps: [
-            "「メディア」→「モデル」→「Civitaiで探す」を開きます。名前・タグで探すときは「検索先」でCivitai.comかCivitai Redを選びます。モデルのURLがあるときはそのまま貼って「検索」を押してください。URLに合ったサイトとバージョンが開きます。",
-            "カードを選び、詳細でバージョンとファイルを確認します。「所持済み」は手元に同じ内容のファイルがある印です。登録した外部フォルダーのファイルも、名前を変えていても照合されます。",
+            "「メディア」→「モデル」→「Civitaiで探す」を開きます。名前・タグで探すときは「検索先」でCivitai.comかCivitai Redを選びます。モデルのURLがあるときはそのまま貼って「検索」を押してください。検索先はURLから自動で判別します。URLにVerの指定があれば、そのVerが選ばれます。",
+            "カードを選び、詳細で「Ver」と「ファイル」を確認します。「所持済み」は手元に同じ内容のファイルがある印です。登録済みの外部フォルダーにあるファイルは、名前を変えていても見つかります。",
             "未所持のファイルは、表示された保存先を確認して「ダウンロード」を押します。所持済みならそのまま使えます。サムネイル・説明・トリガーワードだけ欲しい場合は「モデル情報だけ取り込む」を押します。",
             "Checkpointはモデルプロファイルを確認して「txt2imgで使う」を押すと生成画面に戻ります。LoRAは「生成に追加」を押します。色枠と「生成で選択中」「適用中」で確認できます。",
             "Embeddingは通常かネガティブの挿入先を選びます。VAEは「生成に使うVAEを変更」を押してもCheckpointは変わりません。ADetailerは検出方法を選び「ADetailerで使う」を押します。",
@@ -23775,13 +23775,14 @@ const workspaceHelp = {
         },
         {
           id: "library-huggingface",
-          title: "Hugging Faceでモデルの版を選ぶ",
+          title: "Hugging Faceでモデルファイルを選ぶ",
           menuLabel: "Hugging Faceで探す",
-          body: "同じモデルのページでも、FP8版とINT8版などは別々のファイルです。「所持済み 1 / 4」は、対象ファイル4個のうち1個が手元にあるという意味です。",
+          body: "同じモデルでも、FP8版とINT8版ではファイルが異なります。「所持済み 1 / 4」は、対象の4ファイルのうち1つが手元にあるという意味です。",
           steps: [
             "「メディア」→「モデル」→「Hugging Faceで探す」を開き、名前か配布ページのURLを入力して「検索」を押します。使いたいファイルのURLがあれば、直接貼って選べます。",
-            "カードを開いて「ファイル」を選びます。登録済みの外部フォルダーに同じ内容のファイルがあれば、改名していても「所持済み」と表示されます。",
-            "所持済みのCheckpointは「txt2imgで使う」を押し、生成画面で「生成」を押します。未所持なら、用途と保存先を確認して「ダウンロード」を押します。"
+            "モデルのカードを開き、「ファイル」を切り替えて所持状況を確認します。登録済みの外部フォルダーに同じ内容のファイルがあれば、名前を変えていても「所持済み」と表示されます。",
+            "手元にない場合は、用途と保存先を確認して「ダウンロード」を押します。",
+            "Checkpointを使う場合は「txt2imgで使う」を押し、生成画面で「生成」を押します。"
           ],
           items: ["公開ファイルにトークンは不要です。限定ファイルは配布元でアクセス権を確認し、「設定」→「外部連携」→「Hugging Faceのアクセストークン」に読み取りトークンを登録してください。"]
         },
@@ -41292,44 +41293,44 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
       _push(`<section${ssrRenderAttrs(mergeProps({
         class: "model-media",
         "aria-label": unref(t)("modelMedia.models")
-      }, _attrs))} data-v-1743486e><h1 data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.models"))}</h1><nav class="model-sources"${ssrRenderAttr("aria-label", unref(t)("modelMedia.source"))} data-v-1743486e><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "local")} data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.local"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "remote" && unref(site) !== "hf")} data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.find"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "remote" && unref(site) === "hf")} data-v-1743486e>${ssrInterpolate(unref(t)("hub.find"))}</button></nav><div class="model-toolbar" data-v-1743486e><form data-v-1743486e>`);
+      }, _attrs))} data-v-e44f1d83><h1 data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.models"))}</h1><nav class="model-sources"${ssrRenderAttr("aria-label", unref(t)("modelMedia.source"))} data-v-e44f1d83><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "local")} data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.local"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "remote" && unref(site) !== "hf")} data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.find"))}</button><button type="button"${ssrRenderAttr("aria-pressed", unref(source) === "remote" && unref(site) === "hf")} data-v-e44f1d83>${ssrInterpolate(unref(t)("hub.find"))}</button></nav><div class="model-toolbar" data-v-e44f1d83><form data-v-e44f1d83>`);
       if (unref(source) === "remote") {
-        _push(`<label class="search-site" data-v-1743486e>${ssrInterpolate(unref(t)("civitai.site"))}<select data-v-1743486e><option value="com" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "com") : ssrLooseEqual(unref(site), "com")) ? " selected" : ""}>Civitai.com</option><option value="red" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "red") : ssrLooseEqual(unref(site), "red")) ? " selected" : ""}>Civitai Red</option><option value="hf" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "hf") : ssrLooseEqual(unref(site), "hf")) ? " selected" : ""}>Hugging Face</option></select></label>`);
+        _push(`<label class="search-site" data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.site"))}<select data-v-e44f1d83><option value="com" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "com") : ssrLooseEqual(unref(site), "com")) ? " selected" : ""}>Civitai.com</option><option value="red" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "red") : ssrLooseEqual(unref(site), "red")) ? " selected" : ""}>Civitai Red</option><option value="hf" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(site)) ? ssrLooseContain(unref(site), "hf") : ssrLooseEqual(unref(site), "hf")) ? " selected" : ""}>Hugging Face</option></select></label>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(source) === "remote") {
-        _push(`<select${ssrRenderAttr("aria-label", unref(t)("civitai.searchBy"))} data-v-1743486e><option value="name" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(field)) ? ssrLooseContain(unref(field), "name") : ssrLooseEqual(unref(field), "name")) ? " selected" : ""}>${ssrInterpolate(unref(t)("civitai.name"))}</option><option value="tag" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(field)) ? ssrLooseContain(unref(field), "tag") : ssrLooseEqual(unref(field), "tag")) ? " selected" : ""}>${ssrInterpolate(unref(t)("civitai.tag"))}</option></select>`);
+        _push(`<select${ssrRenderAttr("aria-label", unref(t)("civitai.searchBy"))} data-v-e44f1d83><option value="name" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(field)) ? ssrLooseContain(unref(field), "name") : ssrLooseEqual(unref(field), "name")) ? " selected" : ""}>${ssrInterpolate(unref(t)("civitai.name"))}</option><option value="tag" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(field)) ? ssrLooseContain(unref(field), "tag") : ssrLooseEqual(unref(field), "tag")) ? " selected" : ""}>${ssrInterpolate(unref(t)("civitai.tag"))}</option></select>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<input${ssrRenderAttr("value", unref(query))} type="search"${ssrRenderAttr("aria-label", unref(t)("modelMedia.filter"))}${ssrRenderAttr("placeholder", unref(source) === "remote" ? unref(t)(unref(site) === "hf" ? "hub.term" : "civitai.term") : unref(t)("modelMedia.filter"))} data-v-1743486e>`);
+      _push(`<input${ssrRenderAttr("value", unref(query))} type="search"${ssrRenderAttr("aria-label", unref(t)("modelMedia.filter"))}${ssrRenderAttr("placeholder", unref(source) === "remote" ? unref(t)(unref(site) === "hf" ? "hub.term" : "civitai.term") : unref(t)("modelMedia.filter"))} data-v-e44f1d83>`);
       if (unref(source) === "remote") {
-        _push(`<button type="submit" data-v-1743486e>${ssrInterpolate(unref(t)("civitai.search"))}</button>`);
+        _push(`<button type="submit" data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.search"))}</button>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</form><div class="type-filter" data-v-1743486e><!--[-->`);
+      _push(`</form><div class="type-filter" data-v-e44f1d83><!--[-->`);
       ssrRenderList(options, (k) => {
-        _push(`<button type="button"${ssrRenderAttr("aria-pressed", unref(kind) === k)} data-v-1743486e>${ssrInterpolate(kindLabel(k))}</button>`);
+        _push(`<button type="button"${ssrRenderAttr("aria-pressed", unref(kind) === k)} data-v-e44f1d83>${ssrInterpolate(kindLabel(k))}</button>`);
       });
       _push(`<!--]--></div></div>`);
       if (unref(source) === "remote" && unref(gallery).error.value) {
-        _push(`<p role="alert" data-v-1743486e>${ssrInterpolate(unref(gallery).error.value)}</p>`);
+        _push(`<p role="alert" data-v-e44f1d83>${ssrInterpolate(unref(gallery).error.value)}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="${ssrRenderClass([{ inspecting: unref(local) || unref(remote) }, "model-columns"])}" data-v-1743486e><div class="model-list" data-v-1743486e><div class="model-grid" data-v-1743486e>`);
+      _push(`<div class="${ssrRenderClass([{ inspecting: unref(local) || unref(remote) }, "model-columns"])}" data-v-e44f1d83><div class="model-list" data-v-e44f1d83><div class="model-grid" data-v-e44f1d83>`);
       if (unref(source) === "local") {
         _push(`<!--[-->`);
         ssrRenderList(unref(localItems).slice(0, unref(limit)), (item) => {
-          _push(`<button type="button" class="${ssrRenderClass([{ used: unref(activePaths).has(normal(item.path)) }, "model-card"])}"${ssrRenderAttr("aria-expanded", unref(local)?.path === item.path)} data-v-1743486e><span class="cover" data-v-1743486e>`);
+          _push(`<button type="button" class="${ssrRenderClass([{ used: unref(activePaths).has(normal(item.path)) }, "model-card"])}"${ssrRenderAttr("aria-expanded", unref(local)?.path === item.path)} data-v-e44f1d83><span class="cover" data-v-e44f1d83>`);
           if (localThumb(item) && !unref(broken)[item.path]) {
-            _push(`<img${ssrRenderAttr("src", localThumb(item))} loading="lazy" alt="" data-v-1743486e>`);
+            _push(`<img${ssrRenderAttr("src", localThumb(item))} loading="lazy" alt="" data-v-e44f1d83>`);
           } else {
-            _push(`<span class="no-preview" data-v-1743486e>${ssrInterpolate(unref(t)("civitai.noImage"))}</span>`);
+            _push(`<span class="no-preview" data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.noImage"))}</span>`);
           }
-          _push(`<small data-v-1743486e>${ssrInterpolate(unref(assetLabels)[localKind(item.type)])}</small></span><span class="caption" data-v-1743486e><strong data-v-1743486e>${ssrInterpolate(item.metadata.display_name || item.name)}</strong><span data-v-1743486e>${ssrInterpolate(unref(activePaths).get(normal(item.path)) || (item.type === "lora" && unref(loraRowsByPath).has(normal(item.path)) ? unref(t)("modelMedia.off") : unref(t)("civitai.owned")))}</span></span></button>`);
+          _push(`<small data-v-e44f1d83>${ssrInterpolate(unref(assetLabels)[localKind(item.type)])}</small></span><span class="caption" data-v-e44f1d83><strong data-v-e44f1d83>${ssrInterpolate(item.metadata.display_name || item.name)}</strong><span data-v-e44f1d83>${ssrInterpolate(unref(activePaths).get(normal(item.path)) || (item.type === "lora" && unref(loraRowsByPath).has(normal(item.path)) ? unref(t)("modelMedia.off") : unref(t)("civitai.owned")))}</span></span></button>`);
         });
         _push(`<!--]-->`);
       } else {
@@ -41341,20 +41342,20 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
             class: ["model-card", { used: remoteActive(m) }],
             "data-civitai-id": m.id,
             "aria-expanded": unref(selected) === remoteKey(m)
-          }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, m.name)))} data-v-1743486e><span class="cover" data-v-1743486e>`);
+          }, ssrGetDirectiveProps(_ctx, _directive_asteria_tooltip, m.name)))} data-v-e44f1d83><span class="cover" data-v-e44f1d83>`);
           if (m.thumbnail && !unref(broken)[m.thumbnail]) {
-            _push(`<img${ssrRenderAttr("src", m.thumbnail)} loading="lazy" referrerpolicy="no-referrer" alt="" data-v-1743486e>`);
+            _push(`<img${ssrRenderAttr("src", m.thumbnail)} loading="lazy" referrerpolicy="no-referrer" alt="" data-v-e44f1d83>`);
           } else {
-            _push(`<span class="no-preview" data-v-1743486e>${ssrInterpolate(unref(t)("civitai.noImage"))}</span>`);
+            _push(`<span class="no-preview" data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.noImage"))}</span>`);
           }
-          _push(`<small data-v-1743486e>${ssrInterpolate(m.site === "hf" ? "Hugging Face" : kindLabel(m.kind))}</small></span><span class="caption" data-v-1743486e><strong data-v-1743486e>${ssrInterpolate(m.name)}</strong>`);
+          _push(`<small data-v-e44f1d83>${ssrInterpolate(m.site === "hf" ? "Hugging Face" : kindLabel(m.kind))}</small></span><span class="caption" data-v-e44f1d83><strong data-v-e44f1d83>${ssrInterpolate(m.name)}</strong>`);
           if (m.site === "hf") {
-            _push(`<span data-v-1743486e>${ssrInterpolate(ownedCount(m))}</span>`);
+            _push(`<span data-v-e44f1d83>${ssrInterpolate(ownedCount(m))}</span>`);
           } else {
             _push(`<!---->`);
           }
           if (m.site !== "hf" || remoteActive(m)) {
-            _push(`<span data-v-1743486e>${ssrInterpolate(remoteActive(m) || unref(t)("civitai." + unref(gallery).status(m)))}</span>`);
+            _push(`<span data-v-e44f1d83>${ssrInterpolate(remoteActive(m) || unref(t)("civitai." + unref(gallery).status(m)))}</span>`);
           } else {
             _push(`<!---->`);
           }
@@ -41364,80 +41365,85 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
       }
       _push(`</div>`);
       if (unref(source) === "local" && !unref(localItems).length) {
-        _push(`<p data-v-1743486e>${ssrInterpolate(unref(deps).loading ? unref(t)("civitai.loading") : unref(t)("modelMedia.localEmpty"))}</p>`);
+        _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(deps).loading ? unref(t)("civitai.loading") : unref(t)("modelMedia.localEmpty"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(source) === "remote" && unref(gallery).busy.value) {
-        _push(`<p role="status" data-v-1743486e>${ssrInterpolate(unref(t)("civitai.loading"))}</p>`);
+        _push(`<p role="status" data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.loading"))}</p>`);
       } else if (unref(source) === "remote" && !unref(gallery).items.value.length && !unref(gallery).error.value) {
-        _push(`<p data-v-1743486e>${ssrInterpolate(unref(t)("civitai.empty"))}</p>`);
+        _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.empty"))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(source) === "local" && unref(localItems).length > unref(limit)) {
-        _push(`<button data-v-1743486e>${ssrInterpolate(unref(t)("civitai.more"))}</button>`);
+        _push(`<button data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.more"))}</button>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(source) === "remote" && Object.values(unref(gallery).cursors.value).some(Boolean)) {
-        _push(`<button${ssrIncludeBooleanAttr(unref(gallery).busy.value) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("civitai.more"))}</button>`);
+        _push(`<button${ssrIncludeBooleanAttr(unref(gallery).busy.value) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.more"))}</button>`);
       } else {
         _push(`<!---->`);
       }
       _push(`</div>`);
       if (unref(local) || unref(remote)) {
-        _push(`<aside class="model-details" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("modelMedia.detail"))} data-v-1743486e><header data-v-1743486e><span data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.detail"))}</span><button type="button"${ssrRenderAttr("aria-label", unref(t)("modelMedia.close"))} data-v-1743486e>×</button></header><h2 data-v-1743486e>${ssrInterpolate(unref(remote)?.name || unref(local)?.metadata.display_name || unref(local)?.name)}</h2>`);
+        _push(`<aside class="model-details" tabindex="-1"${ssrRenderAttr("aria-label", unref(t)("modelMedia.detail"))} data-v-e44f1d83><header data-v-e44f1d83><span data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.detail"))}</span><button type="button"${ssrRenderAttr("aria-label", unref(t)("modelMedia.close"))} data-v-e44f1d83>×</button></header><h2 data-v-e44f1d83>${ssrInterpolate(unref(remote)?.name || unref(local)?.metadata.display_name || unref(local)?.name)}</h2>`);
         if (unref(remote)) {
-          _push(`<!--[--><label data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.version"))}<select data-v-1743486e><!--[-->`);
-          ssrRenderList(unref(remote).versions, (v) => {
-            _push(`<option${ssrRenderAttr("value", v.id)} data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(versionId)) ? ssrLooseContain(unref(versionId), v.id) : ssrLooseEqual(unref(versionId), v.id)) ? " selected" : ""}>${ssrInterpolate(v.name)}</option>`);
-          });
-          _push(`<!--]--></select></label>`);
+          _push(`<!--[-->`);
+          if (unref(remote).versions.length) {
+            _push(`<label data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.version"))}<select data-v-e44f1d83><!--[-->`);
+            ssrRenderList(unref(remote).versions, (v) => {
+              _push(`<option${ssrRenderAttr("value", v.id)} data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(versionId)) ? ssrLooseContain(unref(versionId), v.id) : ssrLooseEqual(unref(versionId), v.id)) ? " selected" : ""}>${ssrInterpolate(v.name)}</option>`);
+            });
+            _push(`<!--]--></select></label>`);
+          } else {
+            _push(`<!---->`);
+          }
           if (unref(version)?.files.length) {
-            _push(`<label data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.file"))}<select data-v-1743486e><!--[-->`);
+            _push(`<label data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.file"))}<select data-v-e44f1d83><!--[-->`);
             ssrRenderList(unref(version).files, (f, i) => {
-              _push(`<option${ssrRenderAttr("value", i)} data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(fileIndex)) ? ssrLooseContain(unref(fileIndex), i) : ssrLooseEqual(unref(fileIndex), i)) ? " selected" : ""}>${ssrInterpolate(f.name)}${ssrInterpolate(unref(isHub) ? " · " + unref(t)("civitai." + unref(gallery).fileStatus(unref(remote), f)) : "")}</option>`);
+              _push(`<option${ssrRenderAttr("value", i)} data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(fileIndex)) ? ssrLooseContain(unref(fileIndex), i) : ssrLooseEqual(unref(fileIndex), i)) ? " selected" : ""}>${ssrInterpolate(f.name)}${ssrInterpolate(unref(isHub) ? " · " + unref(t)("civitai." + unref(gallery).fileStatus(unref(remote), f)) : "")}</option>`);
             });
             _push(`<!--]--></select></label>`);
           } else {
             _push(`<!---->`);
           }
           if (!unref(file)) {
-            _push(`<p data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.noFile"))}</p>`);
+            _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.noFile"))}</p>`);
           } else {
             _push(`<!--[-->`);
             if (unref(file).bytes) {
-              _push(`<p data-v-1743486e>${ssrInterpolate(new Intl.NumberFormat(void 0, { maximumFractionDigits: 1 }).format(unref(file).bytes / 1048576))} MiB</p>`);
+              _push(`<p data-v-e44f1d83>${ssrInterpolate(new Intl.NumberFormat(void 0, { maximumFractionDigits: 1 }).format(unref(file).bytes / 1048576))} MiB</p>`);
             } else {
               _push(`<!---->`);
             }
             if (unref(matches).length) {
               _push(`<!--[-->`);
               ssrRenderList(unref(matches), (m) => {
-                _push(`<p data-v-1743486e>${ssrInterpolate(unref(t)("civitai.owned"))} · ${ssrInterpolate(m.library)}<br data-v-1743486e>${ssrInterpolate(m.path)}</p>`);
+                _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(t)("civitai.owned"))} · ${ssrInterpolate(m.library)}<br data-v-e44f1d83>${ssrInterpolate(m.path)}</p>`);
               });
               _push(`<!--]-->`);
             } else if (unref(remote).kind === "Detection" && /\.zip$/i.test(unref(file).name)) {
-              _push(`<p data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.detectorArchive"))}<br data-v-1743486e>${ssrInterpolate(unref(deps).storageRoot)}/${ssrInterpolate(unref(assetFolders)[unref(remote).kind])}/</p>`);
+              _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.detectorArchive"))}<br data-v-e44f1d83>${ssrInterpolate(unref(deps).storageRoot)}/${ssrInterpolate(unref(assetFolders)[unref(remote).kind])}/</p>`);
             } else if (unref(displayKind)) {
-              _push(`<p data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.destination"))}<br data-v-1743486e>${ssrInterpolate(unref(deps).storageRoot)}/${ssrInterpolate(unref(assetFolders)[unref(displayKind)])}/${ssrInterpolate(unref(isHub) ? unref(remote).id + "/" : "")}${ssrInterpolate(unref(file).name)}</p>`);
+              _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.destination"))}<br data-v-e44f1d83>${ssrInterpolate(unref(deps).storageRoot)}/${ssrInterpolate(unref(assetFolders)[unref(displayKind)])}/${ssrInterpolate(unref(isHub) ? unref(remote).id + "/" : "")}${ssrInterpolate(unref(file).name)}</p>`);
             } else {
               _push(`<!---->`);
             }
             if (unref(isHub) && !unref(applicable)) {
-              _push(`<label data-v-1743486e>${ssrInterpolate(unref(t)("hub.useAs"))}<select${ssrRenderAttr("value", unref(displayKind) || "")} data-v-1743486e><option value="" disabled data-v-1743486e>${ssrInterpolate(unref(t)("hub.chooseKind"))}</option><!--[-->`);
+              _push(`<label data-v-e44f1d83>${ssrInterpolate(unref(t)("hub.useAs"))}<select${ssrRenderAttr("value", unref(displayKind) || "")} data-v-e44f1d83><option value="" disabled data-v-e44f1d83>${ssrInterpolate(unref(t)("hub.chooseKind"))}</option><!--[-->`);
               ssrRenderList(unref(modelKinds), (k) => {
-                _push(`<option${ssrRenderAttr("value", k)} data-v-1743486e>${ssrInterpolate(kindLabel(k))}</option>`);
+                _push(`<option${ssrRenderAttr("value", k)} data-v-e44f1d83>${ssrInterpolate(kindLabel(k))}</option>`);
               });
               _push(`<!--]--></select></label>`);
             } else {
               _push(`<!---->`);
             }
             if (unref(matchedItems).length > 1) {
-              _push(`<label data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.localFile"))}<select${ssrRenderAttr("value", unref(applicable)?.path)} data-v-1743486e><!--[-->`);
+              _push(`<label data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.localFile"))}<select${ssrRenderAttr("value", unref(applicable)?.path)} data-v-e44f1d83><!--[-->`);
               ssrRenderList(unref(matchedItems), (item) => {
-                _push(`<option${ssrRenderAttr("value", item.path)} data-v-1743486e>${ssrInterpolate(item.path)}</option>`);
+                _push(`<option${ssrRenderAttr("value", item.path)} data-v-e44f1d83>${ssrInterpolate(item.path)}</option>`);
               });
               _push(`<!--]--></select></label>`);
             } else {
@@ -41446,16 +41452,16 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
             _push(`<!--]-->`);
           }
           if (unref(isHub)) {
-            _push(`<a${ssrRenderAttr("href", "https://huggingface.co/" + unref(remote).id + "/tree/" + unref(remote).revision)} target="_blank" rel="noopener noreferrer" data-v-1743486e>${ssrInterpolate(unref(t)("hub.website"))}</a>`);
+            _push(`<a${ssrRenderAttr("href", "https://huggingface.co/" + unref(remote).id + "/tree/" + unref(remote).revision)} target="_blank" rel="noopener noreferrer" data-v-e44f1d83>${ssrInterpolate(unref(t)("hub.website"))}</a>`);
           } else {
-            _push(`<a${ssrRenderAttr("href", "https://civitai." + unref(remote).site + "/models/" + unref(remote).id + "?modelVersionId=" + unref(versionId))} target="_blank" rel="noopener noreferrer" data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.website"))}</a>`);
+            _push(`<a${ssrRenderAttr("href", "https://civitai." + unref(remote).site + "/models/" + unref(remote).id + "?modelVersionId=" + unref(versionId))} target="_blank" rel="noopener noreferrer" data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.website"))}</a>`);
           }
           _push(`<!--]-->`);
         } else {
           _push(`<!---->`);
         }
         if (unref(local)) {
-          _push(`<p data-v-1743486e>${ssrInterpolate(unref(local).path)}</p>`);
+          _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(local).path)}</p>`);
         } else {
           _push(`<!---->`);
         }
@@ -41488,14 +41494,14 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
           _push(`<!---->`);
         }
         if (unref(applicable)?.metadata.trained_words || unref(applicable)?.metadata.description) {
-          _push(`<div class="model-notes" data-v-1743486e>`);
+          _push(`<div class="model-notes" data-v-e44f1d83>`);
           if (unref(applicable).metadata.trained_words) {
-            _push(`<p data-v-1743486e><strong data-v-1743486e>${ssrInterpolate(unref(t)("modelInfo.words"))}</strong><br data-v-1743486e>${ssrInterpolate(unref(applicable).metadata.trained_words)}</p>`);
+            _push(`<p data-v-e44f1d83><strong data-v-e44f1d83>${ssrInterpolate(unref(t)("modelInfo.words"))}</strong><br data-v-e44f1d83>${ssrInterpolate(unref(applicable).metadata.trained_words)}</p>`);
           } else {
             _push(`<!---->`);
           }
           if (unref(applicable).metadata.description) {
-            _push(`<details data-v-1743486e><summary data-v-1743486e>${ssrInterpolate(unref(t)("modelInfo.description"))}</summary><p data-v-1743486e>${ssrInterpolate(unref(applicable).metadata.description)}</p></details>`);
+            _push(`<details data-v-e44f1d83><summary data-v-e44f1d83>${ssrInterpolate(unref(t)("modelInfo.description"))}</summary><p data-v-e44f1d83>${ssrInterpolate(unref(applicable).metadata.description)}</p></details>`);
           } else {
             _push(`<!---->`);
           }
@@ -41504,40 +41510,40 @@ const _sfc_main$1h = /* @__PURE__ */ defineComponent({
           _push(`<!---->`);
         }
         if (unref(applicable)?.type === "checkpoint") {
-          _push(`<label data-v-1743486e>${ssrInterpolate(unref(t)("modelSettings.modelProfile"))}<select data-v-1743486e><!--[-->`);
+          _push(`<label data-v-e44f1d83>${ssrInterpolate(unref(t)("modelSettings.modelProfile"))}<select data-v-e44f1d83><!--[-->`);
           ssrRenderList(unref(profileOptions), (p) => {
-            _push(`<option${ssrRenderAttr("value", p.id)} data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(chosenProfile)) ? ssrLooseContain(unref(chosenProfile), p.id) : ssrLooseEqual(unref(chosenProfile), p.id)) ? " selected" : ""}>${ssrInterpolate(p.label)}</option>`);
+            _push(`<option${ssrRenderAttr("value", p.id)} data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(chosenProfile)) ? ssrLooseContain(unref(chosenProfile), p.id) : ssrLooseEqual(unref(chosenProfile), p.id)) ? " selected" : ""}>${ssrInterpolate(p.label)}</option>`);
           });
           _push(`<!--]--></select></label>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(displayKind) === "TextualInversion") {
-          _push(`<!--[--><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button>`);
+          _push(`<!--[--><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("promptAssets.insertToPrompt"))}</button>`);
           if (unref(negativePromptRuntimeSupport)(unref(generation).profile)) {
-            _push(`<button${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
+            _push(`<button${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("promptAssets.insertToNegative"))}</button>`);
           } else {
             _push(`<!---->`);
           }
           _push(`<!--]-->`);
         } else if (unref(displayKind) === "VAE") {
-          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(deps).selectedProfile(unref(generation).profile)?.model_slots.some((s) => s.id === "vae")) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.useVae"))}</button>`);
+          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(deps).selectedProfile(unref(generation).profile)?.model_slots.some((s) => s.id === "vae")) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.useVae"))}</button>`);
         } else if (unref(displayKind) === "Upscaler") {
-          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.useUpscaler"))}</button>`);
+          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying)) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.useUpscaler"))}</button>`);
         } else if (unref(displayKind) === "Controlnet") {
-          _push(`<!--[--><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(canControl)) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.useControl"))}</button><small data-v-1743486e>${ssrInterpolate(unref(canControl) ? unref(t)("modelMedia.controlImage") : unref(t)("modelMedia.controlProfile"))}</small><!--]-->`);
+          _push(`<!--[--><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(canControl)) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.useControl"))}</button><small data-v-e44f1d83>${ssrInterpolate(unref(canControl) ? unref(t)("modelMedia.controlImage") : unref(t)("modelMedia.controlProfile"))}</small><!--]-->`);
         } else if (unref(displayKind) === "Detection") {
-          _push(`<!--[--><label data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.detectorType"))}<select data-v-1743486e><option value="bbox" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(detectorFamily)) ? ssrLooseContain(unref(detectorFamily), "bbox") : ssrLooseEqual(unref(detectorFamily), "bbox")) ? " selected" : ""}>${ssrInterpolate(unref(t)("modelMedia.bbox"))}</option><option value="segm" data-v-1743486e${ssrIncludeBooleanAttr(Array.isArray(unref(detectorFamily)) ? ssrLooseContain(unref(detectorFamily), "segm") : ssrLooseEqual(unref(detectorFamily), "segm")) ? " selected" : ""}>${ssrInterpolate(unref(t)("modelMedia.segm"))}</option></select></label><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(canDetail)) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(t)("modelMedia.useDetailer"))}</button><!--]-->`);
+          _push(`<!--[--><label data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.detectorType"))}<select data-v-e44f1d83><option value="bbox" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(detectorFamily)) ? ssrLooseContain(unref(detectorFamily), "bbox") : ssrLooseEqual(unref(detectorFamily), "bbox")) ? " selected" : ""}>${ssrInterpolate(unref(t)("modelMedia.bbox"))}</option><option value="segm" data-v-e44f1d83${ssrIncludeBooleanAttr(Array.isArray(unref(detectorFamily)) ? ssrLooseContain(unref(detectorFamily), "segm") : ssrLooseEqual(unref(detectorFamily), "segm")) ? " selected" : ""}>${ssrInterpolate(unref(t)("modelMedia.segm"))}</option></select></label><button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || !unref(canDetail)) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(t)("modelMedia.useDetailer"))}</button><!--]-->`);
         } else {
-          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || unref(applicable).type === "checkpoint" && !unref(chosenProfile) || unref(applicable).type === "lora" && !!unref(activePaths).get(normal(unref(applicable).path))) ? " disabled" : ""} data-v-1743486e>${ssrInterpolate(unref(displayKind) === "LORA" ? unref(applicable) && unref(activePaths).has(normal(unref(applicable).path)) ? unref(activePaths).get(normal(unref(applicable).path)) : unref(t)("modelMedia.add") : unref(t)("modelMedia.use"))}</button>`);
+          _push(`<button class="use-model"${ssrIncludeBooleanAttr(!unref(applicable) || unref(applying) || unref(applicable).type === "checkpoint" && !unref(chosenProfile) || unref(applicable).type === "lora" && !!unref(activePaths).get(normal(unref(applicable).path))) ? " disabled" : ""} data-v-e44f1d83>${ssrInterpolate(unref(displayKind) === "LORA" ? unref(applicable) && unref(activePaths).has(normal(unref(applicable).path)) ? unref(activePaths).get(normal(unref(applicable).path)) : unref(t)("modelMedia.add") : unref(t)("modelMedia.use"))}</button>`);
         }
-        if (unref(remote) && !unref(applicable)) {
-          _push(`<p data-v-1743486e>${ssrInterpolate(unref(matches).length ? unref(t)("modelMedia.shadowed") : unref(t)("modelMedia.after"))}</p>`);
+        if (unref(remote) && unref(file) && !unref(applicable)) {
+          _push(`<p data-v-e44f1d83>${ssrInterpolate(unref(matches).length ? unref(t)("modelMedia.shadowed") : unref(t)("modelMedia.after"))}</p>`);
         } else {
           _push(`<!---->`);
         }
         if (unref(failure)) {
-          _push(`<p role="alert" data-v-1743486e>${ssrInterpolate(unref(failure))}</p>`);
+          _push(`<p role="alert" data-v-e44f1d83>${ssrInterpolate(unref(failure))}</p>`);
         } else {
           _push(`<!---->`);
         }
@@ -41555,7 +41561,7 @@ _sfc_main$1h.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/library/ModelMediaView.vue");
   return _sfc_setup$1h ? _sfc_setup$1h(props, ctx) : void 0;
 };
-const ModelMediaView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1h, [["__scopeId", "data-v-1743486e"]]), { __name: "StudioLibraryModelMediaView" });
+const ModelMediaView = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$1h, [["__scopeId", "data-v-e44f1d83"]]), { __name: "StudioLibraryModelMediaView" });
 const canonicalDraft = (draft) => ({
   dataset_id: draft.dataset_id,
   dataset_updated_at: draft.dataset_updated_at,

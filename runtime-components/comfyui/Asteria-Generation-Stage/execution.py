@@ -125,19 +125,42 @@ class SamplingCapture:
                 'truncated': self.previous_truncated}
 
 
+def _stable_schedule(schedule, discrete):
+    """Keep native discrete sigma interpolation identical on cold and warm runs."""
+    if (not isinstance(schedule, discrete)
+            or getattr(schedule.sigma, '__func__', None) is not discrete.sigma
+            or getattr(schedule.sigma, '__self__', None) is not schedule):
+        return schedule
+    # Comfy moves the cached model (including its schedule buffers) to the GPU.
+    # A CPU copy alone would move with it on the next render. Bind only sigma()
+    # to a separate CPU lookup, not a child module, so the sampler still uses
+    # the native calculation and timestep() can run on the denoiser's device.
+    prepared = deepcopy(schedule)
+    prepared.sigma = deepcopy(schedule).cpu().sigma
+    return prepared
+
+
 class AsteriaSamplingReceiptModel:
     @classmethod
     def INPUT_TYPES(cls):
-        return {'required': {'model': ('MODEL',)}}
+        # Same model, different sampler stages: each needs its own capture,
+        # including when Comfy reuses the result of a previous generation.
+        return {'required': {'model': ('MODEL',)}, 'hidden': {'unique_id': 'UNIQUE_ID'}}
 
     RETURN_TYPES = ('MODEL', 'ASTERIA_SAMPLING_CAPTURE')
     FUNCTION = 'attach'
     CATEGORY = 'Asteria/internal'
 
-    def attach(self, model):
+    def attach(self, model, unique_id=None):
         import comfy.patcher_extension
+        from comfy.model_sampling import ModelSamplingDiscrete
+
         capture = SamplingCapture()
         result = model.clone()
+        schedule = model.get_model_object('model_sampling')
+        prepared = _stable_schedule(schedule, ModelSamplingDiscrete)
+        if prepared is not schedule:
+            result.add_object_patch('model_sampling', prepared)
         result.add_wrapper_with_key(comfy.patcher_extension.WrappersMP.OUTER_SAMPLE,
                                     'asteria_sampling_receipt', capture.sample)
         result.add_wrapper_with_key(comfy.patcher_extension.WrappersMP.SAMPLER_SAMPLE,
