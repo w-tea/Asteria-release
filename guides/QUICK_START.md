@@ -35,12 +35,18 @@
 
 「体の部位を検出・選択」と複数画像の部位比較では、検出候補を自分で確認できます。人体の正常性や部位の所属は判定しません。操作方法は[制作支援ガイド](CREATIVE_WORKFLOWS.md)を確認してください。
 
+#### Hugging Faceでモデルを探して使う
+
+1. 「メディア」→「モデル」→「Hugging Faceで探す」を開き、モデル名かURLを入力して「検索」を押します。
+2. モデルのカードを開き、「ファイル」から使いたいファイルを選びます。「所持済み 1 / 4」なら、対象の4ファイルのうち1つが手元にあります。FP8版とINT8版は別々に確認できます。
+3. 手元にない場合は、保存先を確認して「ダウンロード」を押します。すでに持っているファイルはそのまま使えます。Checkpointなら「txt2imgで使う」、LoRAなら「生成に追加」を押します。
+
+閲覧に許可が必要なモデルについては、[ファイルの選び方とアクセストークンの設定](MODEL_LIBRARY.md#hugging-faceで探す)を参照してください。
+
 #### Civitaiで探して生成に使う
 
-Hugging Faceを使う場合は、同じ「メディア」→「モデル」の「Hugging Faceで探す」で名前またはURLを検索します。カードの「所持済み」はページ内の**ファイル数**です。詳細で使いたい版を選び、手元にあれば「txt2imgで使う」などの用途別ボタンを押します。[ファイルの選び方と限定モデルの設定](MODEL_LIBRARY.md#hugging-faceで探す)
-
-1. 「メディア」→「モデル」→「Civitaiで探す」を開きます。モデルの種類を選び、名前・タグで探すときは「検索先」を選びます（初期値はCivitai.com）。Civitai Redも同じキーで使えます。モデルのURLを貼って「検索」を押した場合は、URLのサイトと指定したバージョンが使われます。
-2. カードを選び、詳細でバージョンとファイルを確認します。「所持済み」は、手元に一致するファイルがある印です。登録した外部フォルダーのファイルは、改名していても対象です。未所持なら表示された保存先を確認し、「ダウンロード」を押します。
+1. 「メディア」→「モデル」→「Civitaiで探す」を開きます。モデルの種類を選び、名前・タグで探すときは「検索先」を選びます（初期値はCivitai.com）。Civitai Redも同じキーで使えます。モデルのURLで検索すると、検索先は自動で切り替わります。URLにVerの指定があれば、そのVerが選ばれます。
+2. カードを選び、詳細でモデルのVerとファイル名を確認します。「所持済み」は、手元に一致するファイルがある印です。登録した外部フォルダーのファイルは、改名していても対象です。未所持なら表示された保存先を確認し、「ダウンロード」を押します。
 3. Checkpointはモデルプロファイルを確認して「txt2imgで使う」、LoRAは「生成に追加」を押します。カードの色枠と「生成で選択中」「適用中」が目印です。ダウンロードや選択だけでは生成は始まりません。
 4. Embeddingは「プロンプトへ挿入」か「ネガティブプロンプトへ挿入」を選びます。VAEは「生成に使うVAEを変更」、検出器は検出方法を選んで「ADetailerで使う」を押します。検出器のZIPではモデルだけが取り込まれ、複数あれば「使用するファイル」で選べます。
 5. ControlNetは「ControlNetで使う」を押し、生成画面の「生成設定を開く」→「ControlNet」で参照画像を選びます。拡大モデルは「Hires.fixで使う」を押すとHires.fixが有効になります。「生成設定を開く」→「Hires.fix」で倍率を調整できます。
@@ -69,9 +75,16 @@ LoRA学習では画像とキャプションを用意し、学習内容を確認�
 
 ![LoRA学習の入力と保存済み実行履歴を確認する画面](images/lora-training-dark-ja.jpg)
 
-「マージ」でモデルやフォルダーの名前を検索し、計算方式・比率・出力名を確認して「マージを実行」を押します。V1.2.3では画面に表示されている設定を使うので、レシピを先に保存する必要はありません。実行しても元のレシピは変わりません。設定を繰り返し使いたいときは、レシピを別途保存してください。
+#### モデルをマージする
 
-プレビューや比較を使い、生成画像で結果を判断してください。以下は設定画面の例であり、Merge結果の品質を示す画像ではありません。
+「マージ」でモデル名やフォルダー名を検索し、組み合わせるモデルを選びます。
+
+- **保存前にSDXLの配合を比べる：** 「候補スタジオ」の「比較軸」で比べたい項目と値を指定し、「XYZ事前確認を生成」を押します。
+- **モデルを保存する：** 計算方式・比率・出力名を確認して「マージを実行」を押します。V1.2.3ではレシピを先に保存する必要はありません。実行しても元のレシピは変わりません。設定を繰り返し使う場合は、レシピを別途保存してください。
+
+更新前の候補画像は自動では変わりません。保存済みのモデルと比べるときは、プロンプト・Seed・生成設定をそろえて候補画像を作り直してください。モデルを保存し直す必要はありません。
+
+以下は設定画面の例です。マージの結果は実際に生成した画像で確認してください。
 
 ![Merge Studioでモデルと計算方法を選ぶ画面](images/merge-dark-ja.jpg)
 
@@ -120,9 +133,15 @@ Open Media to browse images, video and audio. Select an image card to see its pr
 
 Detect and select body parts and same-part comparison show detection candidates for your inspection, not anatomical correctness or ownership judgments. See [Creative workflows](CREATIVE_WORKFLOWS.md) for the controls.
 
-#### Find a Civitai model and use it
+#### Find a Hugging Face model and use it
 
-For Hugging Face, select **Media → Models → Search Hugging Face**, then enter a name or paste a repository or file URL. The **Owned** count refers to individual files. Select the exact variant, then use the action for that file type, such as **Use in txt2img**. For restricted files, save a read token under **Settings → Integrations → Hugging Face access token**.
+1. Open **Media → Models → Search Hugging Face**. Enter a model name or paste a repository or file URL, then select **Search**.
+2. Open the model card and choose a file. **Owned 1 / 4** means you have one of the four eligible files. Asteria checks FP8 and INT8 files separately.
+3. If you don't have the file, check the destination and select **Download**. You can use an existing copy directly. Choose **Use in txt2img** for a checkpoint or **Add LoRA to generation** for a LoRA.
+
+For restricted files, request access from the publisher if needed and save a read token under **Settings → Integrations → Hugging Face access token**.
+
+#### Find a Civitai model and use it
 
 1. Open **Media → Models → Search Civitai** and choose the resource type. For names and tags, choose a **Search site** (Civitai.com by default). Civitai Red uses the same API key. Alternatively, paste a model URL and select **Search** to use the site and version in the link.
 2. Select a card, then check the version and file in its details. **Owned** means a matching file is already on your PC, including renamed files in registered external folders. For a file you do not own, check the displayed destination and select **Download**.
@@ -154,9 +173,16 @@ Prepare images and captions in LoRA Training, inspect the configuration, then ex
 
 ![LoRA Training inputs and previously saved run history](images/lora-training-dark-ja.jpg)
 
-In Merge, search by model or folder name, review the method, ratio and output name, then choose Run merge. In V1.2.3 it uses the settings on screen; you do not need to save a recipe first. Running a merge leaves the original recipe unchanged. Save the recipe separately to reuse your settings later.
+#### Merge models
 
-Judge the result using generated images and comparisons. The screenshot shows configuration, not evidence of merge quality.
+In **Merge**, search by model or folder name and select the models to combine.
+
+- **Compare SDXL blends before saving:** In **Candidate Studio → Comparison axes**, choose the setting and values to compare, then select **Generate pre-check XYZ**.
+- **Save a model:** Review the method, ratio and output name, then choose **Run merge**. In V1.2.3 you do not need to save a recipe first. Running a merge leaves the original recipe unchanged. Save the recipe separately to reuse your settings later.
+
+Updating Asteria does not change earlier previews. To compare them with a saved model, generate new previews using the same prompt, seed and generation settings. You don't need to save the model again.
+
+The screenshot shows the settings. Judge the merge by the images you generate.
 
 ![Merge Studio model selection and calculation settings](images/merge-dark-ja.jpg)
 

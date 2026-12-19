@@ -29,17 +29,17 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、
 
 > 描写位置を指定する配置機能はV1.2.0から利用できません。通常の生成と、ポジティブプロンプトをベース・キャラクター・詳細に分ける項目別入力は引き続き使えます。過去の配置付き設定を再利用すると、文章は対応する欄へ戻ります。位置は引き継がず、元の履歴や画像は変更しません。
 
-### V1.2.3で増える使い方
+### V1.2.3の新機能と改善点
 
-- **Hugging Faceで使いたい版を選ぶ：** 「メディア」→「モデル」で名前やURLを検索できます。「所持済み 1 / 4」なら、対象ファイル4個のうち手元にあるのは1個です。FP8版を持っていてもINT8版が所持済みになることはありません。外部フォルダーにある同一ファイルは、改名していても取り直さずに使えます。[ファイルの選び方](guides/MODEL_LIBRARY.md#hugging-faceで探す)
+- **Hugging Faceでモデルを探して使う：** 「メディア」→「モデル」でモデル名やURLを検索し、使うファイルを選べます。同じモデルでも、FP8版とINT8版は別々のファイルとして扱います。「所持済み 1 / 4」は、対象の4ファイルのうち1つが手元にあるという意味です。登録した外部フォルダーに同じファイルがあれば、名前を変えていてもダウンロードし直す必要はありません。[ファイルの選び方](guides/MODEL_LIBRARY.md#hugging-faceで探す)
 - **Civitaiでモデルを探して使う：** 「メディア」→「モデル」でCivitai.comまたはCivitai Redを選び、Checkpoint・LoRA・Embedding・VAE・ADetailerの検出モデル・ControlNet・アップスケーラーを検索できます。モデルのURLを貼ると検索先は自動で切り替わります。登録した外部フォルダーに同じファイルがあれば、名前を変えていても「所持済み」と表示されます。未所持ならダウンロードして生成に使えます。所持済みなら、モデル本体を取り直さず説明やサムネイルだけを取り込めます。取得にアカウントが必要な場合は、「設定」→「外部連携」に両サイト共通のAPIキーを登録します。[検索から生成まで](guides/QUICK_START.md#civitaiで探して生成に使う)
 - **背景を透明にする：** 「画像編集」→「入力画像」→「背景を透過」で被写体を切り抜きます。元画像を残して透過PNGを保存するほか、被写体の形を編集用マスクに使えます。[背景透過の手順](guides/QUICK_START.md#背景を透過する)
 - **肌や服の細かな色ムラを整える：** 同じ色に塗られた面の細かな色のばらつきをなじませます。生成時は自動適用のオン・オフと弱・中・強を選べます。画像編集では、服だけなどマスクで塗った範囲に適用できます。[生成時の設定](guides/QUICK_START.md#生成後に色ムラを整える)・[部分補正の手順](guides/QUICK_START.md#画像の一部だけ色ムラを整える)
 
 - **生成結果を見比べて調整する：** 服や背景の明暗を変えたいときはFreeU V2、CFGを上げて色が濃くなりすぎたときはAPG、拡大後の細部を描き直したいときはHiWaveを試せます。[人物作例で見る生成オプション6種](guides/GENERATION_ADJUSTMENTS.md)では、SAG・ReGA・SSGも含めて、同じSeedで何が変わったかとモデル別の注意点を紹介します。
 
-- **会話で作る：** Asteriaの「AIチャット」で、ローカルAIやAPI接続先に「青い花の水彩画を1枚」のように頼めます。結果を見ながら画像の一部を塗って変更を頼んだり、保存済みの動画や音楽を会話で開いたりできます。
-- **ほかの端末から使う：** 同じネットワークの別PC・スマートフォン・タブレットで、普段と同じAsteriaの全画面を使えます。初回はQRコードか登録用URLでブラウザーを登録します。処理はAsteriaを起動しているPCで行います。
+- **AIチャットで画像を作る：** 「青い花の水彩画を1枚」のように、PC上のAIやAPIで接続したAIに頼めます。画像の一部を塗って、その部分だけ描き直すように頼むこともできます。保存済みの動画や音楽も会話の中で開けます。
+- **ほかの端末から使う：** 同じネットワークにつながっている別のPCやスマートフォン、タブレットから、Asteriaの全機能を使えます。初回はQRコードか登録用URLでブラウザーを登録します。生成などの処理は、Asteriaを起動しているPCで実行します。
 - **普段のチャットから操作する：** MCP対応の外部AIクライアントを、自分のPCで起動したAsteriaにつなげます。MCP機能は本体に含まれます。共用サーバーへの登録や、自分でサーバーを開発する作業は不要です。Web版のチャットから使う場合だけ、認証付きの接続を別に用意します。
 
 AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音楽の生成、保存済み作品の確認などです。LoRA学習やモデルマージは、PCまたはLANの通常画面から行います。マージでは、レシピを先に保存しなくても、画面の設定で「マージを実行」できます。
@@ -48,8 +48,8 @@ AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音
 
 ### V1.2.3の主な不具合修正
 
-- **Merge XYZ**：旧計算方式で候補を作るときも、モデルの保存時と同じ精度で計算します。SDXLで20個の層別重みを比較軸に指定した候補は、以前の履歴からもモデルとして保存できます。
-
+- **Merge XYZの候補画像：** SDXLで同じSeed・同じ設定を使っても、モデルを保存してから生成すると候補画像と違う絵になることがありました。候補の生成時にも、プロンプト内の位置を表すCLIP-Lの重みにマージ結果を反映するよう修正しました。保存済みのモデルはそのまま使えます。更新前の候補を比較し直すには、「XYZ事前確認を生成」をもう一度押してください。
+- **Merge XYZの計算と保存：** 旧計算方式で候補を作るときも、モデルの保存時と同じ精度で計算します。SDXLで20個の層別重みを比較軸に指定した候補は、以前の履歴からもモデルとして保存できます。
 - **生成履歴・ZIP：** 画像の保存後に履歴への登録だけが失敗した場合は、再起動後に同じ履歴へ戻ります。再生成せずに、元の画像と設定のJSONをZIPに書き出せます。
 - **履歴からの設定復元：** 生成済みの画像がなくても、履歴のプロンプト・Seed・サイズを再利用できます。元のモデルが見つからない場合は、別の同名モデルに置き換えず、復元前の選択を保って知らせます。
 - **画像編集・ControlNet：** 別々のフォルダーから同じ名前の制御画像やマスクを読み込んでも、取り違えなくなりました。inpaintで元の画像に合成できなかった場合は、未合成の画像を完成品と区別します。
@@ -434,7 +434,7 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 
 ### New ways to use Asteria in V1.2.3
 
-- **Choose a specific Hugging Face file:** Search by name or URL in **Media → Models**. **Owned 1 / 4** means you have one of four eligible files. Having the FP8 version does not mark the INT8 version as owned. An identical file in a registered external folder can be used without downloading it again, even if renamed. [Quick start](guides/QUICK_START.md#find-a-civitai-model-and-use-it)
+- **Find and use Hugging Face models:** Search by model name or URL in **Media → Models** and choose the file you want. Asteria checks FP8 and INT8 files separately, even for the same model. **Owned 1 / 4** means you have one of four eligible files. You can reuse a matching file in a registered external folder even if you renamed it. [Choose a model file](guides/QUICK_START.md#find-a-hugging-face-model-and-use-it)
 - **Find and use Civitai models:** Open **Media → Models** to search Civitai.com or Civitai Red for checkpoints, LoRAs, embeddings, VAEs, ADetailer detectors, ControlNet models and upscalers. Pasting a model URL selects the site automatically. A matching file in a registered external folder shows as **Owned**, even if renamed. Download a missing file and select it for generation, or import just the available description, thumbnail and trigger words for a file you own. For account-required downloads, save one shared API key in **Settings → Integrations**. [From search to generation](guides/QUICK_START.md#find-a-civitai-model-and-use-it)
 - **Remove a background:** Open **Image Edit → Source → Remove background**. Save a transparent PNG without replacing the original, or use the subject as an editing mask. [Cutout steps](guides/QUICK_START.md#remove-a-background)
 - **Smooth small color variations:** Even out small shifts in hue across an otherwise uniform area of skin or fabric. Turn on smoothing after generation and choose Weak, Medium or Strong, or paint a mask in Image Edit to smooth only part of an existing image. [After generation](guides/QUICK_START.md#smooth-color-after-generation) · [Inside a mask](guides/QUICK_START.md#smooth-color-inside-a-mask)
@@ -451,8 +451,8 @@ See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for set
 
 ### Notable fixes in V1.2.3
 
-- **Merge XYZ:** Legacy calculations now use the same arithmetic precision for candidates and saved models. You can also save candidates from earlier runs that used 20 SDXL block weights on an axis.
-
+- **Merge XYZ candidate images:** An SDXL preview could differ from an image generated with the saved model, even with the same seed and settings. Previews now use the merged CLIP-L position weights. You can keep using your saved models. To compare earlier candidates again, select **Generate pre-check XYZ** to generate new previews.
+- **Merge XYZ calculations and saving:** Legacy calculations now use the same arithmetic precision for candidates and saved models. You can also save candidates from earlier runs that used 20 SDXL block weights on an axis.
 - **Generation history and ZIP export:** If an image is saved but its history entry cannot be finalized, restarting Asteria restores the same entry. You can export the original image and its settings JSON without generating it again.
 - **Restoring settings:** You can reuse the prompt, seed and dimensions even if the output image is gone. If the original model is missing, Asteria tells you and keeps your current selection rather than substituting a different model with the same name.
 - **Image Edit and ControlNet:** Control images and masks with the same filename in different folders are no longer mixed up. If inpainting cannot composite the result onto the original image, Asteria distinguishes the uncomposited output from a finished image.
