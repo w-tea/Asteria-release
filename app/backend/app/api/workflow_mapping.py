@@ -289,7 +289,8 @@ def validate_mapping() -> MappingValidationResponse:
         dependency_profile = str(dependency.get("profile") or "")
         if (
             dependency_profile
-            and dependency_profile != "shared"
+            # Editing tools consume dependencies without defining a txt2img profile.
+            and dependency_profile not in {"shared", "image_edit"}
             and dependency_profile not in dependency_profile_ids
         ):
             issues.append(

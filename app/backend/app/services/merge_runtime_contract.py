@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 from pydantic import BaseModel, ConfigDict, Field
-from safetensors import safe_open
+from safetensors import SafetensorError, safe_open
 
 from app.services.merge_calculation_modes import (
     ASTERIA_CALCULATION_MODES,
@@ -21,10 +21,12 @@ from app.services.merge_recipes import (
     _elemental_seed,
     _checkpoint_key_aliases,
 )
-from app.services.merge_presets import merge_schema_family
+from app.services.merge_presets import expand_sdxl_native_weight_text, merge_schema_family
 
 
 MERGE_RUNTIME_CONTRACT_VERSION = "asteria.merge.runtime.v1"
+_FLOAT32_POLICY = "float32_arithmetic_then_requested_output_dtype"
+_LEGACY_POLICY = "source_arithmetic_then_float32_adjust_then_requested_output_dtype"
 
 
 class MergeRuntimeContractError(ValueError):
@@ -135,11 +137,28 @@ def _runtime_key_policy(recipe: MergeRecipe) -> dict[str, object]:
         "include": list(recipe.include_blocks), "exclude": list(recipe.exclude_blocks),
         "missing_or_non_floating": "preserve_source_a",
     }
+    source = next((item for item in recipe.sources if item.role.upper() == "A"), None)
     if not re.search(r":\s*[RUX]\s*(?:,|\n|$)", recipe.elemental_rules, re.IGNORECASE):
+        # OpenCLIP-G loading adds ".weight" to two non-arithmetic keys.
+        # A native .weight in a different checkpoint must still be merged.
+        if recipe.block_schema == "sdxl" and source and Path(source.path).is_file():
+            try:
+                with safe_open(source.path, framework="pt", device="cpu") as handle:
+                    keys = set(handle.keys())
+            except SafetensorError:
+                # No safetensors aliases for other containers. The loader
+                # remains responsible for validating the actual weights.
+                return policy
+            aliases = {}
+            for suffix in ("positional_embedding", "text_projection"):
+                original = "conditioner.embedders.1.model." + suffix
+                if original in keys:
+                    aliases.update({k: original for k in _clip_g_runtime_aliases(original) if k.endswith(".weight")})
+            if aliases:
+                policy["clip_source_keys"] = aliases
         return policy
     indices: dict[str, int] = {}
     source_keys: dict[str, str] = {}
-    source = next((item for item in recipe.sources if item.role.upper() == "A"), None)
     if source and Path(source.path).is_file():
         # load_file uses offset order, whereas MODEL / CLIP / VAE each enumerate
         # different subsets. Read only the header, never another copy of weights.
@@ -153,6 +172,21 @@ def _runtime_key_policy(recipe: MergeRecipe) -> dict[str, object]:
     policy["elemental_random"] = {"seed": _elemental_seed(recipe), "indices": indices,
                                   "source_keys": source_keys}
     return policy
+
+
+def _runtime_weights(recipe: MergeRecipe | MergeRuntimeRecipeContract) -> dict[str, str]:
+    # XYZ assigns weights after recipe validation. Expand only after all axes
+    # (including the fallback alpha/beta) have been applied.
+    weights = {
+        "block_weights": recipe.block_weights,
+        "block_weights_alpha": recipe.block_weights_alpha,
+        "block_weights_beta": recipe.block_weights_beta,
+    }
+    if recipe.block_schema == "sdxl":
+        for field, value in weights.items():
+            fallback = recipe.beta if field == "block_weights_beta" else recipe.alpha
+            weights[field] = expand_sdxl_native_weight_text(value, fallback)
+    return weights
 
 
 def normalize_merge_runtime_recipe(recipe: MergeRecipe) -> MergeRuntimeRecipeContract:
@@ -201,7 +235,8 @@ def normalize_merge_runtime_recipe(recipe: MergeRecipe) -> MergeRuntimeRecipeCon
         calculation_parameter_schema_version=expanded.calculation_parameter_schema_version,
         calculation_parameters=calculation_parameters,
         calculation_implementation_revision=expanded.calculation_implementation_revision,
-        dtype_policy="float32_arithmetic_then_requested_output_dtype",
+        dtype_policy=(_LEGACY_POLICY if expanded.use_old_calc_method and calculation_mode == "normal"
+                      else _FLOAT32_POLICY),
         key_policy=_runtime_key_policy(expanded),
         source_fingerprints=[
             dict(item) for item in expanded.source_fingerprints
@@ -216,9 +251,7 @@ def normalize_merge_runtime_recipe(recipe: MergeRecipe) -> MergeRuntimeRecipeCon
         ordered_mergeable_block_count=expanded.ordered_mergeable_block_count,
         alpha=expanded.alpha,
         beta=expanded.beta,
-        block_weights=expanded.block_weights,
-        block_weights_alpha=expanded.block_weights_alpha,
-        block_weights_beta=expanded.block_weights_beta,
+        **_runtime_weights(expanded),
         include_blocks=list(expanded.include_blocks),
         exclude_blocks=list(expanded.exclude_blocks),
         pinpoint_blocks=list(expanded.pinpoint_blocks),
@@ -255,6 +288,12 @@ def restore_merge_runtime_recipe(
         if contract.calculation_implementation_revision != CALCULATION_IMPLEMENTATION_REVISION:
             raise ValueError("candidate calculation revision is not supported")
         data = contract.model_dump(mode="json")
+        # Older v1 candidates could carry 20 named SDXL weights and always
+        # described arithmetic as float32, even for legacy exports.
+        data.update(_runtime_weights(contract))
+        if (contract.use_old_calc_method and contract.calculation_mode_id == "normal"
+                and contract.dtype_policy == _FLOAT32_POLICY):
+            data["dtype_policy"] = _LEGACY_POLICY
         recipe = MergeRecipe(
             **{key: value for key, value in data.items() if key in MergeRecipe.model_fields},
             id=contract.recipe_id, name=contract.recipe_name,
@@ -265,7 +304,12 @@ def restore_merge_runtime_recipe(
         elemental = contract.key_policy.get("elemental_random")
         if isinstance(elemental, dict) and type(elemental.get("seed")) is int:
             recipe = recipe.model_copy(update={"elemental_random_seed": elemental["seed"]})
-        if normalize_merge_runtime_recipe(recipe).model_dump(mode="json") != data:
+        expected = normalize_merge_runtime_recipe(recipe).model_dump(mode="json")
+        # These names are derived from the verified source, not user settings.
+        # Only older contracts without a map may omit them.
+        if "clip_source_keys" not in data["key_policy"]:
+            expected["key_policy"].pop("clip_source_keys", None)
+        if expected != data:
             raise ValueError("candidate contract does not round-trip")
         return recipe
     except (ValueError, TypeError) as exc:

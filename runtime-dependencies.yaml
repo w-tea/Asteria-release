@@ -113,12 +113,12 @@ dependencies:
       provider: bundled
       url: runtime-components/comfyui/Asteria-Merge-Runtime
       ref: asteria.merge.runtime.v1
-      verified_at: "2026-11-06"
+      verified_at: "2026-12-19"
       provenance_url: bundled://asteria/merge-runtime/v1.2
     target:
       relative_path: custom_nodes/Asteria-Merge-Runtime
-    size_bytes: 51742
-    checksum_sha256: d182d2e218420c35f2e847361a2e2166a044d3dfa04958034f5e98d9440558bc
+    size_bytes: 52144
+    checksum_sha256: 6066f3d9f8c48471fdd090b8d59b30d45e4be545666dd2352a0a46dbd95ea9ab
     license:
       id: proprietary
       url: bundled://asteria/license

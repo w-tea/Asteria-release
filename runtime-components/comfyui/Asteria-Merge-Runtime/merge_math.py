@@ -415,8 +415,11 @@ def _merge_tensor(payload: dict[str, Any], key: str, a: torch.Tensor, b: torch.T
     alpha = _block_weight(payload, key, payload.get("block_weights_alpha") or payload.get("block_weights", ""), float(payload["alpha"]), tensor_index)
     beta = _block_weight(payload, key, payload.get("block_weights_beta", ""), float(payload["beta"]), tensor_index)
     mode = payload.get("calculation_mode_id") or payload["calculation_mode"]
-    a_float, b_float = a.float(), b.float()
-    c_float = c.float() if c is not None else None
+    # Legacy export rounds each normal merge operation in the source dtype.
+    # Adjust still runs in float32, as do the independent calculation modes.
+    legacy = mode == "normal" and payload.get("use_old_calc_method", False)
+    a_float, b_float = (a, b) if legacy else (a.float(), b.float())
+    c_float = c if legacy or c is None else c.float()
     if mode in ASTERIA_CALCULATION_MODES:
         try:
             value = merge_weight_sum_tensor(
@@ -495,7 +498,7 @@ def _merge_tensor(payload: dict[str, Any], key: str, a: torch.Tensor, b: torch.T
         if bool(payload.get("export_controls", {}).get("fp16"))
         else a.dtype
     )
-    return _adjust(payload, key, value).to(dtype=output_dtype)
+    return _adjust(payload, key, value.float()).to(dtype=output_dtype)
 
 
 def cosine_context_for_pairs(payload: dict[str, Any], pairs, *, domain: str) -> dict[str, float] | None:
@@ -536,7 +539,10 @@ def merge_single_tensor(
     cosine_context: dict[str, float] | None,
 ) -> torch.Tensor:
     canonical = _canonical_key(key, domain)
-    random_policy = payload.get("key_policy", {}).get("elemental_random", {})
+    key_policy = payload.get("key_policy", {})
+    if domain == "clip":
+        canonical = key_policy.get("clip_source_keys", {}).get(canonical, canonical)
+    random_policy = key_policy.get("elemental_random", {})
     indices = random_policy.get("indices", {})
     tensor_index = indices.get(canonical, tensor_index)
     canonical = random_policy.get("source_keys", {}).get(canonical, canonical)

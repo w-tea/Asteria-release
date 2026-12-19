@@ -48,6 +48,8 @@ AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音
 
 ### V1.2.3の主な不具合修正
 
+- **Merge XYZ**：旧計算方式で候補を作るときも、モデルの保存時と同じ精度で計算します。SDXLで20個の層別重みを比較軸に指定した候補は、以前の履歴からもモデルとして保存できます。
+
 - **生成履歴・ZIP：** 画像の保存後に履歴への登録だけが失敗した場合は、再起動後に同じ履歴へ戻ります。再生成せずに、元の画像と設定のJSONをZIPに書き出せます。
 - **履歴からの設定復元：** 生成済みの画像がなくても、履歴のプロンプト・Seed・サイズを再利用できます。元のモデルが見つからない場合は、別の同名モデルに置き換えず、復元前の選択を保って知らせます。
 - **画像編集・ControlNet：** 別々のフォルダーから同じ名前の制御画像やマスクを読み込んでも、取り違えなくなりました。inpaintで元の画像に合成できなかった場合は、未合成の画像を完成品と区別します。
@@ -448,6 +450,8 @@ Assistant and MCP support image generation and editing, video and music generati
 See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for setup and sample requests.
 
 ### Notable fixes in V1.2.3
+
+- **Merge XYZ:** Legacy calculations now use the same arithmetic precision for candidates and saved models. You can also save candidates from earlier runs that used 20 SDXL block weights on an axis.
 
 - **Generation history and ZIP export:** If an image is saved but its history entry cannot be finalized, restarting Asteria restores the same entry. You can export the original image and its settings JSON without generating it again.
 - **Restoring settings:** You can reuse the prompt, seed and dimensions even if the output image is gone. If the original model is missing, Asteria tells you and keeps your current selection rather than substituting a different model with the same name.
