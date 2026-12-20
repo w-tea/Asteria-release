@@ -52,6 +52,7 @@ if TYPE_CHECKING:
     from app.services.merge_runtime_contract import MergeRuntimeRecipeContract
 
 MERGE_MODES = {
+    "adjust_only": {"label": "Adjust only", "formula": "Adjust(A)", "requires_c": False, "uses_beta": False},
     "weight_sum": {
         "label": "Weight sum",
         "formula": "A*(1-alpha)+B*alpha",
@@ -99,6 +100,7 @@ CALCULATION_MODES = {
 }
 
 CALCULATION_MODE_COMPATIBILITY = {
+    "adjust_only": ["normal"],
     "weight_sum": [
         "normal",
         "cosineA",
@@ -697,6 +699,9 @@ def _source_content_fingerprints(
 def _merge_input_plan(recipe: MergeRecipe) -> tuple[dict[str, Path], Path | None, list[tuple[str, MergeSource, Path]]]:
     """Use the same input paths at enqueue and execution, preserving tensor order."""
     source_a = _source(recipe, "A")
+    if recipe.merge_mode == "adjust_only":
+        validate_single_adjust(recipe)
+        return {"A": source_a}, None, []
     source_b = _source(recipe, "B")
     source_c = (
         _source(recipe, "C")
@@ -1837,6 +1842,59 @@ def _supermerger_color_adjustments(values: list[float], is_sdxl: bool) -> list[f
     return [sum(items) for items in zip(*outputs, strict=True)]
 
 
+_ADJUST_OUTPUT_GROUPS = {"out34": (3, 4), "out5": (5,), "out67": (6, 7), "out8": (8,)}
+_OUTPUT_ADJUST = {str(i): field for field, group in _ADJUST_OUTPUT_GROUPS.items() for i in group}
+_OUTPUT_PREFIX = "model.diffusion_model.output_blocks."
+
+
+def output_adjust_field(key: str) -> str | None:
+    if key.startswith(_OUTPUT_PREFIX) and key.endswith((".weight", ".bias")):
+        return _OUTPUT_ADJUST.get(key[len(_OUTPUT_PREFIX):].partition(".")[0])
+    return None
+
+
+SINGLE_ADJUST_FIELDS = {
+    **dict.fromkeys(_ADJUST_OUTPUT_GROUPS, ()),
+    "detail_noise_1": (0, 1), "input_bias": (1,),
+    "detail_noise_2": (2, 3), "output_bias": (3,),
+    "detail_noise_3": (4,), "contrast_detail": (5,), "brightness": (5,),
+    "color_tone_1": (5,), "color_tone_2": (5,), "color_tone_3": (5,),
+}
+
+
+def validate_single_adjust(recipe: MergeRecipe) -> None:
+    from math import isfinite
+
+    if recipe.merge_type != "checkpoint" or [s.role.upper() for s in recipe.sources if s.path.strip()] != ["A"]:
+        raise MergeExecutionError("Adjust only requires one checkpoint in A")
+    if (recipe.calc_mode != "normal" or recipe.dice_mode or recipe.prompt_ratio_source
+            or recipe.bake_in_vae or recipe.prune or recipe.reset_clip_ids or recipe.fp16
+            or recipe.elemental_rules or recipe.block_weights or recipe.block_weights_alpha
+            or recipe.block_weights_beta or recipe.block_weight_preset or recipe.pinpoint_adjust
+            or recipe.include_blocks or recipe.exclude_blocks or recipe.pinpoint_blocks or recipe.pinpoint_elements):
+        raise MergeExecutionError("Adjust only cannot mix weights or convert other layers")
+    for field, value in recipe.adjust_values.items():
+        if not isfinite(value) or field not in SINGLE_ADJUST_FIELDS:
+            raise MergeExecutionError(f"invalid adjustment: {field}")
+
+
+def _single_adjust_targets(recipe: MergeRecipe, tensors: dict[str, torch.Tensor]) -> list[str]:
+    indices = {i for field, v in recipe.adjust_values.items() if v for i in SINGLE_ADJUST_FIELDS[field]}
+    targets = [SUPER_MERGER_FINETUNE_KEYS[i] for i in sorted(indices)]
+    for field, blocks in _ADJUST_OUTPUT_GROUPS.items():
+        if not recipe.adjust_values.get(field):
+            continue
+        for block in blocks:
+            matches = [k for k in tensors if k.startswith(f"{_OUTPUT_PREFIX}{block}.") and output_adjust_field(k) == field]
+            if not matches:
+                raise MergeExecutionError(f"{field}: missing adjustment block {block}")
+            targets.extend(matches)
+    for key in targets:
+        if key not in tensors or not tensors[key].is_floating_point():
+            raise MergeExecutionError(f"missing or incompatible adjustment layer: {key}")
+    return targets
+
+
 def _supermerger_adjust_factors(recipe: MergeRecipe) -> list[float | list[float]]:
     detail1 = _adjust_value(recipe, "detail_noise_1")
     detail2 = _adjust_value(recipe, "detail_noise_2")
@@ -1848,9 +1906,9 @@ def _supermerger_adjust_factors(recipe: MergeRecipe) -> list[float | list[float]
     color3 = _adjust_value(recipe, "color_tone_3")
     return [
         1 - detail1 * 0.01,
-        1 + detail1 * 0.02,
+        1 + (detail1 + _adjust_value(recipe, "input_bias")) * 0.02,
         1 - detail2 * 0.01,
-        1 + detail2 * 0.02,
+        1 + (detail2 + _adjust_value(recipe, "output_bias")) * 0.02,
         1 - detail3 * 0.01,
         [contrast * 0.02] + _supermerger_color_adjustments([brightness, color1, color2, color3], recipe.block_schema == "sdxl"),
     ]
@@ -1859,6 +1917,8 @@ def _supermerger_adjust_factors(recipe: MergeRecipe) -> list[float | list[float]
 def _apply_adjust_values(recipe: MergeRecipe, key: str, value: torch.Tensor) -> torch.Tensor:
     if not recipe.adjust_values:
         return value
+    if recipe.merge_mode == "adjust_only" and (field := output_adjust_field(key)):
+        return value * (1 + recipe.adjust_values.get(field, 0) * 0.01)
     if key not in SUPER_MERGER_FINETUNE_KEYS:
         return value
     index = SUPER_MERGER_FINETUNE_KEYS.index(key)
@@ -2988,7 +3048,7 @@ def execute_merge_recipe(
     recipe = _apply_dice(recipe)
     recipe = _apply_prompt_ratio_source(recipe)
     sources, source_c, ordered_loras = _merge_input_plan(recipe)
-    source_a, source_b = sources["A"], sources["B"]
+    source_a, source_b = sources["A"], sources.get("B")
     try:
         resolved_source_fingerprints = _source_content_fingerprints(
             recipe,
@@ -3005,7 +3065,9 @@ def execute_merge_recipe(
         raise MergeExecutionError("merge source changed after enqueue")
     recipe.source_fingerprints = resolved_source_fingerprints
     preflight_anima_merge_architecture(recipe, sources)
-    logs = [f"loading A: {source_a}", f"loading B: {source_b}"]
+    logs = [f"loading A: {source_a}"]
+    if source_b is not None:
+        logs.append(f"loading B: {source_b}")
     merge_device = _merge_device(recipe, logs)
     stream_flux_extract = recipe.merge_type == "extract_lora" and recipe.block_schema in {"flux1", "flux2"}
     stream_flux_materialization = (
@@ -3026,7 +3088,7 @@ def execute_merge_recipe(
         tensors_b = _load_safetensors(source_b, "B", "cpu")
     else:
         tensors_a = _load_safetensors(source_a, "A", merge_device)
-        tensors_b = _load_safetensors(source_b, "B", merge_device)
+        tensors_b = _load_safetensors(source_b, "B", merge_device) if source_b else {}
     tensors_c = _load_safetensors(source_c, "C", merge_device) if source_c is not None else None
     if tensors_c is not None:
         logs.append(f"loading C: {source_c}")
@@ -3148,6 +3210,11 @@ def execute_merge_recipe(
         merged, skipped, remade_modules = _merge_lora_tensors_with_svd(recipe, lora_merge_sources)
         logs.append(f"lora svd remade modules: {remade_modules}")
         logs.append(f"mergeable common tensors: {remade_modules}")
+    elif recipe.merge_mode == "adjust_only":
+        merged = dict(tensors_a)
+        for key in _single_adjust_targets(recipe, tensors_a):
+            original = tensors_a[key]
+            merged[key] = _apply_adjust_values(recipe, key, original.float()).to(original.dtype)
     else:
         mergeable_common_keys = 0
         cosine_context = (
@@ -3241,6 +3308,8 @@ def execute_merge_recipe(
     if vae_baked_tensors:
         logs.append(f"baked VAE tensors: {vae_baked_tensors}")
     output_path = _output_path(recipe, output_root, transient=transient)
+    if recipe.merge_mode == "adjust_only" and output_path.exists() and output_path.samefile(source_a):
+        raise MergeExecutionError("choose a different output name from the source checkpoint")
     normalized_recipe = _normalized_recipe_provenance(recipe)
     metadata = {
         "asteria.merge.recipe": json.dumps(

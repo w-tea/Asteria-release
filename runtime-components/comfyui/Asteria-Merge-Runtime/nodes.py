@@ -12,6 +12,7 @@ try:
         MergeRuntimeMathError,
         cosine_context_for_pairs,
         merge_single_tensor,
+        single_adjust_keys,
         validate_payload,
     )
 except ImportError:
@@ -24,6 +25,7 @@ except ImportError:
     MergeRuntimeMathError = _math_module.MergeRuntimeMathError
     cosine_context_for_pairs = _math_module.cosine_context_for_pairs
     merge_single_tensor = _math_module.merge_single_tensor
+    single_adjust_keys = _math_module.single_adjust_keys
     validate_payload = _math_module.validate_payload
 
 CONTRACT_VERSION = "asteria.merge.runtime.v1"
@@ -39,15 +41,15 @@ class AsteriaSDXLMergeRuntime:
         return {
             "required": {
                 "model_a": ("MODEL",),
-                "model_b": ("MODEL",),
                 "clip_a": ("CLIP",),
-                "clip_b": ("CLIP",),
                 "vae_a": ("VAE",),
-                "vae_b": ("VAE",),
                 "recipe_payload": ("STRING", {"multiline": False}),
                 "contract_version": _contract_input(),
             },
             "optional": {
+                "model_b": ("MODEL",),
+                "clip_b": ("CLIP",),
+                "vae_b": ("VAE",),
                 "model_c": ("MODEL",),
                 "clip_c": ("CLIP",),
                 "vae_c": ("VAE",),
@@ -62,18 +64,22 @@ class AsteriaSDXLMergeRuntime:
     def merge(
         self,
         model_a,
-        model_b,
-        clip_a,
-        clip_b,
-        vae_a,
-        vae_b,
-        recipe_payload,
-        contract_version,
+        model_b=None,
+        clip_a=None,
+        clip_b=None,
+        vae_a=None,
+        vae_b=None,
+        recipe_payload=None,
+        contract_version=None,
         model_c=None,
         clip_c=None,
         vae_c=None,
     ):
         payload = _payload(recipe_payload, contract_version, "sdxl")
+        if payload["merge_mode"] == "adjust_only":
+            return _merge_patcher(model_a, None, None, payload, "model"), clip_a, vae_a
+        if model_b is None or clip_b is None or vae_b is None:
+            raise MergeRuntimeMathError("source B is required for this merge")
         return (
             _merge_patcher(model_a, model_b, model_c, payload, "model"),
             _merge_patcher(clip_a, clip_b, clip_c, payload, "clip"),
@@ -167,7 +173,10 @@ def _materialize_entry(key: str, entry) -> torch.Tensor:
 def _merge_patcher(source_a, source_b, source_c, payload: dict, domain: str):
     prefix = "diffusion_model." if domain == "model" else None
     entries_a = _patch_entries(source_a, prefix)
-    entries_b = _patch_entries(source_b, prefix)
+    if payload.get("merge_mode") == "adjust_only":
+        selected = single_adjust_keys(payload, entries_a)
+        entries_a = {k:v for k,v in entries_a.items() if k in selected}
+    entries_b = _patch_entries(source_b, prefix) if source_b is not None else {}
     entries_c = _patch_entries(source_c, prefix) if source_c is not None else None
     context = cosine_context_for_pairs(
         payload,
@@ -179,6 +188,7 @@ def _merge_patcher(source_a, source_b, source_c, payload: dict, domain: str):
         domain=domain,
     )
     candidate = source_a.clone()
+
     for tensor_index, (key, entry_a) in enumerate(entries_a.items()):
         tensor_a = _materialize_entry(key, entry_a)
         tensor_b = _materialize_entry(key, entries_b[key]) if key in entries_b else None

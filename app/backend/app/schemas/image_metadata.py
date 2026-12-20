@@ -5,6 +5,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.hybrid import HybridSettings
 from app.schemas.prompt_input import PromptInput
 from app.schemas.prompt_layout import PromptLayout
 
@@ -108,6 +109,7 @@ class CompatibleTxt2ImgSettings(StrictModel):
     batch_size: int | None = Field(default=None, ge=1)
     batch_count: int | None = Field(default=None, ge=1)
     sampler: str | None = None
+    hybrid: HybridSettings | None = None
     scheduler: str | None = None
     restore_faces: bool | None = None
     tiling: bool | None = None

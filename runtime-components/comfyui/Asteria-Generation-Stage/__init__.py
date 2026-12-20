@@ -6,6 +6,7 @@ install_runtime()
 install_model_paths(folder_paths)
 
 from .nodes import NODE_CLASS_MAPPINGS
+from .hybrid import HybridModel
 from .sampling import NODE_CLASS_MAPPINGS as SAMPLING_NODES
 from .branch_nodes import NODE_CLASS_MAPPINGS as BRANCH_NODES
 from .word_nodes import NODE_CLASS_MAPPINGS as WORD_NODES
@@ -17,6 +18,7 @@ from .hiwave import NODE_CLASS_MAPPINGS as HIWAVE_NODES
 from .rega import NODE_CLASS_MAPPINGS as REGA_NODES
 from .anima_sag import NODE_CLASS_MAPPINGS as ANIMA_SAG_NODES
 
+NODE_CLASS_MAPPINGS["AsteriaHybridModel"] = HybridModel
 NODE_CLASS_MAPPINGS.update(SAMPLING_NODES)
 NODE_CLASS_MAPPINGS.update(BRANCH_NODES)
 NODE_CLASS_MAPPINGS.update(WORD_NODES)

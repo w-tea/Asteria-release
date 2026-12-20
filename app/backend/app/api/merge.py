@@ -14,8 +14,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Response
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
-from PIL.PngImagePlugin import PngInfo
+from PIL import Image
 from safetensors import safe_open
 
 from app.core.config import AppConfig
@@ -31,11 +30,14 @@ from app.services.comfy_admission import (
 )
 from app.services.runtime_process import RuntimeProcessManager
 from app.services.merge_sidecar_history import is_previous_sidecar, recorded_output_matches
+from app.services.merge_comparison import check_model, describe_pair, existing_render, replay_request
 from app.services.merge_recipes import (
     BLOCK_SCHEMAS,
     CALCULATION_MODES,
     CALCULATION_MODE_COMPATIBILITY,
     MERGE_MODES,
+    SINGLE_ADJUST_FIELDS,
+    validate_single_adjust,
     MERGE_TYPES,
     MergeAnalysis,
     MergeExecutionError,
@@ -101,7 +103,7 @@ from app.services.schema_versions import CURRENT_SCHEMA_VERSIONS
 from app.services.metadata import MetadataWriter
 from app.services.xyz_grid import XYZContactSheetStager, XYZGridAxis, XYZGridCell
 from app.services.user_settings import UserSettingsRepository, resolve_merge_preset_dir
-from app.schemas.generation import Txt2ImgRequest, XYZAxis, XYZCellResult, XYZPlotResponse
+from app.schemas.generation import Txt2ImgRequest, XYZAxis, XYZCellResult, XYZPlotResponse, resolve_xyz_hybrid
 from app.services.runtime import ComfyClient, RuntimeErrorResponse
 from pydantic import BaseModel, Field
 
@@ -109,10 +111,14 @@ router = APIRouter(prefix="/api/merge", tags=["merge"])
 
 
 MERGE_XYZ_AXIS_TARGETS = (
+    *(f"adjust_{field}" for field in SINGLE_ADJUST_FIELDS),
     "alpha",
     "beta",
     "alpha_beta",
     "seed",
+    "sampler",
+    "scheduler",
+    "hybrid_curve",
     "checkpoint",
     "model_A",
     "model_B",
@@ -221,6 +227,7 @@ class MergeXYZAxis(XYZAxis):
 
 
 class MergeXYZPrecheckRequest(BaseModel):
+    render_duplicates: bool = False
     recipe: MergeRecipe
     base: Txt2ImgRequest
     axes: list[MergeXYZAxis]
@@ -229,6 +236,8 @@ class MergeXYZPrecheckRequest(BaseModel):
 
 
 class MergeXYZEstimateResponse(BaseModel):
+    representatives: list[int]
+    render_count: int
     candidate_count: int
     axis_counts: list[int]
     order: str
@@ -647,6 +656,17 @@ def list_merge_runs() -> dict[str, list[MergeRun]]:
     return {"items": _run_repository().list()}
 
 
+@router.post("/layer-comparison")
+def compare_merge_layers(recipe: MergeRecipe, previous_id: str = "", saved_id: str = "") -> dict:
+    from app.services.merge_layer_ranges import layer_report
+
+    return layer_report(
+        recipe, _run_repository().list(),
+        ModelFingerprintService(AppConfig().data_dir / "config" / "model-fingerprints.json"),
+        previous_id=previous_id, saved_id=saved_id,
+    )
+
+
 @router.get("/catalog")
 def merge_catalog(model_family: str | None = None) -> dict:
     config = AppConfig()
@@ -882,6 +902,12 @@ def _validate_merge_recipe(recipe: MergeRecipe) -> None:
     compatible_calc_modes = CALCULATION_MODE_COMPATIBILITY.get(recipe.normalized_merge_mode(), [])
     if compatible_calc_modes and recipe.normalized_calc_mode() not in compatible_calc_modes:
         raise HTTPException(status_code=400, detail="calc_mode_not_allowed_for_merge_mode")
+    if recipe.merge_mode == "adjust_only":
+        try:
+            validate_single_adjust(recipe)
+        except MergeExecutionError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return
     required_sources = 3 if MERGE_MODES[recipe.normalized_merge_mode()]["requires_c"] else 2
     if len([source for source in recipe.sources if source.path.strip()]) < required_sources:
         if required_sources == 3:
@@ -1133,6 +1159,19 @@ def _execute_merge_recipe_operation(recipe: MergeRecipe, *, persist_recipe: bool
     return run
 
 
+def _stored_candidate(settings: dict, candidate_id: str) -> dict:
+    candidate = settings.get("merge_candidate", {}) if isinstance(settings, dict) else {}
+    if isinstance(candidate, dict) and candidate.get("candidate_id") != candidate_id:
+        alias = settings.get("merge_shared_candidates", {}).get(candidate_id)
+        if (isinstance(alias, dict) and alias.get("shared_from") == candidate.get("candidate_id")
+                and candidate.get("operation_id") == alias.get("operation_id")
+                and candidate.get("source_identities") == alias.get("source_identities")
+                and candidate.get("generation_snapshot") == alias.get("generation_snapshot")
+                and candidate.get("candidate_state") == candidate.get("operation_state") == "completed"):
+            candidate = alias
+    return candidate
+
+
 def _promote_in_memory_candidate(request: PromotePrecheckCandidateRequest) -> PromotePrecheckCandidateResponse:
     if request.candidate_path or request.metadata_path:
         raise HTTPException(status_code=400, detail="merge_candidate_identity_ambiguous")
@@ -1141,7 +1180,7 @@ def _promote_in_memory_candidate(request: PromotePrecheckCandidateRequest) -> Pr
     if row is None:
         raise HTTPException(status_code=404, detail="merge_candidate_not_found")
     settings = row.get("settings")
-    candidate = settings.get("merge_candidate", {}) if isinstance(settings, dict) else {}
+    candidate = _stored_candidate(settings, request.candidate_id)
     if (
         row.get("status") != "completed"
         or not isinstance(candidate, dict)
@@ -1239,6 +1278,62 @@ def promote_precheck_candidate(request: PromotePrecheckCandidateRequest) -> Prom
     except (OSError, MergeExecutionError) as exc:
         raise HTTPException(status_code=409, detail=f"Could not promote merge candidate: {exc}") from exc
     return PromotePrecheckCandidateResponse(output_path=str(output_path), metadata_path=str(metadata_path), promoted_from=str(candidate))
+
+
+def _comparison_source(run_id: str):
+    run = next((item for item in _run_repository().list() if item.id == run_id), None)
+    if not run or not run.output_path or run.status != "completed":
+        raise HTTPException(404, "merge_comparison_not_found")
+    recipe = run.normalized_recipe
+    generation_id = recipe.get("candidate_generation_id")
+    config = AppConfig()
+    history = HistoryRepository(config.data_dir / "asteria.db")
+    candidate = history.get(generation_id) if type(generation_id) is int else None
+    if not candidate:
+        raise HTTPException(404, "merge_comparison_not_found")
+    meta = _stored_candidate(candidate["settings"], recipe.get("candidate_id", ""))
+    candidate = {**candidate, "settings": {**candidate["settings"], "merge_candidate": meta, "merge_xyz": meta}}
+    if (meta.get("artifact_type") != "merge_xyz_candidate"
+            or meta.get("generation_id") != generation_id
+            or not meta.get("candidate_id") or meta["candidate_id"] != recipe.get("candidate_id")
+            or recipe.get("promoted_from") != f"{meta.get('operation_id')}/{meta['candidate_id']}"):
+        raise HTTPException(409, "merge_comparison_mismatch")
+    service = ModelFingerprintService(config.data_dir / "config" / "model-fingerprints.json")
+    return history, run, candidate, service
+
+
+@router.get("/runs/{run_id}/comparison")
+def saved_comparison(run_id: str, index: int = 0) -> dict:
+    if index < 0:
+        raise HTTPException(400, "merge_comparison_mismatch")
+    history, run, candidate, service = _comparison_source(run_id)
+    saved = existing_render(history, run, candidate, service)
+    return describe_pair(candidate, saved, index)
+
+
+@router.post("/runs/{run_id}/comparison")
+@artifact_write_operation
+def render_saved_comparison(run_id: str) -> dict:
+    history, run, candidate, service = _comparison_source(run_id)
+    saved = existing_render(history, run, candidate, service)
+    if not saved:
+        try:
+            check_model(run, service)
+            request = replay_request(candidate, run.output_path)
+        except OSError as exc:
+            raise HTTPException(409, "merge_comparison_model_missing") from exc
+        except (ValueError, KeyError, TypeError) as exc:
+            code = "merge_comparison_model_changed" if str(exc) == "merge_comparison_model_changed" else "merge_comparison_snapshot"
+            raise HTTPException(409, code) from exc
+        generated = _generate(request, "txt2img", merge_comparison={
+            "run_id": run.id, "candidate_generation_id": candidate["id"],
+            "candidate_id": run.normalized_recipe["candidate_id"],
+            "output_content_hash": run.output_content_hash,
+        })
+        saved = history.get(generated.id)
+        if not saved or saved["status"] != "completed":
+            raise HTTPException(409, "merge_comparison_render_failed")
+    return describe_pair(candidate, saved)
 
 
 @router.delete("/precheck-candidates", response_model=ClearMergeCandidateCacheResponse)
@@ -1408,7 +1503,9 @@ def _apply_pinpoint_axes(recipe: MergeRecipe, base_recipe: MergeRecipe, axes: li
 
 def _apply_precheck_axis(recipe: MergeRecipe, target: str, value: str, data_dir) -> None:
     target = target.strip().lower()
-    if target == "alpha":
+    if target.startswith("adjust_"):
+        recipe.adjust_values[target.removeprefix("adjust_")] = float(value)
+    elif target == "alpha":
         recipe.alpha = float(value)
     elif target == "beta":
         recipe.beta = float(value)
@@ -1488,8 +1585,14 @@ def _apply_precheck_generation_axis(request: Txt2ImgRequest, target: str, value:
         request.hires_denoising_strength = float(value)
 
 
-def _validate_merge_xyz_precheck_axes(request: MergeXYZPrecheckRequest) -> None:
-    uses_beta = bool(MERGE_MODES.get(request.recipe.normalized_merge_mode(), {}).get("uses_beta", False))
+def _merge_uses_beta(recipe: MergeRecipe) -> bool:
+    return recipe.normalized_calc_mode() in {"tensor", "tensor2"} or bool(
+        MERGE_MODES.get(recipe.normalized_merge_mode(), {}).get("uses_beta", False)
+    )
+
+
+def _validate_merge_xyz_precheck_axes(request: MergeXYZPrecheckRequest) -> MergeXYZPlan:
+    uses_beta = _merge_uses_beta(request.recipe)
     try:
         plan = normalize_merge_xyz_axes(
             request.axes,
@@ -1501,18 +1604,75 @@ def _validate_merge_xyz_precheck_axes(request: MergeXYZPrecheckRequest) -> None:
     except MergeXYZValidationError as exc:
         raise HTTPException(status_code=400, detail=exc.detail) from exc
     for axis, normalized in zip(request.axes, plan.axes, strict=True):
+        if request.recipe.merge_mode == "adjust_only":
+            if not normalized.target.startswith("adjust_") and normalized.target not in {
+                "seed", "prompt", "sampler", "scheduler", "hybrid_curve",
+            }:
+                raise HTTPException(status_code=400, detail="xyz_precheck_noop_axis_target")
+        elif normalized.target.startswith("adjust_"):
+            raise HTTPException(status_code=400, detail="xyz_precheck_noop_axis_target")
         axis.target = normalized.target
         axis.label = normalized.label
         axis.values = list(normalized.values)
+    return plan
+
+
+class SharedCandidateRating(BaseModel):
+    rating: int = Field(ge=0, le=5)
+
+
+@router.patch("/shared-candidates/{generation_id}/{candidate_id}")
+def rate_shared_candidate(generation_id: int, candidate_id: str, payload: SharedCandidateRating):
+    repo = HistoryRepository(AppConfig().data_dir / "asteria.db")
+    if not repo.rate_shared_candidate(generation_id, candidate_id, payload.rating):
+        raise HTTPException(status_code=404, detail="merge_candidate_not_found")
+    return {"rating": payload.rating}
+
+
+@router.post("/xyz-precheck/sharing")
+def preview_merge_xyz_sharing(request: MergeXYZPrecheckRequest):
+    """Lightweight draft advice. Actual execution still verifies parents and recalculates every key."""
+    plan = _validate_merge_xyz_precheck_axes(request)
+    try:
+        representatives = _validate_merge_xyz_candidate_contracts(request, plan, AppConfig().data_dir)
+    except (MergeExecutionError, MergeRuntimeContractError, MergeXYZValidationError, ValueError):
+        return {"representatives": []}
+    return {"representatives": representatives}
+
+
+def _render_key(recipe: MergeRecipe, normalized: dict, generation: dict) -> str | None:
+    """Within one XYZ run, compare evaluated inputs, never card names or rendered pixels."""
+    if generation.get("seed", -1) < 0 or recipe.dice_mode or recipe.normalized_calc_mode() == "plus random":
+        return None
+    if recipe.elemental_rules and recipe.dice_seed is None:
+        return None
+    if generation.get("subseed_strength") and generation.get("subseed", -1) < 0:
+        return None
+    for field in ("prompt", "negative_prompt", "hires_prompt", "hires_negative_prompt"):
+        if any(token in (generation.get(field) or "") for token in ("__", "{", "|")):
+            return None
+    contract = {k: v for k, v in normalized.items() if k not in {"recipe_name", "recipe_id"}}
+    for name in ("block_weights", "block_weights_alpha", "block_weights_beta"):
+        raw = contract.get(name, "")
+        if raw and ":" not in raw:
+            try:
+                contract[name] = [float(x) for x in raw.split(",")]
+            except ValueError:
+                return None
+    data = json.dumps([contract, generation], sort_keys=True, separators=(",", ":"))
+    return sha256(data.encode("utf-8")).hexdigest()
 
 
 def _validate_merge_xyz_candidate_contracts(
     request: MergeXYZPrecheckRequest,
     plan: MergeXYZPlan,
     data_dir: Path,
-) -> None:
+) -> list[int]:
+    seen: dict[str, int] = {}
+    representatives = []
     for planned_candidate in iter_merge_xyz_candidates(plan):
         candidate_recipe = request.recipe.model_copy(deep=True)
+        cell = request.base.model_copy(deep=True)
         for axis, value in zip(
             request.axes,
             planned_candidate.values,
@@ -1524,8 +1684,14 @@ def _validate_merge_xyz_candidate_contracts(
                 str(value),
                 data_dir,
             )
+            _apply_precheck_generation_axis(cell, axis.target, str(value))
+        resolve_xyz_hybrid(cell, request.axes, planned_candidate.values)
         _apply_pinpoint_axes(candidate_recipe, request.recipe, request.axes)
-        normalize_merge_runtime_recipe(candidate_recipe)
+        contract = normalize_merge_runtime_recipe(candidate_recipe)
+        key = _render_key(candidate_recipe, contract.model_dump(mode="json"), cell.model_dump(mode="json"))
+        index = planned_candidate.index + 1
+        representatives.append(seen.setdefault(key, index) if key else index)
+    return representatives
 
 
 
@@ -1555,6 +1721,7 @@ def _merge_xyz_estimate_response(
     request: MergeXYZPrecheckRequest,
     plan: MergeXYZPlan,
     source_identities: tuple[MergeXYZSourceIdentity, ...],
+    representatives: list[int],
 ) -> MergeXYZEstimateResponse:
     width, height = _merge_xyz_effective_dimensions(request)
     estimate = estimate_merge_xyz_resources(
@@ -1575,6 +1742,8 @@ def _merge_xyz_estimate_response(
     )
     warning_severity = "blocked" if not png_representable else ("warning" if requires_confirmation else "info")
     return MergeXYZEstimateResponse(
+        representatives=representatives,
+        render_count=plan.total_count if request.render_duplicates else len(set(representatives)),
         candidate_count=estimate.candidate_count,
         axis_counts=[len(axis.values) for axis in plan.axes],
         order="x-fastest",
@@ -1736,54 +1905,6 @@ def _attach_effective_checks(cells: list[XYZCellResult]) -> None:
         cell.generation.output_paths = [*cell.generation.output_paths, diff_record["diff_image_path"]]
 
 
-def _font(size: int) -> ImageFont.ImageFont:
-    for font_name in ("arial.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/meiryo.ttc"):
-        try:
-            return ImageFont.truetype(font_name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
-
-
-def _draw_candidate_overlay(image_path: Path, label: str) -> None:
-    if not label.strip():
-        return
-    try:
-        with Image.open(image_path) as original:
-            image = original.convert("RGBA")
-            pnginfo = PngInfo()
-            if image_path.suffix.lower() == ".png":
-                for key, value in original.info.items():
-                    if isinstance(value, str):
-                        pnginfo.add_text(key, value)
-    except OSError:
-        return
-
-    draw = ImageDraw.Draw(image)
-    font = _font(max(16, image.width // 32))
-    lines = label.splitlines()
-    spacing = max(4, image.width // 180)
-    padding = max(10, image.width // 80)
-    margin = max(10, image.width // 90)
-    boxes = [draw.textbbox((0, 0), line, font=font) for line in lines]
-    width = max((box[2] - box[0] for box in boxes), default=0) + padding * 2
-    height = sum((box[3] - box[1] for box in boxes)) + spacing * max(0, len(lines) - 1) + padding * 2
-    x = margin
-    y = margin
-    draw.rounded_rectangle((x, y, x + width, y + height), radius=max(6, padding // 2), fill=(3, 8, 12, 196), outline=(37, 197, 189, 220), width=2)
-    text_y = y + padding
-    for line, box in zip(lines, boxes, strict=True):
-        draw.text((x + padding, text_y), line, font=font, fill=(238, 252, 250, 255))
-        text_y += (box[3] - box[1]) + spacing
-    try:
-        if image_path.suffix.lower() == ".png":
-            image.convert("RGB").save(image_path, pnginfo=pnginfo)
-        else:
-            image.convert("RGB").save(image_path)
-    except OSError:
-        return
-
-
 def _write_candidate_sidecars(generation: XYZCellResult, candidate: dict[str, Any]) -> list[str]:
     targets: list[tuple[Path, str]] = []
     for image_path in _candidate_image_paths(generation.generation.output_paths):
@@ -1909,6 +2030,10 @@ def _build_candidate_metadata(
     generation: XYZCellResult,
 ) -> dict[str, Any]:
     candidate_id = f"C-{index + 1:03d}"
+    values = tuple(
+        "N/A" if axis.hybrid_curves and not generation_snapshot.get("hybrid") else value
+        for axis, value in zip(axes, values, strict=True)
+    )
     x_axis = _candidate_axis(axes[0] if len(axes) > 0 else None, str(values[0]) if len(values) > 0 else None, "x")
     y_axis = _candidate_axis(axes[1] if len(axes) > 1 else None, str(values[1]) if len(values) > 1 else None, "y")
     z_axis = _candidate_axis(axes[2] if len(axes) > 2 else None, str(values[2]) if len(values) > 2 else None, "z")
@@ -1922,6 +2047,7 @@ def _build_candidate_metadata(
         "candidate_index": index + 1,
         "labels": labels,
         "overlay_label": overlay_label,
+        "image_label_mode": "display_only",
         "axes": axes_payload,
         "axis_values": [
             {
@@ -1974,7 +2100,7 @@ def _merge_runtime_source_payload(
 ) -> tuple[str, dict[str, str], dict[str, str] | None]:
     by_role = {source.role: source for source in sources}
     slot = "checkpoint" if model_family == "sdxl" else "diffusion_model"
-    source_b = {slot: by_role["B"].path}
+    source_b = {slot: by_role["B"].path} if "B" in by_role else {}
     source_c = {slot: by_role["C"].path} if "C" in by_role else None
     return by_role["A"].path, source_b, source_c
 
@@ -2015,6 +2141,88 @@ def _merge_xyz_runtime_session(config: AppConfig):
             lease.release(defer_cleanup=comfy_admission.cleanup_pending_for(lease.token))
 
 
+def _previous_image_matches(paths, expected) -> bool:
+    if not expected:
+        return False
+    try:
+        images = _candidate_image_paths(paths)
+        return bool(images) and _artifact_content_hashes(images) == expected
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def _current_candidate_key(request, planned, identities, data_dir):
+    recipe = request.recipe.model_copy(deep=True)
+    recipe.output_name = ""
+    recipe.save_model = False
+    recipe.source_fingerprints = [source.fingerprint() for source in identities]
+    cell = request.base.model_copy(deep=True)
+    for axis, value in zip(request.axes, planned.values, strict=True):
+        _apply_precheck_axis(recipe, axis.target, str(value), data_dir)
+        _apply_precheck_generation_axis(cell, axis.target, str(value))
+    resolve_xyz_hybrid(cell, request.axes, planned.values)
+    _apply_pinpoint_axes(recipe, request.recipe, request.axes)
+    cell.runtime = "comfy_workflow"
+    slot = "checkpoint" if recipe.model_family == "sdxl" else "diffusion_model"
+    cell.model_slot_overrides[slot] = identities[0].path
+    normalized = normalize_merge_runtime_recipe(recipe).model_dump(mode="json")
+    return _render_key(recipe, normalized, cell.model_dump(mode="json"))
+
+
+@router.post("/xyz-precheck/previous", response_model=XYZPlotResponse | None)
+def previous_merge_xyz(request: MergeXYZPrecheckRequest) -> XYZPlotResponse | None:
+    """Reopen an entire matching comparison on request. Never write history or render."""
+    plan = _validate_merge_xyz_precheck_axes(request)
+    if request.render_duplicates:
+        return None
+    data_dir = AppConfig().data_dir
+    history = HistoryRepository(data_dir / "asteria.db")
+    try:
+        contract = normalize_merge_runtime_recipe(request.recipe)
+        identities = resolve_merge_xyz_sources(request.recipe, requires_source_c=contract.requires_source_c)
+        keys = [_current_candidate_key(request, item, identities, data_dir)
+                for item in iter_merge_xyz_candidates(plan)]
+    except (MergeRuntimeContractError, MergeXYZValidationError, MergeExecutionError, ValueError, OSError):
+        return None
+    if not all(keys):
+        return None
+    for grid_id in history.merge_comparisons(request.base.profile, len(keys)):
+        group = history.get(grid_id)
+        if not group or group["settings"].get("axes") != [a.model_dump(mode="json") for a in request.axes]:
+            continue
+        entries = group["settings"].get("cells", [])
+        if not isinstance(entries, list) or len(entries) != len(keys):
+            continue
+        cells = []
+        operation = None
+        try:
+            for index, (item, expected) in enumerate(zip(entries, keys, strict=True)):
+                row = history.get(item["generation_id"])
+                if not row or row["status"] != "completed":
+                    break
+                meta = _stored_candidate(row["settings"], f"C-{index + 1:03d}")
+                if (meta.get("candidate_index") != index + 1 or meta.get("generation_id") != row["id"]
+                        or meta.get("candidate_state") != "completed" or meta.get("operation_state") != "completed"
+                        or meta.get("source_identities") != [i.metadata() for i in identities]
+                        or not meta.get("operation_id") or operation not in (None, meta["operation_id"])):
+                    break
+                operation = meta["operation_id"]
+                if _render_key(request.recipe, meta["normalized_recipe"], meta["generation_snapshot"]) != expected:
+                    break
+                if not _previous_image_matches(row["output_paths"], meta.get("output_content_hashes")):
+                    break
+                cells.append(XYZCellResult(index=index, labels=meta["labels"], generation=row, candidate=meta))
+        except (KeyError, TypeError, ValueError, AttributeError, OSError):
+            continue
+        if len(cells) == len(keys):
+            # The grid stores only the optional contact sheet; each cell owns its output paths.
+            sheets = [str(p) for p in _candidate_image_paths(group["output_paths"])]
+            return XYZPlotResponse(id=grid_id, status=group["status"], profile=group["profile"],
+                                   axes=request.axes, cells=cells, output_paths=sheets,
+                                   contact_sheet_path=sheets[0] if sheets else "")
+    return None
+
+
 @router.post("/xyz-precheck", response_model=XYZPlotResponse)
 @artifact_write_operation
 def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
@@ -2028,11 +2236,11 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
         plan = normalize_merge_xyz_axes(
             request.axes,
             allowed_targets=MERGE_XYZ_CANONICAL_TARGETS,
-            uses_beta=bool(MERGE_MODES.get(request.recipe.normalized_merge_mode(), {}).get("uses_beta", False)),
+            uses_beta=_merge_uses_beta(request.recipe),
             merge_type=request.recipe.merge_type,
             model_family=request.recipe.model_family,
         )
-        _validate_merge_xyz_candidate_contracts(request, plan, data_dir)
+        representatives = _validate_merge_xyz_candidate_contracts(request, plan, data_dir)
         source_identities = resolve_merge_xyz_sources(
             request.recipe,
             requires_source_c=initial_contract.requires_source_c,
@@ -2048,7 +2256,7 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
         detail = exc.detail if isinstance(exc, MergeXYZValidationError) else str(exc)
         raise HTTPException(status_code=400, detail=detail) from exc
 
-    estimate = _merge_xyz_estimate_response(request, plan, source_identities)
+    estimate = _merge_xyz_estimate_response(request, plan, source_identities, representatives)
     if not estimate.png_representable:
         raise HTTPException(status_code=400, detail="xyz_precheck_contact_sheet_too_large")
     provided_fingerprint = request.confirmation_fingerprint.strip()
@@ -2082,6 +2290,7 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
             contact_sheet_warning = "contact_sheet_creation_failed"
     try:
         with _merge_xyz_runtime_session(config) as lease_token:
+            rendered = {}
             for planned_candidate in iter_merge_xyz_candidates(plan):
                 index = planned_candidate.index
                 values = planned_candidate.values
@@ -2108,13 +2317,17 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
                 cell_request = base_snapshot.model_copy(deep=True)
                 for axis, value in zip(request.axes, values, strict=True):
                     _apply_precheck_generation_axis(cell_request, axis.target, str(value))
+                if not resolve_xyz_hybrid(cell_request, request.axes, values):
+                    for axis in request.axes:
+                        if axis.hybrid_curves:
+                            labels[axis.label.strip() or axis.target] = "N/A"
                 cell_request.runtime = "comfy_workflow"
                 cell_request.model_slot_overrides[model_slot] = source_a_path
                 generation_snapshot = cell_request.model_dump(mode="json")
                 merge_runtime_context: dict[str, Any] = {
                     "contract_version": MERGE_RUNTIME_CONTRACT_VERSION,
                     "recipe_payload": normalized_contract.model_dump_json(),
-                    "source_b": dict(source_b),
+                    **({"source_b": dict(source_b)} if source_b else {"adjust_only": True}),
                 }
                 if source_c is not None:
                     merge_runtime_context["source_c"] = dict(source_c)
@@ -2164,13 +2377,18 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
                     "candidate_state": "partial",
                     "operation_state": "partial",
                 }
-                generation = _generate(
-                    cell_request,
-                    "txt2img",
-                    merge_runtime_context=merge_runtime_context,
-                    comfy_admission_lease_token=lease_token,
-                    merge_xyz_metadata=merge_xyz_metadata,
-                )
+                key = _render_key(candidate_recipe, normalized_recipe, generation_snapshot)
+                primary = rendered.get(key) if key and not request.render_duplicates else None
+                if primary is None:
+                    generation = _generate(
+                        cell_request,
+                        "txt2img",
+                        merge_runtime_context=merge_runtime_context,
+                        comfy_admission_lease_token=lease_token,
+                        merge_xyz_metadata=merge_xyz_metadata,
+                    )
+                else:
+                    generation = primary.generation.model_copy(deep=True)
                 cell = XYZCellResult(index=index, labels=labels, generation=generation)
                 expanded_recipe = expand_dice_recipe(candidate_recipe)
                 candidate = _build_candidate_metadata(
@@ -2185,6 +2403,12 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
                     generation_snapshot=generation_snapshot,
                     generation=cell,
                 )
+                if generation.status != "completed":
+                    candidate["candidate_state"] = generation.status
+                elif primary is not None:
+                    candidate["shared_from"] = primary.candidate["candidate_id"]
+                elif key and _candidate_image_paths(generation.output_paths):
+                    rendered[key] = cell
                 cell.generation.settings["merge_xyz"] = candidate
                 cell.generation.settings["merge_candidate"] = candidate
                 cell.candidate = candidate
@@ -2213,17 +2437,27 @@ def run_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> XYZPlotResponse:
     if _uses_effective_axis(request.axes):
         _attach_effective_checks(cells)
     history = HistoryRepository(AppConfig().data_dir / "asteria.db")
+    owners = {}
     for cell in cells:
         candidate = cell.candidate
         candidate["operation_state"] = "completed"
         cell.generation.settings["merge_xyz"] = candidate
-        for image_path in _candidate_image_paths(cell.generation.output_paths):
-            _draw_candidate_overlay(image_path, candidate["overlay_label"])
+        # The card and contact sheet carry the label. Preserve the rendered pixels.
         candidate["output_paths"] = cell.generation.output_paths
+        if shared := candidate.get("shared_from"):
+            original = owners[shared]
+            candidate["output_content_hashes"] = original.candidate["output_content_hashes"]
+            aliases = original.generation.settings.setdefault("merge_shared_candidates", {})
+            aliases[candidate["candidate_id"]] = candidate
+            cell.generation.settings["merge_candidate"] = candidate
+            continue
+        owners[candidate["candidate_id"]] = cell
         _rewrite_merge_xyz_generation_metadata(cell)
         candidate["output_content_hashes"] = _artifact_content_hashes(
             _candidate_image_paths(cell.generation.output_paths)
         )
+    for cell in owners.values():
+        candidate = cell.candidate
         _write_candidate_sidecars(cell, candidate)
         cell.generation.settings["merge_candidate"] = candidate
         cell.generation.settings["merge_xyz"] = candidate
@@ -2267,11 +2501,11 @@ def estimate_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> MergeXYZEst
         plan = normalize_merge_xyz_axes(
             request.axes,
             allowed_targets=MERGE_XYZ_CANONICAL_TARGETS,
-            uses_beta=bool(MERGE_MODES.get(request.recipe.normalized_merge_mode(), {}).get("uses_beta", False)),
+            uses_beta=_merge_uses_beta(request.recipe),
             merge_type=request.recipe.merge_type,
             model_family=request.recipe.model_family,
         )
-        _validate_merge_xyz_candidate_contracts(request, plan, data_dir)
+        representatives = _validate_merge_xyz_candidate_contracts(request, plan, data_dir)
         source_identities = resolve_merge_xyz_sources(
             request.recipe,
             requires_source_c=initial_contract.requires_source_c,
@@ -2286,4 +2520,4 @@ def estimate_merge_xyz_precheck(request: MergeXYZPrecheckRequest) -> MergeXYZEst
     except (MergeExecutionError, MergeRuntimeContractError, MergeXYZValidationError) as exc:
         detail = exc.detail if isinstance(exc, MergeXYZValidationError) else str(exc)
         raise HTTPException(status_code=400, detail=detail) from exc
-    return _merge_xyz_estimate_response(request, plan, source_identities)
+    return _merge_xyz_estimate_response(request, plan, source_identities, representatives)

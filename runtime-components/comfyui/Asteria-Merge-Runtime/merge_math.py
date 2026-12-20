@@ -91,7 +91,7 @@ def validate_payload(payload: dict[str, Any]) -> None:
     schema = payload.get("block_schema")
     if schema not in BLOCK_SCHEMAS or family != ("anima" if str(schema).startswith("anima") else schema):
         raise MergeRuntimeMathError("unsupported merge runtime family")
-    if payload.get("merge_mode") not in {"weight_sum", "add_difference", "triple_sum", "sum_twice"}:
+    if payload.get("merge_mode") not in {"adjust_only", "weight_sum", "add_difference", "triple_sum", "sum_twice"}:
         raise MergeRuntimeMathError("unsupported merge mode")
     calculation_mode = payload.get("calculation_mode_id") or payload.get("calculation_mode")
     if calculation_mode in ASTERIA_CALCULATION_MODES:
@@ -381,12 +381,49 @@ def _cosine_context(a: dict[str, torch.Tensor], b: dict[str, torch.Tensor], mode
     return {"min": float(sims.min().item()), "max": float(sims.max().item())} if sims.numel() else {"min": 0.0, "max": 0.0}
 
 
+_ADJUST_OUTPUT_GROUPS = {"out34": (3, 4), "out5": (5,), "out67": (6, 7), "out8": (8,)}
+_OUTPUT_ADJUST = {str(i): field for field, group in _ADJUST_OUTPUT_GROUPS.items() for i in group}
+_OUTPUT_PREFIX = "model.diffusion_model.output_blocks."
+
+
+def output_adjust_field(key: str) -> str | None:
+    if key.startswith(_OUTPUT_PREFIX) and key.endswith((".weight", ".bias")):
+        return _OUTPUT_ADJUST.get(key[len(_OUTPUT_PREFIX):].partition(".")[0])
+    return None
+
+
+def single_adjust_keys(payload, keys):
+    canonical = {_canonical_key(key, "model"): key for key in keys}
+    pairs = {"detail_noise_1": (0,1), "detail_noise_2": (2,3), "detail_noise_3": (4,),
+             "input_bias": (1,), "output_bias": (3,), "brightness": (5,), "contrast_detail": (5,),
+             "color_tone_1": (5,), "color_tone_2": (5,), "color_tone_3": (5,)}
+    targets = set()
+    for field, value in payload.get("adjust_values", {}).items():
+        if not value:
+            continue
+        if field in pairs:
+            for index in pairs[field]:
+                key = SUPER_MERGER_FINETUNE_KEYS[index]
+                if key not in canonical:
+                    raise MergeRuntimeMathError(f"{field}: missing adjustment layer {key}")
+                targets.add(canonical[key])
+        elif field in _ADJUST_OUTPUT_GROUPS:
+            for block in _ADJUST_OUTPUT_GROUPS[field]:
+                matches = [v for k,v in canonical.items() if k.startswith(f"{_OUTPUT_PREFIX}{block}.") and output_adjust_field(k) == field]
+                if not matches:
+                    raise MergeRuntimeMathError(f"{field}: missing adjustment block {block}")
+                targets.update(matches)
+        else:
+            raise MergeRuntimeMathError(f"unknown adjustment: {field}")
+    return targets
+
+
 def _adjust(payload: dict[str, Any], key: str, value: torch.Tensor) -> torch.Tensor:
     if key not in SUPER_MERGER_FINETUNE_KEYS or not payload.get("adjust_values"):
         return value
     values = payload["adjust_values"]
     get = lambda name: float(values.get(name, 0.0))
-    factors: list[Any] = [1 - get("detail_noise_1") * 0.01, 1 + get("detail_noise_1") * 0.02, 1 - get("detail_noise_2") * 0.01, 1 + get("detail_noise_2") * 0.02, 1 - get("detail_noise_3") * 0.01]
+    factors: list[Any] = [1 - get("detail_noise_1") * 0.01, 1 + (get("detail_noise_1") + get("input_bias")) * 0.02, 1 - get("detail_noise_2") * 0.01, 1 + (get("detail_noise_2") + get("output_bias")) * 0.02, 1 - get("detail_noise_3") * 0.01]
     colors = ADJUST_COLORS_SDXL if payload["block_schema"] == "sdxl" else ADJUST_COLORS_ANIMA
     color_values = [get("brightness"), get("color_tone_1"), get("color_tone_2"), get("color_tone_3")]
     additions = [get("contrast_detail") * 0.02] + [sum(colors[i][component] * color_values[i] * 0.02 for i in range(4)) for component in range(3)]
@@ -539,6 +576,14 @@ def merge_single_tensor(
     cosine_context: dict[str, float] | None,
 ) -> torch.Tensor:
     canonical = _canonical_key(key, domain)
+    if payload.get("merge_mode") == "adjust_only":
+        if domain == "model" and (field := output_adjust_field(canonical)):
+            adjustment = payload.get("adjust_values", {}).get(field, 0)
+            if adjustment:
+                return (tensor_a.float() * (1 + adjustment * 0.01)).to(tensor_a.dtype)
+        if domain == "model" and canonical in SUPER_MERGER_FINETUNE_KEYS:
+            return _adjust(payload, canonical, tensor_a.float()).to(tensor_a.dtype)
+        return tensor_a
     key_policy = payload.get("key_policy", {})
     if domain == "clip":
         canonical = key_policy.get("clip_source_keys", {}).get(canonical, canonical)

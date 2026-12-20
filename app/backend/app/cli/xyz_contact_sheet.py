@@ -10,7 +10,9 @@ import sys
 from typing import Any
 import zlib
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
+
+from app.services.xyz_grid import xyz_label_font
 
 
 PNG_MAX_DIMENSION = (2**31) - 1
@@ -271,7 +273,7 @@ def _label_image(width: int, height: int, text: str) -> Image.Image:
     if not text.strip() or width <= 0 or height <= 0:
         return image
     draw = ImageDraw.Draw(image)
-    font = _font(max(10, min(24, height // 2)))
+    font = xyz_label_font(max(10, min(24, height // 2)), text)
     draw.multiline_text((width // 2, height // 2), text, fill="black", font=font, anchor="mm", align="center")
     return image
 
@@ -279,7 +281,7 @@ def _label_image(width: int, height: int, text: str) -> Image.Image:
 def _draw_identity_badge(source: Image.Image, text: str) -> Image.Image:
     image = source.copy()
     draw = ImageDraw.Draw(image)
-    font = _font(max(8, min(24, image.height // 16)))
+    font = xyz_label_font(max(8, min(24, image.height // 16)), text)
     bbox = draw.textbbox((0, 0), text, font=font)
     text_width = max(1, bbox[2] - bbox[0])
     text_height = max(1, bbox[3] - bbox[1])
@@ -300,15 +302,6 @@ def _draw_identity_badge(source: Image.Image, text: str) -> Image.Image:
         font=font,
     )
     return image
-
-
-def _font(size: int) -> ImageFont.ImageFont:
-    for name in ("arial.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/meiryo.ttc"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
 
 
 def _png_chunk(handle, kind: bytes, data: bytes) -> None:

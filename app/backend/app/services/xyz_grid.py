@@ -360,7 +360,7 @@ def _draw_annotations(
     has_vertical = any(label.strip() for label in vertical_labels)
     font_size = max(12, (tile_width + tile_height) // 25)
     line_spacing = max(4, font_size // 2)
-    font = _font(font_size)
+    font = xyz_label_font(font_size, "".join(horizontal_labels) + "".join(vertical_labels))
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1), "white"))
     wrapped_horizontal = [_wrap_label(probe, label, font, tile_width) for label in horizontal_labels]
     left_width = tile_width * 3 // 4 if has_vertical else 0
@@ -435,8 +435,11 @@ def _draw_centered_lines(
         y += height + line_spacing
 
 
-def _font(size: int) -> ImageFont.ImageFont:
-    for font_name in ("arial.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/meiryo.ttc"):
+def xyz_label_font(size: int, text: str) -> ImageFont.ImageFont:
+    latin = ("arial.ttf", "C:/Windows/Fonts/arial.ttf")
+    japanese = ("meiryo.ttc", "YuGothM.ttc", "msgothic.ttc", "NotoSansCJK-Regular.ttc")
+    fonts = latin + japanese if text.isascii() else japanese + latin
+    for font_name in fonts:
         try:
             return ImageFont.truetype(font_name, size)
         except OSError:

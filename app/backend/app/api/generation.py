@@ -38,6 +38,7 @@ from app.schemas.generation import (
     PromptSyntaxGenerationRecord,
     Txt2ImgRequest,
     XYZAxis,
+    resolve_xyz_hybrid,
     XYZCellResult,
     XYZPlotRequest,
     XYZPlotResponse,
@@ -2132,6 +2133,8 @@ def _node_model_input_values(object_info: dict, node_name: str, input_name: str)
 
 def _validate_comfy_sampling_options(object_info: dict, settings: dict) -> None:
     sampler_values = _node_input_values(object_info, "KSampler", "sampler_name")
+    if "AsteriaHybridModel" in object_info and sampler_values:
+        sampler_values.add("asteria_hybrid")
     scheduler_values = _node_input_values(object_info, "KSampler", "scheduler")
     unsupported: list[dict[str, str]] = []
     _append_unsupported_sampling_option(
@@ -2212,6 +2215,8 @@ def _validate_profile_sampling_options(
                 "code": api_errors.UNSUPPORTED_COMFY_RUNTIME_SETTING, "unsupported": contract_issues,
             })
     sampler_values = _node_input_values(object_info, "KSamplerSelect", "sampler_name")
+    if "AsteriaHybridModel" in object_info and sampler_values:
+        sampler_values.add("asteria_hybrid")
     unsupported: list[dict[str, str]] = []
     if profile in NATIVE_IMAGE_DEFAULTS:
         for field, values in (
@@ -2608,6 +2613,7 @@ def _settings_from_request(request: Txt2ImgRequest, config: AppConfig, mode: str
             "init_image_path",
             "denoising_strength",
             "image_edit_lineage",
+            "hybrid",
         },
         exclude_unset=True,
     )
@@ -2668,6 +2674,11 @@ def _settings_from_request(request: Txt2ImgRequest, config: AppConfig, mode: str
         mapped["detailer_runtime"] = "not_implemented"
     if request.model_slot_overrides:
         mapped["model_slot_overrides"] = dict(request.model_slot_overrides)
+    if (request.sampler == "Asteria Hybrid"
+            or (request.hires_enabled and request.hires_sampler == "Asteria Hybrid")
+            or any(unit.get("sampler") == "Asteria Hybrid" for unit in detailer_units)):
+        from app.schemas.hybrid import HybridSettings
+        mapped["hybrid"] = (request.hybrid or HybridSettings()).model_dump(mode="json")
     mapped["remaster"] = request.remaster.model_dump()
     if request.prompt_pins is not None:
         mapped["prompt_pins"] = request.prompt_pins.model_dump(mode="json")
@@ -3743,6 +3754,7 @@ def _generate(
     merge_runtime_context: dict[str, Any] | None = None,
     comfy_admission_lease_token: str | None = None,
     merge_xyz_metadata: dict[str, Any] | None = None,
+    merge_comparison: dict[str, Any] | None = None,
     comparison_metadata: dict[str, Any] | None = None,
     comparison_session=None,
     xyz_lora_weights: dict[str, float] | None = None,
@@ -3761,6 +3773,7 @@ def _generate(
             request, mode, job_id, making=making, branch=branch, word_maps=word_maps, merge_runtime_context=merge_runtime_context,
             comfy_admission_lease_token=comfy_admission_lease_token,
             merge_xyz_metadata=merge_xyz_metadata, comparison_metadata=comparison_metadata,
+            merge_comparison=merge_comparison,
             comparison_session=comparison_session,
             finalization_stack=finalization_stack,
             xyz_lora_weights=xyz_lora_weights,
@@ -3779,6 +3792,7 @@ def _generate_with_recording(
     merge_runtime_context: dict[str, Any] | None = None,
     comfy_admission_lease_token: str | None = None,
     merge_xyz_metadata: dict[str, Any] | None = None,
+    merge_comparison: dict[str, Any] | None = None,
     comparison_metadata: dict[str, Any] | None = None,
     comparison_session=None,
     finalization_stack=None,
@@ -3840,6 +3854,8 @@ def _generate_with_recording(
         settings["native_image_generation_bundle"] = native_bundle
     if comparison_metadata is not None:
         settings['prompt_comparison'] = dict(comparison_metadata)
+    if merge_comparison is not None:
+        settings["merge_comparison"] = dict(merge_comparison)
     if request.profile == "anima":
         try:
             anima_bundle = prepare_anima_generation_bundle(
@@ -4745,6 +4761,9 @@ def _apply_xyz_value(
     elif target in {"vae", "model_slot:vae"}:
         next_request.vae = value
         next_request.model_slot_overrides["vae"] = value
+    elif target == "hybrid_curve":
+        # Resolve after the sampler axis, regardless of the order of X/Y/Z.
+        return next_request
     elif target == "sampler":
         next_request.sampler = value
     elif target == "scheduler":
@@ -4819,6 +4838,10 @@ def _xyz_cell_request(
     for key, axis, value in zip(_xyz_axis_keys(axes), axes, values, strict=True):
         labels[key] = str(value)
         request = _apply_xyz_value(request, axis, str(value), lora_weights=lora_weights)
+    if not resolve_xyz_hybrid(request, axes, values):
+        for key, axis in zip(_xyz_axis_keys(axes), axes, strict=True):
+            if axis.hybrid_curves:
+                labels[key] = "N/A"
     for family in ("freeu", "sag", "apg", "rega", "ssg"):
         switch = family + "_enabled"
         if switch not in targets and any(k.startswith(family + "_") for k in targets & _XYZ_ADJUSTMENT_FIELDS):
@@ -4866,12 +4889,13 @@ def _xyz_contact_sheet_result(
             position.append(coordinate)
         return tuple(position)
 
+    has_curves = any(axis.hybrid_curves for axis in axes)
     return create_xyz_contact_sheet_streaming(
         [
             XYZGridCell(
                 labels=cell.labels,
                 image_path=_first_image_output(cell.generation.output_paths),
-                display_id=f"#{cell.index + 1:03d}",
+                display_id=f"#{cell.index + 1:03d}" + (" N/A" if has_curves and not cell.generation.settings.get("hybrid") else ""),
             )
             for cell in sorted(cells, key=sheet_position)
         ],

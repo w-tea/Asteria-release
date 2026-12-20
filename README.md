@@ -1,4 +1,4 @@
-# Asteria V1.2.3 Windows Portable
+# Asteria V1.2.4 Windows Portable
 
 [日本語](#日本語) | [English](#english)
 
@@ -6,7 +6,7 @@
 
 **A local AI creation app for Windows: generate images, video and music, then edit, organize, train LoRAs and merge models.**
 
-![Darkモードの生成画面。左が画像と結果情報、右がプロンプトと生成操作 / Generate in Dark mode](guides/images/generate-v122-dark-ja.png)
+![Darkモードの生成画面。左が画像と結果情報、右がプロンプトと生成操作 / Generate in Dark mode](guides/images/generate-dark-ja.jpg)
 
 画面例はDarkモード・日本語表示です。必要な情報は以下の日本語・英語の案内から確認できます。
 
@@ -16,7 +16,7 @@ Screenshots show the Japanese interface in Dark mode. Choose your language below
 
 ### 概要
 
-Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、Media Libraryで成果物を一か所に集めて確認・整理できるAI制作アプリです。入力を選び、生成や編集を実行し、結果を保存して再利用するまでを同じアプリで完了できます。画像生成用のモデルや任意の動画・音楽モデルは、用途に合わせて選択または用意してください。初回起動時には、Asteriaが必要な実行環境を取得します。
+Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、Mediaで成果物を一か所に集めて確認・整理できるAI制作アプリです。入力を選び、生成や編集を実行し、結果を保存して再利用するまでを同じアプリで完了できます。画像生成用のモデルや任意の動画・音楽モデルは、用途に合わせて選択または用意してください。初回起動時には、Asteriaが必要な実行環境を取得します。
 
 画面例のテーマと言語は設定から変更できます。起動後の最初の操作は[画面付きクイックスタート](guides/QUICK_START.md)を参照してください。
 
@@ -29,22 +29,46 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、
 
 > 描写位置を指定する配置機能はV1.2.0から利用できません。通常の生成と、ポジティブプロンプトをベース・キャラクター・詳細に分ける項目別入力は引き続き使えます。過去の配置付き設定を再利用すると、文章は対応する欄へ戻ります。位置は引き継がず、元の履歴や画像は変更しません。
 
+### V1.2.4の画面名とPrompt Chain
+
+左メニューから、画像を作るときは **Generate**、画像を編集するときは **Edit**、AIに頼むときは **AI Chat**、保存した作品やモデルを探すときは **Media** を開きます。
+
+**Generate → プロンプト作成ツール → Prompt Chain** では、人物・衣装・背景などのプロンプトを選んでつなぎ、生成に使う順番を変えられます。入力欄に文章を挿入して書き換えたいときは「保存プロンプト」を使います。[並べ替えの例を見る](guides/CREATIVE_WORKFLOWS.md#prompt-chain)
+
+### Asteria Hybridで2つのSamplerを使い分ける
+
+**Generate → 生成設定を開く → 基本設定** で、Samplerに **Asteria Hybrid** を選びます。初期設定はEulerからDPM++ 2Mへ徐々に切り替わるカーブです。Schedulerは別に選べます。
+
+「混合カーブ」の「詳細設定」を開くと、グラフに点を追加してドラッグできます。横軸は生成の進み具合、縦軸は100%側のSamplerの割合です。
+
+- **始点と終点を入れ替え**：カーブの形を変えずに、EulerとDPM++ 2Mの順番を入れ替えます。初期設定ならDPM++ 2MからEulerへ切り替わります。
+- **カーブを上下反転**：Samplerの割り当てはそのままです。例えばDPM++ 2Mの割合が25%だった位置では75%になります。
+
+あとで使うカーブは「名前を付けて保存」で登録します。次の生成に反映するには「適用」を押します。違いを見たいときは、SeedとSchedulerを固定して「XYZプロット」で複数のカーブを比べてみてください。
+
+### マージでモデルを調整し、結果を比べる
+
+- **モデル単体調整（Adjust only）**：別のモデルを混ぜずに、明るさや描き込みなどを調整できます。「保存済みレシピと比較」で14項目の設定の違いを確認できます。
+- **層ごとの変化**：前回と今回の計算モードがそれぞれtensorかtensor2なら、前回置き換えた範囲と今回の範囲がどこで重なるかをグラフで確認できます。
+- **候補スタジオ**：XYZで条件が重なる候補は、1枚の画像を共有します。候補ごとに生成したいときは「重複も生成する」をオンにします。
+- **保存済み出力を比較**：候補の画像と、保存したモデルを使って同じ条件で生成した画像を重ねます。境界線を動かすと、同じ位置の細部を見比べられます。
+
 ### V1.2.3の新機能と改善点
 
-- **Hugging Faceでモデルを探して使う：** 「メディア」→「モデル」でモデル名やURLを検索し、使うファイルを選べます。同じモデルでも、FP8版とINT8版は別々のファイルとして扱います。「所持済み 1 / 4」は、対象の4ファイルのうち1つが手元にあるという意味です。登録した外部フォルダーに同じファイルがあれば、名前を変えていてもダウンロードし直す必要はありません。[ファイルの選び方](guides/MODEL_LIBRARY.md#hugging-faceで探す)
-- **Civitaiでモデルを探して使う：** 「メディア」→「モデル」でCivitai.comまたはCivitai Redを選び、Checkpoint・LoRA・Embedding・VAE・ADetailerの検出モデル・ControlNet・アップスケーラーを検索できます。モデルのURLを貼ると検索先は自動で切り替わります。登録した外部フォルダーに同じファイルがあれば、名前を変えていても「所持済み」と表示されます。未所持ならダウンロードして生成に使えます。所持済みなら、モデル本体を取り直さず説明やサムネイルだけを取り込めます。取得にアカウントが必要な場合は、「設定」→「外部連携」に両サイト共通のAPIキーを登録します。[検索から生成まで](guides/QUICK_START.md#civitaiで探して生成に使う)
-- **背景を透明にする：** 「画像編集」→「入力画像」→「背景を透過」で被写体を切り抜きます。元画像を残して透過PNGを保存するほか、被写体の形を編集用マスクに使えます。[背景透過の手順](guides/QUICK_START.md#背景を透過する)
+- **Hugging Faceでモデルを探して使う：** 「Media」→「モデル」でモデル名やURLを検索し、使うファイルを選べます。同じモデルでも、FP8版とINT8版は別々のファイルとして扱います。「所持済み 1 / 4」は、対象の4ファイルのうち1つが手元にあるという意味です。登録した外部フォルダーに同じファイルがあれば、名前を変えていてもダウンロードし直す必要はありません。[ファイルの選び方](guides/MODEL_LIBRARY.md#hugging-faceで探す)
+- **Civitaiでモデルを探して使う：** 「Media」→「モデル」でCivitai.comまたはCivitai Redを選び、Checkpoint・LoRA・Embedding・VAE・ADetailerの検出モデル・ControlNet・アップスケーラーを検索できます。モデルのURLを貼ると検索先は自動で切り替わります。登録した外部フォルダーに同じファイルがあれば、名前を変えていても「所持済み」と表示されます。未所持ならダウンロードして生成に使えます。所持済みなら、モデル本体を取り直さず説明やサムネイルだけを取り込めます。取得にアカウントが必要な場合は、「設定」→「外部連携」に両サイト共通のAPIキーを登録します。[検索から生成まで](guides/QUICK_START.md#civitaiで探して生成に使う)
+- **背景を透明にする：** 「Edit」→「入力画像」→「背景を透過」で被写体を切り抜きます。元画像を残して透過PNGを保存するほか、被写体の形を編集用マスクに使えます。[背景透過の手順](guides/QUICK_START.md#背景を透過する)
 - **肌や服の細かな色ムラを整える：** 同じ色に塗られた面の細かな色のばらつきをなじませます。生成時は自動適用のオン・オフと弱・中・強を選べます。画像編集では、服だけなどマスクで塗った範囲に適用できます。[生成時の設定](guides/QUICK_START.md#生成後に色ムラを整える)・[部分補正の手順](guides/QUICK_START.md#画像の一部だけ色ムラを整える)
 
 - **生成結果を見比べて調整する：** 服や背景の明暗を変えたいときはFreeU V2、CFGを上げて色が濃くなりすぎたときはAPG、拡大後の細部を描き直したいときはHiWaveを試せます。[人物作例で見る生成オプション6種](guides/GENERATION_ADJUSTMENTS.md)では、SAG・ReGA・SSGも含めて、同じSeedで何が変わったかとモデル別の注意点を紹介します。
 
-- **AIチャットで画像を作る：** 「青い花の水彩画を1枚」のように、PC上のAIやAPIで接続したAIに頼めます。画像の一部を塗って、その部分だけ描き直すように頼むこともできます。保存済みの動画や音楽も会話の中で開けます。
+- **AI Chatで画像を作る：** 「青い花の水彩画を1枚」のように、PC上のAIやAPIで接続したAIに頼めます。画像の一部を塗って、その部分だけ描き直すように頼むこともできます。保存済みの動画や音楽も会話の中で開けます。
 - **ほかの端末から使う：** 同じネットワークにつながっている別のPCやスマートフォン、タブレットから、Asteriaの全機能を使えます。初回はQRコードか登録用URLでブラウザーを登録します。生成などの処理は、Asteriaを起動しているPCで実行します。
 - **普段のチャットから操作する：** MCP対応の外部AIクライアントを、自分のPCで起動したAsteriaにつなげます。MCP機能は本体に含まれます。共用サーバーへの登録や、自分でサーバーを開発する作業は不要です。Web版のチャットから使う場合だけ、認証付きの接続を別に用意します。
 
-AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音楽の生成、保存済み作品の確認などです。LoRA学習やモデルマージは、PCまたはLANの通常画面から行います。マージでは、レシピを先に保存しなくても、画面の設定で「マージを実行」できます。
+AI ChatとMCPで頼めるのは、画像の生成・編集、動画・音楽の生成、保存済み作品の確認などです。LoRA学習やモデルマージは、PCまたはLANの通常画面から行います。マージでは、レシピを先に保存しなくても、画面の設定で「マージを実行」できます。
 
-最初の設定とそのまま使える依頼例は、[AIチャット・MCP・LAN接続の使い方](guides/ASSISTANT_MCP_LAN.md)を参照してください。
+最初の設定とそのまま使える依頼例は、[AI Chat・MCP・LAN接続の使い方](guides/ASSISTANT_MCP_LAN.md)を参照してください。
 
 ### V1.2.3の主な不具合修正
 
@@ -55,7 +79,7 @@ AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音
 - **履歴からの設定復元：** 生成済みの画像がなくても、履歴のプロンプト・Seed・サイズを再利用できます。元のモデルが見つからない場合は、別の同名モデルに置き換えず、復元前の選択を保って知らせます。
 - **画像編集・ControlNet：** 別々のフォルダーから同じ名前の制御画像やマスクを読み込んでも、取り違えなくなりました。inpaintで元の画像に合成できなかった場合は、未合成の画像を完成品と区別します。
 - **Merge Studio：** Merge XYZに現在の生成設定や履歴を使ったときも、FreeU・SAGの指定を引き継ぎます。比較軸を変えると候補名も軸に合わせて変わり、自分で入力した名前はそのまま残ります。
-- **Media Library：** 501件以上をまとめて選んでも、評価やフォルダー移動の対象が途中で切れなくなりました。一部だけ失敗したときは、どこまで反映されたかを確認できます。
+- **Media：** 501件以上をまとめて選んでも、評価やフォルダー移動の対象が途中で切れなくなりました。一部だけ失敗したときは、どこまで反映されたかを確認できます。
 - **LoRA学習：** 学習が終わった直後に停止を押しても、完了した履歴が「中止」に変わることはありません。データセットのキャプションを保存しても、編集中の書き出し設定は残ります。
 - **動画・音楽：** Libraryの「Videoで使う」で選んだ画像を正しく渡します。音楽を履歴から再生成したときは、手動で選んだモデルや、0に設定した値を引き継ぎます。
 - **Discord：** `/generate` で別のモデルを選んでも、公開時の既定モデルが使われる問題を修正しました。添付用のPNGを作る際に、パレット画像の色や透明度が失われる問題も修正しました。
@@ -73,11 +97,11 @@ AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音
 
 ### V1.2.2の変更
 
-- Generateは画像を左、プロンプトと生成操作を右に配置しました。モデル設定と生成設定は必要なときに開けます。適用中のLoRAと詳細スタイルも確認できます。
+- Generateは画像を左、プロンプトと生成操作を右に配置しました。モデル設定と生成設定は必要なときに開けます。適用中のLoRAとPrompt Chainも確認できます。
 - 画像の再利用・処理ボタンを「結果情報」にまとめ、Eagleの送信先は一行から開く形にしました。
 - 生成設定ではHiresなどの調整を先に表示し、工程画像などの保存設定は「保存・記録」から開けます。履歴は画像とプロンプトの冒頭を表示し、操作・全文・メモを展開して確認できます。
 - LoRAを使わないときの表示をコンパクトにし、結果情報には生成時に保存されたモデルと日時を表示します。記録のない値は推測して補いません。
-- Image Editはキャンバスを広く使える配置に変更し、道具と入力画像の切り替えを縦にまとめました。
+- Editはキャンバスを広く使える配置に変更し、道具と入力画像の切り替えを縦にまとめました。
 - Krea 2 TurboとMOSS-Image SFTの通常の画像生成とLoRA適用に対応しました。専用モデルを追加すると、ControlNet欄からKrea 2の深度制御、MOSS-Imageの深度・色領域制御も使えます。[画像制御の手順](guides/NATIVE_IMAGE_CONTROL.md)を参照してください。新モデルでのHires、ADetailer、参照画像編集はV1.2.2時点の対応範囲には含まれていません。
 - 管理するComfyUIを固定0.43.0へ更新します。MOSSの軽量構成はINT8生成モデル・W4A8 encoder・small VAEを使います。必要メモリや処理時間は環境によって異なります。
 - SDXLのLoRA学習は、Asteriaの再起動後も正常終了を確認できれば、既存ファイルを上書きせずに結果を保存します。終了を確認できない場合や学習を中止した場合は、残っているファイルの場所を学習履歴で確認できます。
@@ -122,7 +146,7 @@ V1.2.1はこの不具合への修正版です。新しい生成モデルへの�
 
 - GenerateとMergeに「モデルを検索」を追加しました。名前やフォルダー名で候補を絞り込み、選択中のモデルは検索語を変えても保持します。
 - Mergeはモデル・計算方式、詳細調整、候補比較、レシピ保存の順に操作できます。PCの通常幅では、右上の実行ボタンは設定や履歴をスクロールしても表示されたままです。
-- 詳細スタイルのカードをLoRAと同じサイズへそろえ、長い名称は省略表示にしました。保存プロンプトの2カラム選択欄のずれも修正しました。
+- Prompt ChainのカードをLoRAと同じサイズへそろえ、長い名称は省略表示にしました。保存プロンプトの2カラム選択欄のずれも修正しました。
 
 ![モデル検索と右上の実行欄、上部のページ内移動を備えたMerge画面](guides/images/merge-dark-ja.jpg)
 
@@ -136,7 +160,7 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 |---|---|
 | 画像を生成・編集する | txt2img、img2img、inpaint、Hires.fix、ControlNet、Detailer、Topaz。[クイックスタート](guides/QUICK_START.md) |
 | プロンプトや生成条件を比べる | AIプロンプト作成、保存プロンプト、生成に使ったプロンプト、プロンプトの比較生成、ワイルドカードの部分固定、途中状態からの分岐。[制作支援](guides/CREATIVE_WORKFLOWS.md) |
-| 結果を確認・整理する | 画像・動画・音声のMedia Library、体の部位を検出・選択、再生成条件の比較。[メディア管理](guides/MEDIA_LIBRARY.md)／[完成画像の身体チェック](guides/IMAGE_CHECK.md) |
+| 結果を確認・整理する | 画像・動画・音声のMedia、体の部位を検出・選択、再生成条件の比較。[メディア管理](guides/MEDIA_LIBRARY.md)／[完成画像の身体チェック](guides/IMAGE_CHECK.md) |
 | 動画や音楽を作る | MiniMax H3の5タスクとSequence、MiniMax-Music3のVocal／Instrumental。[動画](guides/VIDEO_STUDIO.md)／[音楽](guides/MUSIC_STUDIO.md) |
 | LoRA学習・モデル合成を行う | 学習素材の確認、LoRAの学習・実用テスト、Merge XYZ、Moment Weave／Log Weave／Dual Residual |
 | 自分の制作環境を整える | 外部モデルライブラリ、Discord連携、[拡張機能](guides/EXTENSIONS.md)、Light／Dark／System、Anima 2.9B／3.8B対応 |
@@ -145,12 +169,12 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 <summary>機能ごとの詳しい説明を開く</summary>
 
 - **画像を作る・整える**: txt2img／img2imgで新規画像を作ったり、元画像を変換したりできます。Hires.fix、ControlNet、Detailer、Topaz Photo AI連携で仕上がりも調整できます。
-- **画像・動画・音声を管理する**: マスクや切り抜きで編集した結果をMedia Libraryに保存し、画像・動画・音声の再生、比較、評価、タグ付けまで続けて行えます。
+- **画像・動画・音声を管理する**: マスクや切り抜きで編集した結果をMediaに保存し、画像・動画・音声の再生、比較、評価、タグ付けまで続けて行えます。
 - **体の部位を見比べて編集する**: 「体の部位を検出・選択」で、選んだ部位の矩形候補を確認・修正・除外できます。SAMがある場合だけ実マスクを作り、既存の画像編集へ渡せます。複数画像の同じ部位も並べて確認できます。人体異常や人物所属を自動判定する機能ではありません。
 - **再生成の条件差を調べる**: 生成設定の復元・比較の「生成時の数値を比較」で、資産、実入力、Seed、記録されたsigmaや初期ノイズの指紋を比較できます。過去に保存していない値は「未記録」と表示します。同Seedでも完成画像の画素一致は保証しません。
 - **Video Studioで動画を仕上げる**: MiniMax H3のText、Image、First / Last Frame、Reference / Video Edit、Sequenceを使い分けられます。Sequenceでは各クリップを確認してから続行または連結するため、採用した部分を保ったまま完成させられます。
 - **Music Studioで曲を作る**: MiniMax-Music3でVocalまたはInstrumentalを選び、用途に合う新しい曲を生成できます。
-- **設定を再利用する**: スタイル、ワイルドカード、Embedding、LoRA、生成プリセットを組み合わせ、PNG／JPEG／WebPからプロンプトや対応する生成設定を読み込んで次の生成に使えます。
+- **設定を再利用する**: Prompt Chain、ワイルドカード、Embedding、LoRA、生成プリセットを組み合わせ、PNG／JPEG／WebPからプロンプトや対応する生成設定を読み込んで次の生成に使えます。
 - **プロンプトを分けて入力する**: ポジティブプロンプトをベース、キャラクター、詳細の三つに分け、表示名と並び順を用途に合わせて変更できます。生成時は指定した順に一つのプロンプトへまとめ、履歴、生成プリセット、画像のメタデータからも同じ構成を復元できます。
 - **プロンプトを整える**: 選択した文字の重みをCtrl＋↑／↓で調整し、記法メニューから強調、弱化、数値指定、候補、段階切り替え、交互切り替え、AND、BREAKを入力できます。AIプロンプト支援では、用途に合わせて標準、Anima、Illustrious、Danbooruタグへ変換を選べます。
 - **LoRAを学習する**: 学習画像とキャプションを用意して学習を実行し、完成したモデルをモデル一覧から選べる状態にします。
@@ -179,7 +203,7 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 - 生成に使ったプロンプトで、ワイルドカードの展開、重み、記法、実際に使ったモデルへの入力を確認できます。プロンプトの比較生成では一つの変更を同じSeedで比べ、条件名を隠して好みを選べます。ワイルドカードは髪色など一部の選択だけを固定できます。
 - 「AIプロンプト作成」で場面の説明からプロンプト案を作れます。「保存プロンプト」ではよく使う文章を保存・追加でき、「AIで矛盾確認」では意味の食い違いの候補を調べられます。提案は確認してから適用し、入力文を勝手に書き換えません。
 - HiresやDetailerの前後の画像、生成過程の動画・GIF、生成途中の状態を任意で保存できます。対応する生成では、保存した途中状態から文章や条件を変えて別の候補を作れます。
-- Media Libraryで条件への一致やシリーズ内の変化を確認し、判定を訂正できます。生成設定の復元・比較では、保存した設定と現在のモデルの違いを確認して再利用できます。画像対応AIの判定には見逃しや誤判定があります。
+- Mediaで条件への一致やシリーズ内の変化を確認し、判定を訂正できます。生成設定の復元・比較では、保存した設定と現在のモデルの違いを確認して再利用できます。画像対応AIの判定には見逃しや誤判定があります。
 - 体の部位を検出・選択、SAMで作成したマスクの編集転送、2〜32画像の同種部位比較を追加しました。検出とマスク作成は利用者が実行したときだけ動き、モデルは標準セットアップで取得します。
 - 通常生成でも、実際に使ったsigma列、初期ノイズと入力latentの指紋、計算先を小さな記録として残します。生成設定の復元・比較で確認でき、未記録の過去値は推測しません。通常の生成計算は変えません。
 - LoRA学習用の画像とcaptionを点検し、学習後は服・背景・ポーズを変えた生成で効果を比べられます。AIの注釈候補は確認用であり、勝手にcaptionを変更したり学習を始めたりしません。
@@ -187,14 +211,14 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 - 完成画像の身体チェックを追加しました。生成・補正を終えた完成画像を、保存前に画像対応AIで一回確認し、不合格画像を保存するか選べます。Settingsでは履歴の画像を選び、設定を保存する前に判定を試せます。AIには見逃しや誤判定があり、独自の人体判定器は現在選べません。[操作と制約](guides/IMAGE_CHECK.md)を確認してください。
 - AIプロンプト支援では、用途に合わせて標準、Anima、Illustrious、Danbooruタグへ変換を選べます。OpenAI互換の接続先では、利用できるモデルの一覧を取得して選べます。
 - Settingsに「生成時のRAM使用量を抑える」を追加しました。大きな動画や連続生成でRAMが不足する場合に選べます。単発生成は遅くなる場合があり、変更はAsteriaの次回起動時に反映されます。
-- Media Libraryでは画像・動画・音声をまとめて扱えます。動画をVideo Studioへ渡し、音楽は設定だけを引き継いで作り直せます。
+- Mediaでは画像・動画・音声をまとめて扱えます。動画をVideo Studioへ渡し、音楽は設定だけを引き継いで作り直せます。
 - Extensionsではカタログ、URL／GitHub、ローカルZIP、手動フォルダーを選べます。標準拡張はAsteriaが許可した機能だけを利用します。フルアクセス拡張はAsteriaと同じ利用者権限でコードを実行します。更新、元に戻す、無効化、Safe Modeからの復旧は明示操作と再起動で反映されます。
 - AsteriaがAnima 2.9B（40ブロック）とAnima 3.8B（52ブロック）を見分け、画像生成とMerge Studioで必要な選択肢を表示します。MBWでは、既存の全プリセットを各ブロック構成に合わせて選べます。
 - Anima 2.9B／3.8Bでは、LLLiteが生成結果に作用することを確認しています。ただし、現在の位置や構図の制御は実験段階です。狙った位置や構図を保証するものではないため、強さと範囲を調整しながら結果を確認してください。
 - 旧28ブロックAnima向けLoRAは、Anima 2.9Bで使えるように再配置できます。Anima 3.8Bでは結果をまだ確認できないため、自動変換しません。
 - AnimaではQwen2D-Anime VAEも選べます。必要な読み込み機能はAsteriaに含まれるため、別の拡張機能を追加する必要はありません。
 - Merge StudioではMoment Weave、Log Weave、Dual Residualを、Weight sumでモデルを組み合わせる際の計算方法として選べます。MBWの部位別設定やMerge XYZの比較にも使えます。
-- 詳しい操作方法は[制作支援](guides/CREATIVE_WORKFLOWS.md)、[完成画像の身体チェック](guides/IMAGE_CHECK.md)、[Extensions](guides/EXTENSIONS.md)、[Video Studio](guides/VIDEO_STUDIO.md)、[Music Studio](guides/MUSIC_STUDIO.md)、[Media Library](guides/MEDIA_LIBRARY.md)を参照してください。
+- 詳しい操作方法は[制作支援](guides/CREATIVE_WORKFLOWS.md)、[完成画像の身体チェック](guides/IMAGE_CHECK.md)、[Extensions](guides/EXTENSIONS.md)、[Video Studio](guides/VIDEO_STUDIO.md)、[Music Studio](guides/MUSIC_STUDIO.md)、[Media](guides/MEDIA_LIBRARY.md)を参照してください。
 
 #### V1.1.2
 
@@ -225,7 +249,7 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 - 壊れた値や極端に大きい画像メタデータも安全に部分表示でき、同じ画像入力の重複登録を防ぎます。
 - 全画面の配色と面の区切りを整理し、通常／実行／選択／削除操作を見分けやすくしました。Light／Dark／Systemのどれでも読みやすく、画面構成と操作順はそのまま使えます。
 - 操作できる場所と入力・作業の面を見分けやすく整理し、文字と余白も読みやすくしました。必要な操作や別レイヤーだけに控えめな奥行きを付けています。
-- 閉じる操作を×アイコンへ統一し、Libraryのフォルダー列、画像一覧のスクロール境界、狭い画面でのImage Edit／Library／Mergeの配置を使いやすくしました。
+- 閉じる操作を×アイコンへ統一し、Libraryのフォルダー列、画像一覧のスクロール境界、狭い画面でのEdit／Library／Mergeの配置を使いやすくしました。
 - Asteriaのロゴとテーマ対応のアイコンを整え、小さい表示でも判別しやすくしました。閉じるアイコンを中央に置き、AIプロンプト支援／履歴の余白とMerge履歴列の横スクロールを改善しました。
 - 操作できる行やボタンだけが反応するように整理し、閉じる操作や履歴の確認を迷わず行えます。
 - 英数字と日本語の書体を整え、日本語ラベルや見出しが不自然に一字だけ折り返されないよう、ボタンや隣接操作を単位として表示します。
@@ -242,7 +266,7 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 
 #### V1.0.3以前
 
-- **V1.0.3** — LibraryとImage Editの長期利用・データ保護、Generate／Merge XYZ、Topaz／Eagle連携、モデル参照と操作UIを強化しました。
+- **V1.0.3** — LibraryとEditの長期利用・データ保護、Generate／Merge XYZ、Topaz／Eagle連携、モデル参照と操作UIを強化しました。
 - **V1.0.2** — Generateのモデル一覧キャッシュ、Generation Preset、Prompt & Assets、画面を移動したときの更新処理を改善しました。
 - **V1.0.1** — Merge XYZ、Windowsのリンク経由モデル、Portable版の初期設定と修復を強化しました。
 - **V1.0.0** — Windows Portable初回公開版です。
@@ -420,7 +444,7 @@ Qwen2D-Anime VAE対応では、Anzhc氏が公開している[anzhc-qwen2d-comfyu
 
 Asteria is a Windows application for local AI creation. It combines image generation and editing, video generation, music generation, artifact comparison and organization, LoRA training, and model merging. Runtime components are acquired on first launch. Image checkpoints and optional video or music models are not bundled.
 
-![Generate in Dark mode: image and result information on the left, prompts and generation actions on the right](guides/images/generate-v122-dark-ja.png)
+![Generate in Dark mode: image and result information on the left, prompts and generation actions on the right](guides/images/generate-dark-ja.jpg)
 
 Screenshots show the Japanese interface in Dark mode. Language and theme are selectable in Settings. See the illustrated [Quick start](guides/QUICK_START.md) for your first steps after launch.
 
@@ -433,22 +457,46 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 
 > Spatial prompt placement is unavailable as of V1.2.0. You can still generate normally and split a positive prompt into base, character and detail sections. Reusing older placement settings restores the text to the corresponding fields, without restoring positions or modifying the original history or images.
 
+### Navigation and Prompt Chain in V1.2.4
+
+Use **Generate** to create images, **Edit** to modify them, **AI Chat** to make requests in a conversation, and **Media** to find saved work and models.
+
+Open **Generate → Prompt tools → Prompt Chain** to combine prompts for a person, clothing and background in the order you choose. Use **Saved prompts** instead to insert text into an editable field. [See how to reorder prompts](guides/CREATIVE_WORKFLOWS.md#reorder-prompts-with-prompt-chain)
+
+### Blend two samplers with Asteria Hybrid
+
+In **Generate**, open generation settings and under **Base Settings**, set **Sampling method** to **Asteria Hybrid**. The default curve shifts from Euler to DPM++ 2M. Choose the Scheduler separately.
+
+Open **Details** under **Blend curve**. Click to add points and drag them to reshape the curve. The horizontal axis shows progress. The vertical axis shows the share of the sampler labeled 100%.
+
+- **Swap start and end** switches the samplers without changing the shape. With the default curve, sampling now shifts from DPM++ 2M to Euler.
+- **Flip vertically** keeps the sampler assignments. Where the share of DPM++ 2M was 25%, for example, it becomes 75%.
+
+Use **Save as** to keep a curve for later. Choose **Apply** to use it for the next generation. To compare curves in **XYZ Plot**, keep the Seed and Scheduler fixed.
+
+### Adjust and compare models in Merge
+
+- **Adjust only** changes brightness, detail and other characteristics without mixing in another model. **Compare with a saved recipe** shows differences across 14 settings.
+- **Layer changes** shows where the previous and current replacement ranges overlap. Both merges must use tensor or tensor2.
+- **Candidate Studio** shares one image among matching XYZ candidates. Turn on **Render duplicates too** to render each one separately.
+- **Compare saved output** overlays a candidate image and an image generated with the saved model using the same settings. Move the divider to inspect the same detail in both images.
+
 ### New ways to use Asteria in V1.2.3
 
 - **Find and use Hugging Face models:** Search by model name or URL in **Media → Models** and choose the file you want. Asteria checks FP8 and INT8 files separately, even for the same model. **Owned 1 / 4** means you have one of four eligible files. You can reuse a matching file in a registered external folder even if you renamed it. [Choose a model file](guides/QUICK_START.md#find-a-hugging-face-model-and-use-it)
 - **Find and use Civitai models:** Open **Media → Models** to search Civitai.com or Civitai Red for checkpoints, LoRAs, embeddings, VAEs, ADetailer detectors, ControlNet models and upscalers. Pasting a model URL selects the site automatically. A matching file in a registered external folder shows as **Owned**, even if renamed. Download a missing file and select it for generation, or import just the available description, thumbnail and trigger words for a file you own. For account-required downloads, save one shared API key in **Settings → Integrations**. [From search to generation](guides/QUICK_START.md#find-a-civitai-model-and-use-it)
-- **Remove a background:** Open **Image Edit → Source → Remove background**. Save a transparent PNG without replacing the original, or use the subject as an editing mask. [Cutout steps](guides/QUICK_START.md#remove-a-background)
-- **Smooth small color variations:** Even out small shifts in hue across an otherwise uniform area of skin or fabric. Turn on smoothing after generation and choose Weak, Medium or Strong, or paint a mask in Image Edit to smooth only part of an existing image. [After generation](guides/QUICK_START.md#smooth-color-after-generation) · [Inside a mask](guides/QUICK_START.md#smooth-color-inside-a-mask)
+- **Remove a background:** Open **Edit → Source → Remove background**. Save a transparent PNG without replacing the original, or use the subject as an editing mask. [Cutout steps](guides/QUICK_START.md#remove-a-background)
+- **Smooth small color variations:** Even out small shifts in hue across an otherwise uniform area of skin or fabric. Turn on smoothing after generation and choose Weak, Medium or Strong, or paint a mask in Edit to smooth only part of an existing image. [After generation](guides/QUICK_START.md#smooth-color-after-generation) · [Inside a mask](guides/QUICK_START.md#smooth-color-inside-a-mask)
 
 - **Compare the effect on your image:** Try FreeU V2 for the balance of light and detail, APG when high CFG makes colors too intense, or HiWave for detail in an upscale. [Six generation options in portrait examples](guides/GENERATION_ADJUSTMENTS.md#english) also covers SAG, ReGA and SSG, with fixed-seed image pairs and model-specific caveats.
 
-- **Create in a conversation:** Open Assistant, connect a local AI or an API provider, and ask for one watercolor of blue flowers. Paint part of the resulting image to request an edit, or open saved video and music in the conversation.
+- **Create in a conversation:** Open AI Chat, connect a local AI or an API provider, and ask for one watercolor of blue flowers. Paint part of the resulting image to request an edit, or open saved video and music in the conversation.
 - **Use another device:** Register a browser on another PC, phone or tablet on the same network using a QR code or registration URL. You get the full Asteria interface; the host PC runs the jobs.
 - **Use your usual chat client:** Connect an external MCP client to your own running copy of Asteria. MCP is built in: there is no shared Asteria account to register and no server to build. An online chat service also needs an authenticated connection back to your PC.
 
-Assistant and MCP support image generation and editing, video and music generation, and retrieving saved work. Use the ordinary PC or LAN interface for LoRA training and model merging. In Merge, Run merge now uses the settings on screen without requiring you to save a recipe first.
+AI Chat and MCP support image generation and editing, video and music generation, and retrieving saved work. Use the ordinary PC or LAN interface for LoRA training and model merging. In Merge, Run merge now uses the settings on screen without requiring you to save a recipe first.
 
-See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for setup and sample requests.
+See [AI Chat, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for setup and sample requests.
 
 ### Notable fixes in V1.2.3
 
@@ -457,9 +505,9 @@ See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for set
 - **Merge XYZ calculations and saving:** Legacy calculations now use the same arithmetic precision for candidates and saved models. You can also save candidates from earlier runs that used 20 SDXL block weights on an axis.
 - **Generation history and ZIP export:** If an image is saved but its history entry cannot be finalized, restarting Asteria restores the same entry. You can export the original image and its settings JSON without generating it again.
 - **Restoring settings:** You can reuse the prompt, seed and dimensions even if the output image is gone. If the original model is missing, Asteria tells you and keeps your current selection rather than substituting a different model with the same name.
-- **Image Edit and ControlNet:** Control images and masks with the same filename in different folders are no longer mixed up. If inpainting cannot composite the result onto the original image, Asteria distinguishes the uncomposited output from a finished image.
+- **Edit and ControlNet:** Control images and masks with the same filename in different folders are no longer mixed up. If inpainting cannot composite the result onto the original image, Asteria distinguishes the uncomposited output from a finished image.
 - **Merge Studio:** Merge XYZ keeps FreeU and SAG when using current settings or generation history. Changing a comparison axis updates the default candidate label without replacing a label you typed.
-- **Media Library:** Ratings and folder moves apply to selections of 501 or more items without truncation. If only part of a selection succeeds, the result shows how many items were updated.
+- **Media:** Ratings and folder moves apply to selections of 501 or more items without truncation. If only part of a selection succeeds, the result shows how many items were updated.
 - **LoRA Training:** A stop request arriving just after training finishes no longer marks the completed run as cancelled. Saving a dataset caption also leaves your in-progress export settings intact.
 - **Video and music:** The Library's “Use in Video” action passes the selected image. Regenerating music from history preserves manually selected models and settings set to zero.
 - **Discord:** Choosing a model in `/generate` now overrides the published default. Preparing an attachment no longer loses the colors or transparency of an indexed PNG.
@@ -477,11 +525,11 @@ See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for set
 
 ### Changes in V1.2.2
 
-- Generate now places the image on the left and prompts and generation actions on the right. Open model and generation settings when needed, and review active LoRAs and detailed styles in place.
+- Generate now places the image on the left and prompts and generation actions on the right. Open model and generation settings when needed, and review active LoRAs and the current Prompt Chain in place.
 - Image reuse and processing actions are grouped under Result information. The Eagle destination expands from a single line.
 - Generation settings show Hires and other adjustments before the optional Saving and recording section. History shows an image and prompt excerpt; expand an entry for actions, the full prompt and notes.
 - The empty LoRA summary takes less space. Result information uses the model and date saved with the generation, without guessing values missing from the record.
-- Image Edit provides more canvas space, with tools and input-image switching arranged vertically.
+- Edit provides more canvas space, with tools and input-image switching arranged vertically.
 - Added text-to-image generation and LoRA support for Krea 2 Turbo and MOSS-Image SFT. Optional control models enable Krea 2 depth guidance and MOSS-Image depth/color-region guidance through the ControlNet panel. See [image-control instructions](guides/NATIVE_IMAGE_CONTROL.md#english). Hires, ADetailer and reference-image editing for these new models were not part of V1.2.2.
 - The managed ComfyUI is pinned to 0.43.0. The lightweight MOSS configuration uses an INT8 diffusion model, W4A8 encoder and small VAE. Memory requirements and processing time depend on the environment.
 - After Asteria restarts, SDXL LoRA training saves the result without replacing existing files if it can confirm that training finished successfully. If completion cannot be confirmed or training was stopped, the run shows where to find any remaining files.
@@ -526,7 +574,7 @@ V1.2.1 is a focused bug-fix release. It does not include new model families or t
 
 - Generate and Merge now include Search models. Filter by model or folder name without changing the selected model when you edit the search.
 - Merge follows models and method, advanced settings, candidate comparison, then recipe saving. At normal desktop widths, the execution button stays at the top right while settings and history scroll.
-- Advanced Style cards now match LoRA card sizing and shorten long names. Two-column Saved prompts selectors are aligned consistently.
+- Prompt Chain cards now match LoRA card sizing and shorten long names. Two-column Saved prompts selectors are aligned consistently.
 
 ![Merge with model search, top-right execution and section navigation; Japanese UI in Dark mode](guides/images/merge-dark-ja.jpg)
 
@@ -540,7 +588,7 @@ V1.2.0 brings these workflows together:
 |---|---|
 | Generate and edit images | txt2img, img2img, inpaint, Hires.fix, ControlNet, Detailer and Topaz. [Quick start](guides/QUICK_START.md) |
 | Compare prompts and generation settings | AI prompt builder, Saved prompts, Prompts used for generation, Generate a prompt comparison, partial wildcard pinning and intermediate-state branching. [Creative workflows](guides/CREATIVE_WORKFLOWS.md) |
-| Review and organize results | Image, video and audio Media Library, body-part selection and generation-condition comparison. [Media management](guides/MEDIA_LIBRARY.md) / [Completed-image checks](guides/IMAGE_CHECK.md) |
+| Review and organize results | Image, video and audio Media, body-part selection and generation-condition comparison. [Media management](guides/MEDIA_LIBRARY.md) / [Completed-image checks](guides/IMAGE_CHECK.md) |
 | Create video and music | Five MiniMax H3 tasks and Sequence; MiniMax-Music3 Vocal and Instrumental. [Video](guides/VIDEO_STUDIO.md) / [Music](guides/MUSIC_STUDIO.md) |
 | Train LoRAs and merge models | Dataset review, training and practical tests, Merge XYZ, Moment Weave, Log Weave and Dual Residual |
 | Set up your studio | External model libraries, Discord, [Extensions](guides/EXTENSIONS.md), Light/Dark/System and Anima 2.9B/3.8B support |
@@ -549,12 +597,12 @@ V1.2.0 brings these workflows together:
 <summary>Open the full feature descriptions</summary>
 
 - **Generation and enhancement**: Use txt2img, img2img, Hires.fix, ControlNet, Detailer, and Topaz Photo AI integration.
-- **Image editing and Media Library**: Edit with masks and crops; browse and play images, video, and audio; compare images; and organize artifacts with ratings and tags.
+- **Image editing and Media**: Edit with masks and crops; browse and play images, video, and audio; compare images; and organize artifacts with ratings and tags.
 - **Detect and select body parts**: Inspect, correct or exclude candidates for the selected parts, and compare the same part across multiple images. With SAM available, create a real mask and send it to the existing editor. This does not judge anatomical correctness or person ownership.
 - **Compare recorded generation values**: Restore and compare generation settings compares saved assets, actual inputs, Seed, sigma values and initial-noise hashes. Missing historical values remain **Not recorded**. Matching settings or Seeds do not guarantee identical output pixels.
 - **Video Studio**: Use five MiniMax H3 tasks, including a Sequence flow that pauses for review after every clip.
 - **Music Studio**: Generate new Vocal or Instrumental music locally with MiniMax-Music3.
-- **Reusable prompts and settings**: Reuse styles, wildcards, embeddings, LoRAs, generation presets, and compatible prompts or settings found in PNG, JPEG, and WebP images.
+- **Reusable prompts and settings**: Reuse Prompt Chain, wildcards, embeddings, LoRAs, generation presets, and compatible prompts or settings found in PNG, JPEG, and WebP images.
 - **Sectioned prompt input**: Split the positive prompt into Base, Character, and Details sections, then rename or reorder them for the current workflow. Asteria combines the sections in that order and restores the same structure from history, generation presets, and image metadata.
 - **Prompt tools**: Use Ctrl + Up/Down to adjust prompt weight, insert common prompt notation from a menu, and ask AI Prompt Assist for Standard, Anima, Illustrious, or Convert to Danbooru tags output.
 - **LoRA training**: Prepare training images and captions, run training from Asteria, and register the result in the model list.
@@ -584,22 +632,22 @@ V1.2.0 brings these workflows together:
 - Added **Prompts used for generation** to inspect wildcard expansion, weights, notation, and actual model input. Use **Generate a prompt comparison** to change one input while sharing the same Seed, with an optional blind preference vote. You can also pin individual wildcard choices, such as hair color, while rerolling the others.
 - Added **AI prompt builder** for proposals from a scene description, **Saved prompts** for reusable text, and **AI conflict check** for possible contradictions. Suggestions require an explicit apply action and do not silently rewrite your prompt.
 - Added optional before/after images for Hires and Detailer, videos and GIFs of generation progress, and saved intermediate generation states. Supported runs can continue from a saved state with edited text or settings.
-- Media Library includes **Check image conditions with AI** and **Compare appearance with AI**, with editable judgments. **Restore and compare generation settings** compares recorded settings and assets with those currently available. Image-capable AI can miss problems or make incorrect judgments.
-- Added Detect and select body parts, real SAM mask handoff to Image Edit, and same-part comparison across 2–32 images. Detection and masking run only on explicit request with models installed by standard setup.
+- Media includes **Check image conditions with AI** and **Compare appearance with AI**, with editable judgments. **Restore and compare generation settings** compares recorded settings and assets with those currently available. Image-capable AI can miss problems or make incorrect judgments.
+- Added Detect and select body parts, real SAM mask handoff to Edit, and same-part comparison across 2–32 images. Detection and masking run only on explicit request with models installed by standard setup.
 - Ordinary generation now keeps bounded observations of actual sigma values, initial-noise and input-latent hashes, and compute devices. Restore and compare generation settings can compare these records without inferring missing historical values or changing ordinary generation arithmetic.
 - Added LoRA dataset review and practical generation comparisons using different outfits, backgrounds, and poses. AI annotations are review suggestions; they do not automatically change captions or start training.
 - You can record word-reference maps during generation, refine them, and send them to inpaint. These maps are not exact anatomical boundaries. Multi-person poses can be edited in one control image; Anima LLLite does not guarantee pose following.
 - Added generated-image checking through an image-capable AI once after generation and enhancement, before saving the completed image, with a choice to keep or discard rejected images. Settings can try a saved history image before saving the check configuration. AI judgements may be wrong; an Asteria-native anatomy classifier is not currently available. See the [operation and limits](guides/IMAGE_CHECK.md).
 - Added explicit Standard, Anima, Illustrious, or Convert to Danbooru tags output in AI Prompt Assist. OpenAI-compatible connections can load their available model list for selection.
 - Added **Reduce RAM use during generation** under Settings. It can help when large video or repeated generation runs exhaust system RAM, may slow single jobs, and applies after restarting Asteria.
-- Extended Media Library to images, video, and audio. The selected video can be sent to Video Studio, while Music regeneration copies settings without using the existing audio as an input.
+- Extended Media to images, video, and audio. The selected video can be sent to Video Studio, while Music regeneration copies settings without using the existing audio as an input.
 - Added Standard and Full-access Extensions from the catalog, URL or GitHub, local ZIP, or manual folder. Standard extensions can use only the Asteria features you approve. Full-access extensions can run code with the same user permissions as Asteria. Updates, rollback, disable, and Safe Mode recovery remain explicit actions and take effect after restart.
 - Asteria now recognizes Anima 2.9B (40 blocks) and Anima 3.8B (52 blocks) and shows the matching generation and Merge Studio choices. Existing MBW presets are available for both block layouts.
 - LLLite has a confirmed effect on outputs from Anima 2.9B and 3.8B. Its current position and composition control remains experimental and does not guarantee the intended layout. Adjust the strength and area while reviewing the results.
 - Legacy 28-block Anima LoRAs can be remapped for use with Anima 2.9B. Asteria does not automatically convert them for Anima 3.8B because the result has not yet been confirmed.
 - Added Qwen2D-Anime VAE support for Anima without requiring a separate extension.
 - Added the Asteria-native Moment Weave, Log Weave, and Dual Residual Calculation Modes for Weight sum, MBW, and Merge XYZ.
-- See the guides for [Creative workflows](guides/CREATIVE_WORKFLOWS.md), [Image checks](guides/IMAGE_CHECK.md), [Extensions](guides/EXTENSIONS.md), [Video Studio](guides/VIDEO_STUDIO.md), [Music Studio](guides/MUSIC_STUDIO.md), and [Media Library](guides/MEDIA_LIBRARY.md).
+- See the guides for [Creative workflows](guides/CREATIVE_WORKFLOWS.md), [Image checks](guides/IMAGE_CHECK.md), [Extensions](guides/EXTENSIONS.md), [Video Studio](guides/VIDEO_STUDIO.md), [Music Studio](guides/MUSIC_STUDIO.md), and [Media](guides/MEDIA_LIBRARY.md).
 
 #### V1.1.2
 
@@ -628,7 +676,7 @@ V1.2.0 brings these workflows together:
 - Added preview and reuse of Asteria, A1111/Forge, and common ComfyUI metadata from PNG, JPEG, and WebP images. Apply prompts only, compatible generation settings without changing the current Seed, the image input, or the Seed alone; applying settings never starts generation automatically.
 - Made metadata preview resilient to malformed or excessively large image metadata and prevented concurrent image-input actions from registering the same image twice.
 - Refreshed colors, typography, spacing, and action states across every workspace in Light, Dark, and System themes without changing the established screen structure or operation order.
-- Standardized close actions as × icons and improved Library scrolling, narrow Image Edit, Library, and Merge layouts, the Asteria logo and icons, and spacing around AI Prompt Assist and History.
+- Standardized close actions as × icons and improved Library scrolling, narrow Edit, Library, and Merge layouts, the Asteria logo and icons, and spacing around AI Prompt Assist and History.
 - Passive History and settings rows no longer react like buttons, making available actions easier to identify.
 - Standardized Latin text on Noto Sans and Japanese text on Noto Sans JP. Japanese controls and headings now wrap adjacent actions or whole controls before splitting a label or leaving one character alone on the final line.
 - Fixed Library previous/next controls moving and closing the preview when pressed. Button labels, including Generate controls, are vertically centered, and long Merge history and LoRA run text no longer creates unintended horizontal scrolling.
@@ -644,7 +692,7 @@ V1.2.0 brings these workflows together:
 
 #### V1.0.3 and earlier
 
-- **V1.0.3** — Strengthened long-term Library and Image Edit safety, Generate/Merge XYZ, Topaz/Eagle integration, model handling and operation UI.
+- **V1.0.3** — Strengthened long-term Library and Edit safety, Generate/Merge XYZ, Topaz/Eagle integration, model handling and operation UI.
 - **V1.0.2** — Refined Generate model caching, Generation Presets, Prompt & Assets and navigation refresh behavior.
 - **V1.0.1** — Added Merge XYZ and strengthened Windows linked-model and Portable bootstrap/repair behavior.
 - **V1.0.0** — Initial Windows Portable release.

@@ -586,6 +586,8 @@ class ComfyTxt2ImgWorkflowBuilder:
             settings["_image_check_capture"] = True
         try:
             workflow = builders[profile](request)
+            from app.services.comfy_hybrid import attach_hybrid
+            attach_hybrid(workflow, settings, self._mapping(profile))
             word_operation = request.get('_word_maps')
             if word_operation and settings.get('_prompt_trace_stage') != 'hires':
                 from app.services.comfy_word_masks import attach_word_capture
@@ -720,25 +722,24 @@ class ComfyTxt2ImgWorkflowBuilder:
                 raise RuntimeErrorResponse("Invalid internal merge runtime context.")
             source_b = merge_context.get("source_b")
             source_c = merge_context.get("source_c")
-            if not isinstance(source_b, dict) or not source_b.get("checkpoint"):
-                raise RuntimeErrorResponse("Internal merge runtime source B checkpoint is required.")
-            source_b_node = mapping.node("merge_source_b", "900")
             source_c_node = mapping.node("merge_source_c", "901")
             merge_node = mapping.node("merge_runtime", "902")
-            workflow[source_b_node] = {
-                "class_type": mapping.class_type("checkpoint_loader", "CheckpointLoaderSimple"),
-                "inputs": {"ckpt_name": self._model_name(source_b["checkpoint"], "checkpoints")},
-            }
             merge_inputs: dict[str, object] = {
                 "model_a": [checkpoint_node, 0],
-                "model_b": [source_b_node, 0],
                 "clip_a": [checkpoint_node, 1],
-                "clip_b": [source_b_node, 1],
                 "vae_a": [checkpoint_node, 2],
-                "vae_b": [source_b_node, 2],
                 "recipe_payload": str(merge_context.get("recipe_payload") or ""),
                 "contract_version": str(merge_context.get("contract_version") or ""),
             }
+            if not merge_context.get("adjust_only"):
+                if not isinstance(source_b, dict) or not source_b.get("checkpoint"):
+                    raise RuntimeErrorResponse("Internal merge runtime source B checkpoint is required.")
+                source_b_node = mapping.node("merge_source_b", "900")
+                workflow[source_b_node] = {
+                    "class_type": mapping.class_type("checkpoint_loader", "CheckpointLoaderSimple"),
+                    "inputs": {"ckpt_name": self._model_name(source_b["checkpoint"], "checkpoints")},
+                }
+                merge_inputs.update(model_b=[source_b_node, 0], clip_b=[source_b_node, 1], vae_b=[source_b_node, 2])
             if isinstance(source_c, dict) and source_c.get("checkpoint"):
                 workflow[source_c_node] = {
                     "class_type": mapping.class_type("checkpoint_loader", "CheckpointLoaderSimple"),

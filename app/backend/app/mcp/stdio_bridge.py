@@ -76,7 +76,7 @@ def create_bridge_server(endpoint: str, access: LocalMcpAccess) -> Server:
             return CallToolResult(is_error=True, structured_content=data,
                                   content=[TextContent(type='text', text=json.dumps(data))])
 
-    return Server('Asteria local bridge', version='1.2.3', on_list_tools=list_tools,
+    return Server('Asteria local bridge', version='1.2.4', on_list_tools=list_tools,
                   on_call_tool=call_tool, get_tool_input_schema=schemas.get)
 
 

@@ -169,7 +169,7 @@ def resolve_merge_xyz_sources(recipe: Any, *, requires_source_c: bool) -> tuple[
         for source in getattr(recipe, "sources", ())
         if str(getattr(source, "role", "")).strip()
     }
-    required_roles = ("A", "B", "C") if requires_source_c else ("A", "B")
+    required_roles = ("A",) if getattr(recipe, "merge_mode", "") == "adjust_only" else (("A", "B", "C") if requires_source_c else ("A", "B"))
     references = {
         str(item.get("role") or "").strip().upper(): item
         for item in getattr(recipe, "model_reference_snapshots", ())
@@ -272,7 +272,7 @@ def _axis_value(axis: Mapping[str, Any] | Any, name: str, default: Any) -> Any:
 
 
 def _validate_axis_values(target: str, values: Sequence[str]) -> None:
-    if target in NUMERIC_TARGETS:
+    if target in NUMERIC_TARGETS or target.startswith("adjust_"):
         try:
             parsed = [float(value) for value in values]
         except ValueError as exc:

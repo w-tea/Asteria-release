@@ -16,7 +16,7 @@ Asteriaには、権限の異なる2種類の拡張機能があります。
 標準拡張は、`sandbox="allow-scripts"`を指定したiframe内で動きます。本体画面のDOM、Cookie、`localStorage`、Piniaストアには直接触れられません。V1.2で利用できる範囲は次のとおりです。
 
 - 左メニューに専用画面を追加する
-- Generate、Image Edit、Media Library、LoRA Training、Merge Studio、Settingsの決められた場所へパネルや操作を追加する
+- Generate、Edit、Media、LoRA Training、Merge Studio、Settingsの決められた場所へパネルや操作を追加する
 - Asteriaの既存画面へ移動する
 - 申告した`prompt.read`権限で、Generateに入力中のプロンプトとネガティブプロンプトを読み込む
 - マニフェストに記載した通信先へ、Asteriaの仲介機能を通して接続する
@@ -34,7 +34,7 @@ Asteriaには、権限の異なる2種類の拡張機能があります。
 - 任意のEXE、PowerShell、コマンドプロンプトを起動する
 - Asteriaの内部モジュール、データベース、非公開ストア、非公開DOMを直接操作する
 - PC内のファイルやフォルダーを読み書きする
-- Media Libraryの選択項目、タグ、評価、メモを読み書きする
+- Mediaの選択項目、タグ、評価、メモを読み書きする
 - 生成を開始する、成果物を登録する、画像や動画を一括変換する
 - マニフェストに記載していないURLへ接続する
 - ローカルネットワークや`localhost`を走査する
@@ -56,7 +56,7 @@ Asteriaには、権限の異なる2種類の拡張機能があります。
 | 入力中のプロンプトを読み、提案を表示する | 標準拡張 |
 | 申告したHTTPS APIまたはlocalhostへ仲介通信する | 標準拡張 |
 | Asteriaの既存画面を案内する専用画面やパネル | 標準拡張 |
-| Media Libraryのファイル処理、タグ更新、生成の開始 | フルアクセス拡張 |
+| Mediaのファイル処理、タグ更新、生成の開始 | フルアクセス拡張 |
 | Python、Node.js、外部ライブラリを使う処理 | フルアクセス拡張 |
 | 独自ComfyUIノード、CUDA処理、ネイティブライブラリ | フルアクセス拡張 |
 | 任意の外部プログラムやローカルサーバー | フルアクセス拡張 |
@@ -142,7 +142,7 @@ export const asteriaStandardExtension = {
 }
 ```
 
-例えば、AIチャットを開くには `await bridge.request('navigate', { target: 'assistant' })` を使います。音楽には `music`、動画には `video` を指定します。拡張機能の管理画面を開くには、`navigate` ではなく `await bridge.request('command', { commandId: 'open-manager' })` を使います。
+例えば、AI Chatを開くには `await bridge.request('navigate', { target: 'assistant' })` を使います。音楽には `music`、動画には `video` を指定します。拡張機能の管理画面を開くには、`navigate` ではなく `await bridge.request('command', { commandId: 'open-manager' })` を使います。
 
 V1.2の仲介機能は、`navigate`、`command`、`prompt.read`、`network.fetch`に対応します。`prompt.read`にはマニフェストの同名権限が必要です。`network.fetch`は`GET`と`POST`だけを受け付け、マニフェストに記載したHTTPSオリジンまたはlocalhostのホスト名・ポートと完全に一致する場合だけ通信します。リダイレクト、資格情報を含むURL、未申告の接続先、外部ホストからプライベートIPへの解決は拒否されます。同時に処理できる通信は4件までです。上限を超えた場合は、処理中の通信が終わってから再試行してください。
 

@@ -1,4 +1,4 @@
-# Media Library / メディアライブラリ
+# Media / Media
 
 [日本語](#日本語) | [English](#english) | [README](../README.md)
 
@@ -8,7 +8,7 @@
 
 ## 日本語
 
-左メニューの「メディア」を開くと、画像、動画、音声を一つの画面で管理できます。上部の**すべて／画像／動画／音声**で絞り込み、カードを選んで詳細を確認します。
+左メニューの「Media」を開くと、画像、動画、音声を一つの画面で管理できます。上部の**すべて／画像／動画／音声**で絞り込み、カードを選んで詳細を確認します。
 
 ### カードと詳細
 
@@ -30,7 +30,7 @@
 
 生成音声で**音楽スタジオで再生成**を選ぶと、説明、歌詞、モード、シードなどの設定だけをMusic Studioへ渡します。音声ファイル自体は入力素材として使用しません。
 
-画像専用の Image Edit、Topaz などの操作は、動画・音声を選択している間は利用できません。
+画像専用の Edit、Topaz などの操作は、動画・音声を選択している間は利用できません。
 
 ### 部位を見比べる・生成条件を調べる
 
@@ -62,7 +62,7 @@ Asteria preserves the selected artifact identity and never silently substitutes 
 
 For generated audio, **Regenerate in Music** copies only settings such as description, lyrics, mode, and seed into a Music draft. The audio file itself is not used as a conditioning source.
 
-Image-only actions such as Image Edit and Topaz are unavailable while a video or audio item is selected.
+Image-only actions such as Edit and Topaz are unavailable while a video or audio item is selected.
 
 ### Compare parts and inspect generation conditions
 

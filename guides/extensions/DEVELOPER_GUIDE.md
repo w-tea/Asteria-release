@@ -14,7 +14,7 @@ Asteria V1.2 supports two execution levels:
 A standard extension can:
 
 - add an independent left-navigation workspace;
-- add declared panels and actions to Generate, Image Edit, Media Library, LoRA Training, Merge Studio, and Settings;
+- add declared panels and actions to Generate, Edit, Media, LoRA Training, Merge Studio, and Settings;
 - navigate to an existing Asteria workspace;
 - read the current positive and negative prompts when `prompt.read` is declared;
 - connect through Asteria's network broker only to manifest-declared hosts;
@@ -32,7 +32,7 @@ A standard extension cannot directly:
 - launch arbitrary executables, PowerShell, or Command Prompt;
 - import or patch Asteria internals, access the database, private stores, or private DOM;
 - read or write local files and folders;
-- read selected Media Library items, edit metadata, start generation, or register outputs;
+- read selected Media items, edit metadata, start generation, or register outputs;
 - connect to undeclared URLs, scan the local network, or scan `localhost`;
 - run custom CUDA, PyTorch, or native GPU code;
 - leave a resident process behind after Asteria exits.
@@ -50,7 +50,7 @@ It also runs with the same user-level file, network, and process access as Aster
 | Read the current prompt and show suggestions | Standard extension |
 | Call a declared HTTPS API or localhost endpoint through the broker | Standard extension |
 | Add a workspace or panel that guides existing Asteria tasks | Standard extension |
-| Process Media Library files, update metadata, or start generation | Full-access extension |
+| Process Media files, update metadata, or start generation | Full-access extension |
 | Run Python, Node.js, or third-party local libraries | Full-access extension |
 | Custom ComfyUI nodes, CUDA, native libraries | Full-access extension |
 | Arbitrary executables or local servers | Full-access extension |

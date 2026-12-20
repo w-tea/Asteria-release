@@ -4,11 +4,11 @@
 
 ## 日本語
 
-このガイドでは、生成、メディアライブラリ、LoRA学習の制作支援を説明します。目的に合う項目から読んでください。
+このガイドでは、生成、Media、LoRA学習の制作支援を説明します。目的に合う項目から読んでください。
 
 AIへ依頼する機能は、先に設定画面で接続先を用意してください。画像の確認には画像対応モデルが必要です。外部の接続先を選ぶと、画面に示された文章や画像がPCの外へ送られます。
 
-モデルが多い場合は、Generate上部の「モデルを検索」で名前やフォルダー名を絞り込めます。検索語を変えても、選択中のモデルは保持します。「詳細スタイル」のカードで省略された名称は、選択後の詳細欄で全文を確認してください。
+モデルが多い場合は、Generate上部の「モデルを検索」で名前やフォルダー名を絞り込めます。検索語を変えても、選択中のモデルは保持します。「Prompt Chain」のカードで省略された名称は、選択後の詳細欄で全文を確認してください。
 
 ### 1. プロンプトを組み立てる
 
@@ -28,13 +28,26 @@ Generateの「AIプロンプト作成」では、描きたい場面を日本語�
 
 画像から保存プロンプトの候補を作る場合は、見える特徴と候補の文章を見比べてから保存してください。同じ人物や指定した配置を再現する保証はありません。
 
-詳細スタイルも、保存した文章の再利用に使えます。保存プロンプトは入力欄へ文章を追加して編集する方法、詳細スタイルは選んだ文章を生成時に適用する方法です。どちらもLoRAやEmbeddingの記法を使えます。保存プロンプトでは、それらの関連付けを別の設定として管理することもできます。
+#### Prompt Chain
+
+たとえば人物と衣装はそのままで、背景だけを先に適用したいときは、次の手順で並べ替えます。
+
+1. 「Generate」→「プロンプト作成ツール」→「Prompt Chain」を開きます。
+2. 「人物」のカードを選び、プロンプトとネガティブプロンプトを確認して「チェーンに追加」を押します。「衣装」「背景」も追加します。
+3. 「適用順」で「背景」を先頭までドラッグします。上向きの矢印を2回押しても同じ順番になります。
+4. ツールを閉じて「生成」を押します。入力欄の文章を書き換えずに、選んだ順でプロンプトが適用されます。
+
+![「背景」を「人物」「衣装」より先に移した例。右側の「適用順」で順番を確認できます。](images/prompt-chain-dark-ja.jpg)
+
+「チェーンから外す」を押しても登録したスタイルは残ります。文章を入力欄に挿入して編集したい場合は「保存プロンプト」を使います。どちらもLoRAやEmbeddingの記法を使えます。「保存プロンプト」では関連付けを別に管理することもできます。
+
+#### AIで矛盾確認
 
 「AIで矛盾確認」は、人数・髪・服・動作などの文章が食い違う可能性を示します。別人物の説明や意図した変化もあるため、候補を見て判断してください。文章を勝手に削除・修正する機能ではありません。
 
 ### 2. ワイルドカードを部分固定する
 
-Wildcardsの「ツールを開く」から「展開プレビュー」を使うと、今回選ばれた候補を確認できます。髪色だけ固定したい場合は、その選択だけを固定してください。固定していない髪型や衣装は、次の生成でも選び直されます。
+「プロンプト作成ツール」→「Wildcards」で「展開プレビュー」を押すと、今回選ばれた候補を確認できます。髪色だけ固定したい場合は、その選択だけを固定してください。固定していない髪型や衣装は、次の生成でも選び直されます。
 
 入れ子の候補は、外側と内側で選択が分かれます。外側だけの固定と、展開された文章全体の固定は同じではありません。必要な選択をそれぞれ確認してください。元のプロンプトや候補ファイルが変わり、固定を引き継げなくなった場合は、展開プレビューを作り直します。
 
@@ -73,7 +86,7 @@ Generateの「補正・拡張」では、必要な記録だけをONにできま�
 | 生成の途中状態を保存 | 指定した一つのステップの再開用データ | 一枚あたり最大128MiB。対応する生成で利用します |
 | 言葉で選ぶ範囲を記録 | 語句の参照範囲の候補 | 処理時間と保存容量が増え、正確な部位の輪郭とは限りません |
 
-比較用画像はMedia Libraryで並べて確認できます。画素が変わった場所と、顔や服の意味が変わったかどうかは分けて確認してください。生成過程の動画は実際に取得できたプレビューを使うため、すべてのステップが必ず収録されるわけではありません。中止や身体チェック不合格の場合は動画を残しません。
+比較用画像はMediaで並べて確認できます。画素が変わった場所と、顔や服の意味が変わったかどうかは分けて確認してください。生成過程の動画は実際に取得できたプレビューを使うため、すべてのステップが必ず収録されるわけではありません。中止や身体チェック不合格の場合は動画を残しません。
 
 途中状態を保存した結果では、「ステップ○から続きを生成…」から続きのプロンプトやCFGを変え、別の候補を作れます。元の画像と履歴は残ります。元のモデル・Seed・サイズなど、再開時に固定される設定は変更できません。後半の分岐では、構図などを大きく変える効果は弱くなる場合があります。
 
@@ -83,7 +96,7 @@ ControlNetやAnima LLLiteを併用した場合は、制御画像とマスクも�
 
 ### 6. 完成画像を確認して再利用する
 
-Media Libraryの「AIで画像の条件確認」では、人数、髪・服、背景、行動、見切れ、不要物などを一行に一つ指定します。画像対応AIの結果は「一致」「不一致」「不明」です。見えない部分は不明として扱い、誤った結果は理由を添えて訂正できます。最新の判定で一覧を絞り込めます。画像を変更・削除する機能ではなく、人体の崩れ判定とも別です。
+Mediaの「AIで画像の条件確認」では、人数、髪・服、背景、行動、見切れ、不要物などを一行に一つ指定します。画像対応AIの結果は「一致」「不一致」「不明」です。見えない部分は不明として扱い、誤った結果は理由を添えて訂正できます。最新の判定で一覧を絞り込めます。画像を変更・削除する機能ではなく、人体の崩れ判定とも別です。
 
 「AIで見た目を比較」では、基準画像と比較する画像を選び、髪・服・顔などの変化を確認します。二枚から24枚まで扱えます。AIの元の結果と利用者の訂正を残します。同一人物の生成を保証する機能ではありません。
 
@@ -109,7 +122,7 @@ SDXLでは対応するControlNet、Animaでは対応するLLLiteと制御画像�
 
 「体の部位を検出・選択」では、検出候補を拡大して確認し、必要な範囲を編集へ渡せます。人体の正常性や部位の所属は判定しません。
 
-1. メディアライブラリの画像詳細、または画像編集のマスク欄で「体の部位を検出・選択」を開きます。
+1. Mediaの画像詳細、または「Edit」のマスク欄で「体の部位を検出・選択」を開きます。
 2. 「探す部位」を選び、「部位候補を検出」を押します。
 3. 画像上の矩形と拡大一覧を確認します。候補には重複・誤検出・見逃し・人物の混在があります。
 
@@ -119,13 +132,13 @@ SDXLでは対応するControlNet、Animaでは対応するLLLiteと制御画像�
 
 ![一候補を選択し、別の候補を除外して矩形を修正する画面](images/body-review-corrections-dark-ja.jpg)
 
-複数画像の同じ部位を見る場合は、メディアライブラリでCtrl＋クリック、またはCtrl＋Enterで2〜32画像を選び、「部位を比較」を開きます。「手」などの種類を選び、各画像から一候補を選ぶと、切り出した部位を横並びで比較できます。拡大率は共通です。横へスクロールすると残りの画像も確認できます。候補のない画像も空欄として残ります。必要なら「候補のない○画像を検出」を押してください。○には対象の画像数が表示され、押したときだけ検出が始まります。各列の「体の部位を検出・選択」で候補の修正・除外や既存のマスク編集へ進めます。
+複数画像の同じ部位を見る場合は、MediaでCtrl＋クリック、またはCtrl＋Enterで2〜32画像を選び、「部位を比較」を開きます。「手」などの種類を選び、各画像から一候補を選ぶと、切り出した部位を横並びで比較できます。拡大率は共通です。横へスクロールすると残りの画像も確認できます。候補のない画像も空欄として残ります。必要なら「候補のない○画像を検出」を押してください。○には対象の画像数が表示され、押したときだけ検出が始まります。各列の「体の部位を検出・選択」で候補の修正・除外や既存のマスク編集へ進めます。
 
 ![二画像の胴体候補を横並びにした部位比較。各列で候補を選び、共通の拡大率で確認できます](images/body-parts-comparison-dark-ja.jpg)
 
-SAMが利用できる場合は「選択部位をマスク化」を押し、色付きの実マスクを確認して「マスクを画像編集へ」を使います。矩形だけの候補をマスクとして転送することはありません。Image Editのブラシ・消しゴムで修正し、既存の「マスクを保存」から生成へ進んでください。元画像は上書きしません。
+SAMが利用できる場合は「選択部位をマスク化」を押し、色付きの実マスクを確認して「マスクを画像編集へ」を使います。矩形だけの候補をマスクとして転送することはありません。Editのブラシ・消しゴムで修正し、既存の「マスクを保存」から生成へ進んでください。元画像は上書きしません。
 
-画像編集の「マスク」では「人物全体」「顔」「手」「脚」「足先」から探す部位を選べます。画像を開くだけでは何も検出しません。枠を選んで「選択部位をマスク化」を押し、色付きの範囲を確認して「編集マスクに追加」を押してください。手描きとの併用や「戻す」もできます。検出とマスク作成に使うモデルは標準セットアップで取得し、処理はPC上で行います。
+「Edit」の「マスク」では「人物全体」「顔」「手」「脚」「足先」から探す部位を選べます。画像を開くだけでは何も検出しません。枠を選んで「選択部位をマスク化」を押し、色付きの範囲を確認して「編集マスクに追加」を押してください。手描きとの併用や「戻す」もできます。検出とマスク作成に使うモデルは標準セットアップで取得し、処理はPC上で行います。
 
 ![左の人物の顔だけを選んだ例。水色の部分がマスクに追加される範囲で、右の人物には適用されません。](images/editor-part-mask-face-dark-ja.png)
 
@@ -149,11 +162,11 @@ LoRA学習では、学習画像とcaptionの対応、トリガー、特徴の偏
 
 ## English
 
-These tools are available in Generate, Media Library, and LoRA Training. Start with the section that matches your task.
+These tools are available in Generate, Media, and LoRA Training. Start with the section that matches your task.
 
 Configure an AI connection in Settings before using AI-assisted actions. Image reviews require a vision-capable model. An external connection receives the text or images described on the screen outside your PC.
 
-Use Search models at the top of Generate to filter a large model list by model or folder name. Editing the search keeps the selected model. Select an Advanced Style to read its full name in the detail panel when the card shortens it.
+Use Search models at the top of Generate to filter a large model list by model or folder name. Editing the search keeps the selected model. Select a style in Prompt Chain to read its full name in the detail panel when the card shortens it.
 
 ### 1. Assemble prompts
 
@@ -165,13 +178,24 @@ AI prompt builder turns a scene description and optional Details to include into
 
 Use **Saved prompts** to store reusable text for people, outfits, poses and backgrounds. Select entries in order and append their text to the end of a prompt field. You can also apply linked LoRA and Embeddings. **Use in AI prompt builder** sends only the selected text for a suggestion; it does not apply linked assets. Review image-derived suggestions against the visible image before saving them. Saved prompts do not guarantee identity or placement.
 
-Advanced Styles also reuse saved text. With **Saved prompts**, you append editable text to an input field; with **Advanced Styles**, you apply selected text during generation. Both can contain LoRA or Embedding syntax. Saved prompts additionally lets you manage those links as separate settings.
+#### Reorder prompts with Prompt Chain
+
+1. Open **Generate → Prompt tools → Prompt Chain**.
+2. Select a card, review its prompt and negative prompt, and choose **Add to chain**. In this example, add Person, Clothing and Background.
+3. Under **Order**, drag Background to the top or press its up arrow twice.
+4. Close Prompt tools and click **Generate**. The prompts are applied in that order without rewriting your input.
+
+![Japanese UI showing Background ahead of Person and Clothing in the Order list.](images/prompt-chain-dark-ja.jpg)
+
+**Remove from chain** keeps the saved style. Use **Saved prompts** instead if you want to insert editable text. Both support LoRA and Embedding syntax. Saved prompts also lets you manage those links separately.
+
+#### AI conflict check
 
 AI conflict check suggests possible conflicts in count, appearance, clothing, or actions. Different subjects and intentional changes can look contradictory, so review the suggestions yourself. It never deletes or rewrites your prompts.
 
 ### 2. Pin individual wildcard choices
 
-Open the Wildcards tool and prepare an expansion preview. Pin only the choices you want to keep, such as hair color; unpinned hair styles and clothing are rerolled. Nested choices have separate outer and inner selections, so pinning the outer choice does not necessarily freeze its entire expanded text. Review each relevant choice. If changes to the prompt or candidate files invalidate a pin, prepare a new preview.
+Open **Prompt tools → Wildcards** and click **Preview expansion**. Pin only the choices you want to keep, such as hair color; unpinned hair styles and clothing are rerolled. Nested choices have separate outer and inner selections, so pinning the outer choice does not necessarily freeze its entire expanded text. Review each relevant choice. If changes to the prompt or candidate files invalidate a pin, prepare a new preview.
 
 Supply your own wildcard files. The ordinary three-section editor and prompt-alternative notation also work without sharing or installing personal wildcard files.
 
@@ -195,7 +219,7 @@ In Generate's enhancement settings, independently enable **Save images before an
 
 Stage images add decoding and disk costs. The generation video uses captured previews without extra image-model evaluations, but needs encoding time and storage; some steps may be absent. It is not retained for cancelled or anatomy-check-rejected runs. A branch state uses up to 128 MiB per image. Word-reference maps add processing and storage and are not exact object boundaries.
 
-Compare stage images in Media Library, distinguishing pixel changes from semantic changes to faces or outfits. Saved branch states expose a branch action on the result. Edit continuation text or CFG to create another candidate while retaining the original image and history. Settings fixed by the saved state, such as its model, Seed, and dimensions, cannot be changed. Late branching may have little effect on composition.
+Compare stage images in Media, distinguishing pixel changes from semantic changes to faces or outfits. Saved branch states expose a branch action on the result. Edit continuation text or CFG to create another candidate while retaining the original image and history. Settings fixed by the saved state, such as its model, Seed, and dimensions, cannot be changed. Late branching may have little effect on composition.
 
 Branching supports single-image SDXL/Anima txt2img with Euler, Euler a, DPM++ 2M, DPM++ 2M SDE, DPM++ 3M SDE, and ER SDE. Capture before the first pass ends or switches to a Refiner. The screen explains unavailable conditions.
 
@@ -203,7 +227,7 @@ With ControlNet or Anima LLLite enabled, the saved state also retains control im
 
 ### 6. Review and reuse completed images
 
-**Check image conditions with AI** in Media Library accepts one criterion per line, such as count, hair, clothing, background, action, cropping, or unwanted objects. A vision model reports match, mismatch, or unknown; invisible details remain unknown. Correct a judgment with a reason and filter the library by its latest result. This does not change or delete the image and is separate from anatomy checking.
+**Check image conditions with AI** in Media accepts one criterion per line, such as count, hair, clothing, background, action, cropping, or unwanted objects. A vision model reports match, mismatch, or unknown; invisible details remain unknown. Correct a judgment with a reason and filter the library by its latest result. This does not change or delete the image and is separate from anatomy checking.
 
 **Compare appearance with AI** compares two to 24 images against a reference for changes in appearance, clothing, or faces. Original AI judgments and your corrections are retained. It does not guarantee that generated images depict the same identity.
 
@@ -227,7 +251,7 @@ Use the ControlNet panel in generation settings for Krea 2 depth maps or MOSS-Im
 
 Use **Detect and select body parts** to inspect enlarged candidates and send selected regions to editing. It does not judge anatomical correctness or person ownership.
 
-1. Open **Detect and select body parts** in Media Library image details or the Image Edit mask inspector.
+1. Open **Detect and select body parts** in Media image details or the Edit mask inspector.
 2. Select the parts to look for and press **Find candidates**.
 3. Inspect the box overlays and enlarged crops. Duplicates, false detections, missing parts and mixed people may remain.
 
@@ -237,13 +261,13 @@ Click a crop to adjust its box edges. Exclude or restore candidates, and use **S
 
 ![Selecting a candidate, excluding a duplicate and correcting rectangle edges](images/body-review-corrections-dark-ja.jpg)
 
-For the same part across multiple images, select 2–32 Media Library images using Ctrl+click or Ctrl+Enter, then open **Compare body parts**. Choose a part type and one candidate per image. Crops appear side by side with shared zoom; scroll horizontally to reach the other images. Missing candidates remain as empty columns. If needed, click **Detect missing candidates (… images)**; the label shows the number of affected images, and detection starts only when clicked. Each column's **Detect and select body parts** reuses the existing correction, exclusion and mask-editing workflow.
+For the same part across multiple images, select 2–32 Media images using Ctrl+click or Ctrl+Enter, then open **Compare body parts**. Choose a part type and one candidate per image. Crops appear side by side with shared zoom; scroll horizontally to reach the other images. Missing candidates remain as empty columns. If needed, click **Detect missing candidates (… images)**; the label shows the number of affected images, and detection starts only when clicked. Each column's **Detect and select body parts** reuses the existing correction, exclusion and mask-editing workflow.
 
 ![Same-part comparison across two images, with a candidate selector for each column](images/body-parts-comparison-dark-ja.jpg)
 
-When SAM is available, create a mask and inspect its colored area before sending it to Image Edit. Rectangles are never presented as segmentation masks. Refine the real mask with the existing brush/eraser, save it, then continue through Generate. Save an unsaved manual mask before opening another review. Original images are not overwritten.
+When SAM is available, create a mask and inspect its colored area before sending it to Edit. Rectangles are never presented as segmentation masks. Refine the real mask with the existing brush/eraser, save it, then continue through Generate. Save an unsaved manual mask before opening another review. Original images are not overwritten.
 
-In Image Edit → Mask, choose Whole person, Face, Hand, Leg, or Foot. Opening an image does not run detection. Select a box, create and inspect its mask, then choose Add to editor mask. This keeps existing strokes and can be undone. Standard setup installs the models; inference runs locally on the CPU.
+In Edit → Mask, choose Whole person, Face, Hand, Leg, or Foot. Opening an image does not run detection. Select a box, create and inspect its mask, then choose Add to editor mask. This keeps existing strokes and can be undone. Standard setup installs the models; inference runs locally on the CPU.
 
 ![Only the selected face on the left is highlighted. The boxes on the right and by the ear are unselected candidates.](images/editor-part-mask-face-dark-ja.png)
 

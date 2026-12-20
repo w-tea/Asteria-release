@@ -17,6 +17,7 @@ SAMPLERS: tuple[SamplingOption, ...] = (
     SamplingOption("Flux Realistic", "dpmpp_2s_ancestral"),
     SamplingOption("Euler a", "euler_ancestral"),
     SamplingOption("Euler", "euler"),
+    SamplingOption("Asteria Hybrid", "asteria_hybrid"),
     SamplingOption("ER SDE", "er_sde"),
     SamplingOption("LCM", "lcm"),
     SamplingOption("LMS", "lms"),

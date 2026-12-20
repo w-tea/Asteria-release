@@ -13,12 +13,12 @@
 ### 5つのタスク
 
 1. **テキストから動画** — 描きたい場面を文章で指定
-2. **画像から動画** — メディアライブラリの画像を入力
+2. **画像から動画** — Mediaの画像を入力
 3. **最初 / 最後のフレーム** — 開始画像と終了画像を指定
 4. **参照 / 動画編集** — 画像・動画・音声を参照素材として使用
 5. **連続クリップ** — クリップを確認しながら順番に連結
 
-タブを切り替えても、タスクごとの入力内容は保持されます。生成物は Video Studio だけでなく Media Library にも保存されます。
+タブを切り替えても、タスクごとの入力内容は保持されます。生成物は Video Studio だけでなく Media にも保存されます。
 
 ### 初回セットアップ
 
@@ -48,9 +48,9 @@ H3の生成中にPCのメインメモリ（RAM）が不足する場合は、既�
 - **採用して次へ**: 現在のクリップを採用し、次のクリップを作る
 - **採用して完成**: 現在のクリップを採用し、採用済みのクリップを連結する
 
-未確認のクリップから自動で次へ進むことはありません。完成動画だけでなく採用クリップも Media Library に残り、Sequence の詳細から確認できます。差し替え後の続きは再生成が必要ですが、連結に失敗した場合はクリップを作り直さず連結だけ再試行できます。
+未確認のクリップから自動で次へ進むことはありません。完成動画だけでなく採用クリップも Media に残り、Sequence の詳細から確認できます。差し替え後の続きは再生成が必要ですが、連結に失敗した場合はクリップを作り直さず連結だけ再試行できます。
 
-### Media Library からの受け渡し
+### Media からの受け渡し
 
 - 画像の **画像から動画** は選択した画像そのものを入力にします。
 - 画像・動画・音声の **参照 / 動画編集** は選択した素材そのものを参照にします。
@@ -63,12 +63,12 @@ Open **Video** in the left menu to create videos with **MiniMax H3** through Ast
 ### Five tasks
 
 1. **Text to Video** — generate from text
-2. **Image to Video** — animate an image from Media Library
+2. **Image to Video** — animate an image from Media
 3. **First / Last Frame** — choose the starting and ending images
 4. **Reference / Video Edit** — use image, video, or audio references
 5. **Sequence** — review and join clips one at a time
 
-Each task keeps its own draft when you switch tabs. Results are stored in Media Library as well as shown in Video Studio.
+Each task keeps its own draft when you switch tabs. Results are stored in Media as well as shown in Video Studio.
 
 ### Setup, duration, and advisories
 
@@ -96,9 +96,9 @@ Every clip stops at preview. Choose:
 - **Accept and continue** to keep it and create the next clip;
 - **Accept and finish** to assemble the accepted clips and stop.
 
-Asteria never continues automatically from an unreviewed clip. Both the finished video and accepted clips remain in Media Library. Replacing an accepted clip requires regenerating the later continuation; an assembly-only failure can be retried without regenerating clips.
+Asteria never continues automatically from an unreviewed clip. Both the finished video and accepted clips remain in Media. Replacing an accepted clip requires regenerating the later continuation; an assembly-only failure can be retried without regenerating clips.
 
-### Media Library handoffs
+### Media handoffs
 
 - **Image to Video** uses the selected image artifact.
 - **Reference / Video Edit** uses the selected image, video, or audio artifact as the reference.

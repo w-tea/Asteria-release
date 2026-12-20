@@ -53,7 +53,7 @@ class MergeRuntimeRecipeContract(BaseModel):
     recipe_id: str
     recipe_name: str
     model_family: Literal["sdxl", "anima"]
-    merge_mode: Literal["weight_sum", "add_difference", "triple_sum", "sum_twice"]
+    merge_mode: Literal["adjust_only", "weight_sum", "add_difference", "triple_sum", "sum_twice"]
     calculation_mode: str
     calculation_mode_id: str
     calculation_option: float
@@ -282,7 +282,7 @@ def restore_merge_runtime_recipe(
     """Restore an already expanded candidate, never re-roll Dice or infer inputs."""
     try:
         contract = MergeRuntimeRecipeContract.model_validate(payload)
-        required = {"A", "B", "C"} if contract.requires_source_c else {"A", "B"}
+        required = {"A"} if contract.merge_mode == "adjust_only" else ({"A", "B", "C"} if contract.requires_source_c else {"A", "B"})
         if not isinstance(sources, dict) or set(sources) != required or any(not isinstance(path, str) or not path.strip() for path in sources.values()):
             raise ValueError("candidate source roles do not match")
         if contract.calculation_implementation_revision != CALCULATION_IMPLEMENTATION_REVISION:

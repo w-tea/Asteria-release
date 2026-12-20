@@ -2,9 +2,10 @@ import hashlib
 import json
 from typing import Any, ClassVar, Literal
 
-from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
+from pydantic import BaseModel, Field, computed_field, field_validator, model_serializer, model_validator
 
 from app.schemas.common import LoraSelection
+from app.schemas.hybrid import HybridCurve, HybridSettings
 from app.schemas.image_edit import ImageEditLineage
 from app.schemas.media import MediaArtifact, MediaKind
 from app.schemas.prompt_input import PromptInput, TargetPromptContent
@@ -220,6 +221,7 @@ class Txt2ImgRequest(BaseModel):
     batch_size: int = Field(default=1, ge=1)
     batch_count: int = Field(default=1, ge=1)
     sampler: str = "Euler a"
+    hybrid: HybridSettings | None = None
     scheduler: str = "Automatic"
     restore_faces: bool = False
     tiling: bool = False
@@ -378,6 +380,44 @@ class XYZAxis(BaseModel):
     target: str
     values: list[str] = Field(min_length=1, max_length=16)
     label: str = ""
+    hybrid_curves: dict[str, HybridCurve] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_curves(self):
+        if self.target.strip().lower() == "hybrid_curve":
+            if not self.values or set(self.values) != self.hybrid_curves.keys() or any(
+                not name or name != name.strip() for name in self.values
+            ):
+                raise ValueError("Provide a curve snapshot for each Hybrid axis value")
+        elif self.hybrid_curves:
+            raise ValueError("Curve snapshots require a hybrid_curve axis")
+        return self
+
+    @model_serializer(mode="wrap")
+    def serialize_axis(self, handler):
+        # Keep existing saved groups (including their comparison fingerprints) compatible.
+        data = handler(self)
+        if not self.hybrid_curves:
+            data.pop("hybrid_curves", None)
+        return data
+
+
+def resolve_xyz_hybrid(cell: Txt2ImgRequest, axes: list[XYZAxis], values: tuple[str, ...]) -> bool:
+    """Resolve after *all* sampler overrides. Do not fingerprint an inactive curve."""
+    active = (
+        cell.sampler == "Asteria Hybrid"
+        or (cell.hires_enabled and cell.hires_sampler == "Asteria Hybrid")
+        or any(unit.enabled and unit.sampler == "Asteria Hybrid" for unit in cell.detailer_units)
+    )
+    if not active:
+        cell.hybrid = None
+        return False
+    for axis, value in zip(axes, values, strict=True):
+        if axis.hybrid_curves:
+            cell.hybrid = (cell.hybrid or HybridSettings()).model_copy(
+                update={"curve": axis.hybrid_curves[value].model_copy(deep=True)}
+            )
+    return True
 
 
 class XYZPlotRequest(BaseModel):

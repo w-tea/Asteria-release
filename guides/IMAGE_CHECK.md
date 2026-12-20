@@ -38,7 +38,7 @@
 - **「不合格画像も保存」がOFF**：画像は保存せず、履歴には判定を残します。
 - **「不合格画像も保存」がON**：完成画像も、不合格と分かる状態で残します。
 
-単発生成はその結果で終了します。自動リピートは不合格でも次の生成へ進み、判定不能や接続エラーでは停止します。バッチの画像も一枚ずつ判定します。途中再開では残りの処理を終えた画像を確認します。自動Remasterでは、親画像と補正後の子画像を別の完成物として、それぞれ一回判定します。メディアライブラリから単独で実行するTopazやRemasterには、この生成時のチェックを自動適用しません。
+単発生成はその結果で終了します。自動リピートは不合格でも次の生成へ進み、判定不能や接続エラーでは停止します。バッチの画像も一枚ずつ判定します。途中再開では残りの処理を終えた画像を確認します。自動Remasterでは、親画像と補正後の子画像を別の完成物として、それぞれ一回判定します。Mediaから単独で実行するTopazやRemasterには、この生成時のチェックを自動適用しません。
 
 ### 画像サイズと判定の限界
 
@@ -87,7 +87,7 @@ Enabled checks run once on each completed image after all requested generation a
 - **Also save rejected images OFF**: only the verdict remains in history; the image is not saved.
 - **Also save rejected images ON**: the completed image is retained and marked as rejected.
 
-A single generation ends with that result. Auto-repeat continues after a rejection, but stops if the check is inconclusive or the connection fails. Batch images are checked individually. Resumed generation is checked after its remaining processing. Automatic Remaster treats the parent and child as separate completed images, checking each once. Standalone Topaz and Remaster actions from Media Library do not automatically use this generation check.
+A single generation ends with that result. Auto-repeat continues after a rejection, but stops if the check is inconclusive or the connection fails. Batch images are checked individually. Resumed generation is checked after its remaining processing. Automatic Remaster treats the parent and child as separate completed images, checking each once. Standalone Topaz and Remaster actions from Media do not automatically use this generation check.
 
 ### Image size and judgment limits
 

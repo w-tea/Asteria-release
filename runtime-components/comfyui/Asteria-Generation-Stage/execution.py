@@ -91,6 +91,8 @@ class SamplingCapture:
         # Only a successful native return can yield a completed execution receipt.
         self.attempted = True
         try:
+            if hasattr(sampler, 'hybrid_steps'):
+                row['hybrid_steps'] = sampler.hybrid_steps
             body = json.dumps(row, allow_nan=False).encode('utf-8')
             if (len(self.pending) >= MAX_RECORDS or len(body) > MAX_RECORD_BYTES
                     or self.byte_count + len(body) > MAX_TOTAL_BYTES):

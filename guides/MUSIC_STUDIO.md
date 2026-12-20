@@ -25,9 +25,9 @@ MiniMax-Music3が未導入の場合は、セットアップカードで必要な
 
 設定によって負荷が高くなる場合は、GPU、メモリ、空き容量の見積もりと警告を表示します。警告は実行を禁止するものではありません。内容を確認し、続行する場合は**このまま実行**を選びます。
 
-生成後はその場で試聴し、保存するかMedia Libraryを開けます。失敗した処理は**再試行**を選ぶと、同じ設定でもう一度実行できます。
+生成後はその場で試聴し、保存するかMediaを開けます。失敗した処理は**再試行**を選ぶと、同じ設定でもう一度実行できます。
 
-### Media Library からの再生成
+### Media からの再生成
 
 生成音声で**音楽スタジオで再生成**を選ぶと、説明、歌詞、モード、シードなどの生成設定だけをMusic Studioの下書きへコピーします。元の音声ファイルは入力素材として送りません。
 
@@ -48,8 +48,8 @@ If MiniMax-Music3 is not ready, review the required space and license in the set
 
 GPU/VRAM, RAM, disk, and workload estimates may produce a `caution` or `high risk` advisory. This is not a hard block; review it and choose **Run anyway** when you want to proceed.
 
-Preview the result in the built-in player, save it, or open Media Library. A failed job can be retried with **Retry**. A local failure never silently switches to an API provider.
+Preview the result in the built-in player, save it, or open Media. A failed job can be retried with **Retry**. A local failure never silently switches to an API provider.
 
-### Regenerate from Media Library
+### Regenerate from Media
 
 **Regenerate in Music** copies request settings such as description, lyrics, mode, and seed into a Music Studio draft. It does not send the existing audio artifact as a conditioning source.

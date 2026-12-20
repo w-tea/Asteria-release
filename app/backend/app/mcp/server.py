@@ -70,7 +70,7 @@ def create_action_server(dispatcher: ActionDispatcher) -> Server:
             errors = json.loads(exc.json(include_url=False))
             return tool_result({'status_code': 422, 'detail': errors}, error=True)
 
-    return Server('Asteria', version='1.2.3', on_list_tools=list_tools, on_call_tool=call_tool,
+    return Server('Asteria', version='1.2.4', on_list_tools=list_tools, on_call_tool=call_tool,
                   get_tool_input_schema=schemas.get,
                   instructions='Asteria must already be running. Read installed models and generation fields '
                   'before preparing a draft. New requests are independent jobs. Reuse request_id only for '

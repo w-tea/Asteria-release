@@ -634,7 +634,8 @@ def sampling_options() -> RuntimeSamplingResponse:
             RuntimeSamplingOptionResponse(
                 label=option.label,
                 runtime_name=option.runtime_name,
-                available=not sampler_values or option.runtime_name in sampler_values,
+                available=(not sampler_values or option.runtime_name in sampler_values
+                           or (option.runtime_name == "asteria_hybrid" and "AsteriaHybridModel" in object_info)),
             )
             for option in SAMPLERS
         ],

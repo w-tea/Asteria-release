@@ -921,6 +921,41 @@ class HistoryRepository:
         ).lower()
         return query in haystack
 
+    def merge_comparison(self, run_id: str) -> dict | None:
+        with self._read_connection() as con:
+            row = con.execute("""
+                select id from generations where status='completed'
+                and case when json_valid(settings_json) then
+                    json_extract(settings_json, '$.merge_comparison.run_id') = ?
+                end order by id desc limit 1
+            """, (run_id,)).fetchone()
+        return self.get(row[0]) if row else None
+
+    def renders_for_checkpoint(self, slot: str, path: str):
+        with self._read_connection() as con:
+            rows = con.execute("""
+                select id from generations where status='completed' and media_kind='image'
+                and case when json_valid(model_slots_json) then
+                    json_extract(model_slots_json, ?) = ?
+                end order by id desc
+            """, ("$." + slot, path)).fetchall()
+        for (generation_id,) in rows:
+            row = self.get(generation_id)
+            if row:
+                yield row
+
+    def merge_comparisons(self, profile: str, count: int) -> list[int]:
+        with self._read_connection() as con:
+            rows = con.execute("""
+                SELECT id FROM generations
+                WHERE profile=? AND status IN ('completed','completed-with-warnings')
+                  AND settings_json LIKE '%"xyz_plot"%'
+                  AND json_valid(settings_json) AND json_extract(settings_json, '$.mode')='xyz_plot'
+                  AND json_extract(settings_json, '$.cell_count')=?
+                ORDER BY id DESC
+            """, (profile, count))
+            return [row[0] for row in rows]
+
     def get(self, generation_id: int) -> dict | None:
         with _history_connection(self.db_path) as con:
             con.row_factory = sqlite3.Row
@@ -1174,6 +1209,23 @@ class HistoryRepository:
             )
             if cur.rowcount != 1:
                 raise ValueError("generation_not_found")
+
+    def rate_shared_candidate(self, generation_id: int, candidate_id: str, rating: int) -> bool:
+        """Keep an alias rating separate from the primary image's Library rating."""
+        with _history_connection(self.db_path) as con:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT settings_json FROM generations WHERE id=?", (generation_id,)).fetchone()
+            if not row:
+                return False
+            settings = json.loads(row[0])
+            owner = settings.get("merge_candidate") or {}
+            cell = (settings.get("merge_shared_candidates") or {}).get(candidate_id)
+            if not cell or not cell.get("shared_from") or cell["shared_from"] != owner.get("candidate_id"):
+                return False
+            cell["rating"] = rating
+            con.execute("UPDATE generations SET settings_json=? WHERE id=?",
+                        (json.dumps(settings, ensure_ascii=False), generation_id))
+            return True
 
     def update_settings(self, generation_id: int, settings: dict) -> None:
         self._validate_prompt_syntax_settings(settings)
