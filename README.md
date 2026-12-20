@@ -33,11 +33,11 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作れる
 
 ### V1.2.4の新機能と改善点
 
-- **生成した画像を履歴と見比べる：** 画面のデザインを一新しました。Generateでは、プロンプトを編集中でも、プレビューの下に並ぶ履歴から前の画像を選べます。画像を選んだだけでは、入力中のプロンプトや設定は変わりません。
+- **生成した画像を履歴と見比べる：** 画面のデザインを一新しました。Generateでは、プロンプトを編集中でも、プレビューの下に並ぶ履歴から前の画像を選べます。「詳細」でその画像の生成条件を確認できます。画像を選んだだけでは、入力中のプロンプトや設定は変わりません。
 - **画像を大きく表示して編集する：** Editでは、キャンバスの横にマスクの操作をまとめました。細かいところを塗るときは、キャンバスを最大化できます。
 - **プロンプトをつないで並べ替える：** 「詳細スタイル」の名前が「Prompt Chain」に変わりました。人物・衣装・背景などのプロンプトを選び、生成に使う順番を変えられます。[並べ替えの例](guides/CREATIVE_WORKFLOWS.md#prompt-chain)
 - **生成の途中でSamplerの配分を変える：** Asteria Hybridでは、例えば、最初はEulerを使い、中盤でDPM++ 2Mの割合を増やして、仕上げにEulerへ戻せます。グラフの点を動かして作ったカーブは、名前を付けて保存できます。[混合カーブの使い方](#asteria-hybridで2つのsamplerを使い分ける)
-- **モデルを単体で調整する：** マージの「モデル単体調整」では、別のモデルを混ぜずに、明るさや描き込みなどを調整できます。保存済みのレシピと比べて、14項目のうちどこを変えたかも確認できます。[調整と比較の手順](#マージでモデルを調整し結果を比べる)
+- **モデルを単体で調整する：** マージの「Adjust」タブでは、別のモデルを混ぜずに、明るさや描き込みなどを調整できます。保存済みのレシピと比べて、14項目のうちどこを変えたかも確認できます。[調整と比較の手順](#マージでモデルを調整し結果を比べる)
 - **マージの候補と保存後の画像を見比べる：** 同じ条件で生成した2枚を重ね、境界線を動かして違いを確認できます。Merge XYZで同じ条件の候補が複数あるときは、画像を1枚だけ生成して各候補に表示します。
 
 ### V1.2.4の主な不具合修正
@@ -200,7 +200,7 @@ V1.2.1はこの不具合への修正版です。新しい生成モデルへの�
 
 ### マージでモデルを調整し、結果を比べる
 
-- **モデル単体調整（Adjust only）**：別のモデルを混ぜずに、明るさや描き込みなどを調整できます。「保存済みレシピと比較」で14項目の設定の違いを確認できます。
+- **Adjust**：「マージ」で「Adjust」タブを開きます。別のモデルを混ぜずに、明るさや描き込みなどを調整できます。「保存済みレシピと比較」で14項目の設定の違いを確認できます。
   - 「追加」では光（出力層 3・4）、影（出力層 5）、輪郭（出力層 8）を個別に調整できます。例えば、線をくっきりさせたいときは、同じSeedで「輪郭」だけを0、+1と変えて比べてみてください。+1はその層の重みとバイアスを1%増やす設定です。画像の明るさが1%増すわけではありません。モデルやSeedによっては、色や構図も変わります。
 - **層ごとの変化**：前回と今回の計算モードがそれぞれtensorかtensor2なら、前回置き換えた範囲と今回の範囲がどこで重なるかをグラフで確認できます。
 - **候補スタジオ**：XYZで条件が重なる候補は、1枚の画像を共有します。候補ごとに生成したいときは「重複も生成する」をオンにします。
@@ -485,7 +485,7 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 - **Make more room for editing:** Edit keeps mask controls beside the canvas. Maximize the canvas when you need a closer look at fine details.
 - **Combine and reorder prompts:** Use Prompt Chain to arrange prompts for a person, clothing and background in the order you want. [Reorder prompts with Prompt Chain](guides/CREATIVE_WORKFLOWS.md#reorder-prompts-with-prompt-chain)
 - **Blend two samplers during generation:** With Asteria Hybrid, you can start with Euler, increase the share of DPM++ 2M in the middle, then return to Euler for the final steps. Drag points on the graph and save the curve under a name. [Edit a blend curve](#blend-two-samplers-with-asteria-hybrid)
-- **Adjust a single model:** In Merge, use **Adjust only** to change brightness, detail and other characteristics without mixing in a second model. Compare 14 settings with a saved recipe to see what changed. [Adjust and compare models](#adjust-and-compare-models-in-merge)
+- **Adjust a single model:** In Merge, open the **Adjust** tab to change brightness, detail and other characteristics without mixing in a second model. Compare 14 settings with a saved recipe to see what changed. [Adjust and compare models](#adjust-and-compare-models-in-merge)
 - **Compare a candidate with the saved model:** Overlay images generated with the same settings and drag the divider to inspect differences. Merge XYZ renders identical candidates once and shows the image for each match.
 
 ### Notable fixes in V1.2.4
@@ -648,7 +648,7 @@ Use **Save as** to keep a curve for later. Choose **Apply** to use it for the ne
 
 ### Adjust and compare models in Merge
 
-- **Adjust only** changes brightness, detail and other characteristics without mixing in another model. **Compare with a saved recipe** shows differences across 14 settings.
+- The **Adjust** tab lets you use **Adjust only** to change brightness, detail and other characteristics without mixing in another model. **Compare with a saved recipe** shows differences across 14 settings.
   - Under **Additional**, try **Light** (blocks 3–4), **Shadows** (block 5) or **Outlines** (block 8). For sharper lines, keep the same seed and compare Outlines at 0 and +1. A value of +1 raises the weights and biases of that block by 1%, not the image brightness. Colors and composition can also shift depending on the model and seed.
 - **Layer changes** shows where the previous and current replacement ranges overlap. Both merges must use tensor or tensor2.
 - **Candidate Studio** shares one image among matching XYZ candidates. Turn on **Render duplicates too** to render each one separately.
