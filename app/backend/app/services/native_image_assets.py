@@ -85,6 +85,8 @@ class NativeImageModelClassifier:
     def __init__(self, dependencies: list[ModelDependency], fingerprints: ModelFingerprintService) -> None:
         self.dependencies = tuple(d for d in dependencies if d.profile in NATIVE_IMAGE_DEFAULTS
                                   and d.slot_id in _SLOTS and d.type == _SLOTS[d.slot_id])
+        self.vae_dependencies = tuple(d for d in dependencies
+                                      if d.type == "vae" and d.slot_id == "vae" and d.checksum_sha256)
         self.fingerprints = fingerprints
 
     @classmethod
@@ -114,12 +116,19 @@ class NativeImageModelClassifier:
     def classify(self, item: ModelLibraryItem, header: SafetensorsHeader | None) -> MediaModelClassification:
         dependency = self.matching_dependency(item, header)
         if dependency is not None:
+            profiles = (dependency.profile,)
+            if dependency.slot_id == "vae":
+                # Keep the native loader, but expose every profile that pins this exact VAE.
+                profiles = tuple(dict.fromkeys(
+                    d.profile for d in self.vae_dependencies
+                    if d.size_bytes == dependency.size_bytes and d.checksum_sha256 == dependency.checksum_sha256
+                ))
             return MediaModelClassification(
                 component_role=_ROLES[dependency.slot_id], architecture=dependency.profile,
                 variant=_COMPONENT_VARIANTS.get(dependency.id, _VARIANTS[dependency.profile]),
                 precision=_COMPONENT_PRECISIONS.get(dependency.id), supported_tasks=("text_to_image",),
-                compatible_architecture_ids=(dependency.profile,),
-                compatible_profile_ids=(dependency.profile,), compatibility=MediaModelCompatibility.SUPPORTED,
+                compatible_architecture_ids=profiles,
+                compatible_profile_ids=profiles, compatibility=MediaModelCompatibility.SUPPORTED,
             )
         profile = _structural_profile(item, header)
         if profile is not None:
