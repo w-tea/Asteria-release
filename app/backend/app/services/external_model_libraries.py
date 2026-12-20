@@ -134,7 +134,9 @@ class ExternalModelLibraryRepository:
 
     def __init__(self, path: Path) -> None:
         self.path = path
-        self._lock = threading.RLock()
+        # The ownership index and settings use separate repository instances.
+        # On Windows an open reader can prevent replacement of the registry.
+        self._lock = json_update_lock(path)
 
     def list(self) -> list[ExternalModelRoot]:
         with self._lock:

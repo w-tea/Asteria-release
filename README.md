@@ -49,6 +49,7 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、
 ### マージでモデルを調整し、結果を比べる
 
 - **モデル単体調整（Adjust only）**：別のモデルを混ぜずに、明るさや描き込みなどを調整できます。「保存済みレシピと比較」で14項目の設定の違いを確認できます。
+  - 「追加」では光（出力層 3・4）、影（出力層 5）、輪郭（出力層 8）を個別に調整できます。例えば、線をくっきりさせたいときは、同じSeedで「輪郭」だけを0、+1と変えて比べてみてください。+1はその層の重みとバイアスを1%増やす設定です。画像の明るさが1%増すわけではありません。モデルやSeedによっては、色や構図も変わります。
 - **層ごとの変化**：前回と今回の計算モードがそれぞれtensorかtensor2なら、前回置き換えた範囲と今回の範囲がどこで重なるかをグラフで確認できます。
 - **候補スタジオ**：XYZで条件が重なる候補は、1枚の画像を共有します。候補ごとに生成したいときは「重複も生成する」をオンにします。
 - **保存済み出力を比較**：候補の画像と、保存したモデルを使って同じ条件で生成した画像を重ねます。境界線を動かすと、同じ位置の細部を見比べられます。
@@ -477,6 +478,7 @@ Use **Save as** to keep a curve for later. Choose **Apply** to use it for the ne
 ### Adjust and compare models in Merge
 
 - **Adjust only** changes brightness, detail and other characteristics without mixing in another model. **Compare with a saved recipe** shows differences across 14 settings.
+  - Under **Additional**, try **Light** (blocks 3–4), **Shadows** (block 5) or **Outlines** (block 8). For sharper lines, keep the same seed and compare Outlines at 0 and +1. A value of +1 raises the weights and biases of that block by 1%, not the image brightness. Colors and composition can also shift depending on the model and seed.
 - **Layer changes** shows where the previous and current replacement ranges overlap. Both merges must use tensor or tensor2.
 - **Candidate Studio** shares one image among matching XYZ candidates. Turn on **Render duplicates too** to render each one separately.
 - **Compare saved output** overlays a candidate image and an image generated with the saved model using the same settings. Move the divider to inspect the same detail in both images.

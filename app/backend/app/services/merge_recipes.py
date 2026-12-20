@@ -2958,32 +2958,53 @@ def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: b
     changes: list[tuple[Path, Path | None]] = []
     published: dict[Path, tuple[int, int, int, int]] = {}
     archived = None
+    archive_move = None
+
+    def move_previous_recipe(source: Path, destination: Path) -> None:
+        nonlocal archive_move
+        archive_move = (source, destination, source.lstat())
+        move_without_replacement(source, destination)
+
     try:
         for source in files:
             target = output_directory / source.name
             info = source.lstat()
             identity = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
-            if not overwrite:
-                move_without_replacement(source, target)
-                published[target] = identity
-                changes.append((target, None))
-                continue
-            backup = backups / source.name if target.exists() else None
-            if backup is not None:
-                if not target.is_file():
-                    raise OSError(f'merge output is not a file: {target}')
-                target.replace(backup)
-            changes.append((target, backup))
-            source.replace(target)
+            backup = backups / source.name if overwrite and target.exists() else None
+            if backup is not None and not target.is_file():
+                raise OSError(f'merge output is not a file: {target}')
+            # Record intent before moving anything. An interruption can arrive
+            # after the OS completes the move but before Python returns from it.
             published[target] = identity
+            changes.append((target, backup))
+            if backup is not None:
+                target.replace(backup)
+            if overwrite:
+                source.replace(target)
+            else:
+                move_without_replacement(source, target)
         # Last fallible publication step, while the previous model can still be restored.
         backup = dict(changes).get(without_sidecar) if without_sidecar is not None else None
         if without_sidecar is not None and backup is not None:
-            archived = archive_previous_recipe(without_sidecar, backup, move_without_replacement)
-    except OSError as exc:
+            archived = archive_previous_recipe(without_sidecar, backup, move_previous_recipe)
+    except BaseException as exc:
         rollback_errors: list[OSError] = []
+        if archive_move is not None:
+            original, archive, old = archive_move
+            try:
+                if not original.exists():
+                    current = archive.lstat()
+                    if (current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns) != (
+                        old.st_dev, old.st_ino, old.st_size, old.st_mtime_ns
+                    ):
+                        raise OSError(f'merge recipe changed during rollback: {archive}')
+                    move_without_replacement(archive, original)
+            except OSError as rollback_exc:
+                rollback_errors.append(rollback_exc)
         for target, backup in reversed(changes):
             try:
+                if backup is not None and not backup.exists():
+                    continue  # Interrupted before the original moved.
                 try:
                     current = target.lstat()
                 except FileNotFoundError:
@@ -2991,6 +3012,8 @@ def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: b
                 if current is not None and published.get(target) != (
                     current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns
                 ):
+                    if backup is None and (staging / target.name).exists():
+                        continue  # A name collision, not our file to remove.
                     raise OSError(f'merge output changed during rollback: {target}')
                 if backup is not None:
                     backup.replace(target)
@@ -3002,6 +3025,8 @@ def _publish_merge_output(staging: Path, output_directory: Path, *, overwrite: b
             # The caller must not clean up the only remaining original files.
             raise MergeExecutionError(f'merge output rollback failed; retained files: {staging}') from exc
         backups.rmdir()
+        if not isinstance(exc, OSError):
+            raise
         raise MergeExecutionError('merge output publish failed') from exc
     shutil.rmtree(backups, ignore_errors=True)
     return archived

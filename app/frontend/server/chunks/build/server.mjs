@@ -6742,11 +6742,11 @@ const messages = {
   "merge.single.note": { en: "Percentages refer to model weights and biases, not image brightness.", ja: "変化率はモデルの重みとバイアスに対する値です。画像の明るさの変化率ではありません。" },
   "merge.single.other": { en: "Other tab: {items}", ja: "別のタブで設定中：{items}" },
   "merge.single.precision": { en: "Original precision", ja: "元の精度を維持" },
-  "merge.single.out34": { en: "Output blocks 3–4", ja: "出力層 3・4" },
-  "merge.single.out5": { en: "Output block 5", ja: "出力層 5" },
+  "merge.single.out34": { en: "Light (blocks 3–4)", ja: "光（出力層 3・4）" },
+  "merge.single.out5": { en: "Shadows (block 5)", ja: "影（出力層 5）" },
   "merge.single.out67": { en: "Output blocks 6–7", ja: "出力層 6・7" },
-  "merge.single.out8": { en: "Output block 8", ja: "出力層 8" },
-  "merge.single.groups": { en: "Each step of 1 increases the selected weights and biases by 1%. Color and composition may change across the image.", ja: "出力層の値を1上げると、対象の重みとバイアスが1%増えます。画面全体の色や構図も変わることがあります。" },
+  "merge.single.out8": { en: "Outlines (block 8)", ja: "輪郭（出力層 8）" },
+  "merge.single.groups": { en: "To bring out highlights, deepen shadows or sharpen outlines, try raising one value at a time. Each +1 increases the weights and biases of those blocks by 1%. Results vary by model and Seed. Colors and composition may also change.", ja: "光や影を強めたり、輪郭をくっきりさせたりするには、1項目ずつ値を上げてみてください。値を1上げると、その層の重みとバイアスが1%増えます。モデルやSeedによっては、色や構図も変わります。" },
   "merge.sharing.previous": { en: "Open matching comparison", ja: "同じ条件の比較を開く" },
   "merge.sharing.none": { en: "No matching comparison with intact images was found. You can still generate a new comparison.", ja: "設定が一致し、元画像が残っている比較はありません。新しく比較するには下の生成ボタンを押してください。" },
   "merge.sharing.reopened": { en: "Opened comparison #{id} from history. No new images were generated.", ja: "履歴 #{id} の比較を開きました。画像は新しく生成していません。" },
@@ -21379,86 +21379,86 @@ const _sfc_main$2w = {
       return { dots, note };
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<div${ssrRenderAttrs(mergeProps({ class: "hybrid" }, _attrs))} data-v-0cbe9e96><div class="row summary" data-v-0cbe9e96><svg viewBox="0 0 100 32" aria-hidden="true" data-v-0cbe9e96><path${ssrRenderAttr("d", unref(geometry)(unref(applied).curve, 100, 32))} fill="none" stroke="var(--accent)" stroke-width="3" data-v-0cbe9e96></path></svg><div class="current" data-v-0cbe9e96><b data-v-0cbe9e96>${ssrInterpolate(unref(open) ? l("適用中のカーブ", "Applied curve") : l("混合カーブ", "Blend curve"))}</b> · ${ssrInterpolate(unref(summary))} <small data-v-0cbe9e96>${ssrInterpolate(unref(appliedOrder))}</small></div><button type="button"${ssrRenderAttr("aria-expanded", unref(open))}${ssrRenderAttr("aria-controls", unref(uid))} data-v-0cbe9e96>${ssrInterpolate(l("詳細設定", "Details"))} <svg viewBox="0 0 16 16" aria-hidden="true" data-v-0cbe9e96><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" data-v-0cbe9e96></path></svg></button></div><div${ssrRenderAttr("id", unref(uid))} class="${ssrRenderClass([{ open: unref(open) }, "fold"])}"${ssrIncludeBooleanAttr(!unref(open)) ? " inert" : ""} data-v-0cbe9e96><div class="clip" data-v-0cbe9e96>`);
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "hybrid" }, _attrs))} data-v-13b85171><div class="row summary" data-v-13b85171><svg viewBox="0 0 100 32" aria-hidden="true" data-v-13b85171><path${ssrRenderAttr("d", unref(geometry)(unref(applied).curve, 100, 32))} fill="none" stroke="var(--accent)" stroke-width="3" data-v-13b85171></path></svg><div class="current" data-v-13b85171><b data-v-13b85171>${ssrInterpolate(unref(open) ? l("適用中のカーブ", "Applied curve") : l("混合カーブ", "Blend curve"))}</b> · ${ssrInterpolate(unref(summary))} <small data-v-13b85171>${ssrInterpolate(unref(appliedOrder))}</small></div><button type="button"${ssrRenderAttr("aria-expanded", unref(open))}${ssrRenderAttr("aria-controls", unref(uid))} data-v-13b85171>${ssrInterpolate(l("詳細設定", "Details"))} <svg viewBox="0 0 16 16" aria-hidden="true" data-v-13b85171><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" data-v-13b85171></path></svg></button></div><div${ssrRenderAttr("id", unref(uid))} class="${ssrRenderClass([{ open: unref(open) }, "fold"])}"${ssrIncludeBooleanAttr(!unref(open)) ? " inert" : ""} data-v-13b85171><div class="clip" data-v-13b85171>`);
       if (unref(loadError)) {
-        _push(`<p role="alert" data-v-0cbe9e96>${ssrInterpolate(unref(loadError))}</p>`);
+        _push(`<p role="alert" data-v-13b85171>${ssrInterpolate(unref(loadError))}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="row preset" data-v-0cbe9e96><label class="grow" data-v-0cbe9e96>${ssrInterpolate(l("プリセット", "Preset"))} <select${ssrRenderAttr("value", recipe(unref(curve)))} data-v-0cbe9e96><option disabled value="-1" data-v-0cbe9e96>${ssrInterpolate(l("編集中", "Editing"))}</option><!--[-->`);
+      _push(`<div class="row preset" data-v-13b85171><label class="grow" data-v-13b85171>${ssrInterpolate(l("プリセット", "Preset"))} <select${ssrRenderAttr("value", recipe(unref(curve)))} data-v-13b85171><option disabled value="-1" data-v-13b85171>${ssrInterpolate(l("編集中", "Editing"))}</option><!--[-->`);
       ssrRenderList(unref(recipes), (p, i) => {
-        _push(`<option${ssrRenderAttr("value", i)} data-v-0cbe9e96>${ssrInterpolate(p.name)}</option>`);
+        _push(`<option${ssrRenderAttr("value", i)} data-v-13b85171>${ssrInterpolate(p.name)}</option>`);
       });
-      _push(`<!--]--></select></label><button type="button" data-v-0cbe9e96>${ssrInterpolate(l("名前を付けて保存", "Save as"))}</button></div>`);
+      _push(`<!--]--></select></label><button type="button" data-v-13b85171>${ssrInterpolate(l("名前を付けて保存", "Save as"))}</button></div>`);
       if (unref(saveOpen)) {
-        _push(`<div class="row" data-v-0cbe9e96><label class="grow" data-v-0cbe9e96>${ssrInterpolate(l("カーブ名", "Curve name"))}<input${ssrRenderAttr("value", unref(title))} data-v-0cbe9e96></label><button type="button"${ssrIncludeBooleanAttr(unref(saving) || !unref(title).trim()) ? " disabled" : ""} data-v-0cbe9e96>${ssrInterpolate(l("保存", "Save"))}</button></div>`);
+        _push(`<div class="row" data-v-13b85171><label class="grow" data-v-13b85171>${ssrInterpolate(l("カーブ名", "Curve name"))}<input${ssrRenderAttr("value", unref(title))} data-v-13b85171></label><button type="button"${ssrIncludeBooleanAttr(unref(saving) || !unref(title).trim()) ? " disabled" : ""} data-v-13b85171>${ssrInterpolate(l("保存", "Save"))}</button></div>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(saveOpen) && unref(nameTaken)) {
-        _push(`<p role="alert" data-v-0cbe9e96>${ssrInterpolate(l("同じ名前のカーブがあります。別の名前を入力してください。", "A curve with this name already exists. Choose a different name."))}</p>`);
+        _push(`<p role="alert" data-v-13b85171>${ssrInterpolate(l("同じ名前のカーブがあります。別の名前を入力してください。", "A curve with this name already exists. Choose a different name."))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (unref(notice)) {
-        _push(`<p role="status" data-v-0cbe9e96>${ssrInterpolate(unref(notice))}</p>`);
+        _push(`<p role="status" data-v-13b85171>${ssrInterpolate(unref(notice))}</p>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="row" data-v-0cbe9e96><label class="grow" data-v-0cbe9e96>${ssrInterpolate(l("カーブの形", "Shape"))} <select${ssrRenderAttr("value", unref(curve).points ? "custom" : unref(curve).shape)} data-v-0cbe9e96><!--[-->`);
+      _push(`<div class="row" data-v-13b85171><label class="grow" data-v-13b85171>${ssrInterpolate(l("カーブの形", "Shape"))} <select${ssrRenderAttr("value", unref(curve).points ? "custom" : unref(curve).shape)} data-v-13b85171><!--[-->`);
       ssrRenderList(unref(shapes), (text, key) => {
-        _push(`<option${ssrRenderAttr("value", key)} data-v-0cbe9e96>${ssrInterpolate(text)}</option>`);
+        _push(`<option${ssrRenderAttr("value", key)} data-v-13b85171>${ssrInterpolate(text)}</option>`);
       });
-      _push(`<!--]--><option disabled value="custom" data-v-0cbe9e96>${ssrInterpolate(l("カスタム", "Custom"))}</option></select></label><div data-v-0cbe9e96><b data-v-0cbe9e96>${ssrInterpolate(l("点のつなぎ方", "Interpolation"))}</b><div class="pair" data-v-0cbe9e96><!--[-->`);
+      _push(`<!--]--><option disabled value="custom" data-v-13b85171>${ssrInterpolate(l("カスタム", "Custom"))}</option></select></label><div data-v-13b85171><b data-v-13b85171>${ssrInterpolate(l("点のつなぎ方", "Interpolation"))}</b><div class="pair" data-v-13b85171><!--[-->`);
       ssrRenderList(["pchip", "polyline"], (kind) => {
-        _push(`<label data-v-0cbe9e96><input type="radio"${ssrRenderAttr("name", unref(uid) + "-join")}${ssrIncludeBooleanAttr(unref(joinFor)(unref(curve)) === kind) ? " checked" : ""} data-v-0cbe9e96> ${ssrInterpolate(kind === "pchip" ? l("なめらか", "Smooth") : l("折れ線", "Straight"))}</label>`);
+        _push(`<label data-v-13b85171><input type="radio"${ssrRenderAttr("name", unref(uid) + "-join")}${ssrIncludeBooleanAttr(unref(joinFor)(unref(curve)) === kind) ? " checked" : ""} data-v-13b85171> ${ssrInterpolate(kind === "pchip" ? l("なめらか", "Smooth") : l("折れ線", "Straight"))}</label>`);
       });
-      _push(`<!--]--></div></div></div><p data-v-0cbe9e96>${ssrInterpolate(l("グラフを押すと点を追加できます。点をドラッグするか、下の数値で調整してください。", "Click the graph to add a point. Drag a point or edit its values below."))}</p><div class="row edits" data-v-0cbe9e96><button type="button" data-v-0cbe9e96>${ssrInterpolate(l("カーブを上下反転", "Flip vertically"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(back).length) ? " disabled" : ""} data-v-0cbe9e96>${ssrInterpolate(l("元に戻す", "Undo"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(forward).length) ? " disabled" : ""} data-v-0cbe9e96>${ssrInterpolate(l("やり直す", "Redo"))}</button></div><div class="${ssrRenderClass([{ reverse: unref(reverse) }, "chart"])}" data-v-0cbe9e96><div class="order" data-v-0cbe9e96><div data-v-0cbe9e96><small data-v-0cbe9e96>${ssrInterpolate(unref(standardEnds) ? l("始点側 (0%)", "Start (0%)") : l("縦軸の0%側", "Y = 0%"))}</small><strong data-v-0cbe9e96>${ssrInterpolate(unref(names)[0])}</strong></div><button type="button" data-v-0cbe9e96><svg viewBox="0 0 16 16" aria-hidden="true" data-v-0cbe9e96><path d="M1 5h13l-3-3m4 9H2l3 3" fill="none" stroke="currentColor" stroke-width="1.5" data-v-0cbe9e96></path></svg> ${ssrInterpolate(unref(standardEnds) ? l("始点と終点を入れ替え", "Swap start and end") : l("サンプラーを入れ替え", "Swap samplers"))}</button><div data-v-0cbe9e96><small data-v-0cbe9e96>${ssrInterpolate(unref(standardEnds) ? l("終点側 (100%)", "End (100%)") : l("縦軸の100%側", "Y = 100%"))}</small><strong data-v-0cbe9e96>${ssrInterpolate(unref(names)[1])}</strong></div></div><div class="legend" data-v-0cbe9e96><b data-v-0cbe9e96>${ssrInterpolate(l("縦軸：" + unref(names)[1] + "の割合", "Y: " + unref(names)[1] + " weight"))}</b><small data-v-0cbe9e96>${ssrInterpolate(l("選択中：", "Selected: "))}${ssrInterpolate(blend(unref(point)[1]))}</small></div><div class="plot" data-v-0cbe9e96><div class="axis y" data-v-0cbe9e96><!--[-->`);
+      _push(`<!--]--></div></div></div><p data-v-13b85171>${ssrInterpolate(l("グラフを押すと点を追加できます。点をドラッグするか、下の数値で調整してください。", "Click the graph to add a point. Drag a point or edit its values below."))}</p><div class="row edits" data-v-13b85171><button type="button" data-v-13b85171>${ssrInterpolate(l("カーブを上下反転", "Flip vertically"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(back).length) ? " disabled" : ""} data-v-13b85171>${ssrInterpolate(l("元に戻す", "Undo"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(forward).length) ? " disabled" : ""} data-v-13b85171>${ssrInterpolate(l("やり直す", "Redo"))}</button></div><div class="${ssrRenderClass([{ reverse: unref(reverse) }, "chart"])}" data-v-13b85171><div class="order" data-v-13b85171><div data-v-13b85171><small data-v-13b85171>${ssrInterpolate(unref(standardEnds) ? l("始点側 (0%)", "Start (0%)") : l("縦軸の0%側", "Y = 0%"))}</small><strong data-v-13b85171>${ssrInterpolate(unref(names)[0])}</strong></div><button type="button" data-v-13b85171><svg viewBox="0 0 16 16" aria-hidden="true" data-v-13b85171><path d="M1 5h13l-3-3m4 9H2l3 3" fill="none" stroke="currentColor" stroke-width="1.5" data-v-13b85171></path></svg> ${ssrInterpolate(unref(standardEnds) ? l("始点と終点を入れ替え", "Swap start and end") : l("サンプラーを入れ替え", "Swap samplers"))}</button><div data-v-13b85171><small data-v-13b85171>${ssrInterpolate(unref(standardEnds) ? l("終点側 (100%)", "End (100%)") : l("縦軸の100%側", "Y = 100%"))}</small><strong data-v-13b85171>${ssrInterpolate(unref(names)[1])}</strong></div></div><div class="legend" data-v-13b85171><b data-v-13b85171>${ssrInterpolate(l("縦軸：" + unref(names)[1] + "の割合", "Y: " + unref(names)[1] + " weight"))}</b><small data-v-13b85171>${ssrInterpolate(l("選択中：", "Selected: "))}${ssrInterpolate(blend(unref(point)[1]))}</small></div><div class="plot" data-v-13b85171><div class="axis y" data-v-13b85171><!--[-->`);
       ssrRenderList([100, 75, 50, 25, 0], (n) => {
-        _push(`<span data-v-0cbe9e96>${ssrInterpolate(n)}%</span>`);
+        _push(`<span data-v-13b85171>${ssrInterpolate(n)}%</span>`);
       });
-      _push(`<!--]--></div><svg${ssrRenderAttr("viewBox", "0 0 " + unref(width) + " " + unref(height))} role="img"${ssrRenderAttr("aria-label", unref(names).join(" → "))} data-v-0cbe9e96><defs data-v-0cbe9e96><linearGradient${ssrRenderAttr("id", unref(uid) + "-mix")} x1="0%" x2="100%" gradientUnits="userSpaceOnUse" data-v-0cbe9e96><stop stop-color="var(--first)" data-v-0cbe9e96></stop><stop offset="100%" stop-color="var(--last)" data-v-0cbe9e96></stop></linearGradient></defs><!--[-->`);
+      _push(`<!--]--></div><svg${ssrRenderAttr("viewBox", "0 0 " + unref(width) + " " + unref(height))} role="img"${ssrRenderAttr("aria-label", unref(names).join(" → "))} data-v-13b85171><defs data-v-13b85171><linearGradient${ssrRenderAttr("id", unref(uid) + "-mix")} x1="0%" x2="100%" gradientUnits="userSpaceOnUse" data-v-13b85171><stop stop-color="var(--first)" data-v-13b85171></stop><stop offset="100%" stop-color="var(--last)" data-v-13b85171></stop></linearGradient></defs><!--[-->`);
       ssrRenderList([0, 0.25, 0.5, 0.75, 1], (t) => {
-        _push(`<path${ssrRenderAttr("d", "M0 " + t * unref(height) + "H" + unref(width) + " M" + t * unref(width) + " 0V" + unref(height))} stroke="var(--line)" data-v-0cbe9e96></path>`);
+        _push(`<path${ssrRenderAttr("d", "M0 " + t * unref(height) + "H" + unref(width) + " M" + t * unref(width) + " 0V" + unref(height))} stroke="var(--line)" data-v-13b85171></path>`);
       });
-      _push(`<!--]--><path${ssrRenderAttr("fill", "url(#" + unref(uid) + "-mix)")} opacity=".12"${ssrRenderAttr("d", unref(path) + " V" + unref(height) + " H0Z")} data-v-0cbe9e96></path><path fill="none"${ssrRenderAttr("stroke", "url(#" + unref(uid) + "-mix)")} stroke-width="3"${ssrRenderAttr("d", unref(path))} data-v-0cbe9e96></path>`);
+      _push(`<!--]--><path${ssrRenderAttr("fill", "url(#" + unref(uid) + "-mix)")} opacity=".12"${ssrRenderAttr("d", unref(path) + " V" + unref(height) + " H0Z")} data-v-13b85171></path><path fill="none"${ssrRenderAttr("stroke", "url(#" + unref(uid) + "-mix)")} stroke-width="3"${ssrRenderAttr("d", unref(path))} data-v-13b85171></path>`);
       if (!same(unref(curve), unref(applied).curve)) {
-        _push(`<path fill="none" stroke="var(--sub)" stroke-dasharray="5 5"${ssrRenderAttr("d", unref(geometry)(unref(applied).curve, unref(width), unref(height)))} data-v-0cbe9e96></path>`);
+        _push(`<path fill="none" stroke="var(--sub)" stroke-dasharray="5 5"${ssrRenderAttr("d", unref(geometry)(unref(applied).curve, unref(width), unref(height)))} data-v-13b85171></path>`);
       } else {
         _push(`<!---->`);
       }
       _push(`<!--[-->`);
       ssrRenderList(unref(stepInfo).dots, (p) => {
-        _push(`<circle${ssrRenderAttr("cx", p.x * unref(width))}${ssrRenderAttr("cy", (1 - p.y) * unref(height))}${ssrRenderAttr("r", p.shared ? 5 : 3.5)}${ssrRenderAttr("fill", p.shared ? "var(--field)" : "var(--ink)")}${ssrRenderAttr("stroke", p.shared ? "var(--ink)" : "var(--field)")} data-v-0cbe9e96><title data-v-0cbe9e96>${ssrInterpolate(p.i + 1)}: ${ssrInterpolate(p.shared ? l("共通", "Shared") : blend(p.y))}</title></circle>`);
+        _push(`<circle${ssrRenderAttr("cx", p.x * unref(width))}${ssrRenderAttr("cy", (1 - p.y) * unref(height))}${ssrRenderAttr("r", p.shared ? 5 : 3.5)}${ssrRenderAttr("fill", p.shared ? "var(--field)" : "var(--ink)")}${ssrRenderAttr("stroke", p.shared ? "var(--ink)" : "var(--field)")} data-v-13b85171><title data-v-13b85171>${ssrInterpolate(p.i + 1)}: ${ssrInterpolate(p.shared ? l("共通", "Shared") : blend(p.y))}</title></circle>`);
       });
       _push(`<!--]--></svg><!--[-->`);
       ssrRenderList(unref(points), ([x, y], i) => {
-        _push(`<button type="button" class="point"${ssrRenderAttr("aria-pressed", i === unref(selected))} style="${ssrRenderStyle({ left: x * 100 + "%", top: (1 - y) * 100 + "%" })}"${ssrRenderAttr("aria-label", l("点 ", "Point ") + (i + 1) + ": " + percent(x) + "%, " + blend(y))} data-v-0cbe9e96></button>`);
+        _push(`<button type="button" class="point"${ssrRenderAttr("aria-pressed", i === unref(selected))} style="${ssrRenderStyle({ left: x * 100 + "%", top: (1 - y) * 100 + "%" })}"${ssrRenderAttr("aria-label", l("点 ", "Point ") + (i + 1) + ": " + percent(x) + "%, " + blend(y))} data-v-13b85171></button>`);
       });
-      _push(`<!--]--><div class="axis x" data-v-0cbe9e96><!--[-->`);
+      _push(`<!--]--><div class="axis x" data-v-13b85171><!--[-->`);
       ssrRenderList([0, 25, 50, 75, 100], (n) => {
-        _push(`<span data-v-0cbe9e96>${ssrInterpolate(n)}%</span>`);
+        _push(`<span data-v-13b85171>${ssrInterpolate(n)}%</span>`);
       });
-      _push(`<!--]--></div></div><div class="xlabel" data-v-0cbe9e96>${ssrInterpolate(l("生成の進み具合", "Sampling progress"))}</div><div class="ends" data-v-0cbe9e96><div data-v-0cbe9e96>${ssrInterpolate(l("開始時", "At start"))}<b data-v-0cbe9e96>${ssrInterpolate(blend(unref(evaluate)(0)))}</b></div><div data-v-0cbe9e96>${ssrInterpolate(l("終了時", "At end"))}<b data-v-0cbe9e96>${ssrInterpolate(blend(unref(evaluate)(1)))}</b></div></div></div><p data-v-0cbe9e96>${ssrInterpolate(unref(stepInfo).note)}</p>`);
+      _push(`<!--]--></div></div><div class="xlabel" data-v-13b85171>${ssrInterpolate(l("生成の進み具合", "Sampling progress"))}</div><div class="ends" data-v-13b85171><div data-v-13b85171>${ssrInterpolate(l("開始時", "At start"))}<b data-v-13b85171>${ssrInterpolate(blend(unref(evaluate)(0)))}</b></div><div data-v-13b85171>${ssrInterpolate(l("終了時", "At end"))}<b data-v-13b85171>${ssrInterpolate(blend(unref(evaluate)(1)))}</b></div></div></div><p data-v-13b85171>${ssrInterpolate(unref(stepInfo).note)}</p>`);
       if (!same(unref(curve), unref(applied).curve)) {
-        _push(`<p data-v-0cbe9e96>${ssrInterpolate(l("破線は適用中のカーブです。", "The dashed line shows the applied curve."))}</p>`);
+        _push(`<p data-v-13b85171>${ssrInterpolate(l("破線は適用中のカーブです。", "The dashed line shows the applied curve."))}</p>`);
       } else {
         _push(`<!---->`);
       }
       if (!unref(curve).points) {
-        _push(`<div class="numbers" data-v-0cbe9e96><!--[-->`);
+        _push(`<div class="numbers" data-v-13b85171><!--[-->`);
         ssrRenderList(unref(fields), (name, key) => {
-          _push(`<label data-v-0cbe9e96>${ssrInterpolate(name)} (%) <input type="number" step="any" inputmode="decimal"${ssrRenderAttr("value", percent(unref(curve)[key]))}${ssrIncludeBooleanAttr(unref(curve).shape === "fixed" && key !== "a" || unref(curve).shape === "step" && key === "end") ? " disabled" : ""} data-v-0cbe9e96></label>`);
+          _push(`<label data-v-13b85171>${ssrInterpolate(name)} (%) <input type="number" step="any" inputmode="decimal"${ssrRenderAttr("value", percent(unref(curve)[key]))}${ssrIncludeBooleanAttr(unref(curve).shape === "fixed" && key !== "a" || unref(curve).shape === "step" && key === "end") ? " disabled" : ""} data-v-13b85171></label>`);
         });
         _push(`<!--]--></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`<div class="row" data-v-0cbe9e96><label class="grow" data-v-0cbe9e96>${ssrInterpolate(l("選択中の点", "Selected point"))} <select data-v-0cbe9e96><!--[-->`);
+      _push(`<div class="row" data-v-13b85171><label class="grow" data-v-13b85171>${ssrInterpolate(l("選択中の点", "Selected point"))} <select data-v-13b85171><!--[-->`);
       ssrRenderList(unref(points), (p, i) => {
-        _push(`<option${ssrRenderAttr("value", i)} data-v-0cbe9e96${ssrIncludeBooleanAttr(Array.isArray(unref(selected)) ? ssrLooseContain(unref(selected), i) : ssrLooseEqual(unref(selected), i)) ? " selected" : ""}>${ssrInterpolate(i + 1)}</option>`);
+        _push(`<option${ssrRenderAttr("value", i)} data-v-13b85171${ssrIncludeBooleanAttr(Array.isArray(unref(selected)) ? ssrLooseContain(unref(selected), i) : ssrLooseEqual(unref(selected), i)) ? " selected" : ""}>${ssrInterpolate(i + 1)}</option>`);
       });
-      _push(`<!--]--></select></label><label class="grow" data-v-0cbe9e96>${ssrInterpolate(l("点の位置", "Position"))} (%)<input type="number" step="any" inputmode="decimal"${ssrIncludeBooleanAttr(!unref(selected) || unref(last)) ? " disabled" : ""}${ssrRenderAttr("value", percent(unref(point)[0]))} data-v-0cbe9e96></label><label class="grow" data-v-0cbe9e96>${ssrInterpolate(unref(names)[1])} (%)<input type="number" step="any" inputmode="decimal"${ssrRenderAttr("value", percent(unref(point)[1]))} data-v-0cbe9e96></label></div><div class="row" data-v-0cbe9e96><button type="button" data-v-0cbe9e96>${ssrInterpolate(l("点を追加", "Add point"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selected) || unref(last)) ? " disabled" : ""} data-v-0cbe9e96>${ssrInterpolate(l("点を削除", "Delete point"))}</button></div><div class="row actions" data-v-0cbe9e96><button type="button" data-v-0cbe9e96>${ssrInterpolate(l("適用前に戻す", "Reset"))}</button><button type="button" data-v-0cbe9e96>${ssrInterpolate(l("キャンセル", "Cancel"))}</button><button class="apply" type="button" data-v-0cbe9e96>${ssrInterpolate(l("適用", "Apply"))}</button></div></div></div></div>`);
+      _push(`<!--]--></select></label><label class="grow" data-v-13b85171>${ssrInterpolate(l("点の位置", "Position"))} (%)<input type="number" step="any" inputmode="decimal"${ssrIncludeBooleanAttr(!unref(selected) || unref(last)) ? " disabled" : ""}${ssrRenderAttr("value", percent(unref(point)[0]))} data-v-13b85171></label><label class="grow" data-v-13b85171>${ssrInterpolate(unref(names)[1])} (%)<input type="number" step="any" inputmode="decimal"${ssrRenderAttr("value", percent(unref(point)[1]))} data-v-13b85171></label></div><div class="row" data-v-13b85171><button type="button" data-v-13b85171>${ssrInterpolate(l("点を追加", "Add point"))}</button><button type="button"${ssrIncludeBooleanAttr(!unref(selected) || unref(last)) ? " disabled" : ""} data-v-13b85171>${ssrInterpolate(l("点を削除", "Delete point"))}</button></div><div class="row actions" data-v-13b85171><button type="button" data-v-13b85171>${ssrInterpolate(l("適用前に戻す", "Reset"))}</button><button type="button" data-v-13b85171>${ssrInterpolate(l("キャンセル", "Cancel"))}</button><button class="apply" type="button" data-v-13b85171>${ssrInterpolate(l("適用", "Apply"))}</button></div></div></div></div>`);
     };
   }
 };
@@ -21468,7 +21468,7 @@ _sfc_main$2w.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/studio/generate/HybridCurveEditor.vue");
   return _sfc_setup$2w ? _sfc_setup$2w(props, ctx) : void 0;
 };
-const HybridCurveEditor = /* @__PURE__ */ _export_sfc(_sfc_main$2w, [["__scopeId", "data-v-0cbe9e96"]]);
+const HybridCurveEditor = /* @__PURE__ */ _export_sfc(_sfc_main$2w, [["__scopeId", "data-v-13b85171"]]);
 const useMediaModelCatalog = (domain) => {
   const items = ref([]);
   const loading = ref(false);
@@ -25648,6 +25648,7 @@ const studioHelp = {
             "元のモデルとは別の「出力名」を入力し、「マージを実行」を押します。"
           ],
           "items": [
+            "「追加」では、光（出力層 3・4）、影（出力層 5）、輪郭（出力層 8）を個別に調整できます。線をくっきりさせたいときは、同じSeedで「輪郭」だけを0、+1と変えて比べてみてください。色や構図も変わることがあります。",
             "比較するのは14項目の設定値です。画像の明るさが設定値と同じ割合で変わるわけではありません。"
           ]
         },
@@ -25999,6 +26000,7 @@ const studioHelp = {
             "Enter a different Output name and select Run merge."
           ],
           "items": [
+            "Under Additional, try Light (blocks 3–4), Shadows (block 5) or Outlines (block 8). For sharper lines, compare Outlines at 0 and +1 with the same seed. Colors and composition may also change.",
             "These percentages apply to model weights and biases. They do not predict a percentage change in image brightness."
           ]
         },
