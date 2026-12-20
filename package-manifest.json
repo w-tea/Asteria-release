@@ -3,8 +3,8 @@
   "product": "Asteria",
   "version": "1.2.4",
   "platform": "windows-x64",
-  "source_commit": "631f6a87ce38b6aa3f8eda816cecf18fa2cc98d2",
-  "build_timestamp_utc": "2026-12-20T14:54:41Z",
+  "source_commit": "131cbf776b3c8735f1616fcf0cae7d8ca737b255",
+  "build_timestamp_utc": "2026-12-20T16:40:40Z",
   "files": [
     {
       "path": ".gitattributes",
@@ -18,8 +18,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 98317,
-      "sha256": "87f4b47ab091a78dd6b175fec7d86e32653d9eb0616e033b26af16a3c2d985c8"
+      "size_bytes": 103388,
+      "sha256": "45e070a34ded9d6d25d811603ba18da279b877bac16a1f53842bd98a2fc471c5"
     },
     {
       "path": "Repair-Asteria.cmd",
@@ -1992,29 +1992,29 @@
       "sha256": "a1dbe5fb43dc9308341cc39a74782e8aab3844e0001735e6903932bbf4f0800e"
     },
     {
-      "path": "app/frontend/public/_nuxt/BqAkA0z4.js",
-      "size_bytes": 2878232,
-      "sha256": "550c25df8ce11df5a0c6497ab0f03803a7b679eb475a5f7574dd250d8e46956a"
-    },
-    {
-      "path": "app/frontend/public/_nuxt/CE0Bc3bq.js",
-      "size_bytes": 3451,
-      "sha256": "fda64ef127dd876c45a84c8a35e04efdefb3c3ba3de7186eefbbffa682955853"
-    },
-    {
-      "path": "app/frontend/public/_nuxt/CyTVTJmZ.js",
+      "path": "app/frontend/public/_nuxt/BFCoYN9x.js",
       "size_bytes": 9504,
-      "sha256": "99431fdd625ae219ae04510086db2b106eb618c030775a22abfda7e186d057ef"
+      "sha256": "f200ae8037a8f3dab8075d84231a1365e1df3b2d8875ef974cb2a3cef9b78d07"
+    },
+    {
+      "path": "app/frontend/public/_nuxt/CoByRi4w.js",
+      "size_bytes": 3451,
+      "sha256": "6d7e3bd9a830c313af2a22247adbb110093c90d9d30c94a7f9f94b12e168f887"
+    },
+    {
+      "path": "app/frontend/public/_nuxt/VypYU7gL.js",
+      "size_bytes": 2878796,
+      "sha256": "c076083f2925e39b3b59600396c3622c08dbef835ca6ebabc3a5c0c9f391a637"
     },
     {
       "path": "app/frontend/public/_nuxt/builds/latest.json",
       "size_bytes": 71,
-      "sha256": "5d9188f2874aa09cfd19c035a0686f5ad017e423dcb8b5ac35ab265da3c4a57c"
+      "sha256": "d223e2a52d3f0c49e9a889e6fa3f104dcdda48820ab07666cce1c55b142a3bde"
     },
     {
-      "path": "app/frontend/public/_nuxt/builds/meta/45ac154b-3dc9-4b34-8243-2848fc86aeaf.json",
+      "path": "app/frontend/public/_nuxt/builds/meta/5e7fe0d6-fa4b-49fb-915e-adfcd6fe2310.json",
       "size_bytes": 88,
-      "sha256": "63905f7403cc815829fe221fa15a6d6e602a267d416af2b4c790ee8452479764"
+      "sha256": "198330285e825c9aa7dff3dc38dc7e5fb7fc16dbd14cc02f5dcf00f0e2eb0791"
     },
     {
       "path": "app/frontend/public/_nuxt/entry.Bm04RKWn.css",
@@ -2053,138 +2053,143 @@
     },
     {
       "path": "app/frontend/public/help/images/ai-prompt-dark-ja.jpg",
-      "size_bytes": 60909,
-      "sha256": "a7b79f411bef1e9d8acb7d3a01dad59cd6b58078530e3c1b558a119a864ac5e9"
+      "size_bytes": 76987,
+      "sha256": "f12ed13a04ae3177985b16257caf8a694ad2a7059234f5c899b362aad4d91aa5"
     },
     {
       "path": "app/frontend/public/help/images/ai-provider-dark-ja.jpg",
-      "size_bytes": 43111,
-      "sha256": "33d5e45eaa67852b3455ddde1f5cdf9d805a70478458267657b7dc0e15acf656"
+      "size_bytes": 92630,
+      "sha256": "26bcc6b6b467894dc94477e8169b8cb589683c18db38843d67bb9c7008e11704"
     },
     {
       "path": "app/frontend/public/help/images/appearance-dark-ja.jpg",
-      "size_bytes": 78022,
-      "sha256": "e97366f460a838c8af9439122f89e6c4b5aaeed74f31cfbcf773e8e31cb3f079"
+      "size_bytes": 99469,
+      "sha256": "47f8a3e5ab4654d7ff903c51b6a4de8960e7aff241fd878424a378b37c600147"
     },
     {
       "path": "app/frontend/public/help/images/assistant-first-dark-ja.jpg",
-      "size_bytes": 65314,
-      "sha256": "bcd297650ab91645f2b1d3ef9d4bb8351689ce352664b8d739fdc6312c956382"
+      "size_bytes": 82795,
+      "sha256": "aa362fd3e3071ebb0380f036900443ffb2132fc6b47ba1e5d8a8074aa2433a51"
     },
     {
       "path": "app/frontend/public/help/images/body-parts-comparison-dark-ja.jpg",
-      "size_bytes": 132579,
-      "sha256": "443a7662fd20a53456194acc266d0879b1c44e84ef08defb14a7749ad89221eb"
+      "size_bytes": 140487,
+      "sha256": "2abbdf4a372d1913b91d8b7d52254e6efb7e431b316b19225c368f91504e9ad3"
     },
     {
       "path": "app/frontend/public/help/images/body-review-corrections-dark-ja.jpg",
-      "size_bytes": 97373,
-      "sha256": "701ad372de2e763a7826aa19e07730abbdb8d5fd5bbe103b824f53f4bace6a77"
+      "size_bytes": 123116,
+      "sha256": "b5f07997b713cda817349398ae707066e10b18a7356aa29c5ddc3f5822ca4bca"
     },
     {
       "path": "app/frontend/public/help/images/body-review-dark-ja.jpg",
-      "size_bytes": 134299,
-      "sha256": "d89071e5a57d0cdf1c5b3662d075a7b01fb905e4ea5ff8e0fe5faa98278a7b49"
+      "size_bytes": 146183,
+      "sha256": "1fc19dd8110fdf8ca418939e58edb71cc08afb6f397201995a02b3d7029d1932"
     },
     {
       "path": "app/frontend/public/help/images/comparison-dark-ja.jpg",
-      "size_bytes": 35018,
-      "sha256": "d505f4f45b01aef43b015b779b082f562f1aa8c71de3bb9595c32f240ee1cd1d"
+      "size_bytes": 39489,
+      "sha256": "b89b93cd0d196867c0658bdad384bfb369e385067a9ce837f03552a2d39d855b"
     },
     {
       "path": "app/frontend/public/help/images/discord-connection-dark-ja.jpg",
-      "size_bytes": 121424,
-      "sha256": "a6c00c9009fe016426f3e5ada04a74b24f36b90ac9c217bf7eb0b9fb0f8a375f"
+      "size_bytes": 38500,
+      "sha256": "6d61b3005301f523e808e7bde01c589da13643b463388234a8d235657240bc7b"
     },
     {
       "path": "app/frontend/public/help/images/discord-ids-dark-ja.jpg",
-      "size_bytes": 107232,
-      "sha256": "6ed43cae1928470bcc4aefe67c4a783a2bb7fefe75d41aa3da235cc19dbb9946"
+      "size_bytes": 133944,
+      "sha256": "82a13314ce9d8fda591aaf394ce2aa99b74be79e52c5251d4b72bc00334e538e"
     },
     {
       "path": "app/frontend/public/help/images/extensions-dark-ja.jpg",
-      "size_bytes": 69034,
-      "sha256": "5ba80f1c2d4d5ab969b287ba3ac09fbda9af50d1818704f549ad8656ac261d82"
+      "size_bytes": 88966,
+      "sha256": "1169e3e2ed9924fe2fdda5d61eb24d05a52df36b898ce96e30181fa39f4e0868"
     },
     {
       "path": "app/frontend/public/help/images/generate-dark-ja.jpg",
-      "size_bytes": 187732,
-      "sha256": "0194a398df18160417da17e55f33e6ef0947d899ba04e0a4dd10a874d480e917"
+      "size_bytes": 214455,
+      "sha256": "33da08439f18a2704e895874c9327de712fac5f66364aed1721ea890acc83295"
+    },
+    {
+      "path": "app/frontend/public/help/images/hybrid-dark-ja.jpg",
+      "size_bytes": 275514,
+      "sha256": "52fdd4b963743393a66f8b0ac3acffe13dba06e8678cb5c00c6941e5da4c34df"
     },
     {
       "path": "app/frontend/public/help/images/image-check-settings-dark-ja.jpg",
-      "size_bytes": 124436,
-      "sha256": "8d68568412483729d5d2d84f1987da51477736b3632730eafd977f7825c54b37"
+      "size_bytes": 145175,
+      "sha256": "c7aef4e02abc7c47e8c575b38af8df86121f8a348352e6760fa4df3ca5316e93"
     },
     {
       "path": "app/frontend/public/help/images/image-edit-mask-dark-ja.jpg",
-      "size_bytes": 175476,
-      "sha256": "f54d0e114361029cd724ce9b0da207f691ca0b99e2357e1c928b862390d092e3"
+      "size_bytes": 213351,
+      "sha256": "b4d81be4293d83295fcafeb08c5e3aa23b96791534e342cfc83d08869e044d05"
     },
     {
       "path": "app/frontend/public/help/images/lora-training-dark-ja.jpg",
-      "size_bytes": 117860,
-      "sha256": "1e43053116e82e8da5af4d4ee5033a2969dc68049563112fa92d0949f9a53241"
+      "size_bytes": 144510,
+      "sha256": "3aaa4f9f36ec0c3d47a117b2a56292b7a5c4510217f2f7004f364bac9d6d55c1"
     },
     {
       "path": "app/frontend/public/help/images/materials-dark-ja.jpg",
-      "size_bytes": 78960,
-      "sha256": "f430f5e94217c09f764bcba4e4b61dab7b498002737baece7bb5de134a7648b8"
+      "size_bytes": 98526,
+      "sha256": "d7b12a396c9acf2660f7869084f3ca353659655176cbd9c73e0a98264bddbdb3"
     },
     {
       "path": "app/frontend/public/help/images/materials-insertion-dark-ja.jpg",
-      "size_bytes": 31531,
-      "sha256": "07631e63ff78cb134e71bb26ba6186e93fae29dee37c7fedba5404af19edd389"
+      "size_bytes": 32972,
+      "sha256": "1c5bd305b3f112d5f5b4e6e286f112b2b5fd091eb1fe85095438bb0a5b5e816a"
     },
     {
       "path": "app/frontend/public/help/images/media-library-dark-ja.jpg",
-      "size_bytes": 162646,
-      "sha256": "443f472e5954e1dd781f55fc08b8482a1b1c89fcb1faf28c9baec0fc3cebac67"
+      "size_bytes": 331890,
+      "sha256": "06877d78640444660e6d526d02bc33921131d165af30761ca335d6c4a01cf400"
     },
     {
       "path": "app/frontend/public/help/images/merge-dark-ja.jpg",
-      "size_bytes": 179836,
-      "sha256": "89a0a09dc2ee8dedcd65fcfbfe81c78b52b5de0c6c28f3301fc9046a3e4825f8"
+      "size_bytes": 202431,
+      "sha256": "0d723c85f93c5eb664aefab5add4a8a3f5180008596b05f69dda5e40dc5c7232"
     },
     {
       "path": "app/frontend/public/help/images/music-studio-dark-ja.jpg",
-      "size_bytes": 99840,
-      "sha256": "8465a8f8b7d720b2fe083bc88a473f07db5b0821e547b7a3b677e6e520e66784"
+      "size_bytes": 135768,
+      "sha256": "f0bc4597bc3885a30cb41ec91bb45e87535ce50b02a37d53506c7f9e21483aa3"
     },
     {
       "path": "app/frontend/public/help/images/prompt-chain-dark-ja.jpg",
-      "size_bytes": 114357,
-      "sha256": "f8d8d9fbf3a9d00118c9cd66673577b4d7aa7c6c3f292138c813395d1c8e0e35"
+      "size_bytes": 88728,
+      "sha256": "61e963756facff8cdfdb8a50fe5ca5b2c890d4735a45e02d04c62d71efcf12d1"
     },
     {
       "path": "app/frontend/public/help/images/prompt-interpretation-dark-ja.jpg",
-      "size_bytes": 136102,
-      "sha256": "cf80d3ccca2d8bfda104d7e7c369fdfe6048b2583f110ae4d2093bc48fd94da4"
+      "size_bytes": 151896,
+      "sha256": "cb2eff98bb0cb0fcf6492315e25fdf29639c592df92a6cf73b372a8220e66384"
     },
     {
       "path": "app/frontend/public/help/images/prompt-sections-example-dark-ja.jpg",
-      "size_bytes": 30328,
-      "sha256": "1e7940678d1e7e979bd6e1bc784b194b1dee26469bb42639c0d758f35a794faa"
+      "size_bytes": 34062,
+      "sha256": "f81f9b2f9df89bff43232e55518860a46ff55fd548dbce2418b6d3a2ab0ad044"
     },
     {
       "path": "app/frontend/public/help/images/regeneration-numbers-dark-ja.jpg",
-      "size_bytes": 72703,
-      "sha256": "32b7ae0a99f348fb698aadf70ce16231e1bac29888409813d002b9d714f90500"
+      "size_bytes": 79668,
+      "sha256": "bad8843f24a820996c359127217fe7bca439094b89219dcaeab3ec6af73a9ff4"
     },
     {
       "path": "app/frontend/public/help/images/repeat-limits-dark-ja.jpg",
-      "size_bytes": 47471,
-      "sha256": "e4d41116d54ec6661b01c0c98f095d56b6febd9ffb92d86713a9d38dd92f24c7"
+      "size_bytes": 53643,
+      "sha256": "ee64b7d4a1a196f996da1e1e42e01b5ed93d3b09c65ecd3e478f6b1aa4efb2f1"
     },
     {
       "path": "app/frontend/public/help/images/video-studio-dark-ja.jpg",
-      "size_bytes": 117730,
-      "sha256": "ecd7849119d9e4ff7a078b674dda4f938cc81bce6a335e003e89644e1fed1dd7"
+      "size_bytes": 144253,
+      "sha256": "b2c21414bd6971d318f928d14154e957dbbfbc7b351b19f9099ccd84fe7f0096"
     },
     {
       "path": "app/frontend/public/help/images/wildcards-dark-ja.jpg",
-      "size_bytes": 59023,
-      "sha256": "0909880093019a0aa548ba0b4ae7d367e596a23b1bf80558d13cf6c8ea3a667c"
+      "size_bytes": 72123,
+      "sha256": "0077095f0901766f3ac1d00831725e117f9c577daa366b64a55ef0973658d62d"
     },
     {
       "path": "app/frontend/server/chunks/_/error-500.mjs",
@@ -2193,8 +2198,8 @@
     },
     {
       "path": "app/frontend/server/chunks/_/nitro.mjs",
-      "size_bytes": 169771,
-      "sha256": "5d67fa068393e73ce369419e99ea667da3d410f73b7352f1feb1a0c66fd65de7"
+      "size_bytes": 170013,
+      "sha256": "dac2debbb0923ab52382631d7e854027f113eef98bb2662c13786c150ccbb1f1"
     },
     {
       "path": "app/frontend/server/chunks/build/AdvancedStylesPanel-styles.Br3zh7eU.mjs",
@@ -3149,7 +3154,7 @@
     {
       "path": "app/frontend/server/chunks/build/client.precomputed.mjs",
       "size_bytes": 3335,
-      "sha256": "d6815b0ffc851dcad15cb3128a768f47accaa34ec9dedd4b03489d52615b33d2"
+      "sha256": "f4482a9de216cc19ede5f6a0a9ec83c640e2988bf03e922b3663b4ff9fa20d11"
     },
     {
       "path": "app/frontend/server/chunks/build/error-404-7sJq_TfM.mjs",
@@ -3173,13 +3178,13 @@
     },
     {
       "path": "app/frontend/server/chunks/build/server.mjs",
-      "size_bytes": 4338224,
-      "sha256": "bde4c5b0f12fe5bc2cb531a1058ff5431f358779c109e70dc7f797e25948b020"
+      "size_bytes": 4338890,
+      "sha256": "d96cf0fbca638b7dd4eb9ebe9a3d92879ec7a6f2d5b7929cbca67d1fb5e6ffd9"
     },
     {
       "path": "app/frontend/server/chunks/build/styles.mjs",
       "size_bytes": 25787,
-      "sha256": "b076a59f7db0dadd910d1fd405a9ec43e9555cc6462d76e2c612797feca94689"
+      "sha256": "13b3c1c816777fd1b52be776c4d4270947a08ba89150bc8692ba5e8193fd7f9b"
     },
     {
       "path": "app/frontend/server/chunks/routes/renderer.mjs",
@@ -4343,8 +4348,8 @@
     },
     {
       "path": "guides/CREATIVE_WORKFLOWS.md",
-      "size_bytes": 33731,
-      "sha256": "5d6d12a6702705053db7dc8d8b522580bf1a7f05e22552d5ae17532cc540b35c"
+      "size_bytes": 33743,
+      "sha256": "8cb43ea02f446ac559c5de25e46e9ffb1d030ae4b7782a8a33e51bf6e869078e"
     },
     {
       "path": "guides/EXTENSIONS.md",
@@ -4373,8 +4378,8 @@
     },
     {
       "path": "guides/MUSIC_STUDIO.md",
-      "size_bytes": 4438,
-      "sha256": "8ad36d823904797c5fc18fadebb22366c02355ece00428ed1906950599609873"
+      "size_bytes": 4452,
+      "sha256": "1fa8b1c939a368e2c1a2bf3b137f71c3db7322fc7fe434360ae850523dd035ae"
     },
     {
       "path": "guides/NATIVE_IMAGE_CONTROL.md",
@@ -4383,8 +4388,8 @@
     },
     {
       "path": "guides/QUICK_START.md",
-      "size_bytes": 19746,
-      "sha256": "26bdb0beb5c1e3e6f6bd7a2cbb738425a52acf3997c92891c36cc02df1da8e3d"
+      "size_bytes": 19910,
+      "sha256": "c38b21057ca47356eceeb03346caafd6d9833ca16aa33deec4a0e1d29f021c58"
     },
     {
       "path": "guides/VIDEO_STUDIO.md",
@@ -4453,108 +4458,108 @@
     },
     {
       "path": "guides/images/appearance-dark-ja.jpg",
-      "size_bytes": 78022,
-      "sha256": "e97366f460a838c8af9439122f89e6c4b5aaeed74f31cfbcf773e8e31cb3f079"
+      "size_bytes": 99469,
+      "sha256": "47f8a3e5ab4654d7ff903c51b6a4de8960e7aff241fd878424a378b37c600147"
     },
     {
       "path": "guides/images/assistant-first-dark-ja.jpg",
-      "size_bytes": 65314,
-      "sha256": "bcd297650ab91645f2b1d3ef9d4bb8351689ce352664b8d739fdc6312c956382"
+      "size_bytes": 82795,
+      "sha256": "aa362fd3e3071ebb0380f036900443ffb2132fc6b47ba1e5d8a8074aa2433a51"
     },
     {
       "path": "guides/images/body-parts-comparison-dark-ja.jpg",
-      "size_bytes": 132579,
-      "sha256": "443a7662fd20a53456194acc266d0879b1c44e84ef08defb14a7749ad89221eb"
+      "size_bytes": 140487,
+      "sha256": "2abbdf4a372d1913b91d8b7d52254e6efb7e431b316b19225c368f91504e9ad3"
     },
     {
       "path": "guides/images/body-review-corrections-dark-ja.jpg",
-      "size_bytes": 97373,
-      "sha256": "701ad372de2e763a7826aa19e07730abbdb8d5fd5bbe103b824f53f4bace6a77"
+      "size_bytes": 123116,
+      "sha256": "b5f07997b713cda817349398ae707066e10b18a7356aa29c5ddc3f5822ca4bca"
     },
     {
       "path": "guides/images/body-review-dark-ja.jpg",
-      "size_bytes": 134299,
-      "sha256": "d89071e5a57d0cdf1c5b3662d075a7b01fb905e4ea5ff8e0fe5faa98278a7b49"
+      "size_bytes": 146183,
+      "sha256": "1fc19dd8110fdf8ca418939e58edb71cc08afb6f397201995a02b3d7029d1932"
     },
     {
       "path": "guides/images/editor-part-mask-face-dark-ja.png",
-      "size_bytes": 667423,
-      "sha256": "80217c0ba65b2db4f5ffc094fecf01fb19fdb60879122772ee23409dc8fb29ca"
+      "size_bytes": 667093,
+      "sha256": "35b56e2f9e3d3513176296df633aead3b19799c03f87e7b87548ad0093b875cd"
     },
     {
       "path": "guides/images/extensions-dark-ja.jpg",
-      "size_bytes": 69034,
-      "sha256": "5ba80f1c2d4d5ab969b287ba3ac09fbda9af50d1818704f549ad8656ac261d82"
+      "size_bytes": 88966,
+      "sha256": "1169e3e2ed9924fe2fdda5d61eb24d05a52df36b898ce96e30181fa39f4e0868"
     },
     {
       "path": "guides/images/generate-dark-ja.jpg",
-      "size_bytes": 222777,
-      "sha256": "76ae3dc7e14e428c7b7bb46bd8aa979f9eb31df44f57ba532a2d91a151c4c23a"
+      "size_bytes": 214455,
+      "sha256": "33da08439f18a2704e895874c9327de712fac5f66364aed1721ea890acc83295"
     },
     {
-      "path": "guides/images/generate-v122-dark-ja.png",
-      "size_bytes": 808699,
-      "sha256": "2c6421528b54d7ad35655c4ecd7c7a54fa51f13a45813d2fc36cd3b796dc81c2"
+      "path": "guides/images/hybrid-dark-ja.jpg",
+      "size_bytes": 275514,
+      "sha256": "52fdd4b963743393a66f8b0ac3acffe13dba06e8678cb5c00c6941e5da4c34df"
     },
     {
       "path": "guides/images/image-check-settings-dark-ja.jpg",
-      "size_bytes": 124436,
-      "sha256": "8d68568412483729d5d2d84f1987da51477736b3632730eafd977f7825c54b37"
+      "size_bytes": 145175,
+      "sha256": "c7aef4e02abc7c47e8c575b38af8df86121f8a348352e6760fa4df3ca5316e93"
     },
     {
       "path": "guides/images/image-edit-mask-dark-ja.jpg",
-      "size_bytes": 175476,
-      "sha256": "f54d0e114361029cd724ce9b0da207f691ca0b99e2357e1c928b862390d092e3"
+      "size_bytes": 213351,
+      "sha256": "b4d81be4293d83295fcafeb08c5e3aa23b96791534e342cfc83d08869e044d05"
     },
     {
       "path": "guides/images/lora-training-dark-ja.jpg",
-      "size_bytes": 117860,
-      "sha256": "1e43053116e82e8da5af4d4ee5033a2969dc68049563112fa92d0949f9a53241"
+      "size_bytes": 144510,
+      "sha256": "3aaa4f9f36ec0c3d47a117b2a56292b7a5c4510217f2f7004f364bac9d6d55c1"
     },
     {
       "path": "guides/images/media-library-dark-ja.jpg",
-      "size_bytes": 162646,
-      "sha256": "443f472e5954e1dd781f55fc08b8482a1b1c89fcb1faf28c9baec0fc3cebac67"
+      "size_bytes": 331890,
+      "sha256": "06877d78640444660e6d526d02bc33921131d165af30761ca335d6c4a01cf400"
     },
     {
       "path": "guides/images/merge-dark-ja.jpg",
-      "size_bytes": 179836,
-      "sha256": "89a0a09dc2ee8dedcd65fcfbfe81c78b52b5de0c6c28f3301fc9046a3e4825f8"
+      "size_bytes": 202431,
+      "sha256": "0d723c85f93c5eb664aefab5add4a8a3f5180008596b05f69dda5e40dc5c7232"
     },
     {
       "path": "guides/images/model-search-dark-ja.jpg",
-      "size_bytes": 59730,
-      "sha256": "18798693476b6b3055a6389da7a2044cb43fd371d663b5e21c2e0282ce576071"
+      "size_bytes": 115974,
+      "sha256": "c913a11a1394a0eae838f9e9c6214080c05f6b1bd3774a2485c8e65af59811e2"
     },
     {
       "path": "guides/images/moss-control-dark-ja.png",
-      "size_bytes": 46874,
-      "sha256": "b59f5618791099d651ca5950a677916ac8a9e87c8e3de3a9d62ffd7989ae8253"
+      "size_bytes": 206337,
+      "sha256": "45fd3ffa1bd6c779e08e346044f27183fabf318974eeef759378d053069f469f"
     },
     {
       "path": "guides/images/music-studio-dark-ja.jpg",
-      "size_bytes": 99840,
-      "sha256": "8465a8f8b7d720b2fe083bc88a473f07db5b0821e547b7a3b677e6e520e66784"
+      "size_bytes": 135768,
+      "sha256": "f0bc4597bc3885a30cb41ec91bb45e87535ce50b02a37d53506c7f9e21483aa3"
     },
     {
       "path": "guides/images/prompt-chain-dark-ja.jpg",
-      "size_bytes": 114357,
-      "sha256": "f8d8d9fbf3a9d00118c9cd66673577b4d7aa7c6c3f292138c813395d1c8e0e35"
+      "size_bytes": 88728,
+      "sha256": "61e963756facff8cdfdb8a50fe5ca5b2c890d4735a45e02d04c62d71efcf12d1"
     },
     {
       "path": "guides/images/prompt-interpretation-dark-ja.jpg",
-      "size_bytes": 136102,
-      "sha256": "cf80d3ccca2d8bfda104d7e7c369fdfe6048b2583f110ae4d2093bc48fd94da4"
+      "size_bytes": 151896,
+      "sha256": "cb2eff98bb0cb0fcf6492315e25fdf29639c592df92a6cf73b372a8220e66384"
     },
     {
       "path": "guides/images/regeneration-numbers-dark-ja.jpg",
-      "size_bytes": 72703,
-      "sha256": "32b7ae0a99f348fb698aadf70ce16231e1bac29888409813d002b9d714f90500"
+      "size_bytes": 79668,
+      "sha256": "bad8843f24a820996c359127217fe7bca439094b89219dcaeab3ec6af73a9ff4"
     },
     {
       "path": "guides/images/video-studio-dark-ja.jpg",
-      "size_bytes": 117730,
-      "sha256": "ecd7849119d9e4ff7a078b674dda4f938cc81bce6a335e003e89644e1fed1dd7"
+      "size_bytes": 144253,
+      "sha256": "b2c21414bd6971d318f928d14154e957dbbfbc7b351b19f9099ccd84fe7f0096"
     },
     {
       "path": "licenses/body-review/Apache-2.0.txt",

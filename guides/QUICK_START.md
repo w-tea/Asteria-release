@@ -19,7 +19,7 @@
 3. 右の「基本設定」でサイズ、Samplingステップなどを選びます。通常はSeedを`-1`にして、毎回新しい値を使います。
 4. 「生成」を押し、完成画像を確認します。中断したいときは「停止」を押します。自動リピートをONにした場合は、終了条件も確認してください。
 
-![Generateで保存済みの画像を開いた例。左に画像と結果情報、右にプロンプトと生成ボタンがあります](images/generate-dark-ja.jpg)
+![Generateで保存済みの画像を開いた例。左にプレビューと履歴、右にプロンプトと生成ボタンがあります](images/generate-dark-ja.jpg)
 
 画面例は、保存済みの生成画像を履歴から読み込んだ状態です。再生成用のSeedや設定は履歴に残りますが、別の実行環境で画素まで同じになる保証はありません。詳しい比較や途中状態の保存は[制作支援ガイド](CREATIVE_WORKFLOWS.md)を参照してください。
 
@@ -31,7 +31,7 @@
 
 「Media」で画像・動画・音声を確認します。画像カードを選ぶと、右にプレビューと設定が表示されます。Ctrl＋クリックで複数選択し、整理や比較へ進めます。動画・音声は詳細のプレーヤーから再生します。
 
-![検索した画像と選択画像の詳細を表示するMedia](images/media-library-dark-ja.jpg)
+![Mediaの画像一覧。選択した画像と生成設定が右側に表示されます。](images/media-library-dark-ja.jpg)
 
 「体の部位を検出・選択」と複数画像の部位比較では、検出候補を自分で確認できます。人体の正常性や部位の所属は判定しません。操作方法は[制作支援ガイド](CREATIVE_WORKFLOWS.md)を確認してください。
 
@@ -57,7 +57,7 @@
 
 Mediaで画像を選び、「Editで開く」を押します。描き直したい範囲にマスクを描いてください。「マスク」で「顔」などの部位を選ぶと、その部位だけを検出します。使う候補を選び、「選択部位をマスク化」→「編集マスクに追加」の順に押します。手描きの範囲も残ります。色付きの範囲を確認し、ブラシ・消しゴムで直してから「マスクを保存」で保存し、生成へ送ります。元画像は直接上書きしません。
 
-![既存の画像編集でマスクを確認して生成へ送る画面](images/image-edit-mask-dark-ja.jpg)
+![Editで左の人物の顔にマスクを追加した例。右側でマスクを保存してから「生成へ送る」を押します。](images/image-edit-mask-dark-ja.jpg)
 
 「マスク修復」を選んだ状態です。「範囲を描き直す」の案内に従って、編集する範囲を確認してください。
 
@@ -117,7 +117,7 @@ Open Settings → Appearance and choose Light, Dark or System. The theme changes
 3. Choose dimensions and sampling settings in Basic settings. Use Seed `-1` for a fresh value during ordinary generation.
 4. Press Generate and inspect the completed image. Stop cancels an ongoing run. Review the stop conditions before enabling automatic repeat.
 
-![A saved result open in Generate, with the image on the left and the prompt and Generate button on the right](images/generate-dark-ja.jpg)
+![A saved result open in Generate, with preview and history on the left and the prompt and Generate button on the right](images/generate-dark-ja.jpg)
 
 The screenshot shows a saved generation restored from history. History retains the Seed and settings, but pixel-identical output across execution environments is not guaranteed. See [Creative workflows](CREATIVE_WORKFLOWS.md) for comparisons and saved intermediate states.
 
@@ -129,7 +129,7 @@ Choose **Open generation settings → Color smoothing**, turn on **Apply after g
 
 Open Media to browse images, video and audio. Select an image card to see its preview and settings. Ctrl+click selects multiple items for organization or comparison. Video and audio play from their detail players.
 
-![Filtered Media images and the selected image details](images/media-library-dark-ja.jpg)
+![Media with the selected image and its generation settings on the right](images/media-library-dark-ja.jpg)
 
 Detect and select body parts and same-part comparison show detection candidates for your inspection, not anatomical correctness or ownership judgments. See [Creative workflows](CREATIVE_WORKFLOWS.md) for the controls.
 
@@ -155,7 +155,7 @@ For an owned file, **Import model info only** retrieves the available thumbnail,
 
 Select an image in Media, click Open in Edit, and draw a mask over the area to change. In Mask choose a part such as Face, select a box, create the mask and add it to the editor mask. Existing strokes are preserved. Inspect the colored region, refine it with the brush or eraser, use Save mask, then send it to Generate. The original image is not directly overwritten.
 
-![Edit with a real mask and the handoff to Generate](images/image-edit-mask-dark-ja.jpg)
+![Edit: a mask on the left face. Save the mask on the right before sending it to Generate.](images/image-edit-mask-dark-ja.jpg)
 
 The screenshot shows **Inpaint mask** selected. Use **Redraw the masked area** to identify the task, then inspect the region before sending it to Generate.
 

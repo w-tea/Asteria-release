@@ -23884,7 +23884,11 @@ const generateHelp = {
           "Schedulerは別に選べます。カーブだけを比べるときはSchedulerも固定してください。",
           "Hires.fixで同じSamplerを使うと、拡大後もカーブの先頭から始まります。どの段階でもHybridを使わない場合、カーブは適用されません（N/A）。"
         ],
-        "images": []
+        "images": [{
+          "src": "/help/images/hybrid-dark-ja.jpg",
+          "alt": "Generateの右側に開いた混合カーブの詳細設定",
+          "caption": "この例では、カーブが上がるにつれてDPM++ 2Mの割合が増えます。左の画像は履歴から開いたものです。"
+        }]
       },
       {
         id: "generate-sections",
@@ -24263,7 +24267,11 @@ const generateHelp = {
           "Scheduler is independent. Keep it fixed to isolate changes to the curve.",
           "When Hires.fix inherits the sampler, it restarts the curve after upscaling. Without Hybrid at any stage, the curve does not apply (N/A)."
         ],
-        "images": []
+        "images": [{
+          "src": "/help/images/hybrid-dark-ja.jpg",
+          "alt": "Blend curve editor on the right of Generate",
+          "caption": "Japanese UI: the share of DPM++ 2M rises with the curve. The image on the left is from history."
+        }]
       },
       {
         id: "generate-sections",
@@ -25605,7 +25613,7 @@ const studioHelp = {
         {
           id: "merge-recipe",
           "title": "モデルを選び、マージを実行する",
-          "body": "左側のモデル・方式・詳細調整を上から確認し、右上で実行します。",
+          "body": "モデルと計算方法を選び、保存先と出力名を確認して「マージを実行」を押します。",
           "steps": [
             "「マージ」を開き、種別・ファミリーを選びます。検索で絞り込み、必要なA・B・Cなどを指定します。",
             "計算方式と比率を選び、Weight sumやSLERPなど、その方式の入力と説明を確認します。",
@@ -25618,8 +25626,8 @@ const studioHelp = {
           "images": [
             {
               "src": "/help/images/merge-dark-ja.jpg",
-              "alt": "マージのモデル検索と右上の実行欄",
-              "caption": "Darkモードの日本語画面。モデル実行とレシピ保存を区別します。"
+              "alt": "マージのモデル選択と右側の保存オプション",
+              "caption": "中央でモデルと計算方法を選びます。レシピの保存とマージの実行は別の操作です。"
             }
           ]
         },
@@ -25740,7 +25748,7 @@ const studioHelp = {
             {
               "src": "/help/images/video-studio-dark-ja.jpg",
               "alt": "動画スタジオのタスクと入力",
-              "caption": "日本語Dark画面の設定・保存済みプレビュー例。新しい生成結果ではありません。"
+              "caption": "動画の作り方を上部で選びます。生成が終わると右側で再生できます。"
             }
           ]
         },
@@ -25788,7 +25796,7 @@ const studioHelp = {
             {
               "src": "/help/images/music-studio-dark-ja.jpg",
               "alt": "音楽の準備状態と試聴プレーヤー",
-              "caption": "日本語Dark画面の準備・保存済み音声例。下へ進むと曲の入力を選べます。"
+              "caption": "初回は左側で音楽モデルをセットアップします。生成した曲は右側で試聴できます。"
             }
           ]
         },
@@ -25957,7 +25965,7 @@ const studioHelp = {
         {
           id: "merge-recipe",
           "title": "Choose models and run a merge",
-          "body": "Work down the left-side sources and tuning, then execute at the upper right.",
+          "body": "Choose your models and calculation method, check the output name and folder, then select Run merge.",
           "steps": [
             "Open Merge, choose type and family, search models and select the required A/B/C sources.",
             "Choose calculation and ratio. Read the inputs and description for Weight sum, SLERP or the selected mode.",
@@ -25970,7 +25978,7 @@ const studioHelp = {
           "images": [
             {
               "src": "/help/images/merge-dark-ja.jpg",
-              "alt": "Model search and upper-right merge execution",
+              "alt": "Model selection and the save options on the right",
               "caption": "Japanese UI in Dark mode: distinguish model execution from recipe saving."
             }
           ]
@@ -26092,7 +26100,7 @@ const studioHelp = {
             {
               "src": "/help/images/video-studio-dark-ja.jpg",
               "alt": "Video tasks and inputs",
-              "caption": "Japanese Dark-mode settings and previously saved preview, not a new result."
+              "caption": "Japanese UI: choose a video task at the top. Play the finished video in the preview on the right."
             }
           ]
         },
@@ -26140,7 +26148,7 @@ const studioHelp = {
             {
               "src": "/help/images/music-studio-dark-ja.jpg",
               "alt": "Music setup and player",
-              "caption": "Japanese Dark-mode setup and saved audio example. Track inputs are further down."
+              "caption": "Japanese UI: set up the music model on the left. Play the finished track on the right."
             }
           ]
         },

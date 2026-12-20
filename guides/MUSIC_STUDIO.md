@@ -2,7 +2,7 @@
 
 [日本語](#日本語) | [English](#english) | [README](../README.md)
 
-![Darkモードの音楽スタジオ。準備状況と保存済み音声のプレーヤー / Music Studio setup and saved-audio player](images/music-studio-dark-ja.jpg)
+![Darkモードの音楽スタジオ。左側で生成の準備をし、右側で曲を試聴します。 / Music Studio setup and playback controls](images/music-studio-dark-ja.jpg)
 
 準備状況と音声の表示例です。新しい曲を作る場合は下へ進み、「ボーカル曲」か「インストゥルメンタル」を選んでください。
 

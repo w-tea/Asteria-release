@@ -6,7 +6,7 @@
 
 **A local AI creation app for Windows: generate images, video and music, then edit, organize, train LoRAs and merge models.**
 
-![Darkモードの生成画面。左が画像と結果情報、右がプロンプトと生成操作 / Generate in Dark mode](guides/images/generate-dark-ja.jpg)
+![Generateで履歴の画像を開いた例。左にプレビューと履歴、右にプロンプトと生成ボタンがあります。](guides/images/generate-dark-ja.jpg)
 
 画面例はDarkモード・日本語表示です。必要な情報は以下の日本語・英語の案内から確認できます。
 
@@ -16,7 +16,9 @@ Screenshots show the Japanese interface in Dark mode. Choose your language below
 
 ### 概要
 
-Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、Mediaで成果物を一か所に集めて確認・整理できるAI制作アプリです。入力を選び、生成や編集を実行し、結果を保存して再利用するまでを同じアプリで完了できます。画像生成用のモデルや任意の動画・音楽モデルは、用途に合わせて選択または用意してください。初回起動時には、Asteriaが必要な実行環境を取得します。
+Asteriaは、Windowsのローカル環境で画像・動画・音楽を作れるAI制作アプリです。**Generate** で作った画像を **Edit** で編集したり、**AI Chat** で画像の描き直しを頼んだりできます。保存した作品は **Media** でまとめて確認・整理できます。
+
+初回起動時に、Asteriaが必要な実行環境を取得します。画像・動画・音楽の生成に使うモデルは、用途に合わせて用意してください。
 
 画面例のテーマと言語は設定から変更できます。起動後の最初の操作は[画面付きクイックスタート](guides/QUICK_START.md)を参照してください。
 
@@ -29,30 +31,20 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、
 
 > 描写位置を指定する配置機能はV1.2.0から利用できません。通常の生成と、ポジティブプロンプトをベース・キャラクター・詳細に分ける項目別入力は引き続き使えます。過去の配置付き設定を再利用すると、文章は対応する欄へ戻ります。位置は引き継がず、元の履歴や画像は変更しません。
 
-### V1.2.4の画面名とPrompt Chain
+### V1.2.4の新機能と改善点
 
-左メニューから、画像を作るときは **Generate**、画像を編集するときは **Edit**、AIに頼むときは **AI Chat**、保存した作品やモデルを探すときは **Media** を開きます。
+- **生成した画像を履歴と見比べる：** 画面のデザインを一新しました。Generateでは、プロンプトを編集中でも、プレビューの下に並ぶ履歴から前の画像を選べます。画像を選んだだけでは、入力中のプロンプトや設定は変わりません。
+- **画像を大きく表示して編集する：** Editでは、キャンバスの横にマスクの操作をまとめました。細かいところを塗るときは、キャンバスを最大化できます。
+- **プロンプトをつないで並べ替える：** 「詳細スタイル」の名前が「Prompt Chain」に変わりました。人物・衣装・背景などのプロンプトを選び、生成に使う順番を変えられます。[並べ替えの例](guides/CREATIVE_WORKFLOWS.md#prompt-chain)
+- **生成の途中でSamplerの配分を変える：** Asteria Hybridでは、例えば、最初はEulerを使い、中盤でDPM++ 2Mの割合を増やして、仕上げにEulerへ戻せます。グラフの点を動かして作ったカーブは、名前を付けて保存できます。[混合カーブの使い方](#asteria-hybridで2つのsamplerを使い分ける)
+- **モデルを単体で調整する：** マージの「モデル単体調整」では、別のモデルを混ぜずに、明るさや描き込みなどを調整できます。保存済みのレシピと比べて、14項目のうちどこを変えたかも確認できます。[調整と比較の手順](#マージでモデルを調整し結果を比べる)
+- **マージの候補と保存後の画像を見比べる：** 同じ条件で生成した2枚を重ね、境界線を動かして違いを確認できます。Merge XYZで同じ条件の候補が複数あるときは、画像を1枚だけ生成して各候補に表示します。
 
-**Generate → プロンプト作成ツール → Prompt Chain** では、人物・衣装・背景などのプロンプトを選んでつなぎ、生成に使う順番を変えられます。入力欄に文章を挿入して書き換えたいときは「保存プロンプト」を使います。[並べ替えの例を見る](guides/CREATIVE_WORKFLOWS.md#prompt-chain)
+### V1.2.4の主な不具合修正
 
-### Asteria Hybridで2つのSamplerを使い分ける
-
-**Generate → 生成設定を開く → 基本設定** で、Samplerに **Asteria Hybrid** を選びます。初期設定はEulerからDPM++ 2Mへ徐々に切り替わるカーブです。Schedulerは別に選べます。
-
-「混合カーブ」の「詳細設定」を開くと、グラフに点を追加してドラッグできます。横軸は生成の進み具合、縦軸は100%側のSamplerの割合です。
-
-- **始点と終点を入れ替え**：カーブの形を変えずに、EulerとDPM++ 2Mの順番を入れ替えます。初期設定ならDPM++ 2MからEulerへ切り替わります。
-- **カーブを上下反転**：Samplerの割り当てはそのままです。例えばDPM++ 2Mの割合が25%だった位置では75%になります。
-
-あとで使うカーブは「名前を付けて保存」で登録します。次の生成に反映するには「適用」を押します。違いを見たいときは、SeedとSchedulerを固定して「XYZプロット」で複数のカーブを比べてみてください。
-
-### マージでモデルを調整し、結果を比べる
-
-- **モデル単体調整（Adjust only）**：別のモデルを混ぜずに、明るさや描き込みなどを調整できます。「保存済みレシピと比較」で14項目の設定の違いを確認できます。
-  - 「追加」では光（出力層 3・4）、影（出力層 5）、輪郭（出力層 8）を個別に調整できます。例えば、線をくっきりさせたいときは、同じSeedで「輪郭」だけを0、+1と変えて比べてみてください。+1はその層の重みとバイアスを1%増やす設定です。画像の明るさが1%増すわけではありません。モデルやSeedによっては、色や構図も変わります。
-- **層ごとの変化**：前回と今回の計算モードがそれぞれtensorかtensor2なら、前回置き換えた範囲と今回の範囲がどこで重なるかをグラフで確認できます。
-- **候補スタジオ**：XYZで条件が重なる候補は、1枚の画像を共有します。候補ごとに生成したいときは「重複も生成する」をオンにします。
-- **保存済み出力を比較**：候補の画像と、保存したモデルを使って同じ条件で生成した画像を重ねます。境界線を動かすと、同じ位置の細部を見比べられます。
+- **外部モデルフォルダー：** モデルの所持状況を確認している間に、フォルダーの登録を解除すると失敗することがありました。確認中でも登録を解除できるようにしました。フォルダー内のモデルは削除されません。
+- **マージ結果の保存：** 保存処理が途中で中断したときに、元のモデルやレシピを復元できないことがある問題を修正しました。
+- **Asteria Hybrid：** 混合割合を0%または100%に固定したときに、同じ条件で各Samplerを単独で使った場合と結果が異なる問題を修正しました。保存したカーブの名前を別の画面で変更すると、一覧にも反映されます。
 
 ### V1.2.3の新機能と改善点
 
@@ -149,13 +141,13 @@ V1.2.1はこの不具合への修正版です。新しい生成モデルへの�
 - Mergeはモデル・計算方式、詳細調整、候補比較、レシピ保存の順に操作できます。PCの通常幅では、右上の実行ボタンは設定や履歴をスクロールしても表示されたままです。
 - Prompt ChainのカードをLoRAと同じサイズへそろえ、長い名称は省略表示にしました。保存プロンプトの2カラム選択欄のずれも修正しました。
 
-![モデル検索と右上の実行欄、上部のページ内移動を備えたMerge画面](guides/images/merge-dark-ja.jpg)
+![マージ画面。中央でモデルと計算方法を選び、右側で保存方法を指定します。](guides/images/merge-dark-ja.jpg)
 
 詳しい操作は[クイックスタート](guides/QUICK_START.md)を参照してください。自動リピートの終了条件は、初期値がすべて`0`（上限なし）です。以前に保存した条件は引き継ぐため、連続生成の前に確認してください。
 
 ### 主な機能
 
-V1.2.0では、次の制作の流れをまとめて扱えます。
+やりたいことに合わせて、各機能の操作ガイドを参照してください。
 
 | やりたいこと | 主な機能・操作ガイド |
 |---|---|
@@ -186,6 +178,33 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 - **機能を拡張する**: Extensionsでカタログ、URL／GitHub、ローカルZIP、拡張機能フォルダーを選び、Asteriaの画面や操作を追加できます。Safe Modeなら起動を妨げる拡張機能を止めて復旧できます。
 
 </details>
+
+### 画面の選び方とPrompt Chain
+
+左メニューから、画像を作るときは **Generate**、画像を編集するときは **Edit**、AIに頼むときは **AI Chat**、保存した作品やモデルを探すときは **Media** を開きます。
+
+**Generate → プロンプト作成ツール → Prompt Chain** では、人物・衣装・背景などのプロンプトを選んでつなぎ、生成に使う順番を変えられます。入力欄に文章を挿入して書き換えたいときは「保存プロンプト」を使います。[並べ替えの例を見る](guides/CREATIVE_WORKFLOWS.md#prompt-chain)
+
+### Asteria Hybridで2つのSamplerを使い分ける
+
+**Generate → 生成設定を開く → 基本設定** で、Samplerに **Asteria Hybrid** を選びます。初期設定はEulerからDPM++ 2Mへ徐々に切り替わるカーブです。Schedulerは別に選べます。
+
+「混合カーブ」の「詳細設定」を開くと、グラフに点を追加してドラッグできます。横軸は生成の進み具合、縦軸は100%側のSamplerの割合です。
+
+![右側に混合カーブを開いた例。序盤はEulerを使い、中盤からDPM++ 2Mの割合を増やします。](guides/images/hybrid-dark-ja.jpg)
+
+- **始点と終点を入れ替え**：カーブの形を変えずに、EulerとDPM++ 2Mの順番を入れ替えます。初期設定ならDPM++ 2MからEulerへ切り替わります。
+- **カーブを上下反転**：Samplerの割り当てはそのままです。例えばDPM++ 2Mの割合が25%だった位置では75%になります。
+
+あとで使うカーブは「名前を付けて保存」で登録します。次の生成に反映するには「適用」を押します。違いを見たいときは、SeedとSchedulerを固定して「XYZプロット」で複数のカーブを比べてみてください。
+
+### マージでモデルを調整し、結果を比べる
+
+- **モデル単体調整（Adjust only）**：別のモデルを混ぜずに、明るさや描き込みなどを調整できます。「保存済みレシピと比較」で14項目の設定の違いを確認できます。
+  - 「追加」では光（出力層 3・4）、影（出力層 5）、輪郭（出力層 8）を個別に調整できます。例えば、線をくっきりさせたいときは、同じSeedで「輪郭」だけを0、+1と変えて比べてみてください。+1はその層の重みとバイアスを1%増やす設定です。画像の明るさが1%増すわけではありません。モデルやSeedによっては、色や構図も変わります。
+- **層ごとの変化**：前回と今回の計算モードがそれぞれtensorかtensor2なら、前回置き換えた範囲と今回の範囲がどこで重なるかをグラフで確認できます。
+- **候補スタジオ**：XYZで条件が重なる候補は、1枚の画像を共有します。候補ごとに生成したいときは「重複も生成する」をオンにします。
+- **保存済み出力を比較**：候補の画像と、保存したモデルを使って同じ条件で生成した画像を重ねます。境界線を動かすと、同じ位置の細部を見比べられます。
 
 ### 更新履歴
 
@@ -443,9 +462,11 @@ Qwen2D-Anime VAE対応では、Anzhc氏が公開している[anzhc-qwen2d-comfyu
 
 ### Overview
 
-Asteria is a Windows application for local AI creation. It combines image generation and editing, video generation, music generation, artifact comparison and organization, LoRA training, and model merging. Runtime components are acquired on first launch. Image checkpoints and optional video or music models are not bundled.
+Asteria is a Windows app for creating images, video and music locally. Create an image in **Generate**, refine it in **Edit**, or ask **AI Chat** to change part of it. Review and organize saved work in **Media**.
 
-![Generate in Dark mode: image and result information on the left, prompts and generation actions on the right](guides/images/generate-dark-ja.jpg)
+On first launch, Asteria downloads the components it needs to run. Choose the image, video or music models you want to use and install them separately.
+
+![Generate in Dark mode: preview and history on the left, prompts and generation actions on the right](guides/images/generate-dark-ja.jpg)
 
 Screenshots show the Japanese interface in Dark mode. Language and theme are selectable in Settings. See the illustrated [Quick start](guides/QUICK_START.md) for your first steps after launch.
 
@@ -458,30 +479,20 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 
 > Spatial prompt placement is unavailable as of V1.2.0. You can still generate normally and split a positive prompt into base, character and detail sections. Reusing older placement settings restores the text to the corresponding fields, without restoring positions or modifying the original history or images.
 
-### Navigation and Prompt Chain in V1.2.4
+### New ways to use Asteria in V1.2.4
 
-Use **Generate** to create images, **Edit** to modify them, **AI Chat** to make requests in a conversation, and **Media** to find saved work and models.
+- **Compare a new image with earlier results:** Asteria has a new look. In Generate, select a thumbnail below the preview to review an earlier image without replacing your current prompt or settings.
+- **Make more room for editing:** Edit keeps mask controls beside the canvas. Maximize the canvas when you need a closer look at fine details.
+- **Combine and reorder prompts:** Use Prompt Chain to arrange prompts for a person, clothing and background in the order you want. [Reorder prompts with Prompt Chain](guides/CREATIVE_WORKFLOWS.md#reorder-prompts-with-prompt-chain)
+- **Blend two samplers during generation:** With Asteria Hybrid, you can start with Euler, increase the share of DPM++ 2M in the middle, then return to Euler for the final steps. Drag points on the graph and save the curve under a name. [Edit a blend curve](#blend-two-samplers-with-asteria-hybrid)
+- **Adjust a single model:** In Merge, use **Adjust only** to change brightness, detail and other characteristics without mixing in a second model. Compare 14 settings with a saved recipe to see what changed. [Adjust and compare models](#adjust-and-compare-models-in-merge)
+- **Compare a candidate with the saved model:** Overlay images generated with the same settings and drag the divider to inspect differences. Merge XYZ renders identical candidates once and shows the image for each match.
 
-Open **Generate → Prompt tools → Prompt Chain** to combine prompts for a person, clothing and background in the order you choose. Use **Saved prompts** instead to insert text into an editable field. [See how to reorder prompts](guides/CREATIVE_WORKFLOWS.md#reorder-prompts-with-prompt-chain)
+### Notable fixes in V1.2.4
 
-### Blend two samplers with Asteria Hybrid
-
-In **Generate**, open generation settings and under **Base Settings**, set **Sampling method** to **Asteria Hybrid**. The default curve shifts from Euler to DPM++ 2M. Choose the Scheduler separately.
-
-Open **Details** under **Blend curve**. Click to add points and drag them to reshape the curve. The horizontal axis shows progress. The vertical axis shows the share of the sampler labeled 100%.
-
-- **Swap start and end** switches the samplers without changing the shape. With the default curve, sampling now shifts from DPM++ 2M to Euler.
-- **Flip vertically** keeps the sampler assignments. Where the share of DPM++ 2M was 25%, for example, it becomes 75%.
-
-Use **Save as** to keep a curve for later. Choose **Apply** to use it for the next generation. To compare curves in **XYZ Plot**, keep the Seed and Scheduler fixed.
-
-### Adjust and compare models in Merge
-
-- **Adjust only** changes brightness, detail and other characteristics without mixing in another model. **Compare with a saved recipe** shows differences across 14 settings.
-  - Under **Additional**, try **Light** (blocks 3–4), **Shadows** (block 5) or **Outlines** (block 8). For sharper lines, keep the same seed and compare Outlines at 0 and +1. A value of +1 raises the weights and biases of that block by 1%, not the image brightness. Colors and composition can also shift depending on the model and seed.
-- **Layer changes** shows where the previous and current replacement ranges overlap. Both merges must use tensor or tensor2.
-- **Candidate Studio** shares one image among matching XYZ candidates. Turn on **Render duplicates too** to render each one separately.
-- **Compare saved output** overlays a candidate image and an image generated with the saved model using the same settings. Move the divider to inspect the same detail in both images.
+- **External model folders:** Removing a folder from the library could fail while Asteria checked which models you already had. You can now remove it during the check. Files in the folder stay in place.
+- **Saving a merge:** Fixed an issue that could prevent Asteria from restoring the original model or recipe if the save was interrupted.
+- **Asteria Hybrid:** Holding the blend at 0% or 100% now produces the same result as using the corresponding sampler alone with the same settings. The curve list also reflects changes saved on another screen.
 
 ### New ways to use Asteria in V1.2.3
 
@@ -578,13 +589,13 @@ V1.2.1 is a focused bug-fix release. It does not include new model families or t
 - Merge follows models and method, advanced settings, candidate comparison, then recipe saving. At normal desktop widths, the execution button stays at the top right while settings and history scroll.
 - Prompt Chain cards now match LoRA card sizing and shorten long names. Two-column Saved prompts selectors are aligned consistently.
 
-![Merge with model search, top-right execution and section navigation; Japanese UI in Dark mode](guides/images/merge-dark-ja.jpg)
+![Merge: choose models and a calculation method in the center, then configure saving on the right.](guides/images/merge-dark-ja.jpg)
 
 See [Quick start](guides/QUICK_START.md) for the workflow. Automatic-repeat limits default to `0` (unlimited). Previously saved limits are retained, so review them before continuous generation.
 
 ### Main features
 
-V1.2.0 brings these workflows together:
+Choose a guide for what you want to do:
 
 | What you want to do | Features and guides |
 |---|---|
@@ -615,6 +626,33 @@ V1.2.0 brings these workflows together:
 - **Discord generation**: Use only the Generate settings you explicitly publish from allowed Discord servers or channels.
 
 </details>
+
+### Navigation and Prompt Chain
+
+Use **Generate** to create images, **Edit** to modify them, **AI Chat** to make requests in a conversation, and **Media** to find saved work and models.
+
+Open **Generate → Prompt tools → Prompt Chain** to combine prompts for a person, clothing and background in the order you choose. Use **Saved prompts** instead to insert text into an editable field. [See how to reorder prompts](guides/CREATIVE_WORKFLOWS.md#reorder-prompts-with-prompt-chain)
+
+### Blend two samplers with Asteria Hybrid
+
+In **Generate**, open generation settings and under **Base Settings**, set **Sampling method** to **Asteria Hybrid**. The default curve shifts from Euler to DPM++ 2M. Choose the Scheduler separately.
+
+Open **Details** under **Blend curve**. Click to add points and drag them to reshape the curve. The horizontal axis shows progress. The vertical axis shows the share of the sampler labeled 100%.
+
+![The blend curve on the right starts with Euler and increases the share of DPM++ 2M midway through generation.](guides/images/hybrid-dark-ja.jpg)
+
+- **Swap start and end** switches the samplers without changing the shape. With the default curve, sampling now shifts from DPM++ 2M to Euler.
+- **Flip vertically** keeps the sampler assignments. Where the share of DPM++ 2M was 25%, for example, it becomes 75%.
+
+Use **Save as** to keep a curve for later. Choose **Apply** to use it for the next generation. To compare curves in **XYZ Plot**, keep the Seed and Scheduler fixed.
+
+### Adjust and compare models in Merge
+
+- **Adjust only** changes brightness, detail and other characteristics without mixing in another model. **Compare with a saved recipe** shows differences across 14 settings.
+  - Under **Additional**, try **Light** (blocks 3–4), **Shadows** (block 5) or **Outlines** (block 8). For sharper lines, keep the same seed and compare Outlines at 0 and +1. A value of +1 raises the weights and biases of that block by 1%, not the image brightness. Colors and composition can also shift depending on the model and seed.
+- **Layer changes** shows where the previous and current replacement ranges overlap. Both merges must use tensor or tensor2.
+- **Candidate Studio** shares one image among matching XYZ candidates. Turn on **Render duplicates too** to render each one separately.
+- **Compare saved output** overlays a candidate image and an image generated with the saved model using the same settings. Move the divider to inspect the same detail in both images.
 
 ### Release history
 
