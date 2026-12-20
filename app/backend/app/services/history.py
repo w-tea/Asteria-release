@@ -992,6 +992,48 @@ class HistoryRepository:
             *folders,
         ]
 
+    def recover_relocated_images(self) -> int:
+        """Repair moved default outputs once at startup, never during ordinary history reads."""
+        from PIL import Image
+        from app.services.portable_image_history import relocated_payload
+
+        data = self.db_path.parent.resolve()
+        current = data / "outputs"
+        if data.name != "data" or not current.is_dir() or current.resolve() != current:
+            return 0
+        count = 0
+        # Filter the common case in SQLite, without decoding settings or opening images.
+        prefix = json.dumps([str(current)], ensure_ascii=False)[:-2]
+        with _history_connection(self.db_path) as con:
+            con.row_factory = sqlite3.Row
+            candidates = con.execute(
+                "select id, output_paths_json from generations where media_kind = 'image' "
+                "and output_paths_json <> '[]' and instr(output_paths_json, ?) <> 1",
+                (prefix,),
+            )
+            for generation_id, raw in candidates:
+                try:
+                    paths = json.loads(raw)
+                    if not isinstance(paths, list) or not paths or Path(paths[0]).is_relative_to(current):
+                        continue
+                    row = con.execute(
+                        "select id, prompt, profile, settings_json, artifacts_json from generations where id = ?",
+                        (generation_id,),
+                    ).fetchone()
+                    if row is None:
+                        continue
+                    payload = relocated_payload(row, data, paths)
+                except (OSError, KeyError, AttributeError, ValueError, TypeError, SyntaxError,
+                        RuntimeError, Image.DecompressionBombError):
+                    continue
+                if payload:
+                    count += con.execute(
+                        "update generations set settings_json = ?, output_paths_json = ?, artifacts_json = ? "
+                        "where id = ? and output_paths_json = ? and settings_json = ? and artifacts_json = ?",
+                        (*payload, generation_id, raw, row["settings_json"], row["artifacts_json"]),
+                    ).rowcount
+        return count
+
     def referenced_output_paths(self) -> set[str]:
         with _history_connection(self.db_path) as con:
             rows = con.execute("select output_paths_json from generations").fetchall()

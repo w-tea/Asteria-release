@@ -125,6 +125,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     recover_image_publications(history)
     from app.services.image_history_registration import recover_image_history
     recover_image_history(history)
+    if config.target_mode == "packaged" and config.data_dir == config.root_dir / "data":
+        history.recover_relocated_images()
     if video_service is not None:
         video_service.cleanup_working_artifacts()
     sequence_service.sequences.interrupt_active_sequences()

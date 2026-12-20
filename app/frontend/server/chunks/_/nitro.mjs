@@ -4043,7 +4043,7 @@ function _expandFromEnv(value) {
 const _inlineRuntimeConfig = {
   "app": {
     "baseURL": "/",
-    "buildId": "89ce3066-aa87-47aa-bcc6-40fa7749f21a",
+    "buildId": "db5b1493-814b-4561-9cfb-5e6306592f98",
     "buildAssetsDir": "/_nuxt/",
     "cdnURL": ""
   },
@@ -4496,19 +4496,40 @@ const plugins = [
 ];
 
 const assets = {
-  "/brand/icon-close.svg": {
-    "type": "image/svg+xml",
-    "etag": "\"a8-0LG+AoN6XUYNJjXG9EnIFprSdMA\"",
-    "mtime": "2026-12-20T05:37:34.649Z",
-    "size": 168,
-    "path": "../public/brand/icon-close.svg"
+  "/_nuxt/0dmcoPFZ.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"1448-FiP2+veIvhBX2OkxUssVOlDhceo\"",
+    "mtime": "2026-12-20T06:05:49.048Z",
+    "size": 5192,
+    "path": "../public/_nuxt/0dmcoPFZ.js"
   },
-  "/brand/asteria-mark-white.svg": {
-    "type": "image/svg+xml",
-    "etag": "\"2d3-90ObCjVe/m5t3BsMchz3uoM/VB0\"",
-    "mtime": "2026-12-20T05:37:34.649Z",
-    "size": 723,
-    "path": "../public/brand/asteria-mark-white.svg"
+  "/_nuxt/error-404.BBhU_iaz.css": {
+    "type": "text/css; charset=utf-8",
+    "etag": "\"97e-eCOlDpp0jm/5BdOYfmSvByotCe4\"",
+    "mtime": "2026-12-20T06:05:49.041Z",
+    "size": 2430,
+    "path": "../public/_nuxt/error-404.BBhU_iaz.css"
+  },
+  "/_nuxt/C-JdXLok.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"d7b-dPcrBDDWAP6Z1R3/HyOgqAD6xoc\"",
+    "mtime": "2026-12-20T06:05:49.047Z",
+    "size": 3451,
+    "path": "../public/_nuxt/C-JdXLok.js"
+  },
+  "/_nuxt/error-500.Da-Z0YA7.css": {
+    "type": "text/css; charset=utf-8",
+    "etag": "\"773-YzukniqV1OgCg4eTbl4RF+M08kk\"",
+    "mtime": "2026-12-20T06:05:49.047Z",
+    "size": 1907,
+    "path": "../public/_nuxt/error-500.Da-Z0YA7.css"
+  },
+  "/_nuxt/BfNcow5p.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"2520-kftOLBLbaOsP5eqlSAtEN23dkSY\"",
+    "mtime": "2026-12-20T06:05:49.047Z",
+    "size": 9504,
+    "path": "../public/_nuxt/BfNcow5p.js"
   },
   "/brand/asteria-mark-navy.svg": {
     "type": "image/svg+xml",
@@ -4517,40 +4538,26 @@ const assets = {
     "size": 690,
     "path": "../public/brand/asteria-mark-navy.svg"
   },
+  "/brand/asteria-mark-white.svg": {
+    "type": "image/svg+xml",
+    "etag": "\"2d3-90ObCjVe/m5t3BsMchz3uoM/VB0\"",
+    "mtime": "2026-12-20T05:37:34.649Z",
+    "size": 723,
+    "path": "../public/brand/asteria-mark-white.svg"
+  },
+  "/brand/icon-close.svg": {
+    "type": "image/svg+xml",
+    "etag": "\"a8-0LG+AoN6XUYNJjXG9EnIFprSdMA\"",
+    "mtime": "2026-12-20T05:37:34.649Z",
+    "size": 168,
+    "path": "../public/brand/icon-close.svg"
+  },
   "/brand/asteria-wordmark.svg": {
     "type": "image/svg+xml",
     "etag": "\"a62-09COWaf+1WzbnUp8Tg4GNu+G+Ts\"",
     "mtime": "2026-12-20T05:37:34.649Z",
     "size": 2658,
     "path": "../public/brand/asteria-wordmark.svg"
-  },
-  "/_nuxt/C-JdXLok.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"d7b-dPcrBDDWAP6Z1R3/HyOgqAD6xoc\"",
-    "mtime": "2026-12-20T05:39:15.748Z",
-    "size": 3451,
-    "path": "../public/_nuxt/C-JdXLok.js"
-  },
-  "/_nuxt/0dmcoPFZ.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"1448-FiP2+veIvhBX2OkxUssVOlDhceo\"",
-    "mtime": "2026-12-20T05:39:15.748Z",
-    "size": 5192,
-    "path": "../public/_nuxt/0dmcoPFZ.js"
-  },
-  "/_nuxt/error-500.Da-Z0YA7.css": {
-    "type": "text/css; charset=utf-8",
-    "etag": "\"773-YzukniqV1OgCg4eTbl4RF+M08kk\"",
-    "mtime": "2026-12-20T05:39:15.748Z",
-    "size": 1907,
-    "path": "../public/_nuxt/error-500.Da-Z0YA7.css"
-  },
-  "/_nuxt/error-404.BBhU_iaz.css": {
-    "type": "text/css; charset=utf-8",
-    "etag": "\"97e-eCOlDpp0jm/5BdOYfmSvByotCe4\"",
-    "mtime": "2026-12-20T05:39:15.742Z",
-    "size": 2430,
-    "path": "../public/_nuxt/error-404.BBhU_iaz.css"
   },
   "/help/images/ai-provider-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4566,12 +4573,12 @@ const assets = {
     "size": 60909,
     "path": "../public/help/images/ai-prompt-dark-ja.jpg"
   },
-  "/help/images/assistant-first-dark-ja.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"ff22-904TL/6YRgO+in5qacBnDbgELDw\"",
-    "mtime": "2026-12-20T05:37:34.653Z",
-    "size": 65314,
-    "path": "../public/help/images/assistant-first-dark-ja.jpg"
+  "/_nuxt/builds/latest.json": {
+    "type": "application/json",
+    "etag": "\"47-+OurabkdO/LsfcGyx56c7cuzjoA\"",
+    "mtime": "2026-12-20T06:05:59.593Z",
+    "size": 71,
+    "path": "../public/_nuxt/builds/latest.json"
   },
   "/help/images/appearance-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4580,12 +4587,12 @@ const assets = {
     "size": 78022,
     "path": "../public/help/images/appearance-dark-ja.jpg"
   },
-  "/help/images/body-parts-comparison-dark-ja.jpg": {
+  "/help/images/assistant-first-dark-ja.jpg": {
     "type": "image/jpeg",
-    "etag": "\"205e3-klPsmactrlhJz9SgMN6Rl3Lwd6Y\"",
-    "mtime": "2026-12-20T05:37:34.654Z",
-    "size": 132579,
-    "path": "../public/help/images/body-parts-comparison-dark-ja.jpg"
+    "etag": "\"ff22-904TL/6YRgO+in5qacBnDbgELDw\"",
+    "mtime": "2026-12-20T05:37:34.653Z",
+    "size": 65314,
+    "path": "../public/help/images/assistant-first-dark-ja.jpg"
   },
   "/help/images/body-review-corrections-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4593,6 +4600,13 @@ const assets = {
     "mtime": "2026-12-20T05:37:34.656Z",
     "size": 97373,
     "path": "../public/help/images/body-review-corrections-dark-ja.jpg"
+  },
+  "/help/images/body-parts-comparison-dark-ja.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"205e3-klPsmactrlhJz9SgMN6Rl3Lwd6Y\"",
+    "mtime": "2026-12-20T05:37:34.654Z",
+    "size": 132579,
+    "path": "../public/help/images/body-parts-comparison-dark-ja.jpg"
   },
   "/help/images/comparison-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4629,19 +4643,19 @@ const assets = {
     "size": 69034,
     "path": "../public/help/images/extensions-dark-ja.jpg"
   },
-  "/_nuxt/BfNcow5p.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"2520-kftOLBLbaOsP5eqlSAtEN23dkSY\"",
-    "mtime": "2026-12-20T05:39:15.748Z",
-    "size": 9504,
-    "path": "../public/_nuxt/BfNcow5p.js"
-  },
   "/help/images/generate-dark-ja.jpg": {
     "type": "image/jpeg",
     "etag": "\"3446c-Uo3ZOi5ubvpywF47gILHQqRG6XM\"",
     "mtime": "2026-12-20T05:37:34.662Z",
     "size": 214124,
     "path": "../public/help/images/generate-dark-ja.jpg"
+  },
+  "/_nuxt/entry.CeWo8eJt.css": {
+    "type": "text/css; charset=utf-8",
+    "etag": "\"8893c-H+DTnZQOkDvSvqJI72KyRhVZ50M\"",
+    "mtime": "2026-12-20T06:05:49.047Z",
+    "size": 559420,
+    "path": "../public/_nuxt/entry.CeWo8eJt.css"
   },
   "/help/images/image-check-settings-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4650,33 +4664,12 @@ const assets = {
     "size": 124436,
     "path": "../public/help/images/image-check-settings-dark-ja.jpg"
   },
-  "/help/images/image-edit-mask-dark-ja.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"2ad74-pndv7hJ4w62EiTC+GfZSUZOH7gA\"",
-    "mtime": "2026-12-20T05:37:34.665Z",
-    "size": 175476,
-    "path": "../public/help/images/image-edit-mask-dark-ja.jpg"
-  },
-  "/_nuxt/entry.CeWo8eJt.css": {
-    "type": "text/css; charset=utf-8",
-    "etag": "\"8893c-H+DTnZQOkDvSvqJI72KyRhVZ50M\"",
-    "mtime": "2026-12-20T05:39:15.748Z",
-    "size": 559420,
-    "path": "../public/_nuxt/entry.CeWo8eJt.css"
-  },
   "/help/images/materials-insertion-dark-ja.jpg": {
     "type": "image/jpeg",
     "etag": "\"7b2b-3k/Q8xp8NhM7nzeelZ+EufPFf98\"",
     "mtime": "2026-12-20T05:37:34.666Z",
     "size": 31531,
     "path": "../public/help/images/materials-insertion-dark-ja.jpg"
-  },
-  "/help/images/materials-dark-ja.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"13470-aSdcu3Y+cWfmCPS7w8M5Cy5C+n8\"",
-    "mtime": "2026-12-20T05:37:34.666Z",
-    "size": 78960,
-    "path": "../public/help/images/materials-dark-ja.jpg"
   },
   "/help/images/lora-training-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4685,12 +4678,26 @@ const assets = {
     "size": 117860,
     "path": "../public/help/images/lora-training-dark-ja.jpg"
   },
+  "/help/images/image-edit-mask-dark-ja.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"2ad74-pndv7hJ4w62EiTC+GfZSUZOH7gA\"",
+    "mtime": "2026-12-20T05:37:34.665Z",
+    "size": 175476,
+    "path": "../public/help/images/image-edit-mask-dark-ja.jpg"
+  },
   "/help/images/music-studio-dark-ja.jpg": {
     "type": "image/jpeg",
     "etag": "\"18600-vgXEldDCiGkZ6o4mCuZP664oi/U\"",
     "mtime": "2026-12-20T05:37:34.671Z",
     "size": 99840,
     "path": "../public/help/images/music-studio-dark-ja.jpg"
+  },
+  "/help/images/materials-dark-ja.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"13470-aSdcu3Y+cWfmCPS7w8M5Cy5C+n8\"",
+    "mtime": "2026-12-20T05:37:34.666Z",
+    "size": 78960,
+    "path": "../public/help/images/materials-dark-ja.jpg"
   },
   "/help/images/media-library-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4706,6 +4713,20 @@ const assets = {
     "size": 30328,
     "path": "../public/help/images/prompt-sections-example-dark-ja.jpg"
   },
+  "/help/images/merge-dark-ja.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"2be7c-RLMQVOlLUStNG4Pjs5wjEw3h+X4\"",
+    "mtime": "2026-12-20T05:37:34.670Z",
+    "size": 179836,
+    "path": "../public/help/images/merge-dark-ja.jpg"
+  },
+  "/help/images/regeneration-numbers-dark-ja.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"11bff-c3EcrXPrgfGt1WiBGGKOZNdJ9QQ\"",
+    "mtime": "2026-12-20T05:37:34.673Z",
+    "size": 72703,
+    "path": "../public/help/images/regeneration-numbers-dark-ja.jpg"
+  },
   "/help/images/repeat-limits-dark-ja.jpg": {
     "type": "image/jpeg",
     "etag": "\"b96f-82zkFTJl5+GjNA39KPoA+jAjBI8\"",
@@ -4719,27 +4740,6 @@ const assets = {
     "mtime": "2026-12-20T05:37:34.672Z",
     "size": 136102,
     "path": "../public/help/images/prompt-interpretation-dark-ja.jpg"
-  },
-  "/help/images/regeneration-numbers-dark-ja.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"11bff-c3EcrXPrgfGt1WiBGGKOZNdJ9QQ\"",
-    "mtime": "2026-12-20T05:37:34.673Z",
-    "size": 72703,
-    "path": "../public/help/images/regeneration-numbers-dark-ja.jpg"
-  },
-  "/_nuxt/builds/latest.json": {
-    "type": "application/json",
-    "etag": "\"47-GYwoGBkBjvx0VYaHM05uUO+VV/Q\"",
-    "mtime": "2026-12-20T05:39:24.655Z",
-    "size": 71,
-    "path": "../public/_nuxt/builds/latest.json"
-  },
-  "/help/images/merge-dark-ja.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"2be7c-RLMQVOlLUStNG4Pjs5wjEw3h+X4\"",
-    "mtime": "2026-12-20T05:37:34.670Z",
-    "size": 179836,
-    "path": "../public/help/images/merge-dark-ja.jpg"
   },
   "/help/images/video-studio-dark-ja.jpg": {
     "type": "image/jpeg",
@@ -4755,17 +4755,17 @@ const assets = {
     "size": 59023,
     "path": "../public/help/images/wildcards-dark-ja.jpg"
   },
-  "/_nuxt/builds/meta/89ce3066-aa87-47aa-bcc6-40fa7749f21a.json": {
+  "/_nuxt/builds/meta/db5b1493-814b-4561-9cfb-5e6306592f98.json": {
     "type": "application/json",
-    "etag": "\"58-JbyIpfQMP93aHA4jtneJxllQ2xo\"",
-    "mtime": "2026-12-20T05:39:24.655Z",
+    "etag": "\"58-CMmOBZLeNk5uxMKhsxVVbEvfk6c\"",
+    "mtime": "2026-12-20T06:05:59.593Z",
     "size": 88,
-    "path": "../public/_nuxt/builds/meta/89ce3066-aa87-47aa-bcc6-40fa7749f21a.json"
+    "path": "../public/_nuxt/builds/meta/db5b1493-814b-4561-9cfb-5e6306592f98.json"
   },
   "/_nuxt/DY_Re2Yv.js": {
     "type": "text/javascript; charset=utf-8",
     "etag": "\"2a9c62-zHzwUCXSurk6mTg3C9RSafmVfTM\"",
-    "mtime": "2026-12-20T05:39:15.749Z",
+    "mtime": "2026-12-20T06:05:49.049Z",
     "size": 2792546,
     "path": "../public/_nuxt/DY_Re2Yv.js"
   }
