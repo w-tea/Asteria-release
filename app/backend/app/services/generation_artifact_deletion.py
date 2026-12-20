@@ -6,6 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from app.services.inpaint_recovery import open_registered_image, registered_images
 from app.services.user_settings import UserSettingsRepository, resolve_output_root
 
 
@@ -33,6 +34,8 @@ def collect_owned_artifact_paths(items: list[dict]) -> list[Any]:
         candidates.append(value)
 
     for item in items:
+        for recovery_path, _ in registered_images(item):
+            append(str(recovery_path))
         output_paths = item.get("output_paths")
         if isinstance(output_paths, list):
             for value in output_paths:
@@ -163,8 +166,11 @@ def delete_generation_artifacts(
 
     candidate_identities = {resolved[0] for resolved in resolved_candidates if resolved}
     try:
+        recoveries = {_raw_identity(path): (path, record)
+                      for item in items for path, record in registered_images(item)}
+        shared_recoveries = (str(path) for item in remaining_items for path, _ in registered_images(item))
         references = _reference_identities(
-            [*remaining_items, *lora_datasets],
+            [*remaining_items, *lora_datasets, *shared_recoveries],
             candidate_identities,
         )
     except Exception:
@@ -204,6 +210,10 @@ def delete_generation_artifacts(
             result.skipped_files.append(display)
             continue
         try:
+            recovery = recoveries.get(_raw_identity(value))
+            if recovery is not None:
+                with open_registered_image(*recovery):
+                    pass
             path.unlink()
         except Exception:
             logger.exception("Could not delete generation artifact")

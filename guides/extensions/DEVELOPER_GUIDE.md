@@ -126,6 +126,8 @@ export const asteriaStandardExtension = {
 }
 ```
 
+To open AI Chat, call `await bridge.request('navigate', { target: 'assistant' })`. Use `music` or `video` for the music and video workspaces. To open the extension manager, call `await bridge.request('command', { commandId: 'open-manager' })` instead of navigating to it.
+
 The V1.2 broker supports `navigate`, `command`, `prompt.read`, and `network.fetch`. Network requests accept only `GET` and `POST`. A target must exactly match a declared HTTPS origin or localhost host/port pair. Redirects, credential-bearing URLs, undeclared targets, and external hosts that resolve to private addresses are rejected. The broker handles at most four requests at once; retry after an active request completes when it reports that it is busy.
 
 Ports 3000, 3001, 5173, 8000, and 8188 are reserved for Asteria and ComfyUI and cannot be declared as Standard-extension localhost targets. Use another port for an existing local service. A feature that must call Asteria's internal API or ComfyUI directly belongs in a Full-access extension.

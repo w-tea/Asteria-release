@@ -70,8 +70,8 @@ dependencies:
       provenance_url: bundled://asteria/generation-stage/v1
     target:
       relative_path: custom_nodes/Asteria-Generation-Stage
-    size_bytes: 67654
-    checksum_sha256: 337f299b39f8dc1279766dd403925bf147345171b95538091f6612b7ca3e4660
+    size_bytes: 112717
+    checksum_sha256: b4332ac0d5b9af21b2e47e424dcd773786e293d0181dabd61855c5a939fb48f6
     license:
       id: mit
       url: bundled://asteria/license
@@ -113,12 +113,12 @@ dependencies:
       provider: bundled
       url: runtime-components/comfyui/Asteria-Merge-Runtime
       ref: asteria.merge.runtime.v1
-      verified_at: "2026-11-06"
+      verified_at: "2026-12-19"
       provenance_url: bundled://asteria/merge-runtime/v1.2
     target:
       relative_path: custom_nodes/Asteria-Merge-Runtime
-    size_bytes: 51742
-    checksum_sha256: d182d2e218420c35f2e847361a2e2166a044d3dfa04958034f5e98d9440558bc
+    size_bytes: 52888
+    checksum_sha256: da23156b5bb34540e8e25b4750ae0cabfdb0c8cb9b0fdc2805c39717be7c8927
     license:
       id: proprietary
       url: bundled://asteria/license

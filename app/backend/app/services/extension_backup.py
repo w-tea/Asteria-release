@@ -18,6 +18,7 @@ from app.schemas.extensions import (
     ExtensionVersionReceipt,
 )
 from app.services.atomic_json import write_json_atomic
+from app.services.extension_manifest import ASTERIA_VERSION
 from app.services.extension_registry import ExtensionRegistry, ExtensionRegistryRepository
 from app.services.extension_repository import (
     ExtensionRepository,
@@ -40,7 +41,7 @@ class ExtensionRestoreTransaction:
 
 
 class ExtensionBackupService:
-    def __init__(self, extension_root: Path, *, asteria_version: str = "1.2.2") -> None:
+    def __init__(self, extension_root: Path, *, asteria_version: str = ASTERIA_VERSION) -> None:
         self.extension_root = Path(os.path.abspath(extension_root))
         self.asteria_version = asteria_version
         self._swap_failure_injector: Callable[[str], None] | None = None

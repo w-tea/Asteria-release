@@ -230,6 +230,7 @@ _CURRENT_DATA_CONTRACT = validate_data_contract(
             _entry("user_settings", "settings", StorageClass.DURABLE, "user-settings.json", PathKind.FILE, "user_settings", "library_saved_filters"),
             _entry("presets", "presets", StorageClass.DURABLE, "presets.json", PathKind.FILE, "generation_presets"),
             _entry("prompt_presets", "prompt_presets", StorageClass.DURABLE, "prompt-presets.json", PathKind.FILE, "prompt_presets"),
+            _entry("merge_block_presets", "merge", StorageClass.DURABLE, "config/merge-presets/user.json", PathKind.FILE, "merge_block_presets"),
             _entry("external_integrations", "external_integrations", StorageClass.DURABLE, "external-integrations.json", PathKind.FILE, "external_integration_settings"),
             _entry("model_storage_settings", "model_storage", StorageClass.DURABLE, "model-storage-settings.json", PathKind.FILE, "model_storage_settings"),
             _entry("generation_inputs", "generation_inputs", StorageClass.DURABLE, "init_images", PathKind.DIRECTORY, "generation_input_images"),

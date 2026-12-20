@@ -2,7 +2,7 @@ import hashlib
 import json
 from typing import Any, ClassVar, Literal
 
-from pydantic import BaseModel, Field, computed_field, model_validator
+from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
 
 from app.schemas.common import LoraSelection
 from app.schemas.image_edit import ImageEditLineage
@@ -13,6 +13,18 @@ from app.schemas.prompt_layout import PromptLayout
 from app.schemas.remaster import PrimaryOutput, RemasterResponse, RemasterSettingsInput
 from app.services.controlnet_mode import ControlNetMode
 from app.services.spatial_prompt_contract import validate_spatial_prompt_contract
+
+
+def initial_ssg_strength(profile: str) -> float:
+    return 0.15 if profile in {"anima", "moss_image", "krea2", "flux1", "flux2"} else 3.0
+
+
+def initial_rega_window(profile: str) -> float:
+    return {"anima": 0.04, "moss_image": 0.04, "krea2": 0.04, "flux1": 13/28, "flux2": 0.5}.get(profile, 0.52)
+
+
+def initial_rega_gain(profile: str) -> float:
+    return 5.0 if profile in {"flux1", "flux2", "moss_image", "krea2"} else 10.0
 
 
 class AdvancedStyleSelection(BaseModel):
@@ -197,6 +209,7 @@ class Txt2ImgRequest(BaseModel):
     steps: int = Field(default=30, ge=1)
     cfg_scale: float = Field(default=6.5, allow_inf_nan=False)
     distilled_cfg_scale: float = Field(default=3.5, allow_inf_nan=False)
+    flux_true_cfg: float = Field(default=1.0, allow_inf_nan=False)
     seed: int = -1
     subseed: int = -1
     subseed_strength: float = Field(default=0.0, ge=0, le=1)
@@ -212,6 +225,24 @@ class Txt2ImgRequest(BaseModel):
     tiling: bool = False
     vae: str = "Automatic"
     clip_skip: int = Field(default=2, ge=1)
+    freeu_enabled: bool = False
+    freeu_b1: float = Field(default=1.3, allow_inf_nan=False)
+    freeu_b2: float = Field(default=1.4, allow_inf_nan=False)
+    freeu_s1: float = Field(default=0.9, allow_inf_nan=False)
+    freeu_s2: float = Field(default=0.2, allow_inf_nan=False)
+    sag_enabled: bool = False
+    apg_enabled: bool = False
+    apg_eta: float = Field(default=0.0, allow_inf_nan=False)
+    apg_norm_threshold: float = Field(default=0.0, ge=0, allow_inf_nan=False)
+    apg_momentum: float = Field(default=0.0, allow_inf_nan=False)
+    ssg_enabled: bool = False
+    ssg_strength: float = Field(default_factory=lambda values: initial_ssg_strength(values["profile"]), allow_inf_nan=False)
+    ssg_ratio: float = Field(default=.2, ge=0, le=1, allow_inf_nan=False)
+    rega_enabled: bool = False
+    rega_gain: float = Field(default_factory=lambda values: initial_rega_gain(values["profile"]), allow_inf_nan=False)
+    rega_window: float = Field(default_factory=lambda values: initial_rega_window(values["profile"]), ge=0, le=1, allow_inf_nan=False)
+    sag_scale: float = Field(default=0.5, allow_inf_nan=False)
+    sag_blur_sigma: float = Field(default=2.0, allow_inf_nan=False)
     refiner_enabled: bool = True
     refiner_checkpoint: str = ""
     refiner_switch_at: float = Field(default=0.8, ge=0, le=1)
@@ -231,6 +262,8 @@ class Txt2ImgRequest(BaseModel):
     hires_distilled_cfg_scale: float = Field(default=0.0, allow_inf_nan=False)
     hires_keep_first_pass: bool = False
     record_enhancement_stages: bool = False
+    color_mura_enabled: bool = False
+    color_mura_strength: Literal["weak", "medium", "strong"] = "medium"
     record_making_video: bool = False
     record_branch_step: int | None = Field(default=None, ge=1, strict=True)
     record_word_masks: bool = False
@@ -390,7 +423,7 @@ class VideoSequenceHistorySegment(BaseModel):
     segment_id: str
     ordinal: int = Field(ge=0)
     accepted_revision: int | None = Field(default=None, ge=1)
-    generation_id: int = Field(ge=1)
+    generation_id: int | None = Field(default=None, ge=1)
     artifact_id: str
     prompt: str
     context_method: Literal["direct_context", "reference_continuation"] | None = None
@@ -404,8 +437,10 @@ class VideoSequenceHistoryArtifact(VideoSequenceHistorySegment):
 class VideoSequenceHistoryDetails(BaseModel):
     schema_version: Literal["asteria.video.sequence.history.v1"] = "asteria.video.sequence.history.v1"
     sequence_id: str
-    sequence_revision: int = Field(ge=1)
-    active_chain_revision: int = Field(ge=1)
+    sequence_revision: int | None = Field(default=None, ge=1)
+    active_chain_revision: int | None = Field(default=None, ge=1)
+    edit_chain_revision: int | None = Field(default=None, ge=1)
+    accepted_clips_known: bool = True
     assembly_revision: int = Field(ge=0)
     status: Literal[
         "draft",
@@ -468,6 +503,33 @@ class GenerationHistoryResponse(BaseModel):
 class GenerationTagCatalogResponse(BaseModel):
     tags: list[str] = Field(default_factory=list)
     generated_tags: list[str] = Field(default_factory=list)
+
+
+class LibraryCurationFields(BaseModel):
+    rating: int | None = Field(default=None, ge=0, le=5)
+    favorite: bool | None = None
+    tags: list[str] | None = None
+    notes: str | None = None
+    folder_id: int | None = None
+
+
+MAX_LIBRARY_BULK_ITEMS = 500
+
+
+class LibraryBulkCurationFields(BaseModel):
+    rating: int | None = Field(default=None, ge=0, le=5)
+    favorite: bool | None = None
+    tags_add: list[str] = Field(default_factory=list, max_length=100)
+    tags_remove: list[str] = Field(default_factory=list, max_length=100)
+    folder_id: int | None = None
+
+    @field_validator('tags_add', 'tags_remove')
+    @classmethod
+    def normalize_bulk_tags(cls, values: list[str]) -> list[str]:
+        normalized = [' '.join(str(value).strip().split()) for value in values]
+        if any(len(value) > 120 for value in normalized):
+            raise ValueError('bulk tag entries must be 120 characters or fewer')
+        return normalized
 
 
 class GenerationFolderItem(BaseModel):

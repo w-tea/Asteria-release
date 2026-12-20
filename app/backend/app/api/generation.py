@@ -1,10 +1,10 @@
 import json
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 import logging
 import os
 from pathlib import Path
 import asyncio
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 import hashlib
 import secrets
 from itertools import product
@@ -12,7 +12,7 @@ import sqlite3
 import threading
 import time
 import unicodedata
-from typing import Any, Literal, Mapping
+from typing import Annotated, Any, Callable, Literal, Mapping
 from urllib.parse import quote
 from uuid import uuid4
 import zipfile
@@ -21,12 +21,15 @@ from fastapi import APIRouter, HTTPException, Query, Request, WebSocket, WebSock
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from app.schemas.media import image_media_type
 from PIL import Image, ImageOps
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import BaseModel, Field, FiniteFloat, TypeAdapter, ValidationError
 
 from app.core.config import AppConfig
 from app.schemas.generation import (
     AdvancedStyleSelection,
     GenerationFolderResponse,
+    LibraryBulkCurationFields,
+    LibraryCurationFields,
+    MAX_LIBRARY_BULK_ITEMS,
     GenerationHistoryResponse,
     GenerationTagCatalogResponse,
     GenerationResponse,
@@ -41,13 +44,26 @@ from app.schemas.generation import (
 )
 from app.schemas.common import LoraSelection
 from app.schemas.prompt_choices import PromptChoicePins
+from app.schemas.prompt_input import (
+    GlobalPromptContent,
+    PromptInput,
+    PromptSection,
+    join_prompt_contract_fragments,
+    normalize_prompt_contract_text,
+)
 from app.services.prompt_choices import PromptChoice
 from app.schemas.media import MediaArtifact
 from app.schemas.remaster import RemasterRequest, RemasterResponse
 from app.schemas.operations import OperationChildSummary, OperationRecord
-from app.services.history import HistoryBulkDeleteConflictError, HistoryRepository, HistoryTagLimitExceededError
+from app.services.history import (
+    HistoryAdoptedArtifactConflict, HistoryBulkDeleteConflictError, HistoryRepository, HistoryTagLimitExceededError,
+)
+from app.services.library_curation import sync_library_curation_sidecars, update_library_curation
+from app.services.saved_output_roots import known_output_roots as _known_output_roots
+from app.services.saved_output_roots import resolve_recorded_output_roots
+from app.services.saved_output_roots import derived_image_read_roots
 from app.services.media_artifacts import MediaArtifactAccessError, resolve_registered_media_artifact
-from app.services.video_sequence_history import VideoSequenceHistoryProjector
+from app.services.video_sequence_history import ASSEMBLY_HISTORY_SCHEMA, VideoSequenceHistoryProjector
 from app.services.artifact_lifecycle import (
     artifact_write_operation as _artifact_write_operation,
     begin_orphan_cleanup as _begin_orphan_cleanup,
@@ -70,13 +86,17 @@ from app.services import api_errors
 from app.services.comfy_model_paths import comfy_model_name
 from app.services.comfy_native_image_families import (
     NATIVE_IMAGE_DEFAULTS,
+    NATIVE_IMAGE_COMMON_DEFAULTS,
+    native_image_latent_size,
+    native_image_lora_loader_class,
     native_image_model_slot_checks,
     native_image_required_nodes,
     native_image_runtime_contract_issues,
     unsupported_native_image_settings,
 )
 from app.services.native_image_assets import NativeImageModelClassifier, prepare_native_image_bundle
-from app.services.controlnet_preprocessor import SUPPORTED_PREPROCESSORS
+from app.services.native_image_control import active_controls, control_is_active, native_control_capability, validate_native_controls
+from app.services.controlnet_preprocessor import COMFY_CONTROLNET_PREPROCESSOR_NODES, SUPPORTED_PREPROCESSORS
 from app.services.anima_lllite_runtime import (
     anima_lllite_missing_nodes,
     anima_lllite_model_directory,
@@ -108,7 +128,8 @@ from app.services.generation_artifacts import (
 )
 from app.services.generation_artifact_deletion import delete_generation_artifacts, skip_generation_artifacts
 from app.services.lora_training import LoRATrainingDatasetRepository
-from app.services.metadata import MetadataWriter, read_generation_parameters_from_image
+from app.services.image_metadata_import import read_generation_parameters_from_image
+from app.services.metadata import IMAGE_SUFFIXES, MetadataWriter
 from app.services.remaster import REMASTER_REQUIRED_NODES, RemasterExecutionError
 from app.services.reference_mutation import (
     ReferenceMutationLease,
@@ -131,7 +152,7 @@ from app.services.anima_generation_bundle import (
     AnimaGenerationBundleError,
     prepare_anima_generation_bundle,
 )
-from app.services.model_profiles import ModelProfileRepository
+from app.services.model_profiles import ModelProfileRepository, generation_base_model_slot
 from app.services.model_selections import ModelSelectionRepository
 from app.services.model_storage import resolve_model_root
 from app.services.operation_coordinator import OperationCoordinator
@@ -160,10 +181,14 @@ from app.services.prompt_syntax import (
 from app.services.runtime import (
     ComfyClient,
     ComfyGenerationRuntime,
+    ComfyTxt2ImgWorkflowBuilder,
     INSPIRE_KSAMPLER_CLASS,
+    InpaintCompositeFailure,
     LORA_BLOCK_WEIGHT_CLASS,
     RuntimeCancellationConfirmed,
     RuntimeErrorResponse,
+    RuntimePoseDetectorUnavailable,
+    record_sdxl_sampler_support,
 )
 from app.services.seed_resize import (
     resolve_seed_resize_contract,
@@ -202,7 +227,7 @@ from app.services.topaz import TopazError, TopazSettings, process_topaz_image
 from app.services.upscaler_catalog import upscaler_model_name, upscaler_option
 from app.services.user_settings import UserSettingsRepository, resolve_output_root, safe_segment
 from app.services.xyz_grid import XYZGridAxis, XYZGridCell, create_xyz_contact_sheet_streaming
-from app.services.workflow_mapping import WorkflowMappingNotFound, WorkflowMappingRepository
+from app.services.workflow_mapping import WorkflowMapping, WorkflowMappingNotFound, WorkflowMappingRepository
 from app.services.schema_versions import CURRENT_SCHEMA_VERSIONS
 
 logger = logging.getLogger(__name__)
@@ -254,7 +279,7 @@ class DeleteGenerationResponse(BaseModel):
 
 
 class BulkDeleteGenerationRequest(BaseModel):
-    ids: list[int] = Field(min_length=1, max_length=500)
+    ids: list[int] = Field(min_length=1, max_length=MAX_LIBRARY_BULK_ITEMS)
     delete_files: bool = False
 
 
@@ -293,12 +318,7 @@ class ExportBundleResponse(BaseModel):
     files: list[ExportedBundleFile] = Field(default_factory=list)
 
 
-class UpdateGenerationCurationRequest(BaseModel):
-    rating: int | None = Field(default=None, ge=0, le=5)
-    favorite: bool | None = None
-    tags: list[str] | None = None
-    notes: str | None = None
-    folder_id: int | None = None
+class UpdateGenerationCurationRequest(LibraryCurationFields):
     update_folder: bool = False
 
 
@@ -306,22 +326,9 @@ class CreateGenerationFolderRequest(BaseModel):
     name: str = Field(min_length=1, max_length=120)
 
 
-class BulkGenerationCurationRequest(BaseModel):
-    ids: list[int] = Field(min_length=1, max_length=500)
-    rating: int | None = Field(default=None, ge=0, le=5)
-    favorite: bool | None = None
-    tags_add: list[str] = Field(default_factory=list, max_length=100)
-    tags_remove: list[str] = Field(default_factory=list, max_length=100)
-    folder_id: int | None = None
+class BulkGenerationCurationRequest(LibraryBulkCurationFields):
+    ids: list[int] = Field(min_length=1, max_length=MAX_LIBRARY_BULK_ITEMS)
     update_folder: bool = False
-
-    @field_validator("tags_add", "tags_remove")
-    @classmethod
-    def normalize_bulk_tags(cls, values: list[str]) -> list[str]:
-        normalized = [" ".join(str(value).strip().split()) for value in values]
-        if any(len(value) > 120 for value in normalized):
-            raise ValueError("bulk tag entries must be 120 characters or fewer")
-        return normalized
 
 
 class LibraryScanResponse(BaseModel):
@@ -423,6 +430,7 @@ def _register_generation_executors(coordinator: OperationCoordinator) -> None:
         coordinator.register_executor(f"generation.{mode}", _GenerationOperationExecutor(mode))
     coordinator.register_executor("generation.remaster", _RemasterOperationExecutor())
     coordinator.register_executor("generation.prompt_comparison", PromptComparisonExecutor(coordinator.repository.db_path))
+    coordinator.register_executor("generation.xyz", _XYZOperationExecutor(coordinator.repository.db_path))
 
 
 class _GenerationOperationExecutor:
@@ -446,6 +454,39 @@ class _RemasterOperationExecutor:
 
     def execute(self, context: OperationExecutionContext) -> OperationExecutionResult:
         return _execute_generation_operation(context, "remaster")
+
+
+class _XYZOperationExecutor:
+    version = "xyz-plot-v1"
+
+    def __init__(self, db_path: Path) -> None:
+        self.db_path = db_path
+
+    def resource_claims(self, _snapshot: dict) -> tuple[str, ...]:
+        return ("comfy_gpu_exclusive",)
+
+    def execute(self, context: OperationExecutionContext) -> OperationExecutionResult:
+        request = XYZPlotRequest.model_validate(context.request_snapshot["request"])
+        job_id = context.operation.operation_id
+        with _jobs_lock:
+            _jobs[job_id] = {**_new_job_cache(request.mode, request.base),
+                            "comparison_total": context.operation.progress_total, "comparison_index": 0,
+                            "generation_operation_snapshot": context.request_snapshot["generation_operation_snapshot"]}
+        try:
+            result = _generate_xyz_plot(request, context=context)
+            refs = (f"history:{result.id}", *(f"history:{cell.generation.id}" for cell in result.cells))
+            return OperationExecutionResult(artifact_refs=refs,
+                warning_codes=("contact_sheet_creation_failed",) if result.status == "completed-with-warnings" else ())
+        except HTTPException as exc:
+            code = exc.detail.get("code", "xyz_generation_failed") if isinstance(exc.detail, dict) else "xyz_generation_failed"
+            raise OperationExecutionError(code) from exc
+        finally:
+            with _jobs_lock:
+                _jobs.pop(job_id, None)
+            try:
+                PreviewRegistry(self.db_path).mark_terminal(job_id)
+            except (OSError, sqlite3.Error):
+                logger.warning("Could not mark XYZ previews terminal", exc_info=True)
 
 
 def _execute_generation_operation(
@@ -514,6 +555,8 @@ def _execute_generation_operation(
             result_field = "remaster" if mode == "remaster" else "generation"
             _set_job(job_id, **{result_field: result})
             artifact_refs = _generation_artifact_refs(result)
+            if isinstance(result, GenerationResponse) and result.status == "failed" and result.settings.get("failure_code") == "inpaint_composite_failed":
+                raise OperationExecutionError("inpaint_composite_failed", retryable=True, artifact_refs=artifact_refs)
             child_summaries, warning_codes = _generation_child_summaries(
                 context,
                 request,
@@ -810,6 +853,12 @@ def _validate_runtime_feature_requirements(
     resolved_embeddings: list[str] | None = None,
 ) -> None:
     requires_spatial_prompt = uses_spatial_prompt_layout(settings)
+    if settings.get("hires_enabled") and settings.get("hires_sampler") == "HiWave" and (
+        profile not in {"sdxl", "anima", "moss_image", "krea2", "flux1", "flux2"} or settings.get("hires_upscaler") == "Topaz Photo AI"
+        or selected_runtime != "comfy_workflow"
+    ):
+        raise HTTPException(status_code=409,detail={"code":api_errors.UNSUPPORTED_COMFY_RUNTIME_SETTING,
+            "unsupported":[{"field":"hires_sampler","label":"HiWave","reason":"requires_internal_hiwave_redraw"}]})
     remaster_settings = settings.get("remaster", {})
     requires_remaster = isinstance(remaster_settings, dict) and bool(remaster_settings.get("enabled"))
     if requires_remaster and selected_runtime != "comfy_workflow":
@@ -926,6 +975,7 @@ def _validate_runtime_feature_requirements(
             settings,
             profile,
             model_root=config.model_dir,
+            external_roots=_registered_external_model_roots(config) if settings.get("hires_enabled") else (),
         )
         if missing_hires_checkpoint:
             raise HTTPException(
@@ -946,15 +996,17 @@ def _validate_runtime_feature_requirements(
                     "unsupported": unsupported_seed_variation,
                 },
             )
-        missing_profile_nodes = sorted(
-            _profile_base_required_nodes(profile, settings, requires_lora=bool(loras)) - nodes
-        )
+        native_mapping = (WorkflowMappingRepository(config.mapping_dir).get_txt2img(profile)
+                          if profile in NATIVE_IMAGE_DEFAULTS else None)
+        missing_profile_nodes = sorted(_profile_base_required_nodes(
+            profile, settings, requires_lora=bool(loras), native_mapping=native_mapping,
+        ) - nodes)
         if missing_profile_nodes:
             raise HTTPException(
                 status_code=409,
                 detail={"code": api_errors.MISSING_PROFILE_RUNTIME_NODES, "missing_nodes": missing_profile_nodes},
             )
-        missing_profile_hires_nodes = sorted(_profile_hires_required_nodes(settings) - nodes)
+        missing_profile_hires_nodes = sorted((_profile_hires_required_nodes(settings, profile) | _hiwave_required_nodes(settings)) - nodes)
         if missing_profile_hires_nodes:
             raise HTTPException(
                 status_code=409,
@@ -965,9 +1017,10 @@ def _validate_runtime_feature_requirements(
             )
         _validate_hires_upscaler_model(object_info, settings)
         _validate_remaster_runtime_requirements(profile, object_info, settings)
-        _validate_profile_sampling_options(profile, object_info, settings)
-        if profile in NATIVE_IMAGE_DEFAULTS and settings.get('controlnet_units'):
-            from app.services.native_image_control import validate_native_controls, native_control_capability, control_is_active
+        _validate_profile_sampling_options(profile, object_info, settings, native_mapping=native_mapping)
+        standard_lora_loader = (native_image_lora_loader_class(native_mapping, bool(active_controls(settings)))
+                                if native_mapping is not None else "LoraLoader")
+        if native_mapping is not None and settings.get('controlnet_units'):
             try:
                 units = validate_native_controls(profile, settings)
             except ValueError as exc:
@@ -978,8 +1031,7 @@ def _validate_runtime_feature_requirements(
             if missing_images:
                 raise HTTPException(status_code=400, detail={
                     'code': api_errors.MISSING_CONTROLNET_IMAGE, 'missing': missing_images})
-            mapping = WorkflowMappingRepository(config.mapping_dir).get_txt2img(profile)
-            capability = native_control_capability(mapping, object_info)
+            capability = native_control_capability(native_mapping, object_info)
             missing = [u['model'] for u in units if comfy_model_name(u['model'], 'loras',
                        model_root=config.model_dir, external_roots=_registered_external_model_roots(config))
                        not in capability['controlnet_models']]
@@ -1048,6 +1100,7 @@ def _validate_runtime_feature_requirements(
             loras or [],
             model_root=config.model_dir,
             external_roots=_registered_external_model_roots(config),
+            standard_loader=standard_lora_loader,
         )
         if missing_lora_models:
             raise HTTPException(
@@ -1086,7 +1139,7 @@ def _validate_runtime_feature_requirements(
     requires_controlnet = bool(settings.get("controlnet_units"))
     requires_lora_block_weight = settings.get("lora_block_weight_runtime") == "requested"
     requires_lora = bool(loras)
-    hires_required_nodes = _hires_fix_required_nodes(settings)
+    hires_required_nodes = _hires_fix_required_nodes(settings) | _hiwave_required_nodes(settings)
     try:
         object_info = ComfyClient(config.comfy_base_url).object_info()
     except RuntimeErrorResponse as exc:
@@ -1117,11 +1170,13 @@ def _validate_runtime_feature_requirements(
             status_code=409,
             detail={"code": api_errors.MISSING_RUNTIME_MODEL, "missing": missing_runtime_models},
         )
+    stage_roots = _registered_external_model_roots(config) if settings.get("hires_enabled") or _uses_refiner(settings) else ()
     missing_hires_checkpoint = _missing_hires_checkpoint_model(
         object_info,
         settings,
         profile,
         model_root=config.model_dir,
+        external_roots=stage_roots,
     )
     if missing_hires_checkpoint:
         raise HTTPException(
@@ -1132,6 +1187,7 @@ def _validate_runtime_feature_requirements(
         object_info,
         settings,
         model_root=config.model_dir,
+        external_roots=stage_roots,
     )
     if missing_refiner_checkpoint:
         raise HTTPException(
@@ -1152,6 +1208,14 @@ def _validate_runtime_feature_requirements(
                 detail={"code": api_errors.MISSING_CONTROLNET_RUNTIME_NODES, "missing_nodes": missing},
             )
         _validate_controlnet_mode_object_info(config, object_info, settings)
+        pose_detector = COMFY_CONTROLNET_PREPROCESSOR_NODES["openpose"]
+        if pose_detector not in nodes and any(
+            isinstance(unit, dict) and unit.get("enabled", True) and str(unit.get("preprocessor")).lower() == "openpose"
+            for unit in settings["controlnet_units"]
+        ):
+            raise HTTPException(status_code=409, detail={
+                "code": api_errors.MISSING_CONTROLNET_POSE_DETECTOR, "missing_nodes": [pose_detector],
+            })
         missing_controlnet_models = _missing_controlnet_models(
             object_info,
             settings,
@@ -1215,6 +1279,8 @@ def _validate_runtime_feature_requirements(
                 status_code=409,
                 detail={"code": api_errors.MISSING_SDXL_BASE_RUNTIME_NODES, "missing_nodes": missing_refiner_nodes},
             )
+
+    record_sdxl_sampler_support(settings, object_info)
 
 
 def _unsupported_comfy_runtime_settings(
@@ -1619,12 +1685,13 @@ def _missing_lora_models(
     *,
     model_root: Path | None = None,
     external_roots: tuple[ExternalModelRoot, ...] = (),
+    standard_loader: str = "LoraLoader",
 ) -> list[dict[str, Any]]:
     missing: list[dict[str, Any]] = []
-    lora_loader_present = "LoraLoader" in object_info
+    lora_loader_present = standard_loader in object_info
     anima_remap_loader_present = "AsteriaAnimaLoraRemap" in object_info
     block_loader_present = LORA_BLOCK_WEIGHT_CLASS in object_info
-    lora_loader_values = _node_model_input_values(object_info, "LoraLoader", "lora_name")
+    lora_loader_values = _node_model_input_values(object_info, standard_loader, "lora_name")
     block_loader_values = _node_model_input_values(object_info, LORA_BLOCK_WEIGHT_CLASS, "lora_name")
     anima_remap_loader_values = _node_model_input_values(
         object_info,
@@ -1689,6 +1756,7 @@ def _missing_hires_checkpoint_model(
     profile: str = "sdxl",
     *,
     model_root: Path | None = None,
+    external_roots: tuple[ExternalModelRoot, ...] = (),
 ) -> dict[str, str] | None:
     if not settings.get("hires_enabled"):
         return None
@@ -1703,7 +1771,7 @@ def _missing_hires_checkpoint_model(
         return None
     if node_name not in object_info:
         return None
-    model_name = comfy_model_name(checkpoint, model_dir_name, model_root=model_root)
+    model_name = comfy_model_name(checkpoint, model_dir_name, model_root=model_root, external_roots=external_roots)
     available = _node_model_input_values(object_info, node_name, input_name)
     if model_name not in available:
         return {"slot": "hires_checkpoint", "model_name": model_name}
@@ -1719,11 +1787,12 @@ def _missing_refiner_checkpoint_model(
     settings: dict,
     *,
     model_root: Path | None = None,
+    external_roots: tuple[ExternalModelRoot, ...] = (),
 ) -> dict[str, str] | None:
     checkpoint = str(settings.get("refiner_checkpoint") or "").strip()
     if not _uses_refiner(settings) or "CheckpointLoaderSimple" not in object_info:
         return None
-    model_name = comfy_model_name(checkpoint, "checkpoints", model_root=model_root)
+    model_name = comfy_model_name(checkpoint, "checkpoints", model_root=model_root, external_roots=external_roots)
     available = _node_model_input_values(object_info, "CheckpointLoaderSimple", "ckpt_name")
     if model_name not in available:
         return {"slot": "refiner_checkpoint", "model_name": model_name}
@@ -1884,12 +1953,30 @@ def _missing_anima_bundle_runtime_models(
     return missing
 
 
-def _profile_base_required_nodes(profile: str, settings: dict, *, requires_lora: bool = False) -> set[str]:
+def _profile_base_required_nodes(
+    profile: str, settings: dict, *, requires_lora: bool = False, native_mapping: WorkflowMapping | None = None,
+) -> set[str]:
+    required = _profile_sampling_required_nodes(profile, settings, requires_lora=requires_lora, native_mapping=native_mapping)
+    if profile in {"flux1", "flux2"} and (settings.get("flux_true_cfg", 1.) != 1. or settings.get("sag_enabled")):
+        required.discard("BasicGuider")
+        required.add("CFGGuider")
+    for key, node in (("sag", "SelfAttentionGuidance"), ("apg", "AsteriaAdaptiveProjectedGuidance"), ("rega", "AsteriaRetrievalGuidance"), ("ssg", "AsteriaSelfSwapGuidance")):
+        if settings.get(key + "_enabled"):
+            mapping = native_mapping or WorkflowMappingRepository(AppConfig().mapping_dir).get_txt2img(profile)
+            required.add(mapping.class_type(key, node))
+    return required
+
+
+def _profile_sampling_required_nodes(
+    profile: str, settings: dict, *, requires_lora: bool = False, native_mapping: WorkflowMapping | None = None,
+) -> set[str]:
     if profile in NATIVE_IMAGE_DEFAULTS:
-        from app.services.native_image_control import active_controls
-        mapping = WorkflowMappingRepository(AppConfig().mapping_dir).get_txt2img(profile)
+        mapping = native_mapping or WorkflowMappingRepository(AppConfig().mapping_dir).get_txt2img(profile)
+        width = settings.get("width", NATIVE_IMAGE_COMMON_DEFAULTS["width"])
+        height = settings.get("height", NATIVE_IMAGE_COMMON_DEFAULTS["height"])
         return native_image_required_nodes(mapping, requires_lora=requires_lora,
-                                          requires_control=bool(active_controls(settings)))
+                                          requires_control=bool(active_controls(settings)),
+                                          requires_crop=native_image_latent_size(profile, width, height) != (width, height))
     if profile == "anima":
         bundle = settings.get("anima_generation_bundle")
         is_anima_3_8b = (
@@ -1994,12 +2081,25 @@ def _profile_base_required_nodes(profile: str, settings: dict, *, requires_lora:
     return set()
 
 
-def _profile_hires_required_nodes(settings: dict) -> set[str]:
+def _hiwave_required_nodes(settings: dict) -> set[str]:
+    return {"AsteriaHiWaveRedraw"} if settings.get("hires_enabled") and settings.get("hires_sampler")=="HiWave" else set()
+
+
+def _profile_hires_required_nodes(settings: dict, profile: str = "") -> set[str]:
     if not settings.get("hires_enabled"):
         return set()
     if settings.get("hires_upscaler") == "Topaz Photo AI":
         return {"LoadImage", "VAEEncode"}
     option = upscaler_option(settings.get("hires_upscaler"))
+    if profile in NATIVE_IMAGE_DEFAULTS:
+        target = ComfyTxt2ImgWorkflowBuilder.hires_target_dimensions({**NATIVE_IMAGE_COMMON_DEFAULTS, **settings})
+        crop = {"ImageCrop"} if native_image_latent_size(profile, *target) != target else set()
+        if option.kind == "latent":
+            return {"AsteriaResizeLatentGrid"} | crop
+        if option.kind == "image":
+            return {"VAEEncode", "ImageScale"} | crop
+        if option.kind == "model":
+            return {"VAEEncode", "UpscaleModelLoader", "ImageUpscaleWithModel", "ImageScale"} | crop
     has_explicit_resize = bool(int(settings.get("hires_resize_width") or 0) or int(settings.get("hires_resize_height") or 0))
     if option.kind == "latent":
         return {"LatentUpscale" if has_explicit_resize else "LatentUpscaleBy"}
@@ -2051,7 +2151,7 @@ def _validate_comfy_sampling_options(object_info: dict, settings: dict) -> None:
     if settings.get("hires_enabled"):
         hires_sampler = str(settings.get("hires_sampler") or "Use same sampler")
         hires_scheduler = str(settings.get("hires_scheduler") or "Use same scheduler")
-        if hires_sampler != "Use same sampler":
+        if hires_sampler not in {"Use same sampler","HiWave"}:
             _append_unsupported_sampling_option(
                 unsupported,
                 field="hires_sampler",
@@ -2099,11 +2199,13 @@ def _validate_comfy_sampling_options(object_info: dict, settings: dict) -> None:
         )
 
 
-def _validate_profile_sampling_options(profile: str, object_info: dict, settings: dict) -> None:
+def _validate_profile_sampling_options(
+    profile: str, object_info: dict, settings: dict, *, native_mapping: WorkflowMapping | None = None,
+) -> None:
     if profile not in {"anima", "flux1", "flux2", *NATIVE_IMAGE_DEFAULTS}:
         return
     if profile in NATIVE_IMAGE_DEFAULTS:
-        mapping = WorkflowMappingRepository(AppConfig().mapping_dir).get_txt2img(profile)
+        mapping = native_mapping or WorkflowMappingRepository(AppConfig().mapping_dir).get_txt2img(profile)
         contract_issues = native_image_runtime_contract_issues(mapping, object_info)
         if contract_issues:
             raise HTTPException(status_code=409, detail={
@@ -2136,7 +2238,7 @@ def _validate_profile_sampling_options(profile: str, object_info: dict, settings
         )
     if settings.get("hires_enabled"):
         hires_sampler = str(settings.get("hires_sampler") or "Use same sampler")
-        if hires_sampler != "Use same sampler":
+        if hires_sampler not in {"Use same sampler","HiWave"}:
             _append_unsupported_sampling_option(
                 unsupported,
                 field="hires_sampler",
@@ -2371,7 +2473,10 @@ def _schema_to_response(schema: GenerationSchema) -> GenerationSchemaResponse:
     )
 
 
-def _validate_required_model_slots(profile: str, model_slots: dict[str, str], config: AppConfig) -> None:
+def _validate_required_model_slots(
+    profile: str, model_slots: dict[str, str], config: AppConfig, *,
+    check_file: Callable[[str], bool | None] | None = None,
+) -> tuple[str, ...]:
     profiles = ModelProfileRepository(config.model_profiles_path).list()
     active_profile = next((item for item in profiles if item.id == profile), None)
     if active_profile is None and profile == "flux":
@@ -2390,16 +2495,22 @@ def _validate_required_model_slots(profile: str, model_slots: dict[str, str], co
             detail={"code": api_errors.MISSING_REQUIRED_MODEL_SLOTS, "slots": missing},
         )
     missing_files = []
+    unverified_files = []
+    file_exists = check_file or _path_is_file_safely
     for slot in active_profile.model_slots:
         if not slot.required or not model_slots.get(slot.id):
             continue
-        if not _path_is_file_safely(model_slots[slot.id]):
+        exists = file_exists(model_slots[slot.id])
+        if exists is None:
+            unverified_files.append(slot.id)
+        elif not exists:
             missing_files.append(slot.id)
     if missing_files:
         raise HTTPException(
             status_code=400,
             detail={"code": api_errors.MISSING_REQUIRED_MODEL_FILES, "slots": missing_files},
         )
+    return tuple(unverified_files)
 
 
 def _external_model_reference_snapshots(
@@ -2508,6 +2619,13 @@ def _settings_from_request(request: Txt2ImgRequest, config: AppConfig, mode: str
             raise HTTPException(status_code=400, detail={"code": api_errors.GENERATION_SCHEMA_LOAD_FAILED}) from error
         raise HTTPException(status_code=400, detail=str(error)) from error
     mapped.pop("prompt", None)
+    missing_adjustments = [key for key in ("freeu_enabled", "sag_enabled", "apg_enabled", "rega_enabled", "ssg_enabled") if getattr(request, key) and key not in mapped]
+    if missing_adjustments:
+        raise HTTPException(status_code=409, detail={
+            "code": api_errors.UNSUPPORTED_COMFY_RUNTIME_SETTING, "unsupported": missing_adjustments,
+        })
+    if mapped.get("sag_enabled") and mapped["sag_blur_sigma"] <= 0:
+        raise HTTPException(status_code=400, detail="sag_blur_sigma must be greater than zero when SAG is enabled.")
     negative_prompt = mapped.pop("negative_prompt", request.negative_prompt)
     mapped["mode"] = mode
     if (
@@ -2756,7 +2874,7 @@ def _prepare_spatial_generation(
     )
     model_root = _model_root(config)
     library = get_model_library(model_root, config=config)
-    base_slot = "checkpoint" if request.profile == "sdxl" else "diffusion_model"
+    base_slot = generation_base_model_slot(request.profile)
     model_directory = "checkpoints" if request.profile == "sdxl" else "diffusion_models"
     base_path = _resolve_spatial_model_path(
         model_slots[base_slot],
@@ -2914,14 +3032,13 @@ def _spatial_prompt_selections(plan) -> list[dict[str, object]]:
 
 
 def _topaz_settings_from_request(request: Txt2ImgRequest) -> TopazSettings:
-    force_hires_override = request.hires_enabled and request.hires_upscaler == "Topaz Photo AI"
     return TopazSettings(
         enabled=request.topaz_enabled,
         lighting=request.topaz_lighting,
         color=request.topaz_color,
         sharpen=request.topaz_sharpen,
         denoise=request.topaz_denoise,
-        override=request.topaz_override or force_hires_override,
+        override=request.topaz_override,
         show_settings=request.topaz_show_settings,
         png_compression=request.topaz_png_compression,
     )
@@ -3007,8 +3124,12 @@ def _apply_topaz_hires_if_needed(output_paths: list[str], settings: dict, reques
 
 @router.get("/schemas/{profile}", response_model=GenerationSchemaResponse)
 def generation_schema(profile: str) -> GenerationSchemaResponse:
+    return load_generation_schema(profile, AppConfig())
+
+
+def load_generation_schema(profile: str, config: AppConfig) -> GenerationSchemaResponse:
     try:
-        schema = _schema_repository(AppConfig()).get_txt2img(profile)
+        schema = _schema_repository(config).get_txt2img(profile)
     except GenerationSchemaNotFound as exc:
         raise HTTPException(
             status_code=404,
@@ -3335,13 +3456,25 @@ def _generation_operation_snapshot(request: Txt2ImgRequest) -> dict:
         raise HTTPException(status_code=409, detail={"code": "image_check_settings_invalid"}) from exc
 
 
+@dataclass(frozen=True)
+class _XYZDestination:
+    operation: ImageCheckOperation
+    directory: Path
+
+
 def _delete_history_artifacts(
     items: list[dict],
     data_dir: Path,
     repository: HistoryRepository,
 ):
     try:
+        from app.services.image_editor_drafts import ImageEditorDraftRepository
+
         remaining_items: list[dict] | None = repository.list_all()
+        remaining_items.extend(repository.adopted_input_documents())
+        editor = ImageEditorDraftRepository(data_dir).load()
+        if editor is not None:
+            remaining_items.append(editor.model_dump(mode='json'))
     except Exception:
         remaining_items = None
     try:
@@ -3360,12 +3493,6 @@ def _delete_history_artifacts(
     except Exception:
         logger.exception("Generation artifact file phase failed after history commit")
         return skip_generation_artifacts(items)
-
-
-def _sync_curation_sidecars(items: list[dict]) -> None:
-    writer = MetadataWriter()
-    for item in items:
-        writer.update_curation_sidecars(item)
 
 
 def _sidecar_rating(value: Any) -> int:
@@ -3619,6 +3746,7 @@ def _generate(
     comparison_metadata: dict[str, Any] | None = None,
     comparison_session=None,
     xyz_lora_weights: dict[str, float] | None = None,
+    xyz_destination: _XYZDestination | None = None,
 ) -> GenerationResponse:
     from contextlib import ExitStack, nullcontext
     from app.services.making_video import MakingRecorder
@@ -3636,6 +3764,7 @@ def _generate(
             comparison_session=comparison_session,
             finalization_stack=finalization_stack,
             xyz_lora_weights=xyz_lora_weights,
+            xyz_destination=xyz_destination,
         )
 
 
@@ -3654,6 +3783,7 @@ def _generate_with_recording(
     comparison_session=None,
     finalization_stack=None,
     xyz_lora_weights: dict[str, float] | None = None,
+    xyz_destination: _XYZDestination | None = None,
 ) -> GenerationResponse:
     from contextlib import nullcontext
     generation_started = time.perf_counter()
@@ -3661,9 +3791,12 @@ def _generate_with_recording(
     _preflight_profile_prompt_request(request)
     data_dir = _data_dir()
     config = AppConfig()
-    stored_operation = _jobs.get(job_id, {}).get("generation_operation_snapshot") if job_id else None
-    check_operation = ImageCheckOperation.from_snapshot(stored_operation or _generation_operation_snapshot(request))
-    final_output_dir = _output_dir_for(data_dir, request.profile, check_operation)
+    if xyz_destination is not None:
+        check_operation, final_output_dir = xyz_destination.operation, xyz_destination.directory
+    else:
+        stored_operation = _jobs.get(job_id, {}).get("generation_operation_snapshot") if job_id else None
+        check_operation = ImageCheckOperation.from_snapshot(stored_operation or _generation_operation_snapshot(request))
+        final_output_dir = _output_dir_for(data_dir, request.profile, check_operation)
     history = HistoryRepository(data_dir / 'asteria.db') if check_operation.settings.enabled else None
     image_session = (finalization_stack.enter_context(FinalImageSession(check_operation, final_output_dir, history=history))
                      if check_operation.settings.enabled else None)
@@ -4096,6 +4229,31 @@ def _generate_with_recording(
             result = runtime.generate_txt2img(runtime_request, output_dir)
     except RuntimeCancellationConfirmed as exc:
         raise OperationCancelled() from exc
+    except InpaintCompositeFailure as exc:
+        from app.services.generation_history_restore import capture_history_request
+        from app.services.inpaint_recovery import retain_image
+
+        retained = [{**entry, "seed": exc.seed} for path in exc.paths
+                    if (entry := retain_image(path, work=output_dir, root=check_operation.output_root)) is not None]
+        failure_settings = dict(inpaint_composited=False, failure_code="inpaint_composite_failed",
+                                uncomposited_images=retained)
+        if exc.partial is None:
+            settings.update(**failure_settings, generated_seeds=exc.generated_seeds,
+                            output_root=str(check_operation.output_root), output_directory=str(final_output_dir),
+                            request_snapshot=capture_history_request(request, image_check_enabled=check_operation.settings.enabled))
+            repo = history or HistoryRepository(data_dir / "asteria.db")
+            generation_id = repo.add(status="failed", profile=request.profile, prompt=request.prompt,
+                                     expanded_prompt=expanded_prompt, negative_prompt=negative_prompt,
+                                     settings=settings, model_slots=model_slots, loras=loras, embeddings=embeddings,
+                                     output_paths=[], artifacts=[])
+            return GenerationResponse.model_validate(repo.get(generation_id))
+        result = exc.partial
+        runtime_request["settings"].update(failure_settings)
+    except RuntimePoseDetectorUnavailable as exc:
+        raise HTTPException(status_code=409, detail={
+            "code": api_errors.MISSING_CONTROLNET_POSE_DETECTOR,
+            "missing_nodes": [COMFY_CONTROLNET_PREPROCESSOR_NODES["openpose"]],
+        }) from exc
     except (RuntimeErrorResponse, RuntimeAdapterError, TopazError) as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     runtime_settings_after_execution = runtime_request.get("settings")
@@ -4156,11 +4314,15 @@ def _generate_with_recording(
     before_paths = output_paths
     if image_session and not result.get('image_check_finalized'):
         raise HTTPException(status_code=502, detail={'code': 'image_check_final_output_missing'})
-    output_paths = (output_paths if image_session else _apply_topaz_hires_if_needed(
+    output_paths = (output_paths if image_session or result["status"] == "failed" else _apply_topaz_hires_if_needed(
         output_paths, settings, request, config, output_dir))
     primary_outputs, manifest_mapped = remap_primary_outputs(primary_outputs, before_paths, output_paths)
     if not manifest_mapped:
         settings["primary_output_manifest_warning"] = "topaz_postprocess_path_mapping_failed"
+    if image_session is None and settings.get("color_mura_enabled") and result["status"] == "completed":
+        from app.services.color_mura import finish_images
+        stages = finish_images(settings, primary_outputs, output_dir)
+        result["enhancement_stages"] = [*result.get("enhancement_stages", []), *stages]
     try:
         before_paths = output_paths
         if image_session is None:
@@ -4182,12 +4344,18 @@ def _generate_with_recording(
         embeddings=embeddings,
         loras=loras,
     )
+    from app.services.generation_history_restore import capture_history_request
+
+    settings['request_snapshot'] = capture_history_request(request, image_check_enabled=check_operation.settings.enabled)
     history = history or HistoryRepository(data_dir / "asteria.db")
+    registration_token = uuid4().hex if image_session is None and output_paths else None
     with history.publication() if image_session else nullcontext():
         generation_id = history.add(
             status=result["status"], profile=request.profile, prompt=request.prompt,
             expanded_prompt=expanded_prompt, negative_prompt=negative_prompt,
-            settings=settings, model_slots=model_slots, loras=loras, embeddings=embeddings,
+            settings={**settings, "history_registration_pending": True, "_pending_image_owner": registration_token}
+                if registration_token else settings,
+            model_slots=model_slots, loras=loras, embeddings=embeddings,
             output_paths=[] if image_session else output_paths, generated_tags=generated_tags,
         )
         before_paths = output_paths
@@ -4224,11 +4392,12 @@ def _generate_with_recording(
             output_paths.extend(branch_paths)
             record_controlnet_artifacts(settings)
             record_anima_lllite_artifacts(settings)
-        if image_session is None and result["status"] != "cancelled":
+        if image_session is None and result["status"] not in {"cancelled", "failed"}:
             _auto_send_primary_outputs_to_eagle(data_dir=data_dir, config=config, primary_outputs=primary_outputs,
                 generated_tags=generated_tags, prompt=expanded_prompt or request.prompt,
                 negative_prompt=negative_prompt, settings=settings)
-        history.update_settings(generation_id, settings)
+        if not registration_token:
+            history.update_settings(generation_id, settings)
         metadata_payload = {
             "generation_id": generation_id, "status": result["status"], "profile": request.profile,
             "prompt": request.prompt, "expanded_prompt": expanded_prompt, "negative_prompt": negative_prompt,
@@ -4241,11 +4410,14 @@ def _generate_with_recording(
         if image_session:
             history.update_output_paths(generation_id, output_paths)
             image_session.seal_history(generation_id)
+        elif registration_token:
+            from app.services.image_history_registration import register_saved_images
+            register_saved_images(history, generation_id, settings, output_paths, registration_token)
         else:
             _update_output_paths_safely(history, generation_id, output_paths)
     if image_session:
         image_session.commit()
-        if result["status"] != "cancelled":
+        if result["status"] not in {"cancelled", "failed"}:
             _auto_send_primary_outputs_to_eagle(data_dir=data_dir, config=config, primary_outputs=primary_outputs,
                 generated_tags=generated_tags, prompt=expanded_prompt or request.prompt,
                 negative_prompt=negative_prompt, settings=settings)
@@ -4253,7 +4425,7 @@ def _generate_with_recording(
             MetadataWriter().write_generation_sidecars(metadata_payload,
                 [p for p in output_paths if Path(p).suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp'}])
     remasters: list[RemasterResponse] = []
-    if request.remaster.enabled and result["status"] != "cancelled":
+    if request.remaster.enabled and result["status"] not in {"cancelled", "failed"}:
         remasters = _fan_out_remasters(
             request,
             generation_id,
@@ -4275,7 +4447,8 @@ def _generate_with_recording(
                 settings['image_check']['status'] = 'unknown'
         if len(remasters) != len(primary_outputs):
             settings["remaster_preparation_warning"] = "primary_output_manifest_incomplete"
-        history.update_settings(generation_id, settings)
+        if not settings.get("history_registration_pending"):
+            history.update_settings(generation_id, settings)
         MetadataWriter().write_generation_sidecars(
             {
                 "generation_id": generation_id,
@@ -4285,7 +4458,7 @@ def _generate_with_recording(
                 "expanded_prompt": expanded_prompt,
                 "negative_prompt": negative_prompt,
                 "prompt_expansion_selections": expansion_selections,
-                "settings": settings,
+                "settings": {k: v for k, v in settings.items() if k != "history_registration_pending"},
                 "model_slots": model_slots,
                 "loras": loras,
                 "embeddings": embeddings,
@@ -4300,13 +4473,18 @@ def _generate_with_recording(
             'settings': settings, 'model_slots': model_slots, 'loras': loras, 'embeddings': embeddings,
             'output_paths': making_output_paths,
         }, cancelled=runtime_request.get('cancel_requested', lambda: False))
-        history.update_settings(generation_id, settings)
+        if not settings.get("history_registration_pending"):
+            history.update_settings(generation_id, settings)
         MetadataWriter().write_generation_sidecars({
             'generation_id': generation_id, 'status': result['status'], 'profile': request.profile,
             'prompt': request.prompt, 'expanded_prompt': expanded_prompt, 'negative_prompt': negative_prompt,
-            'prompt_expansion_selections': expansion_selections, 'settings': settings,
+            'prompt_expansion_selections': expansion_selections,
+            'settings': {k: v for k, v in settings.items() if k != "history_registration_pending"},
             'model_slots': model_slots, 'loras': loras, 'embeddings': embeddings, 'metadata_tags': generated_tags,
         }, [path for path in output_paths if Path(path).suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp'}])
+    if settings.get("history_registration_pending") and (making is not None or request.remaster.enabled):
+        # Optional stages may just have rewritten the source image and sidecar.
+        register_saved_images(history, generation_id, settings, output_paths, registration_token)
     history_item = history.get(generation_id)
     if branch_paths:
         branch.commit()
@@ -4367,6 +4545,7 @@ def _fan_out_remasters(
             seed=int(primary.get("seed", request.seed)),
             cfg_scale=request.cfg_scale,
             distilled_cfg_scale=request.distilled_cfg_scale,
+            flux_true_cfg=request.flux_true_cfg,
             model_slot_overrides=model_slots,
             loras=loras,
             remaster=request.remaster,
@@ -4410,11 +4589,35 @@ def _update_output_paths_safely(repository: HistoryRepository, generation_id: in
         return
 
 
-def _is_referenced_output_path(path: Path, data_dir: Path) -> bool:
+def _primary_paths_to_preserve(item: dict):
+    # A renamed image can already be saved in settings even if the final path-list update failed.
+    # These paths protect against cleanup; they are not file-read permissions.
+    settings = item.get("settings")
+    primary = settings.get("primary_outputs") if isinstance(settings, dict) else None
+    if not isinstance(primary, list):
+        return
+    for entry in primary:
+        value = entry.get("path") if isinstance(entry, dict) else None
+        if not isinstance(value, str) or not value:
+            continue
+        path = Path(value)
+        if path.is_absolute() and path.suffix.lower() in IMAGE_SUFFIXES:
+            yield path
+            yield path.with_suffix(".asteria.json")
+
+
+def _is_referenced_output_path(path: Path, data_dir: Path, *, for_cleanup: bool = False) -> bool:
     resolved = _resolve_path_safely(path)
     if resolved is None:
         return False
-    for item in HistoryRepository(data_dir / "asteria.db").list_all():
+    repository = HistoryRepository(data_dir / "asteria.db")
+    if for_cleanup:
+        from app.services.image_history_registration import pending_paths
+        if resolved in pending_paths(repository):
+            return True
+    for item in repository.list_all():
+        if for_cleanup and any(_resolve_path_safely(p) == resolved for p in _primary_paths_to_preserve(item)):
+            return True
         for output_path in item["output_paths"]:
             try:
                 if Path(output_path).resolve() == resolved:
@@ -4433,29 +4636,12 @@ def _is_current_output_path(path: Path, data_dir: Path) -> bool:
     return resolved == output_dir or output_dir in resolved.parents
 
 
-def _known_output_roots(data_dir: Path, items: list[dict] | None = None) -> set[Path]:
-    settings = UserSettingsRepository(data_dir / "user-settings.json").load().output
-    roots: set[Path] = set()
-    if output_root := _resolve_path_safely(resolve_output_root(data_dir, settings)):
-        roots.add(output_root)
-    history_items = items if items is not None else HistoryRepository(data_dir / "asteria.db").list_all()
-    for item in history_items:
-        for key in ("output_root", "output_directory"):
-            value = item["settings"].get(key)
-            if value:
-                try:
-                    roots.add(Path(str(value)).resolve())
-                except _PATH_ACCESS_ERRORS:
-                    continue
-    return roots
-
-
 def _media_artifact_roots(
     data_dir: Path,
     item: dict,
     artifact_id: str,
 ) -> set[Path]:
-    roots = _known_output_roots(data_dir, [item])
+    roots = _known_output_roots(data_dir, [item]) | derived_image_read_roots(item, artifact_id)
     for raw in item.get("artifacts", []):
         try:
             artifact = MediaArtifact.model_validate(raw)
@@ -4478,8 +4664,71 @@ def _model_slots_for_request(request: Txt2ImgRequest, config: AppConfig) -> dict
     return model_slots
 
 
-def _xyz_axis_key(axis: XYZAxis, index: int) -> str:
+def _xyz_axis_label(axis: XYZAxis, index: int) -> str:
     return axis.label.strip() or axis.target.strip() or f"axis_{index + 1}"
+
+
+def _xyz_axis_keys(axes: list[XYZAxis]) -> list[str]:
+    names = [_xyz_axis_label(axis, i) for i, axis in enumerate(axes)]
+    reserved = set(names)
+    keys = []
+    for position, name in zip("XYZ", names, strict=False):
+        key = name
+        if names.count(name) > 1:
+            # Keep unique user-entered names, even e.g. a third axis named "X: Value".
+            while key in reserved:
+                key = f"{position}: {key}"
+        reserved.add(key)
+        keys.append(key)
+    return keys
+
+
+def _apply_xyz_prompt_replace(request: Txt2ImgRequest, value: str) -> None:
+    source, separator, replacement = value.partition("=>")
+    if not separator:
+        source, separator, replacement = value.partition("|")
+    if not separator:
+        source, replacement = "", value
+    source, replacement = source.strip(), replacement.strip()
+    if separator and (not source or source not in request.prompt):
+        raise HTTPException(status_code=400, detail={"code": api_errors.XYZ_PROMPT_REPLACE_SOURCE_MISSING})
+
+    def apply(text: str) -> str:
+        return text.replace(source, replacement) if source else f"{text}, {replacement}".strip(", ")
+
+    request.prompt = apply(request.prompt)
+    original = request.prompt_input
+    if original is None or original.sections is None:
+        return
+    last = max(section.order for section in original.sections if normalize_prompt_contract_text(section.text))
+    updated = []
+    for section in original.sections:
+        if not source and section.order != last:
+            updated.append(section)
+        elif isinstance(section, PromptSection):
+            updated.append(section.model_copy(update={"text": apply(section.text)}))
+        elif isinstance(section.content, GlobalPromptContent):
+            content = GlobalPromptContent(mode="global", text=apply(section.text))
+            updated.append(section.model_copy(update={"content": content}))
+        else:
+            updated.append(section)
+    prompt = normalize_prompt_contract_text(request.prompt)
+    if prompt and join_prompt_contract_fragments(section.text for section in sorted(updated, key=lambda item: item.order)) == prompt:
+        request.prompt_input = PromptInput(root=original.root.model_copy(update={"sections": tuple(updated)}))
+    else:
+        # A cross-section edit or removal of all text cannot be stored as the original sections.
+        request.prompt_input = PromptInput.model_validate({"schema_version": original.schema_version, "mode": "single"})
+
+
+_XYZ_ADJUSTMENT_FIELDS = {
+    "apg_enabled", "apg_eta", "apg_norm_threshold", "apg_momentum",
+    "ssg_enabled", "ssg_strength", "ssg_ratio",
+    "rega_enabled", "rega_gain", "rega_window",
+    "freeu_enabled", "freeu_b1", "freeu_b2", "freeu_s1", "freeu_s2",
+    "sag_enabled", "sag_scale", "sag_blur_sigma",
+}
+_XYZ_BOOL = TypeAdapter(bool)
+_XYZ_NUMBER = TypeAdapter(FiniteFloat)
 
 
 def _apply_xyz_value(
@@ -4491,7 +4740,7 @@ def _apply_xyz_value(
     if target == "seed":
         next_request.seed = int(value)
     elif target in {"checkpoint", "model", "model_slot:checkpoint"}:
-        slot = "checkpoint" if next_request.profile == "sdxl" else "diffusion_model"
+        slot = generation_base_model_slot(next_request.profile)
         next_request.model_slot_overrides[slot] = value
     elif target in {"vae", "model_slot:vae"}:
         next_request.vae = value
@@ -4504,6 +4753,17 @@ def _apply_xyz_value(
         next_request.steps = int(value)
     elif target in {"cfg", "cfg_scale"}:
         next_request.cfg_scale = float(value)
+    elif target in _XYZ_ADJUSTMENT_FIELDS:
+        profiles = {"sdxl"} if target.startswith("freeu_") else {"sdxl", "anima", "moss_image", "krea2", "flux1", "flux2"}
+        if request.profile not in profiles:
+            raise HTTPException(409, detail={"code": api_errors.XYZ_AXIS_UNSUPPORTED, "target": target})
+        try:
+            parsed = (_XYZ_BOOL if target.endswith("_enabled") else _XYZ_NUMBER).validate_python(value.strip())
+        except ValidationError as error:
+            raise HTTPException(400, detail={"code": "xyz_adjustment_value_invalid", "target": target, "value": value}) from error
+        if (target == "apg_norm_threshold" and parsed < 0) or (target in {"rega_window", "ssg_ratio"} and not 0 <= parsed <= 1):
+            raise HTTPException(400, detail={"code": "xyz_adjustment_value_invalid", "target": target, "value": value})
+        setattr(next_request, target, parsed)
     elif target == "alpha":
         next_request.model_slot_overrides["merge.alpha"] = value
     elif target == "beta":
@@ -4513,15 +4773,7 @@ def _apply_xyz_value(
     elif target in {"mbw_preset", "mbw_alpha", "mbw_beta", "pinpoint_blocks", "merge_mode", "calculation_mode", "elemental", "dice", "model_a", "model_b", "model_c"}:
         next_request.model_slot_overrides[f"merge.{target}"] = value
     elif target == "prompt_replace":
-        if "=>" in value:
-            source, replacement = value.split("=>", 1)
-        elif "|" in value:
-            source, replacement = value.split("|", 1)
-        else:
-            source, replacement = "", value
-        source = source.strip()
-        replacement = replacement.strip()
-        next_request.prompt = next_request.prompt.replace(source, replacement) if source else f"{next_request.prompt}, {replacement}".strip(", ")
+        _apply_xyz_prompt_replace(next_request, value)
     elif target.startswith("lora_weight"):
         lora_name = ""
         weight_value = value
@@ -4563,9 +4815,16 @@ def _xyz_cell_request(
     request = base
     labels: dict[str, str] = {}
     lora_weights: dict[str, float] = {}
-    for index, (axis, value) in enumerate(zip(axes, values, strict=True)):
-        labels[_xyz_axis_key(axis, index)] = str(value)
+    targets = {axis.target.strip().lower() for axis in axes}
+    for key, axis, value in zip(_xyz_axis_keys(axes), axes, values, strict=True):
+        labels[key] = str(value)
         request = _apply_xyz_value(request, axis, str(value), lora_weights=lora_weights)
+    for family in ("freeu", "sag", "apg", "rega", "ssg"):
+        switch = family + "_enabled"
+        if switch not in targets and any(k.startswith(family + "_") for k in targets & _XYZ_ADJUSTMENT_FIELDS):
+            setattr(request, switch, True)
+    if targets & _XYZ_ADJUSTMENT_FIELDS and request.sag_enabled and request.sag_blur_sigma <= 0:
+        raise HTTPException(400, detail={"code": "xyz_adjustment_value_invalid", "target": "sag_blur_sigma", "value": request.sag_blur_sigma})
     return request, labels, lora_weights
 
 
@@ -4584,11 +4843,11 @@ def _first_image_output(output_paths: list[str]) -> Path | None:
 def _xyz_grid_axes(axes: list[XYZAxis]) -> list[XYZGridAxis]:
     return [
         XYZGridAxis(
-            key=_xyz_axis_key(axis, index),
-            label=axis.label.strip() or axis.target.strip() or f"axis_{index + 1}",
+            key=key,
+            label=_xyz_axis_label(axis, index),
             values=tuple(str(value) for value in axis.values),
         )
-        for index, axis in enumerate(axes)
+        for index, (key, axis) in enumerate(zip(_xyz_axis_keys(axes), axes, strict=True))
     ]
 
 
@@ -4597,6 +4856,16 @@ def _xyz_contact_sheet_result(
     output_dir: Path,
     axes: list[XYZAxis],
 ) -> tuple[str, str]:
+    # Request order varies Z first (itertools.product); the sheet draws X
+    # first, then Y rows and Z planes. Preserve each original history/badge ID.
+    def sheet_position(cell: XYZCellResult) -> tuple[int, ...]:
+        index = cell.index
+        position = []
+        for axis in reversed(axes):
+            index, coordinate = divmod(index, len(axis.values))
+            position.append(coordinate)
+        return tuple(position)
+
     return create_xyz_contact_sheet_streaming(
         [
             XYZGridCell(
@@ -4604,7 +4873,7 @@ def _xyz_contact_sheet_result(
                 image_path=_first_image_output(cell.generation.output_paths),
                 display_id=f"#{cell.index + 1:03d}",
             )
-            for cell in cells
+            for cell in sorted(cells, key=sheet_position)
         ],
         _xyz_grid_axes(axes),
         output_dir,
@@ -4657,6 +4926,8 @@ def _record_xyz_history(
     source_mode = getattr(request, "mode", None)
     if source_mode:
         settings["source_mode"] = source_mode
+    if output_root := getattr(request, "output_root", None):
+        settings["output_root"] = str(output_root)
     if isinstance(request.base, Img2ImgRequest):
         settings.update(
             {
@@ -4737,8 +5008,7 @@ def txt2img(request: Txt2ImgRequest) -> GenerationResponse:
     return _generate(request, "txt2img")
 
 
-@_artifact_write_operation
-def _generate_xyz_plot(request: XYZPlotRequest) -> XYZPlotResponse:
+def _prepare_xyz_cells(request: XYZPlotRequest) -> list[tuple[int, dict[str, str], Txt2ImgRequest, dict[str, float]]]:
     if _spatial_request_enabled(request.base):
         conflicting_axis = next(
             (
@@ -4779,16 +5049,51 @@ def _generate_xyz_plot(request: XYZPlotRequest) -> XYZPlotResponse:
         _preflight_controlnet_mode_request(cell_request, request.mode)
         _preflight_seed_resize_request(cell_request, request.mode)
         prepared_cells.append((index, labels, cell_request, lora_weights))
+    return prepared_cells
+
+
+@_artifact_write_operation
+def _generate_xyz_plot(request: XYZPlotRequest, *, context: OperationExecutionContext | None = None) -> XYZPlotResponse:
+    prepared_cells = _prepare_xyz_cells(request)
     cells: list[XYZCellResult] = []
+    snapshot = (context.request_snapshot["generation_operation_snapshot"] if context is not None
+                else _generation_operation_snapshot(request.base))
+    operation = ImageCheckOperation.from_snapshot(snapshot)
+    destination = _XYZDestination(operation, _output_dir_for(_data_dir(), request.base.profile, operation))
+    context_args = {"job_id": context.operation.operation_id} if context is not None else {}
+
+    def retain_cells() -> tuple[str, ...]:
+        return tuple(f"history:{cell.generation.id}" for cell in cells)
+
     for index, labels, cell_request, lora_weights in prepared_cells:
-        generation = _generate(cell_request, request.mode, **({"xyz_lora_weights": lora_weights} if lora_weights else {}))
+        if context is not None:
+            if context.cancel_requested:
+                context.acknowledge_cancel()
+                raise OperationCancelled(artifact_refs=retain_cells())
+            _set_job(context.operation.operation_id, request=cell_request, comparison_index=index,
+                     runtime_job_id="", current=0, total=1, phase="preparing")
+        try:
+            generation = _generate(cell_request, request.mode, xyz_destination=destination, **context_args,
+                **({"xyz_lora_weights": lora_weights} if lora_weights else {}))
+        except HTTPException as exc:
+            if context is None:
+                raise
+            code = exc.detail.get("code", "xyz_generation_failed") if isinstance(exc.detail, dict) else "xyz_generation_failed"
+            raise OperationExecutionError(code, artifact_refs=retain_cells()) from exc
         cells.append(XYZCellResult(index=index, labels=labels, generation=generation))
+        if context is not None:
+            if generation.status == "cancelled" or context.cancel_requested:
+                context.acknowledge_cancel()
+                raise OperationCancelled(artifact_refs=retain_cells())
+            if generation.status != "completed":
+                raise OperationExecutionError("xyz_generation_failed", artifact_refs=retain_cells())
+            context.report_progress(index + 1, len(prepared_cells), "images", phase="running")
     contact_sheet_path = ""
     contact_sheet_warning = ""
     if request.contact_sheet and cells:
         contact_sheet_path, contact_sheet_warning = _xyz_contact_sheet_result(
             cells,
-            _output_dir_for(_data_dir(), request.base.profile),
+            destination.directory,
             request.axes,
         )
     operation_status = "completed-with-warnings" if contact_sheet_warning else "completed"
@@ -4801,6 +5106,7 @@ def _generate_xyz_plot(request: XYZPlotRequest) -> XYZPlotResponse:
             "mode": request.mode,
             "status": operation_status,
             "warning_code": contact_sheet_warning,
+            "output_root": operation.output_root,
         },
     )()
     generation_id, output_paths = _record_xyz_history(record_request, cells, contact_sheet_path)
@@ -5026,11 +5332,55 @@ def _fail_scheduled_operation(job_id: str) -> None:
 
 
 def _enqueue_generation_job(mode: str, request: Txt2ImgRequest | RemasterRequest) -> GenerationJobResponse:
+    response, _replayed = _enqueue_generation_request(mode, request)
+    return response
+
+
+def _validate_generation_action_mode(mode: str, request: Txt2ImgRequest) -> None:
+    if mode == "img2img":
+        _ensure_supported_img2img_profile(request.profile)
+    elif mode == "inpaint":
+        _ensure_supported_inpaint_request(request)
+
+
+def enqueue_action_generation(
+    mode: str,
+    request: Txt2ImgRequest,
+    *,
+    request_id: str,
+    arguments: dict[str, Any],
+    adopted_draft: dict[str, Any] | None = None,
+    action_name: str = "generation.start",
+    parent_operation_id: str | None = None,
+    on_accept: Callable | None = None,
+) -> tuple[GenerationJobResponse, bool]:
+    _validate_generation_action_mode(mode, request)
+    _preflight_controlnet_mode_request(request, mode)
+    return _enqueue_generation_request(
+        mode, request, action_request_id=request_id, action_arguments=arguments, action_name=action_name,
+        adopted_draft=adopted_draft,
+        parent_operation_id=parent_operation_id,
+        on_accept=on_accept,
+    )
+
+
+def _enqueue_generation_request(
+    mode: str,
+    request: Txt2ImgRequest | RemasterRequest,
+    *,
+    action_request_id: str | None = None,
+    action_arguments: dict[str, Any] | None = None,
+    action_name: str = "generation.start",
+    adopted_draft: dict[str, Any] | None = None,
+    parent_operation_id: str | None = None,
+    on_accept: Callable | None = None,
+) -> tuple[GenerationJobResponse, bool]:
     if isinstance(request, Txt2ImgRequest):
         request = _freeze_spatial_request_seed(request)
     coordinator = _generation_operation_coordinator()
     publisher_lease = reference_mutation_coordinator.acquire_publisher()
     registered = False
+    created = False
     operation = None
     try:
         snapshot = {
@@ -5043,14 +5393,27 @@ def _enqueue_generation_job(mode: str, request: Txt2ImgRequest | RemasterRequest
         }
         if isinstance(request, Txt2ImgRequest):
             snapshot["generation_operation_snapshot"] = _generation_operation_snapshot(request)
-        operation = coordinator.enqueue(
-            kind=f"generation.{mode}",
-            source_actor="local",
-            request_snapshot=snapshot,
-            request_contract_version=CURRENT_SCHEMA_VERSIONS.generation,
-            progress_total=max(1, int(getattr(request, "batch_count", 1))),
-            progress_unit="images",
+        enqueue_arguments = dict(
+            kind=f"generation.{mode}", source_actor="local",
+            request_snapshot=snapshot, request_contract_version=CURRENT_SCHEMA_VERSIONS.generation,
+            progress_total=max(1, int(getattr(request, "batch_count", 1))), progress_unit="images",
         )
+        if parent_operation_id is not None:
+            enqueue_arguments['parent_operation_id'] = parent_operation_id
+        if action_request_id is None:
+            operation = coordinator.enqueue(**enqueue_arguments)
+            created = True
+        else:
+            if adopted_draft is not None:
+                snapshot["action_draft"] = dict(adopted_draft)
+            enqueue_arguments["source_actor"] = "assistant"
+            operation, created = coordinator.enqueue_with_action_receipt(
+                request_id=action_request_id, action=action_name,
+                arguments=action_arguments or {}, on_accept=on_accept, **enqueue_arguments,
+            )
+            if not created:
+                publisher_lease.release()
+                return get_job(operation.operation_id), True
         job_id = operation.operation_id
         with _jobs_lock:
             _jobs[job_id] = _new_job_cache(mode, request)
@@ -5064,7 +5427,7 @@ def _enqueue_generation_job(mode: str, request: Txt2ImgRequest | RemasterRequest
         )
         worker.start()
     except BaseException:
-        if operation is not None:
+        if operation is not None and created:
             _fail_scheduled_operation(operation.operation_id)
         else:
             publisher_lease.release()
@@ -5072,7 +5435,7 @@ def _enqueue_generation_job(mode: str, request: Txt2ImgRequest | RemasterRequest
             with _jobs_lock:
                 _jobs.pop(job_id, None)
         raise
-    return response
+    return response, False
 
 
 def enqueue_discord_txt2img(
@@ -5183,6 +5546,20 @@ def get_job(job_id: str) -> GenerationJobResponse:
             job = _new_job_cache(mode, request)
         except ValueError:
             job = {"mode": mode}
+        # The cache is process-local; only the operation's saved history ref
+        # identifies its result after a restart. Never infer it from a path or
+        # the newest generation, and do not recreate a deleted history item.
+        if mode in {"txt2img", "img2img", "inpaint"}:
+            for artifact_ref in operation.artifact_refs:
+                prefix, _, identifier = artifact_ref.partition(":")
+                if prefix != "history" or not identifier.isdecimal():
+                    continue
+                item = HistoryRepository(_data_dir() / "asteria.db").get(int(identifier))
+                if item is not None:
+                    job["generation"] = GenerationResponse.model_validate({
+                        **item, "primary_outputs": item.get("settings", {}).get("primary_outputs", []),
+                    })
+                break
     return _job_response(job_id, job, operation)
 
 
@@ -5293,23 +5670,35 @@ def _cancel_legacy_remaster_job(job_id: str, job: dict[str, Any]) -> GenerationJ
 
 @router.post("/jobs/{job_id}/retry", response_model=GenerationJobResponse)
 def retry_job(job_id: str) -> GenerationJobResponse:
+    return retry_generation_job(job_id)[0]
+
+
+def retry_generation_job(job_id: str, *, action_request_id: str | None = None) -> tuple[GenerationJobResponse, bool]:
     coordinator = _generation_operation_coordinator()
+    arguments = {"job_id": job_id}
+    action = "generation.jobs.retry"
+    if action_request_id is not None:
+        accepted = coordinator.repository.get_action_operation(action_request_id, action, arguments)
+        if accepted is not None:
+            return get_job(accepted.operation_id), True
+    request_types = {
+        "generation.txt2img": Txt2ImgRequest,
+        "generation.img2img": Img2ImgRequest,
+        "generation.inpaint": InpaintRequest,
+        "generation.remaster": RemasterRequest,
+    }
     try:
         source = coordinator.get(job_id)
-        mode = str(source.request_snapshot["mode"])
-        request_type = {
-            "txt2img": Txt2ImgRequest,
-            "img2img": Img2ImgRequest,
-            "inpaint": InpaintRequest,
-            "remaster": RemasterRequest,
-        }[mode]
+        request_type = request_types.get(source.kind)
+        if request_type is None:
+            raise OperationNotFoundError("generation_job_not_found")
+        mode = source.kind.removeprefix("generation.")
+        if source.request_snapshot.get("mode") != mode:
+            raise ValueError("invalid_generation_snapshot")
         # Reject retired request contracts before retry creates a new operation.
-        request = request_type.model_validate(source.request_snapshot["request"])
-        operation = coordinator.retry(job_id, source_actor="local")
+        request = request_type.model_validate(source.request_snapshot.get("request"))
     except OperationNotFoundError:
         raise HTTPException(status_code=404, detail={"code": api_errors.GENERATION_JOB_NOT_FOUND}) from None
-    except OperationRetryError as exc:
-        raise HTTPException(status_code=409, detail={"code": str(exc)}) from exc
     except ValueError as exc:
         code = (
             "spatial_prompt_not_in_release"
@@ -5318,6 +5707,27 @@ def retry_job(job_id: str) -> GenerationJobResponse:
         )
         raise HTTPException(status_code=409, detail={"code": code}) from exc
     publisher_lease = reference_mutation_coordinator.acquire_publisher()
+    try:
+        if action_request_id is None:
+            operation = coordinator.retry(job_id, source_actor="local")
+            created = True
+        else:
+            with coordinator.submission():
+                operation, created = coordinator.repository.retry_with_action_receipt(
+                    job_id, source_actor="assistant", request_id=action_request_id, action=action, arguments=arguments,
+                )
+    except OperationRetryError as exc:
+        publisher_lease.release()
+        raise HTTPException(status_code=409, detail={"code": str(exc)}) from exc
+    except OperationNotFoundError:
+        publisher_lease.release()
+        raise HTTPException(status_code=404, detail={"code": api_errors.GENERATION_JOB_NOT_FOUND}) from None
+    except BaseException:
+        publisher_lease.release()
+        raise
+    if not created:
+        publisher_lease.release()
+        return get_job(operation.operation_id), True
     with _jobs_lock:
         _jobs[operation.operation_id] = _new_job_cache(mode, request)
         _publisher_leases[operation.operation_id] = publisher_lease
@@ -5333,7 +5743,7 @@ def retry_job(job_id: str) -> GenerationJobResponse:
         with _jobs_lock:
             _jobs.pop(operation.operation_id, None)
         raise
-    return response
+    return response, False
 
 
 @router.post("/jobs/cleanup", response_model=GenerationJobCleanupResponse)
@@ -5367,6 +5777,21 @@ def cleanup_jobs() -> GenerationJobCleanupResponse:
             preview_result.deleted_preview_files,
         ),
     )
+
+
+@router.get("/history/{generation_id}/model-slots")
+def history_model_slots(generation_id: int) -> dict:
+    from app.services.history_model_restore import restore_history_models
+    from app.services.model_reference_migration import generation_slot_types, slot_types_for_profile
+
+    config = AppConfig()
+    db = config.data_dir / "asteria.db"
+    item = HistoryRepository.registered_output_source(db, generation_id, include_model_settings=True) if db.is_file() else None
+    if item is None:
+        raise HTTPException(status_code=404, detail={"code": "generation_not_found"})
+    return restore_history_models(item, get_model_library(_model_root(config), config=config),
+                                  slot_types_for_profile(generation_slot_types(), item["profile"]),
+                                  ModelFingerprintService(config.data_dir / "config" / "model-fingerprints.json"))
 
 
 @router.get("/history/{generation_id}/reproduction")
@@ -5422,17 +5847,21 @@ def preview_generation_word_mask(generation_id: int, selection: WordMaskSelectio
         raise HTTPException(status_code=409, detail={'code': 'word_masks_unavailable'}) from exc
 
 
-@router.get('/history/{generation_id}/branch')
-def generation_branch_details(generation_id: int) -> dict:
+def _prepare_generation_branch(generation_id: int, changes: dict) -> tuple[dict, Txt2ImgRequest]:
     from app.services.generation_branch import branch_request, resolve_source
-    item = HistoryRepository(_data_dir() / 'asteria.db').get(generation_id)
     try:
-        if item is None:
+        item = HistoryRepository.registered_output_source(_data_dir() / 'asteria.db', generation_id, include_model_settings=True)
+        if item is None or item['media_kind'] != 'image':
             raise ValueError('branch_not_available')
         resolve_source(item)
-        request = branch_request(item, {})
-    except (ValueError, OSError, KeyError) as exc:
+        return item, branch_request(item, changes)
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error) as exc:
         raise HTTPException(status_code=409, detail={'code': 'branch_source_unavailable'}) from exc
+
+
+@router.get('/history/{generation_id}/branch')
+def generation_branch_details(generation_id: int) -> dict:
+    item, request = _prepare_generation_branch(generation_id, {})
     saved = item['settings']['generation_branch']
     return {'generation_id': generation_id, 'cut_step': saved['cut_step'], 'bytes': saved['bytes'],
             'prompt': request.prompt, 'negative_prompt': request.negative_prompt, 'cfg_scale': request.cfg_scale,
@@ -5442,15 +5871,7 @@ def generation_branch_details(generation_id: int) -> dict:
 
 @router.post('/history/{generation_id}/branch', response_model=GenerationJobResponse)
 def queue_generation_branch(generation_id: int, changes: dict) -> GenerationJobResponse:
-    from app.services.generation_branch import branch_request, resolve_source
-    item = HistoryRepository(_data_dir() / 'asteria.db').get(generation_id)
-    try:
-        if item is None:
-            raise ValueError('branch_not_available')
-        resolve_source(item)
-        request = branch_request(item, changes)
-    except (ValueError, OSError, KeyError) as exc:
-        raise HTTPException(status_code=409, detail={'code': 'branch_source_unavailable'}) from exc
+    _, request = _prepare_generation_branch(generation_id, changes)
     return _enqueue_generation_job('txt2img', request)
 
 
@@ -5465,6 +5886,13 @@ def history(
     folder: str = "all",
     media_kind: Literal["all", "image", "video", "audio"] = "all",
     condition_verdict: Literal["", "match", "mismatch", "unknown", "unchecked"] = "",
+    date_from: date | None = None,
+    date_to: date | None = None,
+    utc_offset_minutes: Annotated[int, Query(ge=-1439, le=1439)] = 0,
+    rating_min: Annotated[int | None, Query(ge=0, le=5)] = None,
+    rating_max: Annotated[int | None, Query(ge=0, le=5)] = None,
+    model: str = "",
+    lora: str = "",
 ) -> GenerationHistoryResponse:
     repository = HistoryRepository(_data_dir() / "asteria.db")
     try:
@@ -5478,23 +5906,51 @@ def history(
             folder=folder,
             media_kind=media_kind,
             condition_verdict=condition_verdict,
+            date_from=date_from,
+            date_to=date_to,
+            utc_offset_minutes=utc_offset_minutes,
+            rating_min=rating_min,
+            rating_max=rating_max,
+            model=model,
+            lora=lora,
         )
     except ValueError as error:
-        if str(error) == "invalid_history_cursor":
-            raise HTTPException(status_code=400, detail={"code": "invalid_history_cursor"}) from error
+        if str(error) in {"invalid_history_cursor", "invalid_history_filter_range"}:
+            raise HTTPException(status_code=400, detail={"code": str(error)}) from error
         raise
-    history_items = repository.list_all()
-    items = VideoSequenceHistoryProjector(
-        repository.db_path,
-        accepted_roots=_known_output_roots(_data_dir(), history_items),
-    ).project_items(
-        page.items,
-        history_items=history_items,
-    )
+    items = page.items
+    sequences = {
+        sid for item in items if item["settings"].get("schema_version") == ASSEMBLY_HISTORY_SCHEMA
+        and isinstance(sid := item["settings"].get("sequence_id"), str) and sid
+    }
+    if sequences:
+        history_items, root_names = repository.sequence_page_sources(sequences)
+        projector = VideoSequenceHistoryProjector(
+            repository.db_path, accepted_roots=list(resolve_recorded_output_roots(_data_dir(), root_names)),
+            lookup_candidate=repository.get,
+        )
+        items = projector.project_items(items, history_items=history_items)
     return GenerationHistoryResponse(
         items=items,
         next_cursor=page.next_cursor,
         has_more=page.has_more,
+    )
+
+
+@router.get("/history/{generation_id}/uncomposited/{index}")
+def download_uncomposited_image(generation_id: int, index: int):
+    from app.services.inpaint_recovery import open_image
+
+    item = HistoryRepository(_data_dir() / "asteria.db").get(generation_id)
+    try:
+        source, record = open_image(item or {}, index)
+    except (KeyError, OSError, ValueError, RuntimeError) as exc:
+        raise HTTPException(404, detail={"code": "media_artifact_not_found"}) from exc
+    ext = Path(record["filename"]).suffix
+    return StreamingResponse(
+        _stream_file_range(source, start=0, length=record["size"]), media_type=record["mime_type"],
+        headers={"Content-Disposition": f'attachment; filename="inpaint-{generation_id}-uncomposited-{index + 1}{ext}"',
+                 "Content-Length": str(record["size"]), "X-Content-Type-Options": "nosniff"},
     )
 
 
@@ -5508,6 +5964,8 @@ def history_media_artifact(
     request: Request,
     download: bool = False,
 ) -> Response:
+    from app.services.action_media_sources import saved_media_filename
+
     data_dir = _data_dir()
     item = HistoryRepository(data_dir / "asteria.db").get(generation_id)
     if item is None:
@@ -5519,8 +5977,9 @@ def history_media_artifact(
             accepted_roots=_media_artifact_roots(data_dir, item, artifact_id),
             allowed_kinds={"video", "audio", "poster", "image"},
         )
-        if artifact.kind == 'image' and (artifact.mime_type != 'image/gif' or artifact.role != 'derived'):
-            raise MediaArtifactAccessError('media_artifact_not_found')
+        making_gif = artifact.mime_type == "image/gif" and artifact.role == "derived"
+        if artifact.kind == "image" and item["media_kind"] != "image" and not making_gif:
+            raise MediaArtifactAccessError("media_artifact_not_found")
     except MediaArtifactAccessError as error:
         raise HTTPException(
             status_code=404,
@@ -5538,10 +5997,11 @@ def history_media_artifact(
     start, end = byte_range if byte_range is not None else (0, size - 1)
     length = end - start + 1
     status_code = 206 if byte_range is not None else 200
+    filename = saved_media_filename(item, artifact, path) if download else path.name
     headers = {
         "Accept-Ranges": "bytes",
         "Content-Length": str(length),
-        "Content-Disposition": f"{'attachment' if download else 'inline'}; filename*=UTF-8''{quote(path.name, safe='')}",
+        "Content-Disposition": f"{'attachment' if download else 'inline'}; filename*=UTF-8''{quote(filename, safe='')}",
         "X-Content-Type-Options": "nosniff",
         "Access-Control-Allow-Origin": "*",
     }
@@ -5729,7 +6189,7 @@ def bulk_update_history_items(request: BulkGenerationCurationRequest) -> Generat
             ) from error
         except ValueError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
-        _sync_curation_sidecars(items)
+        sync_library_curation_sidecars(items)
         return GenerationHistoryResponse(items=items)
 
 
@@ -5746,18 +6206,14 @@ def scan_history_sidecars() -> LibraryScanResponse:
 def update_history_item(generation_id: int, request: UpdateGenerationCurationRequest) -> GenerationHistoryResponse:
     repository = HistoryRepository(_data_dir() / "asteria.db")
     with repository.publication():
-        item = repository.update_curation(
-            generation_id,
-            rating=request.rating,
-            favorite=request.favorite,
-            tags=request.tags,
-            notes=request.notes,
-            folder_id=request.folder_id,
-            update_folder=request.update_folder,
-        )
+        try:
+            item = update_library_curation(repository, generation_id, request, update_folder=request.update_folder)
+        except ValueError as error:
+            if str(error) == "folder_not_found":
+                raise HTTPException(status_code=404, detail={"code": "folder_not_found"}) from error
+            raise
         if item is None:
             raise HTTPException(status_code=404, detail={"code": api_errors.GENERATION_NOT_FOUND})
-        _sync_curation_sidecars([item])
         return GenerationHistoryResponse(items=[item])
 
 
@@ -5767,6 +6223,8 @@ def bulk_delete_history_items(request: BulkDeleteGenerationRequest) -> BulkDelet
     repository = HistoryRepository(data_dir / "asteria.db")
     try:
         items = repository.bulk_delete(request.ids)
+    except HistoryAdoptedArtifactConflict as exc:
+        raise HTTPException(409, detail={'code': str(exc), 'generation_ids': exc.generation_ids}) from exc
     except HistoryBulkDeleteConflictError as exc:
         raise HTTPException(
             status_code=409,
@@ -5815,6 +6273,8 @@ def delete_history_item(generation_id: int, delete_files: bool = True) -> Delete
     skipped_files: list[str] = []
     try:
         deleted = repository.delete(generation_id)
+    except HistoryAdoptedArtifactConflict as exc:
+        raise HTTPException(409, detail={'code': str(exc), 'generation_ids': exc.generation_ids}) from exc
     except (OSError, sqlite3.Error, ValueError) as exc:
         raise HTTPException(status_code=409, detail={"code": api_errors.HISTORY_DELETE_FAILED}) from exc
     if deleted and delete_files:
@@ -5834,12 +6294,23 @@ def delete_history_item(generation_id: int, delete_files: bool = True) -> Delete
 @router.get("/history/integrity", response_model=HistoryIntegrityResponse)
 def history_integrity() -> HistoryIntegrityResponse:
     data_dir = _data_dir()
-    items = HistoryRepository(data_dir / "asteria.db").list_all()
+    repo = HistoryRepository(data_dir / "asteria.db")
+    items = repo.list_all()
     settings = UserSettingsRepository(data_dir / "user-settings.json").load().output
     missing: dict[int, list[str]] = {}
-    referenced = set()
+    from app.services.image_history_registration import pending_paths
+    from app.services.inpaint_recovery import registered_images
+    referenced = pending_paths(repo)
     for item in items:
         item_missing = []
+        for recovery_path, _record in registered_images(item):
+            referenced.add(recovery_path)
+            if not _path_is_file_safely(recovery_path):
+                item_missing.append(str(recovery_path))
+        for primary_path in _primary_paths_to_preserve(item):
+            resolved = _resolve_path_safely(primary_path)
+            if resolved is not None:
+                referenced.add(resolved)
         for output_path in item["output_paths"]:
             try:
                 path = Path(output_path)
@@ -5894,7 +6365,7 @@ def cleanup_orphan_outputs() -> CleanupResponse:
             except _PATH_ACCESS_ERRORS:
                 skipped.append(orphan)
                 continue
-            if _is_referenced_output_path(resolved, data_dir):
+            if _is_referenced_output_path(resolved, data_dir, for_cleanup=True):
                 skipped.append(str(resolved))
                 continue
             if any(resolved == output_root or output_root in resolved.parents for output_root in output_roots):
@@ -5922,14 +6393,21 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _write_export_file(archive: zipfile.ZipFile, path: Path, archive_name: str) -> dict[str, Any]:
+def _write_export_file(archive: zipfile.ZipFile, path: Path, archive_name: str) -> dict[str, Any] | None:
     digest = hashlib.sha256()
     size_bytes = 0
-    with path.open("rb") as source, archive.open(archive_name, "w") as target:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            size_bytes += len(chunk)
-            digest.update(chunk)
-            target.write(chunk)
+    member_started = False
+    try:
+        with path.open("rb") as source, archive.open(archive_name, "w") as target:
+            member_started = True
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                size_bytes += len(chunk)
+                digest.update(chunk)
+                target.write(chunk)
+    except _PATH_ACCESS_ERRORS:
+        if member_started:
+            raise  # ZIP cannot remove a partial member; discard this temporary archive.
+        return None
     return {
         "source_path": str(path),
         "archive_path": archive_name,
@@ -6005,12 +6483,24 @@ def export_generation_bundle(generation_id: int) -> ExportBundleResponse:
     item = repository.get(generation_id)
     if item is None:
         raise HTTPException(status_code=404, detail={"code": api_errors.GENERATION_NOT_FOUND})
-    bundle_dir = data_dir / "exports"
+    return _write_generation_bundle(repository, item, data_dir / "exports" / f"generation-{generation_id}.zip")
+
+
+def _write_generation_bundle(
+    repository: HistoryRepository, item: dict, bundle_path: Path, *, unique_directory: bool = False,
+) -> ExportBundleResponse:
+    generation_id, bundle_dir = item["id"], bundle_path.parent
+    if item["settings"].get("history_registration_pending"):
+        from app.services.image_history_registration import recover_image_history
+        recover_image_history(repository, generation_id)
+        item = repository.get(generation_id)
+        if not item or item["settings"].get("history_registration_pending"):
+            # A previous valid archive must never be replaced by a metadata-only ZIP.
+            raise HTTPException(status_code=409, detail={"code": "image_history_registration_pending"})
     try:
-        bundle_dir.mkdir(parents=True, exist_ok=True)
+        bundle_dir.mkdir(parents=True, exist_ok=not unique_directory)
     except _PATH_ACCESS_ERRORS as exc:
         _raise_metadata_export_failed(repository, generation_id, stage="prepare", error=exc)
-    bundle_path = bundle_dir / f"generation-{generation_id}.zip"
     tmp_bundle_path = bundle_dir / f".generation-{generation_id}-{uuid4().hex}.zip.tmp"
     exported_files: list[dict[str, Any]] = []
     missing_files: list[str] = []
@@ -6026,9 +6516,8 @@ def export_generation_bundle(generation_id: int) -> ExportBundleResponse:
                     continue
                 if _path_exists_safely(path) and _path_is_file_safely(path):
                     archive_name = _export_archive_name(path, used_archive_names)
-                    try:
-                        exported_file = _write_export_file(archive, path, archive_name)
-                    except _PATH_ACCESS_ERRORS:
+                    exported_file = _write_export_file(archive, path, archive_name)
+                    if exported_file is None:
                         missing_files.append(str(path))
                         continue
                     exported_files.append(exported_file)
@@ -6093,6 +6582,17 @@ def export_generation_bundle(generation_id: int) -> ExportBundleResponse:
         bundle_sha256=bundle_sha256,
         files=[ExportedBundleFile(**file) for file in exported_files],
     )
+
+
+@router.api_route("/history/{generation_id}/exports/{export_id}", methods=["GET", "HEAD"])
+def download_library_export(generation_id: int, export_id: str) -> FileResponse:
+    from app.services.library_exports import resolve_library_export
+
+    path = resolve_library_export(_data_dir(), generation_id, export_id)
+    if path is None:
+        raise HTTPException(404, detail={"code": "library_export_not_found"})
+    return FileResponse(path, media_type="application/zip", filename=path.name,
+        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/outputs/{filename:path}")

@@ -50,6 +50,9 @@ $maintenanceJournalPath = [System.IO.Path]::Combine("$resolvedAppRoot.maintenanc
 if (Test-Path -LiteralPath $maintenanceJournalPath -PathType Leaf) {
     try {
         $maintenanceRecovery = Repair-AsteriaMaintenanceTransaction -JournalPath $maintenanceJournalPath -ExpectedAppRoot $resolvedAppRoot
+        if ($maintenanceRecovery.status -eq "busy") {
+            Complete-Start "blocked" "launcher_maintenance_busy" 75 "An update or repair is still running. Try again after it finishes."
+        }
         if ($maintenanceRecovery.status -eq "recovery_required") {
             Complete-Start "blocked" "launcher_maintenance_recovery_required" 75 "The previous update could not be recovered automatically. Run Repair-Asteria.cmd."
         }
@@ -217,6 +220,7 @@ Write-AsteriaExtraModelPaths -Path $extraModels -ModelRoot $resolvedModelRoot -E
 
 $env:PYTHONPATH = $backendRoot
 $env:ASTERIA_ROOT_DIR = $resolvedAppRoot
+$env:ASTERIA_LAUNCHER_STATE_PATH = $statePath
 $env:ASTERIA_DATA_DIR = $resolvedDataRoot
 $env:ASTERIA_MODEL_DIR = $resolvedModelRoot
 $env:ASTERIA_MODEL_SELECTIONS_PATH = [System.IO.Path]::Combine($resolvedDataRoot, "model-selections.json")

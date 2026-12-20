@@ -1,4 +1,7 @@
 from dataclasses import dataclass
+from pathlib import PureWindowsPath
+
+from app.services.model_library import MODEL_TYPE_EXTENSIONS
 
 
 @dataclass(frozen=True)
@@ -48,7 +51,14 @@ def upscaler_labels() -> list[str]:
 
 
 def upscaler_option(label: str | None) -> UpscalerOption:
-    return _UPSCALER_MAP.get(str(label or "Latent"), _UPSCALER_MAP["Latent"])
+    name = label or "Latent"
+    if name in _UPSCALER_MAP:
+        return _UPSCALER_MAP[name]
+    path = PureWindowsPath(name)
+    if (not path.anchor and ".." not in path.parts and ":" not in name
+            and path.suffix.lower() in MODEL_TYPE_EXTENSIONS["upscaler"]):
+        return UpscalerOption(name, "model", name, name)
+    return _UPSCALER_MAP["Latent"]
 
 
 def upscaler_model_name(label: str | None, explicit: str | None = None) -> str | None:

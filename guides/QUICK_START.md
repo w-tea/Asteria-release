@@ -23,21 +23,51 @@
 
 画面例は、保存済みの生成画像を履歴から読み込んだ状態です。再生成用のSeedや設定は履歴に残りますが、別の実行環境で画素まで同じになる保証はありません。詳しい比較や途中状態の保存は[制作支援ガイド](CREATIVE_WORKFLOWS.md)を参照してください。
 
+#### 生成後に色ムラを整える
+
+「生成設定を開く」→「色ムラ補正」で「生成後に自動適用」をオンにし、弱・中・強から選んで生成します。初期設定はオフです。同じ一枚で違いを見るには、**生成する前に**「補正前後の画像を保存」もオンにしてください。「メディア」で完成画像を選ぶと、補正前と比べられます。比較用の保存をオフにしても、補正した完成画像は保存されます。
+
 ### 3. メディアライブラリで選ぶ
 
 「メディア」で画像・動画・音声を確認します。画像カードを選ぶと、右にプレビューと設定が表示されます。Ctrl＋クリックで複数選択し、整理や比較へ進めます。動画・音声は詳細のプレーヤーから再生します。
 
 ![検索した画像と選択画像の詳細を表示するメディアライブラリ](images/media-library-dark-ja.jpg)
 
-「体の部位を検出・選択」と複数画像の部位比較では、検出候補を自分で確認できます。人体の正常性や部位の所属は判定しません。操作と任意モデルの用意は[制作支援ガイド](CREATIVE_WORKFLOWS.md)を確認してください。
+「体の部位を検出・選択」と複数画像の部位比較では、検出候補を自分で確認できます。人体の正常性や部位の所属は判定しません。操作方法は[制作支援ガイド](CREATIVE_WORKFLOWS.md)を確認してください。
+
+#### Hugging Faceでモデルを探して使う
+
+1. 「メディア」→「モデル」→「Hugging Faceで探す」を開き、モデル名かURLを入力して「検索」を押します。
+2. モデルのカードを開き、「ファイル」から使いたいファイルを選びます。「所持済み 1 / 4」なら、対象の4ファイルのうち1つが手元にあります。FP8版とINT8版は別々に確認できます。
+3. 手元にない場合は、保存先を確認して「ダウンロード」を押します。すでに持っているファイルはそのまま使えます。Checkpointなら「txt2imgで使う」、LoRAなら「生成に追加」を押します。
+
+閲覧に許可が必要なモデルについては、[ファイルの選び方とアクセストークンの設定](MODEL_LIBRARY.md#hugging-faceで探す)を参照してください。
+
+#### Civitaiで探して生成に使う
+
+1. 「メディア」→「モデル」→「Civitaiで探す」を開きます。モデルの種類を選び、名前・タグで探すときは「検索先」を選びます（初期値はCivitai.com）。Civitai Redも同じキーで使えます。モデルのURLで検索すると、検索先は自動で切り替わります。URLにVerの指定があれば、そのVerが選ばれます。
+2. カードを選び、詳細でモデルのVerとファイル名を確認します。「所持済み」は、手元に一致するファイルがある印です。登録した外部フォルダーのファイルは、改名していても対象です。未所持なら表示された保存先を確認し、「ダウンロード」を押します。
+3. Checkpointはモデルプロファイルを確認して「txt2imgで使う」、LoRAは「生成に追加」を押します。カードの色枠と「生成で選択中」「適用中」が目印です。ダウンロードや選択だけでは生成は始まりません。
+4. Embeddingは「プロンプトへ挿入」か「ネガティブプロンプトへ挿入」を選びます。VAEは「生成に使うVAEを変更」、検出器は検出方法を選んで「ADetailerで使う」を押します。検出器のZIPではモデルだけが取り込まれ、複数あれば「使用するファイル」で選べます。
+5. ControlNetは「ControlNetで使う」を押し、生成画面の「生成設定を開く」→「ControlNet」で参照画像を選びます。拡大モデルは「Hires.fixで使う」を押すとHires.fixが有効になります。「生成設定を開く」→「Hires.fix」で倍率を調整できます。
+
+所持済みのファイルに説明・サムネイル・トリガーワードだけを追加したいときは「モデル情報だけ取り込む」を押します。モデル本体は取り直しません。公開モデルの検索にAPIキーは不要です。取得にアカウントが必要な場合は、「設定」→「外部連携」の「Civitai APIキー」で「キーを保存」を押し、「メディア」に戻ってダウンロードします。ファイルの詳細からは「Civitaiのキー設定を開く」で同じ設定に移動できます。発行手順はHelpの「CivitaiのAPIキーを設定する」で確認できます。
 
 ### 4. 必要な範囲だけ編集する
 
-メディアライブラリで画像を選び、「画像編集で開く」を押します。描き直したい範囲にマスクを描いてください。任意のSAMがある場合は、「体の部位を検出・選択」で作った実マスクも使えます。色付きの範囲を確認し、ブラシ・消しゴムで直してから「マスクを保存」で保存し、生成へ送ります。元画像は直接上書きしません。
+メディアライブラリで画像を選び、「画像編集で開く」を押します。描き直したい範囲にマスクを描いてください。「マスク」で「顔」などの部位を選ぶと、その部位だけを検出します。使う候補を選び、「選択部位をマスク化」→「編集マスクに追加」の順に押します。手描きの範囲も残ります。色付きの範囲を確認し、ブラシ・消しゴムで直してから「マスクを保存」で保存し、生成へ送ります。元画像は直接上書きしません。
 
 ![既存の画像編集でマスクを確認して生成へ送る画面](images/image-edit-mask-dark-ja.jpg)
 
 「マスク修復」を選んだ状態です。「範囲を描き直す」の案内に従って、編集する範囲を確認してください。
+
+#### 背景を透過する
+
+「画像編集」で元画像を開き、「入力画像」→「背景を透過」を開きます。初回は利用条件を確認し、「BEN3をダウンロード」を押します。「透過結果をプレビュー」で髪や輪郭を確認してください。細い毛が欠けるなら「輪郭・細毛を残す」、縁に元の背景色が残るなら「縁の背景色を弱める」を選び、もう一度プレビューします。切り抜きは「透過PNGを別名で保存」、編集範囲に使うなら「被写体をマスクに使う」を押します。元画像は変わりません。
+
+#### 画像の一部だけ色ムラを整える
+
+「画像編集」の「マスク」で、服など補正したい範囲を塗ります。「入力画像」→「色ムラ補正」で「マスクで塗った部分だけ」と強さを選び、「補正結果をプレビュー」を押します。「元画像に切り替えて比較」で見比べ、「補正済みPNGを別名で保存」を押します。絵全体を補正する場合は「画像全体」を選べば、マスクは不要です。
 
 ### 5. 学習やMergeへ進む
 
@@ -45,15 +75,23 @@ LoRA学習では画像とキャプションを用意し、学習内容を確認�
 
 ![LoRA学習の入力と保存済み実行履歴を確認する画面](images/lora-training-dark-ja.jpg)
 
-Mergeでは、上部のページ内移動から「モデル・計算方式」→「詳細レシピ」→「候補スタジオ」→「レシピを保存」の順に進めます。モデル名やフォルダー名で候補を絞り込み、設定を確認してレシピを保存してください。PCの通常幅では、右上の「マージを実行」は設定や履歴をスクロールしても表示されたままです。未保存の変更がある場合は、最後に保存したレシピを実行します。変更も使いたいときは、先に「変更を保存」を押してください。
+#### モデルをマージする
 
-プレビューや比較を使い、生成画像で結果を判断してください。以下は設定画面の例であり、Merge結果の品質を示す画像ではありません。
+「マージ」でモデル名やフォルダー名を検索し、組み合わせるモデルを選びます。
+
+- **保存前にSDXLの配合を比べる：** 「候補スタジオ」の「比較軸」で比べたい項目と値を指定し、「XYZ事前確認を生成」を押します。
+- **モデルを保存する：** 計算方式・比率・出力名を確認して「マージを実行」を押します。V1.2.3ではレシピを先に保存する必要はありません。実行しても元のレシピは変わりません。設定を繰り返し使う場合は、レシピを別途保存してください。
+
+更新前の候補画像は自動では変わりません。保存済みのモデルと比べるときは、プロンプト・Seed・生成設定をそろえて候補画像を作り直してください。モデルを保存し直す必要はありません。
+
+以下は設定画面の例です。マージの結果は実際に生成した画像で確認してください。
 
 ![Merge Studioでモデルと計算方法を選ぶ画面](images/merge-dark-ja.jpg)
 
 ### 6. 目的に合うガイドを開く
 
 - [プロンプト・生成過程・部位レビュー・再生成](CREATIVE_WORKFLOWS.md)
+- [会話で1枚作る・別の端末から開く・外部AIをつなぐ](ASSISTANT_MCP_LAN.md)
 - [完成画像のチェックと保存の扱い](IMAGE_CHECK.md)
 - [画像・動画・音声の管理](MEDIA_LIBRARY.md)
 - [動画の作成](VIDEO_STUDIO.md)
@@ -83,21 +121,51 @@ Open Settings → Appearance and choose Light, Dark or System. The theme changes
 
 The screenshot shows a saved generation restored from history. History retains the Seed and settings, but pixel-identical output across execution environments is not guaranteed. See [Creative workflows](CREATIVE_WORKFLOWS.md) for comparisons and saved intermediate states.
 
+#### Smooth color after generation
+
+Choose **Open generation settings → Color smoothing**, turn on **Apply after generation** (off by default), and select Weak, Medium or Strong. To compare both versions of the same image, enable **Save images before and after enhancement** before generating. Select the finished image in Media to compare. Leave comparison saving off to keep only the finished image.
+
 ### 3. Choose media in Library
 
 Open Media to browse images, video and audio. Select an image card to see its preview and settings. Ctrl+click selects multiple items for organization or comparison. Video and audio play from their detail players.
 
 ![Filtered Library images and the selected image details](images/media-library-dark-ja.jpg)
 
-Detect and select body parts and same-part comparison show detection candidates for your inspection, not anatomical correctness or ownership judgments. See [Creative workflows](CREATIVE_WORKFLOWS.md) for their optional models and operations.
+Detect and select body parts and same-part comparison show detection candidates for your inspection, not anatomical correctness or ownership judgments. See [Creative workflows](CREATIVE_WORKFLOWS.md) for the controls.
+
+#### Find a Hugging Face model and use it
+
+1. Open **Media → Models → Search Hugging Face**. Enter a model name or paste a repository or file URL, then select **Search**.
+2. Open the model card and choose a file. **Owned 1 / 4** means you have one of the four eligible files. Asteria checks FP8 and INT8 files separately.
+3. If you don't have the file, check the destination and select **Download**. You can use an existing copy directly. Choose **Use in txt2img** for a checkpoint or **Add LoRA to generation** for a LoRA.
+
+For restricted files, request access from the publisher if needed and save a read token under **Settings → Integrations → Hugging Face access token**.
+
+#### Find a Civitai model and use it
+
+1. Open **Media → Models → Search Civitai** and choose the resource type. For names and tags, choose a **Search site** (Civitai.com by default). Civitai Red uses the same API key. Alternatively, paste a model URL and select **Search** to use the site and version in the link.
+2. Select a card, then check the version and file in its details. **Owned** means a matching file is already on your PC, including renamed files in registered external folders. For a file you do not own, check the displayed destination and select **Download**.
+3. For a checkpoint, check the model profile and select **Use in txt2img**. For a LoRA, select **Add LoRA to generation**. Look for the colored border and the **Selected for generation** or **Applied** label. Downloading or selecting a file does not start generation.
+4. Insert an embedding into the positive or negative prompt, select **Use this VAE**, or choose a detection method and select **Use in ADetailer**. Detector ZIPs install only the model files; if there are several, choose **File to use**.
+5. Select **Use in ControlNet**, then choose a reference image under **Open generation settings → ControlNet**. For an upscaler, select **Use in Hires.fix** to enable Hires.fix. Adjust the scale in the **Hires.fix** section before generating.
+
+For an owned file, **Import model info only** retrieves the available thumbnail, description and trigger words without downloading the weights again. Public catalog searches do not require an API key. If a download requires your account, open **Settings → Integrations → Civitai API key**, select **Save key**, then return to **Media** to download. The **Open Civitai key settings** link below Download takes you to the same setting. For help creating a key, see **Set up a Civitai API key** in Help.
 
 ### 4. Edit a selected region
 
-Select an image in Media Library, click Open in Image Edit, and draw a mask over the area to change. With optional SAM available, you can also use a real mask from Detect and select body parts. Inspect the colored region, refine it with the brush or eraser, use Save mask, then send it to Generate. The original image is not directly overwritten.
+Select an image in Media Library, click Open in Image Edit, and draw a mask over the area to change. In Mask choose a part such as Face, select a box, create the mask and add it to the editor mask. Existing strokes are preserved. Inspect the colored region, refine it with the brush or eraser, use Save mask, then send it to Generate. The original image is not directly overwritten.
 
 ![Image Edit with a real mask and the handoff to Generate](images/image-edit-mask-dark-ja.jpg)
 
 The screenshot shows **Inpaint mask** selected. Use **Redraw the masked area** to identify the task, then inspect the region before sending it to Generate.
+
+#### Remove a background
+
+Open an image in **Image Edit → Source → Remove background**. On first use, review the terms and choose **Download BEN3**. Select **Preview cutout** to inspect the edges. If fine strands are missing, try **Preserve outlines and fine hair**; for a fringe of the old background color, try **Reduce background color on edges**. Preview again, then choose **Save transparent PNG** for a separate image or **Use subject as mask** for an editing mask. Neither replaces the source image.
+
+#### Smooth color inside a mask
+
+In Image Edit, paint the fabric or other area under **Mask**. Open **Source → Color smoothing**, choose **Painted mask only** and a strength, and select **Preview correction**. Use **Show original for comparison**, then **Save corrected PNG as a copy**. Select **Entire image** instead to apply the correction without a mask.
 
 ### 5. Continue to training or Merge
 
@@ -105,15 +173,23 @@ Prepare images and captions in LoRA Training, inspect the configuration, then ex
 
 ![LoRA Training inputs and previously saved run history](images/lora-training-dark-ja.jpg)
 
-In Merge, use the navigation at the top to move through Models & method → Advanced Recipe → Candidate Studio → Save recipe. Filter models by model or folder name, review the settings, then save the recipe. At normal desktop widths, Run merge stays at the top right while you scroll the settings or history. With unsaved changes, the action runs the last saved recipe. Use Save changes first if you want those changes included.
+#### Merge models
 
-Judge the result using generated images and comparisons. The screenshot shows configuration, not evidence of merge quality.
+In **Merge**, search by model or folder name and select the models to combine.
+
+- **Compare SDXL blends before saving:** In **Candidate Studio → Comparison axes**, choose the setting and values to compare, then select **Generate pre-check XYZ**.
+- **Save a model:** Review the method, ratio and output name, then choose **Run merge**. In V1.2.3 you do not need to save a recipe first. Running a merge leaves the original recipe unchanged. Save the recipe separately to reuse your settings later.
+
+Updating Asteria does not change earlier previews. To compare them with a saved model, generate new previews using the same prompt, seed and generation settings. You don't need to save the model again.
+
+The screenshot shows the settings. Judge the merge by the images you generate.
 
 ![Merge Studio model selection and calculation settings](images/merge-dark-ja.jpg)
 
 ### 6. Continue with the relevant guide
 
 - [Prompts, generation stages, body parts and regeneration](CREATIVE_WORKFLOWS.md)
+- [Generate in a conversation, open Asteria on another device, or connect an external AI](ASSISTANT_MCP_LAN.md#english)
 - [Completed-image checks and saving](IMAGE_CHECK.md)
 - [Image, video and audio management](MEDIA_LIBRARY.md)
 - [Video creation](VIDEO_STUDIO.md)

@@ -9,6 +9,7 @@ from typing import Literal, NoReturn
 
 from app.services.model_dependencies import ModelDependencyRepository
 from app.services.model_dependencies import ModelDependencyInstaller
+from app.services.external_model_libraries import ExternalModelLibraryRepository
 from app.services.model_selections import ModelSelectionRepository
 from app.services.model_fingerprints import ModelFingerprintService
 from app.services.initial_data import InitialDataMaterializer
@@ -365,7 +366,8 @@ class PortableSetupRuntime:
             managed_artifact_service=self.artifact_service,
         )
         self.model_selections = ModelSelectionRepository(
-            self.app_root / "data" / "model-selections.json"
+            self.app_root / "data" / "model-selections.json",
+            external_libraries=ExternalModelLibraryRepository(self.app_root / "data" / "config" / "external-model-libraries.json"),
         )
         self.accepted_starter_licenses = frozenset(accepted_starter_licenses)
         self.initial_data = InitialDataMaterializer(

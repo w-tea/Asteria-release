@@ -10,7 +10,9 @@ from pydantic import BaseModel, Field
 from PIL import Image, UnidentifiedImageError
 from PIL.PngImagePlugin import PngInfo
 
+from app.api.integration_image_source import integration_image_source
 from app.core.config import AppConfig
+from app.schemas.action_contracts import MediaSourceTarget
 from app.services.external_settings import (
     ExternalIntegrationSettings,
     ExternalIntegrationSettingsRepository,
@@ -18,6 +20,8 @@ from app.services.external_settings import (
 )
 from app.services.history import HistoryRepository
 from app.services.artifact_lifecycle import artifact_write_operation
+from app.services.library_image_source import resolve_library_integration_image
+from app.services.media_artifacts import MediaArtifactAccessError
 from app.services.metadata import MetadataWriter
 from app.services.operation_coordinator import OperationCoordinator
 from app.services.operation_executor import (
@@ -31,7 +35,6 @@ from app.services.topaz import TopazError, TopazSettings, process_topaz_image
 from app.services.user_settings import UserSettingsRepository, resolve_output_root
 from app.services.api_errors import (
     EXTERNAL_SETTINGS_SAVE_FAILED,
-    INVALID_OUTPUT_IMAGE,
     OUTPUT_IMAGE_NOT_FOUND,
     OUTPUT_IMAGE_UNREADABLE,
     TOPAZ_PROCESS_FAILED,
@@ -91,19 +94,15 @@ class TopazOperationExecutor:
 
     def execute(self, context: OperationExecutionContext) -> OperationExecutionResult:
         request = TopazProcessRequest.model_validate(context.request_snapshot["request"])
+        selected = context.request_snapshot.get("library_target")
         try:
             current_output_root = _output_dir().resolve()
-            input_path = _output_path(
-                request.filename,
-                request.generation_id,
-                output_dir=current_output_root,
-            )
-            output_root = _registered_output_root(
-                input_path,
-                request.generation_id,
-                current_output_root,
-            )
-            output_directory = input_path.parent.resolve()
+            if selected is None:
+                input_path = _output_path(request.filename, request.generation_id, output_dir=current_output_root)
+            else:
+                target = MediaSourceTarget.model_validate(selected)
+                input_path = resolve_library_integration_image(_data_dir(), target)
+            output_directory = input_path.parent if current_output_root in input_path.parents else current_output_root
             estimate = 64 * 1024 * 1024
             with disk_reservations.reserve(
                 output_directory,
@@ -113,18 +112,22 @@ class TopazOperationExecutor:
                 result = _execute_topaz_process(
                     request,
                     input_path=input_path,
-                    output_root=output_root,
+                    output_root=current_output_root,
                     output_directory=output_directory,
                 )
         except DiskReservationError as exc:
             raise OperationExecutionError("disk_space_insufficient", retryable=True) from exc
+        except MediaArtifactAccessError as exc:
+            raise OperationExecutionError(exc.code, retryable=True) from exc
         except HTTPException as exc:
-            _topaz_operation_errors[context.operation.operation_id] = exc
+            if selected is None:
+                _topaz_operation_errors[context.operation.operation_id] = exc
             detail = exc.detail if isinstance(exc.detail, dict) else {}
             code = detail.get("code") if isinstance(detail.get("code"), str) else "topaz_process_failed"
             raise OperationExecutionError(code, retryable=True) from exc
         result.operation_id = context.operation.operation_id
-        _topaz_operation_results[context.operation.operation_id] = result
+        if selected is None:
+            _topaz_operation_results[context.operation.operation_id] = result
         artifact_ref = (
             f"history:{request.generation_id}"
             if request.generation_id is not None
@@ -133,10 +136,16 @@ class TopazOperationExecutor:
         warning_codes = (TOPAZ_HISTORY_REGISTRATION_FAILED,) if (
             TOPAZ_HISTORY_REGISTRATION_FAILED in result.warnings
         ) else (("topaz_completed_with_warnings",) if result.warnings else ())
-        return OperationExecutionResult(
-            artifact_refs=(artifact_ref,),
-            warning_codes=warning_codes,
-        )
+        refs = (artifact_ref,)
+        if selected is not None and TOPAZ_HISTORY_REGISTRATION_FAILED not in warning_codes:
+            item = _history_repository().get(request.generation_id)
+            artifact_id = next((a["artifact_id"] for a in (item or {}).get("artifacts", [])
+                                if a["kind"] == "image" and _paths_match(a["path"], result.output_path)), None)
+            if artifact_id is not None:
+                refs += (artifact_id,)
+            else:
+                warning_codes = (*warning_codes, TOPAZ_HISTORY_REGISTRATION_FAILED)
+        return OperationExecutionResult(artifact_refs=refs, warning_codes=warning_codes)
 
 
 def _topaz_operation_coordinator() -> OperationCoordinator:
@@ -209,33 +218,11 @@ def _artifact_path(path: Path) -> str:
         return str(path)
 
 
-def _path_exists_safely(path: Path) -> bool:
-    try:
-        return path.exists()
-    except _PATH_ACCESS_ERRORS:
-        return False
-
-
 def _path_is_file_safely(path: Path) -> bool:
     try:
         return path.is_file()
     except _PATH_ACCESS_ERRORS:
         return False
-
-
-def _first_safe_output_match(output_dir: Path, filename: str) -> Path | None:
-    try:
-        matches = list(output_dir.rglob(Path(filename).name))
-    except _PATH_ACCESS_ERRORS:
-        return None
-    for match in matches:
-        try:
-            candidate = match.resolve()
-        except _PATH_ACCESS_ERRORS:
-            continue
-        if _path_exists_safely(candidate) and _path_is_file_safely(candidate):
-            return candidate
-    return None
 
 
 def _history_repository() -> HistoryRepository:
@@ -332,10 +319,6 @@ def _register_topaz_success(
 ) -> None:
     def register(item: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         settings = dict(item.get("settings") or {})
-        if output_root is not None:
-            settings["output_root"] = str(output_root)
-        if output_directory is not None:
-            settings["output_directory"] = str(output_directory)
         derived = _topaz_derived_output(
             item,
             source_path=source_path,
@@ -343,6 +326,10 @@ def _register_topaz_success(
             metadata_path=metadata_path,
             output_artifact=output_artifact,
         )
+        if output_root is not None:
+            derived["output_root"] = str(output_root)
+        if output_directory is not None:
+            derived["output_directory"] = str(output_directory)
         current_derived = settings.get("derived_outputs")
         derived_outputs = (
             [entry for entry in current_derived if isinstance(entry, dict)]
@@ -446,66 +433,10 @@ def _output_path(
     output_dir: Path | None = None,
 ) -> Path:
     try:
-        output_dir = Path(output_dir).resolve() if output_dir is not None else _output_dir().resolve()
-        if Path(filename).is_absolute():
-            path = Path(filename).resolve()
-        else:
-            path = (output_dir / Path(filename)).resolve()
+        root = output_dir if output_dir is not None else _output_dir()
     except _PATH_ACCESS_ERRORS as exc:
         raise HTTPException(status_code=404, detail={"code": OUTPUT_IMAGE_NOT_FOUND}) from exc
-    if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
-        raise HTTPException(status_code=400, detail={"code": INVALID_OUTPUT_IMAGE})
-    if output_dir not in path.parents and path != output_dir:
-        if generation_id is None:
-            raise HTTPException(status_code=400, detail={"code": INVALID_OUTPUT_IMAGE})
-        item = _history_repository().get(generation_id)
-        referenced = False
-        if item:
-            for output_path in item["output_paths"]:
-                try:
-                    if Path(output_path).resolve() == path:
-                        referenced = True
-                        break
-                except _PATH_ACCESS_ERRORS:
-                    continue
-        if not referenced:
-            raise HTTPException(status_code=400, detail={"code": INVALID_OUTPUT_IMAGE})
-    if not _path_exists_safely(path):
-        match = _first_safe_output_match(output_dir, filename)
-        if match is not None:
-            path = match
-    if not _path_exists_safely(path) or not _path_is_file_safely(path):
-        raise HTTPException(status_code=404, detail={"code": OUTPUT_IMAGE_NOT_FOUND})
-    return path
-
-
-def _registered_output_root(
-    path: Path,
-    generation_id: int | None,
-    current_output_root: Path,
-) -> Path:
-    # `_output_path` and the operation snapshot already resolved these values.
-    # Avoid resolving the artifact again after validation: registered media may
-    # become temporarily unresolvable while still remaining readable by path.
-    resolved_path = path
-    current = current_output_root
-    if resolved_path == current or current in resolved_path.parents:
-        return current
-    if generation_id is not None:
-        item = _history_repository().get(generation_id)
-        settings = item.get("settings") if isinstance(item, dict) else None
-        if isinstance(settings, dict):
-            for key in ("output_root", "output_directory"):
-                value = settings.get(key)
-                if not isinstance(value, str) or not value.strip():
-                    continue
-                try:
-                    candidate = Path(value).resolve()
-                except _PATH_ACCESS_ERRORS:
-                    continue
-                if resolved_path == candidate or candidate in resolved_path.parents:
-                    return candidate
-    return resolved_path.parent
+    return integration_image_source(filename, root, _data_dir() / "asteria.db", generation_id)
 
 
 def _write_topaz_sidecar(

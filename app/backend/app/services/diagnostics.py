@@ -110,27 +110,14 @@ class DiagnosticsService:
         runtime = resources["runtime"]
         operations = resources["operations"]
         admission = resources["admission"]
-        issue_codes: list[str] = []
-        readiness = "ready"
-
-        if runtime["running"] is False:
-            readiness = "action_required"
-            issue_codes.append("runtime_unavailable")
-        elif runtime["healthy"] is False:
-            readiness = "degraded"
-            issue_codes.append("runtime_unhealthy")
-        if runtime["running"] is True and runtime["owned"] is not True:
-            readiness = "action_required"
-            issue_codes.append("runtime_ownership_unverified")
-        if admission["cleanup_pending"]:
-            readiness = "action_required"
-            issue_codes.append("runtime_cleanup_pending")
-
+        readiness = self._status_from_resources(resources)
         active_count = int(operations["active_count"])
         restart_reason = None
         if active_count:
             restart_reason = "runtime_recovery_active_operations"
-        elif runtime["running"] is not True:
+        elif runtime["running"] is None:
+            restart_reason = "runtime_status_unknown"
+        elif runtime["running"] is False:
             restart_reason = "runtime_unavailable"
         elif runtime["owned"] is not True:
             restart_reason = "runtime_ownership_unverified"
@@ -138,8 +125,8 @@ class DiagnosticsService:
         return {
             "schema_version": 1,
             "generated_at": self._now().isoformat(),
-            "readiness": readiness,
-            "issue_codes": issue_codes,
+            "readiness": readiness["state"],
+            "issue_codes": readiness["issue_codes"],
             "summary": {
                 "runtime_running": runtime["running"],
                 "runtime_healthy": runtime["healthy"],
@@ -282,6 +269,9 @@ class DiagnosticsService:
         if runtime["running"] is False:
             readiness = "action_required"
             issues.append("runtime_unavailable")
+        elif runtime["running"] is None or runtime["healthy"] is None:
+            readiness = "degraded"
+            issues.append("runtime_status_unknown")
         elif runtime["healthy"] is False:
             readiness = "degraded"
             issues.append("runtime_unhealthy")

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import os
 import threading
-from dataclasses import replace
+from _thread import LockType
+from contextlib import nullcontext
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from app.core.config import AppConfig
@@ -14,10 +16,19 @@ from app.services.external_model_libraries import (
 from app.services.model_library import ModelLibrary, ModelLibraryScanner
 from app.services.model_library import ModelLibraryItem
 from app.services.model_fingerprints import ModelFingerprintService
+from app.services.civitai_supplements import apply_supplements
 
 
-_cache_lock = threading.RLock()
-_libraries: dict[tuple[str, str, str], ModelLibrary] = {}
+@dataclass
+class _CatalogEntry:
+    library: ModelLibrary | None = None
+    started: int = 0
+    published: int = 0
+    first_load: LockType = field(default_factory=threading.Lock)
+
+
+_cache_lock = threading.Lock()
+_libraries: dict[tuple[str, str, str], _CatalogEntry] = {}
 
 
 def _cache_key(model_root: Path, config: AppConfig) -> tuple[str, str, str]:
@@ -33,14 +44,7 @@ def get_model_library(
     *,
     config: AppConfig | None = None,
 ) -> ModelLibrary:
-    active_config = config or AppConfig()
-    key = _cache_key(model_root, active_config)
-    with _cache_lock:
-        library = _libraries.get(key)
-        if library is None:
-            library = _scan_model_libraries(model_root, config=active_config)
-            _libraries[key] = library
-        return library
+    return _load_catalog(model_root, config or AppConfig(), refresh=False)
 
 
 def refresh_model_library(
@@ -48,11 +52,37 @@ def refresh_model_library(
     *,
     config: AppConfig | None = None,
 ) -> ModelLibrary:
-    active_config = config or AppConfig()
-    library = _scan_model_libraries(model_root, config=active_config)
-    with _cache_lock:
-        _libraries[_cache_key(model_root, active_config)] = library
-    return library
+    return _load_catalog(model_root, config or AppConfig(), refresh=True)
+
+
+def _load_catalog(model_root: Path, config: AppConfig, *, refresh: bool) -> ModelLibrary:
+    key = _cache_key(model_root, config)
+    while True:
+        with _cache_lock:
+            entry = _libraries.get(key)
+            if entry is None:
+                entry = _libraries[key] = _CatalogEntry()
+            if not refresh and entry.library is not None:
+                return entry.library
+        # Coalesce cold reads for this key only. A requested refresh can overtake them.
+        with nullcontext() if refresh else entry.first_load:
+            with _cache_lock:
+                if _libraries.get(key) is not entry:
+                    continue
+                if not refresh and entry.library is not None:
+                    return entry.library
+                entry.started += 1
+                ticket = entry.started
+            library = _scan_model_libraries(model_root, config=config)
+            with _cache_lock:
+                if _libraries.get(key) is entry:
+                    if ticket < entry.published and entry.library is not None:
+                        return entry.library
+                    entry.library, entry.published = library, ticket
+                    return library
+        # Invalidation detached this entire entry while scanning. Read the new
+        # view once available instead of returning or republishing the old one.
+        refresh = False
 
 
 def clear_model_library_cache() -> None:
@@ -109,7 +139,7 @@ def _scan_model_libraries(
     try:
         external = service.scan()
     except ExternalModelLibraryError:
-        return ModelLibrary(items=local_items, link_health=local.link_health, aliases=aliases)
+        return ModelLibrary(items=apply_supplements(config.data_dir, local_items), link_health=local.link_health, aliases=aliases)
     external_items = [
         ModelLibraryItem(
             type=item.model_type,
@@ -132,4 +162,4 @@ def _scan_model_libraries(
     ]
     items = [*local_items, *external_items]
     items.sort(key=lambda item: (item.type, item.name.casefold(), str(item.relative_path).casefold()))
-    return ModelLibrary(items=items, link_health=local.link_health, aliases=aliases)
+    return ModelLibrary(items=apply_supplements(config.data_dir, items), link_health=local.link_health, aliases=aliases)

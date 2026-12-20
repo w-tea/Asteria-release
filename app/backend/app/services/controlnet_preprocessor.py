@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import importlib
 from pathlib import Path
-import os
 from typing import Any
 from uuid import uuid4
 
@@ -13,6 +12,10 @@ np: Any = None
 
 
 class ControlNetPreprocessorError(Exception):
+    pass
+
+
+class PoseDetectorUnavailable(ControlNetPreprocessorError):
     pass
 
 
@@ -27,10 +30,6 @@ COMFY_CONTROLNET_PREPROCESSOR_NODES = {
     "normal": "BAE-NormalMapPreprocessor",
     "openpose": "DWPreprocessor",
 }
-OPENPOSE_DEPENDENCY_FILES = (
-    Path("preprocessors/openpose/yolox_l.onnx"),
-    Path("preprocessors/openpose/dw-ll_ucoco_384.onnx"),
-)
 
 
 def preprocess_control_image(image_path: Path, preprocessor: str, output_dir: Path) -> Path:
@@ -41,6 +40,10 @@ def preprocess_control_image(image_path: Path, preprocessor: str, output_dir: Pa
         raise ControlNetPreprocessorError(f"ControlNet preprocessor is not implemented: {preprocessor}")
     if not _path_exists(image_path) or not _path_is_file(image_path):
         raise ControlNetPreprocessorError(f"Control image not found: {image_path}")
+    if mode == "openpose":
+        raise PoseDetectorUnavailable(
+            "Pose detection requires DWPreprocessor. To use a prepared pose map, set the preprocessor to none."
+        )
 
     try:
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -62,8 +65,6 @@ def preprocess_control_image(image_path: Path, preprocessor: str, output_dir: Pa
         processed = _softedge(image)
     elif mode == "normal":
         processed = _normal(image)
-    elif mode == "openpose":
-        processed = _openpose(image)
     else:
         processed = image
 
@@ -158,44 +159,3 @@ def _normal(image: np.ndarray) -> np.ndarray:
     norm = np.linalg.norm(normal, axis=2, keepdims=True)
     normal = normal / np.maximum(norm, 1e-6)
     return ((normal + 1.0) * 127.5).clip(0, 255).astype(np.uint8)
-
-
-def _openpose(image: np.ndarray) -> np.ndarray:
-    missing = [path for path in _openpose_dependency_paths() if not _path_exists(path)]
-    if missing:
-        return _openpose_fallback_skeleton(image)
-    return _openpose_fallback_skeleton(image)
-
-
-def _openpose_fallback_skeleton(image: np.ndarray) -> np.ndarray:
-    height, width = image.shape[:2]
-    canvas = np.zeros((height, width, 3), dtype=np.uint8)
-    cx = width // 2
-    head_radius = max(2, min(width, height) // 10)
-    head = (cx, max(head_radius + 1, height // 5))
-    neck = (cx, height // 3)
-    hips = (cx, (height * 2) // 3)
-    left_shoulder = (max(0, cx - width // 5), height // 3)
-    right_shoulder = (min(width - 1, cx + width // 5), height // 3)
-    left_hand = (max(0, cx - width // 3), height // 2)
-    right_hand = (min(width - 1, cx + width // 3), height // 2)
-    left_foot = (max(0, cx - width // 5), height - 2)
-    right_foot = (min(width - 1, cx + width // 5), height - 2)
-    cv2.circle(canvas, head, head_radius, (255, 255, 255), 1)
-    for start, end, color in [
-        (head, neck, (255, 0, 0)),
-        (neck, hips, (0, 255, 0)),
-        (neck, left_shoulder, (0, 0, 255)),
-        (neck, right_shoulder, (0, 0, 255)),
-        (left_shoulder, left_hand, (255, 255, 0)),
-        (right_shoulder, right_hand, (255, 255, 0)),
-        (hips, left_foot, (255, 0, 255)),
-        (hips, right_foot, (255, 0, 255)),
-    ]:
-        cv2.line(canvas, start, end, color, 1)
-    return canvas
-
-
-def _openpose_dependency_paths() -> list[Path]:
-    model_root = Path(os.environ.get("ASTERIA_MODEL_DIR", Path(__file__).resolve().parents[3] / "models"))
-    return [model_root / relative_path for relative_path in OPENPOSE_DEPENDENCY_FILES]

@@ -123,9 +123,11 @@ SDXLでは対応するControlNet、Animaでは対応するLLLiteと制御画像�
 
 ![二画像の胴体候補を横並びにした部位比較。各列で候補を選び、共通の拡大率で確認できます](images/body-parts-comparison-dark-ja.jpg)
 
-SAMが利用できる場合は「選択部位をマスク化」を押し、色付きの実マスクを確認して「マスクを画像編集へ」を使います。矩形だけの候補をマスクとして転送することはありません。Image Editのブラシ・消しゴムで修正し、既存の「マスクを保存」から生成へ進んでください。未保存の手動マスクがある場合は先に保存します。元画像は上書きしません。
+SAMが利用できる場合は「選択部位をマスク化」を押し、色付きの実マスクを確認して「マスクを画像編集へ」を使います。矩形だけの候補をマスクとして転送することはありません。Image Editのブラシ・消しゴムで修正し、既存の「マスクを保存」から生成へ進んでください。元画像は上書きしません。
 
-検出とマスク作成は任意導入で、利用者が操作したときだけCPUで実行します。モデルがなければ対応ボタンが無効になりますが、手動編集は使えます。[Grounding DINO tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny/tree/a2bb814dd30d776dcf7e30523b00659f4f141c71)のモデル・設定・tokenizerをモデル保存先の`body_review/grounding-dino-tiny/`へ、[SAM ViT-B](https://github.com/facebookresearch/segment-anything#model-checkpoints)を`sams/sam_vit_b_01ec64.pth`へ配置してください。AsteriaのPython環境にはTransformersとsegment-anythingも必要です。両モデルはApache-2.0ですが、提供元の利用条件も確認してください。モデルの自動取得は行いません。
+画像編集の「マスク」では「人物全体」「顔」「手」「脚」「足先」から探す部位を選べます。画像を開くだけでは何も検出しません。枠を選んで「選択部位をマスク化」を押し、色付きの範囲を確認して「編集マスクに追加」を押してください。手描きとの併用や「戻す」もできます。検出とマスク作成に使うモデルは標準セットアップで取得し、処理はPC上で行います。
+
+![左の人物の顔だけを選んだ例。水色の部分がマスクに追加される範囲で、右の人物には適用されません。](images/editor-part-mask-face-dark-ja.png)
 
 ### 再生成条件の差を調べる
 
@@ -241,7 +243,9 @@ For the same part across multiple images, select 2–32 Media Library images usi
 
 When SAM is available, create a mask and inspect its colored area before sending it to Image Edit. Rectangles are never presented as segmentation masks. Refine the real mask with the existing brush/eraser, save it, then continue through Generate. Save an unsaved manual mask before opening another review. Original images are not overwritten.
 
-Detection and masking are optional, CPU-only and explicitly invoked; they do not run after each generation. Missing models disable only their respective operations, not manual editing. Put the pinned [Grounding DINO tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny/tree/a2bb814dd30d776dcf7e30523b00659f4f141c71) model/config/tokenizer files in `body_review/grounding-dino-tiny/` under model storage, and the official [SAM ViT-B](https://github.com/facebookresearch/segment-anything#model-checkpoints) checkpoint in `sams/sam_vit_b_01ec64.pth`. Asteria's Python environment also needs Transformers and segment-anything. Both models declare Apache-2.0; check their provider terms. Models are not downloaded automatically.
+In Image Edit → Mask, choose Whole person, Face, Hand, Leg, or Foot. Opening an image does not run detection. Select a box, create and inspect its mask, then choose Add to editor mask. This keeps existing strokes and can be undone. Standard setup installs the models; inference runs locally on the CPU.
+
+![Only the selected face on the left is highlighted. The boxes on the right and by the ear are unselected candidates.](images/editor-part-mask-face-dark-ja.png)
 
 ### Inspect recorded regeneration differences
 

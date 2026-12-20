@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
 from PIL import Image, ImageFilter, ImageOps, UnidentifiedImageError
@@ -177,8 +178,10 @@ def validate_only_masked_inputs(
             canonical_source = ImageOps.exif_transpose(source_image).convert("RGB")
     except (OSError, UnidentifiedImageError, ValueError):
         raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_SOURCE_UNAVAILABLE) from None
-    if alignment < 1 or min(source_size) < alignment:
+    if alignment < 1:
         raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_GEOMETRY_INVALID)
+    if min(source_size) < alignment:
+        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_SOURCE_TOO_SMALL)
     try:
         with Image.open(mask) as mask_image:
             mask_image.load()
@@ -196,7 +199,7 @@ def validate_only_masked_inputs(
         canonical_source.height // alignment * alignment,
     )
     if min(effective_size) < alignment:
-        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_GEOMETRY_INVALID)
+        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_SOURCE_TOO_SMALL)
     if canonical_source.size != effective_size:
         canonical_source = canonical_source.resize(effective_size, Image.Resampling.LANCZOS)
         positive_mask = positive_mask.resize(effective_size, Image.Resampling.NEAREST)
@@ -309,14 +312,14 @@ def compose_only_masked_output(
     crop_rect: object,
 ) -> None:
     if not isinstance(crop_rect, dict):
-        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_GEOMETRY_INVALID)
+        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_COMPOSITE_BOUNDS_INVALID)
     try:
         left = int(crop_rect["x"])
         top = int(crop_rect["y"])
         width = int(crop_rect["width"])
         height = int(crop_rect["height"])
-    except (KeyError, TypeError, ValueError):
-        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_GEOMETRY_INVALID) from None
+    except (KeyError, TypeError, ValueError, OverflowError):
+        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_COMPOSITE_BOUNDS_INVALID) from None
     try:
         with Image.open(canonical_source_path).convert("RGB") as canonical_source, Image.open(
             positive_mask_crop_path
@@ -330,15 +333,26 @@ def compose_only_masked_output(
                 or top + height > canonical_source.height
                 or positive_mask.size != (width, height)
             ):
-                raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_GEOMETRY_INVALID)
+                raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_COMPOSITE_BOUNDS_INVALID)
             if generated.size != (width, height):
                 generated = generated.resize((width, height), Image.Resampling.LANCZOS)
             source_crop = canonical_source.crop((left, top, left + width, top + height))
             composited_crop = Image.composite(generated, source_crop, positive_mask)
             final = canonical_source.copy()
             final.paste(composited_crop, (left, top))
-            final.save(output_path, format="PNG")
+            # Keep the only uncomposited output until the new PNG is fully written.
+            output = Path(output_path)
+            temporary: Path | None = None
+            try:
+                with NamedTemporaryFile(dir=output.parent, prefix=".inpaint-", suffix=".tmp", delete=False) as stream:
+                    temporary = Path(stream.name)
+                    final.save(stream, format="PNG")
+                temporary.replace(output)
+                temporary = None
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
     except InpaintRegionError:
         raise
     except (OSError, UnidentifiedImageError, ValueError):
-        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_GEOMETRY_INVALID) from None
+        raise InpaintRegionError(api_errors.INPAINT_ONLY_MASKED_COMPOSITE_IO_FAILED) from None

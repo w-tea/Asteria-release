@@ -1,4 +1,4 @@
-# Asteria V1.2.2.2 Windows Portable
+# Asteria V1.2.3 Windows Portable
 
 [日本語](#日本語) | [English](#english)
 
@@ -27,7 +27,38 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、
 3. [画面付きクイックスタート](guides/QUICK_START.md)で、一枚の生成、画像の選択、マスク編集を試します。
 4. 普段は`Start-Asteria.cmd`で起動し、終了時は`Stop-Asteria.cmd`を使います。[起動・停止・修復の説明](#起動方法)も確認してください。
 
-> 描写位置を指定する配置機能はV1.2.0から利用できません。通常の生成と項目別のプロンプト入力は引き続き使えます。過去の配置付き設定を再利用すると、文章は対応する欄へ戻ります。位置は引き継がず、元の履歴や画像は変更しません。
+> 描写位置を指定する配置機能はV1.2.0から利用できません。通常の生成と、ポジティブプロンプトをベース・キャラクター・詳細に分ける項目別入力は引き続き使えます。過去の配置付き設定を再利用すると、文章は対応する欄へ戻ります。位置は引き継がず、元の履歴や画像は変更しません。
+
+### V1.2.3の新機能と改善点
+
+- **Hugging Faceでモデルを探して使う：** 「メディア」→「モデル」でモデル名やURLを検索し、使うファイルを選べます。同じモデルでも、FP8版とINT8版は別々のファイルとして扱います。「所持済み 1 / 4」は、対象の4ファイルのうち1つが手元にあるという意味です。登録した外部フォルダーに同じファイルがあれば、名前を変えていてもダウンロードし直す必要はありません。[ファイルの選び方](guides/MODEL_LIBRARY.md#hugging-faceで探す)
+- **Civitaiでモデルを探して使う：** 「メディア」→「モデル」でCivitai.comまたはCivitai Redを選び、Checkpoint・LoRA・Embedding・VAE・ADetailerの検出モデル・ControlNet・アップスケーラーを検索できます。モデルのURLを貼ると検索先は自動で切り替わります。登録した外部フォルダーに同じファイルがあれば、名前を変えていても「所持済み」と表示されます。未所持ならダウンロードして生成に使えます。所持済みなら、モデル本体を取り直さず説明やサムネイルだけを取り込めます。取得にアカウントが必要な場合は、「設定」→「外部連携」に両サイト共通のAPIキーを登録します。[検索から生成まで](guides/QUICK_START.md#civitaiで探して生成に使う)
+- **背景を透明にする：** 「画像編集」→「入力画像」→「背景を透過」で被写体を切り抜きます。元画像を残して透過PNGを保存するほか、被写体の形を編集用マスクに使えます。[背景透過の手順](guides/QUICK_START.md#背景を透過する)
+- **肌や服の細かな色ムラを整える：** 同じ色に塗られた面の細かな色のばらつきをなじませます。生成時は自動適用のオン・オフと弱・中・強を選べます。画像編集では、服だけなどマスクで塗った範囲に適用できます。[生成時の設定](guides/QUICK_START.md#生成後に色ムラを整える)・[部分補正の手順](guides/QUICK_START.md#画像の一部だけ色ムラを整える)
+
+- **生成結果を見比べて調整する：** 服や背景の明暗を変えたいときはFreeU V2、CFGを上げて色が濃くなりすぎたときはAPG、拡大後の細部を描き直したいときはHiWaveを試せます。[人物作例で見る生成オプション6種](guides/GENERATION_ADJUSTMENTS.md)では、SAG・ReGA・SSGも含めて、同じSeedで何が変わったかとモデル別の注意点を紹介します。
+
+- **AIチャットで画像を作る：** 「青い花の水彩画を1枚」のように、PC上のAIやAPIで接続したAIに頼めます。画像の一部を塗って、その部分だけ描き直すように頼むこともできます。保存済みの動画や音楽も会話の中で開けます。
+- **ほかの端末から使う：** 同じネットワークにつながっている別のPCやスマートフォン、タブレットから、Asteriaの全機能を使えます。初回はQRコードか登録用URLでブラウザーを登録します。生成などの処理は、Asteriaを起動しているPCで実行します。
+- **普段のチャットから操作する：** MCP対応の外部AIクライアントを、自分のPCで起動したAsteriaにつなげます。MCP機能は本体に含まれます。共用サーバーへの登録や、自分でサーバーを開発する作業は不要です。Web版のチャットから使う場合だけ、認証付きの接続を別に用意します。
+
+AIチャットとMCPで頼めるのは、画像の生成・編集、動画・音楽の生成、保存済み作品の確認などです。LoRA学習やモデルマージは、PCまたはLANの通常画面から行います。マージでは、レシピを先に保存しなくても、画面の設定で「マージを実行」できます。
+
+最初の設定とそのまま使える依頼例は、[AIチャット・MCP・LAN接続の使い方](guides/ASSISTANT_MCP_LAN.md)を参照してください。
+
+### V1.2.3の主な不具合修正
+
+- **同じSeedでの画像生成：** SDXLで「Euler a」と「Automatic」を使うと、同じ設定でも初回と2回目以降で画像が変わることがありました。通常の画像生成とMerge XYZで、生成する順番によって各ステップのノイズ量が変わらないように修正しました。モデルを保存し直す必要はありません。
+- **Merge XYZの候補画像：** SDXLで同じSeed・同じ設定を使っても、モデルを保存してから生成すると候補画像と違う絵になることがありました。候補の生成時にも、プロンプト内の位置を表すCLIP-Lの重みにマージ結果を反映するよう修正しました。保存済みのモデルはそのまま使えます。更新前の候補を比較し直すには、「XYZ事前確認を生成」をもう一度押してください。
+- **Merge XYZの計算と保存：** 旧計算方式で候補を作るときも、モデルの保存時と同じ精度で計算します。SDXLで20個の層別重みを比較軸に指定した候補は、以前の履歴からもモデルとして保存できます。
+- **生成履歴・ZIP：** 画像の保存後に履歴への登録だけが失敗した場合は、再起動後に同じ履歴へ戻ります。再生成せずに、元の画像と設定のJSONをZIPに書き出せます。
+- **履歴からの設定復元：** 生成済みの画像がなくても、履歴のプロンプト・Seed・サイズを再利用できます。元のモデルが見つからない場合は、別の同名モデルに置き換えず、復元前の選択を保って知らせます。
+- **画像編集・ControlNet：** 別々のフォルダーから同じ名前の制御画像やマスクを読み込んでも、取り違えなくなりました。inpaintで元の画像に合成できなかった場合は、未合成の画像を完成品と区別します。
+- **Merge Studio：** Merge XYZに現在の生成設定や履歴を使ったときも、FreeU・SAGの指定を引き継ぎます。比較軸を変えると候補名も軸に合わせて変わり、自分で入力した名前はそのまま残ります。
+- **Media Library：** 501件以上をまとめて選んでも、評価やフォルダー移動の対象が途中で切れなくなりました。一部だけ失敗したときは、どこまで反映されたかを確認できます。
+- **LoRA学習：** 学習が終わった直後に停止を押しても、完了した履歴が「中止」に変わることはありません。データセットのキャプションを保存しても、編集中の書き出し設定は残ります。
+- **動画・音楽：** Libraryの「Videoで使う」で選んだ画像を正しく渡します。音楽を履歴から再生成したときは、手動で選んだモデルや、0に設定した値を引き継ぎます。
+- **Discord：** `/generate` で別のモデルを選んでも、公開時の既定モデルが使われる問題を修正しました。添付用のPNGを作る際に、パレット画像の色や透明度が失われる問題も修正しました。
 
 ### V1.2.2.2の修正
 
@@ -47,7 +78,7 @@ Asteriaは、Windowsのローカル環境で画像・動画・音楽を作り、
 - 生成設定ではHiresなどの調整を先に表示し、工程画像などの保存設定は「保存・記録」から開けます。履歴は画像とプロンプトの冒頭を表示し、操作・全文・メモを展開して確認できます。
 - LoRAを使わないときの表示をコンパクトにし、結果情報には生成時に保存されたモデルと日時を表示します。記録のない値は推測して補いません。
 - Image Editはキャンバスを広く使える配置に変更し、道具と入力画像の切り替えを縦にまとめました。
-- Krea 2 TurboとMOSS-Image SFTの通常の画像生成とLoRA適用に対応します。専用モデルを追加すると、ControlNet欄からKrea 2の深度制御、MOSS-Imageの深度・色領域制御も使えます。[画像制御の手順](guides/NATIVE_IMAGE_CONTROL.md)を参照してください。新モデルでのHires、ADetailer、参照画像編集は今回の対応に含みません。
+- Krea 2 TurboとMOSS-Image SFTの通常の画像生成とLoRA適用に対応しました。専用モデルを追加すると、ControlNet欄からKrea 2の深度制御、MOSS-Imageの深度・色領域制御も使えます。[画像制御の手順](guides/NATIVE_IMAGE_CONTROL.md)を参照してください。新モデルでのHires、ADetailer、参照画像編集はV1.2.2時点の対応範囲には含まれていません。
 - 管理するComfyUIを固定0.43.0へ更新します。MOSSの軽量構成はINT8生成モデル・W4A8 encoder・small VAEを使います。必要メモリや処理時間は環境によって異なります。
 - SDXLのLoRA学習は、Asteriaの再起動後も正常終了を確認できれば、既存ファイルを上書きせずに結果を保存します。終了を確認できない場合や学習を中止した場合は、残っているファイルの場所を学習履歴で確認できます。
 - Anima 2.9B／3.8Bでも、対応する一部の層だけを調整するLoRAを変換せずに使えます。実際に世代間の変換が必要な場合は、対応する変換設定を使います。
@@ -115,7 +146,7 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 
 - **画像を作る・整える**: txt2img／img2imgで新規画像を作ったり、元画像を変換したりできます。Hires.fix、ControlNet、Detailer、Topaz Photo AI連携で仕上がりも調整できます。
 - **画像・動画・音声を管理する**: マスクや切り抜きで編集した結果をMedia Libraryに保存し、画像・動画・音声の再生、比較、評価、タグ付けまで続けて行えます。
-- **体の部位を見比べて編集する**: 「体の部位を検出・選択」で、任意モデルが検出した矩形候補を確認・修正・除外できます。SAMがある場合だけ実マスクを作り、既存の画像編集へ渡せます。複数画像の同じ部位も並べて確認できます。人体異常や人物所属を自動判定する機能ではありません。
+- **体の部位を見比べて編集する**: 「体の部位を検出・選択」で、選んだ部位の矩形候補を確認・修正・除外できます。SAMがある場合だけ実マスクを作り、既存の画像編集へ渡せます。複数画像の同じ部位も並べて確認できます。人体異常や人物所属を自動判定する機能ではありません。
 - **再生成の条件差を調べる**: 生成設定の復元・比較の「生成時の数値を比較」で、資産、実入力、Seed、記録されたsigmaや初期ノイズの指紋を比較できます。過去に保存していない値は「未記録」と表示します。同Seedでも完成画像の画素一致は保証しません。
 - **Video Studioで動画を仕上げる**: MiniMax H3のText、Image、First / Last Frame、Reference / Video Edit、Sequenceを使い分けられます。Sequenceでは各クリップを確認してから続行または連結するため、採用した部分を保ったまま完成させられます。
 - **Music Studioで曲を作る**: MiniMax-Music3でVocalまたはInstrumentalを選び、用途に合う新しい曲を生成できます。
@@ -136,8 +167,6 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 <details>
 <summary>V1.2.0と以前のバージョンの変更を開く</summary>
 
-利用者向けの変更を記載しています。dev版の対象範囲は「まず始める」の案内を確認してください。
-
 #### V1.2.0
 
 - 描写位置を指定する配置機能を対象から外しました。項目別入力は文章を整理する機能として残り、各欄の文章を指定した順に結合します。欄ごとに描写位置を指定する機能ではありません。
@@ -151,7 +180,7 @@ V1.2.0では、次の制作の流れをまとめて扱えます。
 - 「AIプロンプト作成」で場面の説明からプロンプト案を作れます。「保存プロンプト」ではよく使う文章を保存・追加でき、「AIで矛盾確認」では意味の食い違いの候補を調べられます。提案は確認してから適用し、入力文を勝手に書き換えません。
 - HiresやDetailerの前後の画像、生成過程の動画・GIF、生成途中の状態を任意で保存できます。対応する生成では、保存した途中状態から文章や条件を変えて別の候補を作れます。
 - Media Libraryで条件への一致やシリーズ内の変化を確認し、判定を訂正できます。生成設定の復元・比較では、保存した設定と現在のモデルの違いを確認して再利用できます。画像対応AIの判定には見逃しや誤判定があります。
-- 体の部位を検出・選択、SAMで作成したマスクの編集転送、2〜32画像の同種部位比較を追加しました。検出とマスク作成は利用者が実行したときだけ動き、必要なモデルは任意導入です。
+- 体の部位を検出・選択、SAMで作成したマスクの編集転送、2〜32画像の同種部位比較を追加しました。検出とマスク作成は利用者が実行したときだけ動き、モデルは標準セットアップで取得します。
 - 通常生成でも、実際に使ったsigma列、初期ノイズと入力latentの指紋、計算先を小さな記録として残します。生成設定の復元・比較で確認でき、未記録の過去値は推測しません。通常の生成計算は変えません。
 - LoRA学習用の画像とcaptionを点検し、学習後は服・背景・ポーズを変えた生成で効果を比べられます。AIの注釈候補は確認用であり、勝手にcaptionを変更したり学習を始めたりしません。
 - 生成時に語句の参照範囲を記録し、手直しして部分編集へ渡せます。範囲は正確な部位の輪郭ではありません。複数人のポーズは一つの制御画像として編集できますが、AnimaのLLLiteではポーズへの追従を保証しません。
@@ -402,7 +431,38 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 3. Use the illustrated [Quick start](guides/QUICK_START.md) to generate one image, select a result and edit a mask.
 4. Use `Start-Asteria.cmd` to start and `Stop-Asteria.cmd` to finish. See [starting, stopping and repairing](#starting-asteria) for details.
 
-> Spatial prompt placement is unavailable as of V1.2.0. You can still generate normally and use the sectioned prompt editor. Reusing older placement settings restores the text to the corresponding fields, without restoring positions or modifying the original history or images.
+> Spatial prompt placement is unavailable as of V1.2.0. You can still generate normally and split a positive prompt into base, character and detail sections. Reusing older placement settings restores the text to the corresponding fields, without restoring positions or modifying the original history or images.
+
+### New ways to use Asteria in V1.2.3
+
+- **Find and use Hugging Face models:** Search by model name or URL in **Media → Models** and choose the file you want. Asteria checks FP8 and INT8 files separately, even for the same model. **Owned 1 / 4** means you have one of four eligible files. You can reuse a matching file in a registered external folder even if you renamed it. [Choose a model file](guides/QUICK_START.md#find-a-hugging-face-model-and-use-it)
+- **Find and use Civitai models:** Open **Media → Models** to search Civitai.com or Civitai Red for checkpoints, LoRAs, embeddings, VAEs, ADetailer detectors, ControlNet models and upscalers. Pasting a model URL selects the site automatically. A matching file in a registered external folder shows as **Owned**, even if renamed. Download a missing file and select it for generation, or import just the available description, thumbnail and trigger words for a file you own. For account-required downloads, save one shared API key in **Settings → Integrations**. [From search to generation](guides/QUICK_START.md#find-a-civitai-model-and-use-it)
+- **Remove a background:** Open **Image Edit → Source → Remove background**. Save a transparent PNG without replacing the original, or use the subject as an editing mask. [Cutout steps](guides/QUICK_START.md#remove-a-background)
+- **Smooth small color variations:** Even out small shifts in hue across an otherwise uniform area of skin or fabric. Turn on smoothing after generation and choose Weak, Medium or Strong, or paint a mask in Image Edit to smooth only part of an existing image. [After generation](guides/QUICK_START.md#smooth-color-after-generation) · [Inside a mask](guides/QUICK_START.md#smooth-color-inside-a-mask)
+
+- **Compare the effect on your image:** Try FreeU V2 for the balance of light and detail, APG when high CFG makes colors too intense, or HiWave for detail in an upscale. [Six generation options in portrait examples](guides/GENERATION_ADJUSTMENTS.md#english) also covers SAG, ReGA and SSG, with fixed-seed image pairs and model-specific caveats.
+
+- **Create in a conversation:** Open Assistant, connect a local AI or an API provider, and ask for one watercolor of blue flowers. Paint part of the resulting image to request an edit, or open saved video and music in the conversation.
+- **Use another device:** Register a browser on another PC, phone or tablet on the same network using a QR code or registration URL. You get the full Asteria interface; the host PC runs the jobs.
+- **Use your usual chat client:** Connect an external MCP client to your own running copy of Asteria. MCP is built in: there is no shared Asteria account to register and no server to build. An online chat service also needs an authenticated connection back to your PC.
+
+Assistant and MCP support image generation and editing, video and music generation, and retrieving saved work. Use the ordinary PC or LAN interface for LoRA training and model merging. In Merge, Run merge now uses the settings on screen without requiring you to save a recipe first.
+
+See [Assistant, MCP and LAN access](guides/ASSISTANT_MCP_LAN.md#english) for setup and sample requests.
+
+### Notable fixes in V1.2.3
+
+- **Generating with the same seed:** With Euler a and Automatic on SDXL, later images could differ from the first even with identical settings. In both regular generation and Merge XYZ, the noise schedule now stays consistent regardless of generation order. You don't need to save your models again.
+- **Merge XYZ candidate images:** An SDXL preview could differ from an image generated with the saved model, even with the same seed and settings. Previews now use the merged CLIP-L position weights. You can keep using your saved models. To compare earlier candidates again, select **Generate pre-check XYZ** to generate new previews.
+- **Merge XYZ calculations and saving:** Legacy calculations now use the same arithmetic precision for candidates and saved models. You can also save candidates from earlier runs that used 20 SDXL block weights on an axis.
+- **Generation history and ZIP export:** If an image is saved but its history entry cannot be finalized, restarting Asteria restores the same entry. You can export the original image and its settings JSON without generating it again.
+- **Restoring settings:** You can reuse the prompt, seed and dimensions even if the output image is gone. If the original model is missing, Asteria tells you and keeps your current selection rather than substituting a different model with the same name.
+- **Image Edit and ControlNet:** Control images and masks with the same filename in different folders are no longer mixed up. If inpainting cannot composite the result onto the original image, Asteria distinguishes the uncomposited output from a finished image.
+- **Merge Studio:** Merge XYZ keeps FreeU and SAG when using current settings or generation history. Changing a comparison axis updates the default candidate label without replacing a label you typed.
+- **Media Library:** Ratings and folder moves apply to selections of 501 or more items without truncation. If only part of a selection succeeds, the result shows how many items were updated.
+- **LoRA Training:** A stop request arriving just after training finishes no longer marks the completed run as cancelled. Saving a dataset caption also leaves your in-progress export settings intact.
+- **Video and music:** The Library's “Use in Video” action passes the selected image. Regenerating music from history preserves manually selected models and settings set to zero.
+- **Discord:** Choosing a model in `/generate` now overrides the published default. Preparing an attachment no longer loses the colors or transparency of an indexed PNG.
 
 ### V1.2.2.2 fixes
 
@@ -422,7 +482,7 @@ Screenshots show the Japanese interface in Dark mode. Language and theme are sel
 - Generation settings show Hires and other adjustments before the optional Saving and recording section. History shows an image and prompt excerpt; expand an entry for actions, the full prompt and notes.
 - The empty LoRA summary takes less space. Result information uses the model and date saved with the generation, without guessing values missing from the record.
 - Image Edit provides more canvas space, with tools and input-image switching arranged vertically.
-- Added text-to-image generation and LoRA support for Krea 2 Turbo and MOSS-Image SFT. Optional control models enable Krea 2 depth guidance and MOSS-Image depth/color-region guidance through the ControlNet panel. See [image-control instructions](guides/NATIVE_IMAGE_CONTROL.md#english). Hires, ADetailer and reference-image editing for these new models are not part of this update.
+- Added text-to-image generation and LoRA support for Krea 2 Turbo and MOSS-Image SFT. Optional control models enable Krea 2 depth guidance and MOSS-Image depth/color-region guidance through the ControlNet panel. See [image-control instructions](guides/NATIVE_IMAGE_CONTROL.md#english). Hires, ADetailer and reference-image editing for these new models were not part of V1.2.2.
 - The managed ComfyUI is pinned to 0.43.0. The lightweight MOSS configuration uses an INT8 diffusion model, W4A8 encoder and small VAE. Memory requirements and processing time depend on the environment.
 - After Asteria restarts, SDXL LoRA training saves the result without replacing existing files if it can confirm that training finished successfully. If completion cannot be confirmed or training was stopped, the run shows where to find any remaining files.
 - Compatible LoRAs that adjust only some layers also work with Anima 2.9B and 3.8B without conversion. Use the supported conversion settings when mapping between generations is required.
@@ -490,7 +550,7 @@ V1.2.0 brings these workflows together:
 
 - **Generation and enhancement**: Use txt2img, img2img, Hires.fix, ControlNet, Detailer, and Topaz Photo AI integration.
 - **Image editing and Media Library**: Edit with masks and crops; browse and play images, video, and audio; compare images; and organize artifacts with ratings and tags.
-- **Detect and select body parts**: Inspect, correct or exclude optional-model detections, and compare the same part across multiple images. With SAM available, create a real mask and send it to the existing editor. This does not judge anatomical correctness or person ownership.
+- **Detect and select body parts**: Inspect, correct or exclude candidates for the selected parts, and compare the same part across multiple images. With SAM available, create a real mask and send it to the existing editor. This does not judge anatomical correctness or person ownership.
 - **Compare recorded generation values**: Restore and compare generation settings compares saved assets, actual inputs, Seed, sigma values and initial-noise hashes. Missing historical values remain **Not recorded**. Matching settings or Seeds do not guarantee identical output pixels.
 - **Video Studio**: Use five MiniMax H3 tasks, including a Sequence flow that pauses for review after every clip.
 - **Music Studio**: Generate new Vocal or Instrumental music locally with MiniMax-Music3.
@@ -511,8 +571,6 @@ V1.2.0 brings these workflows together:
 <details>
 <summary>Open changes in V1.2.0 and earlier versions</summary>
 
-This history covers user-facing changes. See Get started for the scope of this dev build.
-
 #### V1.2.0
 
 - Removed spatial prompt placement from this version. The three-section editor remains a way to organize text and join it in the selected order; it does not assign a drawing position to each section.
@@ -527,7 +585,7 @@ This history covers user-facing changes. See Get started for the scope of this d
 - Added **AI prompt builder** for proposals from a scene description, **Saved prompts** for reusable text, and **AI conflict check** for possible contradictions. Suggestions require an explicit apply action and do not silently rewrite your prompt.
 - Added optional before/after images for Hires and Detailer, videos and GIFs of generation progress, and saved intermediate generation states. Supported runs can continue from a saved state with edited text or settings.
 - Media Library includes **Check image conditions with AI** and **Compare appearance with AI**, with editable judgments. **Restore and compare generation settings** compares recorded settings and assets with those currently available. Image-capable AI can miss problems or make incorrect judgments.
-- Added Detect and select body parts, real SAM mask handoff to Image Edit, and same-part comparison across 2–32 images. Detection and masking run only on explicit request and require optional models.
+- Added Detect and select body parts, real SAM mask handoff to Image Edit, and same-part comparison across 2–32 images. Detection and masking run only on explicit request with models installed by standard setup.
 - Ordinary generation now keeps bounded observations of actual sigma values, initial-noise and input-latent hashes, and compute devices. Restore and compare generation settings can compare these records without inferring missing historical values or changing ordinary generation arithmetic.
 - Added LoRA dataset review and practical generation comparisons using different outfits, backgrounds, and poses. AI annotations are review suggestions; they do not automatically change captions or start training.
 - You can record word-reference maps during generation, refine them, and send them to inpaint. These maps are not exact anatomical boundaries. Multi-person poses can be edited in one control image; Anima LLLite does not guarantee pose following.

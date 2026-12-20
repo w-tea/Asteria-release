@@ -231,6 +231,41 @@ class GenerationWorkingArtifactRegistry:
             to_state=outcome,
         )
 
+    def remove_retired_payloads(self, operation_id: str, artifact_ids: tuple[str, ...]) -> None:
+        """Remove only this caller's terminal inputs; stale recovery belongs to maintenance."""
+        if not artifact_ids:
+            return
+        manifest = self._load_manifest(self._operation_id(operation_id))
+        selected = set(artifact_ids)
+        cleared: set[str] = set()
+        operation_dir = self._operation_dir(operation_id)
+        for record in manifest.artifacts:
+            if (
+                record.artifact_id not in selected
+                or record.relative_path is None
+                or record.state not in {"consumed", "discarded", "superseded"}
+            ):
+                continue
+            path = operation_dir / record.relative_path
+            if _contains_reparse_component(path.parent, self.output_root):
+                continue
+            if os.path.lexists(path) and _contains_reparse_component(path, self.output_root):
+                continue
+            try:
+                self._record_path(operation_id, record).unlink(missing_ok=True)
+            except OSError:
+                continue  # Keep the reference so maintenance can retry a locked file.
+            cleared.add(record.artifact_id)
+        if cleared:
+            timestamp = self._timestamp()
+            self._save_manifest(manifest.model_copy(update={
+                "updated_at": timestamp,
+                "artifacts": tuple(
+                    item.model_copy(update={"relative_path": None, "updated_at": timestamp})
+                    if item.artifact_id in cleared else item for item in manifest.artifacts
+                ),
+            }))
+
     def cleanup(
         self,
         *,

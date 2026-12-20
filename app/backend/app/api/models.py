@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from app.core.config import AppConfig
+from app.services.civitai_index import schedule as schedule_ownership
 from app.services.api_errors import (
     MANAGED_ARTIFACT_PATH_TOO_LONG,
     MANAGED_ARTIFACT_ROLLBACK_INCOMPLETE,
@@ -436,7 +437,10 @@ def list_library(type: str | None = None) -> ModelLibraryResponse:
 
 @router.get("/media-catalog", response_model=MediaModelCatalogResponse)
 def list_media_catalog(request: Request, domain: MediaModelDomain) -> MediaModelCatalogResponse:
-    config = request.app.state.config
+    return read_media_catalog(request.app.state.config, domain)
+
+
+def read_media_catalog(config: AppConfig, domain: MediaModelDomain) -> MediaModelCatalogResponse:
     if domain == MediaModelDomain.VIDEO:
         library = registered_video_model_library(config)
     elif domain == MediaModelDomain.MUSIC:
@@ -463,6 +467,8 @@ def refresh_media_catalog(request: Request, domain: MediaModelDomain) -> MediaMo
 @router.post("/library/refresh", response_model=ModelLibraryRefreshResponse)
 def refresh_library(type: str | None = None) -> ModelLibraryRefreshResponse:
     library = refresh_model_library(get_model_root())
+    if type in {None, 'checkpoint', 'diffusion_model', 'lora'}:
+        schedule_ownership(AppConfig())
     items = library.by_type(type) if type else library.items
     return ModelLibraryRefreshResponse(
         items=[library_item_to_response(item) for item in items],

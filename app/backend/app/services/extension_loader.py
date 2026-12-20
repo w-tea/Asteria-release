@@ -56,7 +56,7 @@ class ExtensionLoader:
 
     def load_into(self, app: FastAPI) -> tuple[ExtensionLoadRecord, ...]:
         load_records: list[ExtensionLoadRecord] = []
-        registry_records = self.registry.scan()
+        registry_records = self.registry.read_records()
         for registry_record in registry_records:
             state = registry_record.state
             if registry_record.status == "error" or state is None:

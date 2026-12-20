@@ -16,7 +16,7 @@ from app.schemas.media import MediaArtifact
 from app.services.media_artifacts import MediaArtifactAccessError, resolve_registered_media_artifact
 
 THUMBNAIL_EDGE = 384
-THUMBNAIL_ENCODER_REVISION = 1
+THUMBNAIL_ENCODER_REVISION = 2  # Preserve image alpha in cached WebP thumbnails.
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff"}
 
 
@@ -250,7 +250,8 @@ class LibraryThumbnailService:
             temporary = self.cache_root / f"{target.stem}.{uuid4().hex}.tmp"
             with Image.open(source) as opened:
                 opened.load()
-                thumbnail = opened.convert("RGB")
+                transparent = "A" in opened.getbands() or "transparency" in opened.info
+                thumbnail = opened.convert("RGBA" if transparent else "RGB")
                 thumbnail.thumbnail((THUMBNAIL_EDGE, THUMBNAIL_EDGE), Image.Resampling.LANCZOS)
                 buffer = BytesIO()
                 thumbnail.save(buffer, format="WEBP", quality=82, method=6)

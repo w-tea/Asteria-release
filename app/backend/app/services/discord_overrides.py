@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.discord import DiscordPublishedProfile
 from app.schemas.generation import Txt2ImgRequest
+from app.services.model_profiles import generation_base_model_slot
 
 
 class DiscordOverrideValidationError(ValueError):
@@ -321,7 +322,7 @@ def compose_discord_generation_request(
     command_overrides: dict[str, Any],
     prompt: str,
     negative_prompt: str | None,
-    resolved_model_slots: dict[str, str],
+    selected_model_id: str | None = None,
 ) -> DiscordGenerationComposition:
     payload = published.request.model_dump(mode="json")
     preset_id: str | None = None
@@ -347,19 +348,19 @@ def compose_discord_generation_request(
     payload["prompt"] = final_prompt
     if negative_prompt is not None:
         payload["negative_prompt"] = negative_prompt.strip()
-    # Resolution is performed here as an acceptance gate, but execution paths
-    # stay out of the immutable Discord operation snapshot. The generation
-    # executor resolves the stored stable IDs again immediately before use.
-    if published.model_references and not resolved_model_slots:
-        raise DiscordOverrideValidationError("discord_model_unresolved")
+    # The gateway validates stable IDs at admission; the executor resolves them again at use.
     payload["model_slot_overrides"] = {}
     request = Txt2ImgRequest.model_validate(payload)
+    model_references = dict(published.model_references)
+    if selected_model_id:
+        model_references.pop(generation_base_model_slot(published.request.profile), None)
+        model_references[generation_base_model_slot(request.profile)] = selected_model_id
     snapshot = {
         "published_revision": published.revision,
         "published_at": published.published_at.isoformat(),
         "published_profile_name": published.profile_name,
         "preset_id": preset_id,
-        "model_references": dict(published.model_references),
+        "model_references": model_references,
         "session_override_fields": sorted(session_overrides),
         "command_override_fields": sorted(command_overrides),
         "composition_order": [

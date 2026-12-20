@@ -1,4 +1,5 @@
-from typing import Any
+import os
+from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
@@ -80,6 +81,7 @@ class RuntimeFeatureCapability(BaseModel):
 class RuntimeCapabilitiesResponse(BaseModel):
     base_url: str
     features: dict[str, Any]
+    observation: Literal["observed", "unreachable"] = "observed"
 
 
 class RuntimeSamplingOptionResponse(BaseModel):
@@ -510,6 +512,7 @@ def _merge_runtime_capability(object_info: dict[str, Any]) -> dict[str, Any]:
 def _unreachable_capabilities(base_url: str, message: str) -> RuntimeCapabilitiesResponse:
     return RuntimeCapabilitiesResponse(
         base_url=base_url,
+        observation="unreachable",
         features={
             "controlnet": RuntimeFeatureCapability(
                 available=False,
@@ -677,6 +680,12 @@ def upscaler_options() -> RuntimeUpscalerResponse:
                 dependency_status=dependency_status.status if dependency_status else None,
             )
         )
+    known_files = {option.model_name for option in UPSCALERS}
+    for name in sorted(model_values - known_files, key=str.casefold):
+        upscalers.append(RuntimeUpscalerOptionResponse(
+            label=name, kind="model", runtime_name=name, model_name=name, dependency_id=None,
+            available=True, installed=True, runtime_loaded=True, dependency_status=None,
+        ))
     return RuntimeUpscalerResponse(
         base_url=app_config.comfy_base_url,
         upscalers=upscalers,
@@ -878,9 +887,11 @@ def interrupt() -> dict:
 def _tail(path: str, max_bytes: int = 20000) -> str:
     log_path = AppConfig().comfy_dir / path
     try:
-        if not log_path.exists():
-            return ""
-        data = log_path.read_bytes()[-max_bytes:]
+        with log_path.open("rb") as stream:
+            size = stream.seek(0, os.SEEK_END)
+            start = slice(-max_bytes, None).indices(size)[0]
+            stream.seek(start)
+            data = stream.read(size - start)
     except OSError:
         return ""
     return data.decode("utf-8", errors="replace")

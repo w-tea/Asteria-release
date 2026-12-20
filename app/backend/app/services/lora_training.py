@@ -31,8 +31,10 @@ from pydantic import BaseModel, Field
 from app.services.image_metadata_text import metadata_value_to_text
 from app.services.atomic_json import write_json_atomic
 from app.services.image_check_recovery import move_without_replacement
+from app.services.media_model_catalog import SafetensorsHeaderError, read_safetensors_header
 from app.services.runtime_ownership import terminate_process_tree
 from app.services.training_process import owned_training_relay, popen_training_process, read_training_receipt
+from app.services.training_sidecar_paths import TrainingSidecarPaths, is_caption_file_suffix
 
 TrainingProfile = Literal["sdxl", "anima"]
 TrainingType = Literal["copy_lora", "character_lora", "style_lora"]
@@ -604,6 +606,8 @@ class LoRATrainingRun(BaseModel):
     training_type: TrainingType
     status: LoRATrainingRunStatus
     materialized_root: str
+    prepared_image_count: int | None = None
+    skipped_image_count: int | None = None
     image_dir: str
     dataset_config_path: str
     sample_prompts_path: str = ""
@@ -708,6 +712,7 @@ class TrainingRunPrepareRequestData:
     optimizer_type: str = ""
     optimizer_args: str = ""
     optimizer_low_vram: bool = False
+    preset_id: str | None = None
 
 
 _PRESETS: tuple[LoRATrainingPreset, ...] = (
@@ -1802,8 +1807,11 @@ def build_lora_training_item_caption(dataset: LoRATrainingDataset, item: LoRATra
 def materialize_lora_training_dataset(
     dataset: LoRATrainingDataset,
     request: DatasetMaterializeRequestData,
+    *,
+    preset: LoRATrainingPreset | None = None,
 ) -> MaterializedDataset:
-    preset = get_lora_training_preset(dataset.preset_id)
+    if preset is None:
+        preset = get_lora_training_preset(dataset.preset_id)
     if preset is None:
         raise ValueError("lora_training_preset_not_found")
     if not dataset.items:
@@ -1842,6 +1850,7 @@ def _write_materialized_dataset(
     items: list[MaterializedDatasetItem] = []
     skipped_items: list[str] = []
     materialize_warnings: list[str] = []
+    write_caption = dataset.caption_export_settings.output_mode != "metadata_json"
     for index, item in enumerate(dataset.items, start=1):
         source_path = _resolve_source_path(item.image_path, request.project_root)
         if not _path_is_file(source_path):
@@ -1855,6 +1864,8 @@ def _write_materialized_dataset(
         image_path = image_dir / f"{stem}{suffix}"
         caption_path = image_dir / f"{stem}{caption_extension}"
         metadata_path = image_dir / f"{stem}.caption.json"
+        if write_caption and caption_path == image_path:
+            raise ValueError("lora_training_caption_extension_invalid")
         fallback_tags = _exportable_caption_tags(item.tags, settings=dataset.caption_export_settings)
         fallback_tags = _category_prefixed_tags(fallback_tags, "manual", dataset.caption_export_settings)
         if not item.caption.strip() and len(fallback_tags) < len(_normalize_tags(item.tags)):
@@ -1862,7 +1873,7 @@ def _write_materialized_dataset(
         caption = build_lora_training_item_caption(dataset, item)
         try:
             shutil.copy2(source_path, image_path)
-            if dataset.caption_export_settings.output_mode in {"caption_txt", "caption_txt_and_metadata_json"}:
+            if write_caption:
                 caption_path.write_text(caption, encoding="utf-8")
             else:
                 materialize_warnings.append(f"caption_txt_not_written_metadata_only:{item.id}")
@@ -1897,7 +1908,7 @@ def _write_materialized_dataset(
                 item_id=item.id,
                 source_path=str(source_path),
                 image_path=str(image_path),
-                caption_path=str(caption_path),
+                caption_path=str(caption_path) if write_caption else "",
                 metadata_path=str(metadata_path) if _path_exists(metadata_path) else "",
                 caption=caption,
             )
@@ -1908,7 +1919,7 @@ def _write_materialized_dataset(
 
     preview = build_dataset_config_preview(
         DatasetPreviewRequestData(
-            preset_id=dataset.preset_id,
+            preset_id=preset.id,
             image_dir=str(image_dir),
             output_dir=_project_path_for_command(request.output_dir, request.project_root, force=True),
             output_name=request.output_name,
@@ -1963,6 +1974,9 @@ def prepare_lora_training_run(
     request: TrainingRunPrepareRequestData,
     repository: "LoRATrainingRunRepository",
 ) -> LoRATrainingRun:
+    preset = get_lora_training_preset(dataset.preset_id if request.preset_id is None else request.preset_id)
+    if preset is None:
+        raise ValueError("lora_training_preset_not_found")
     materialized = materialize_lora_training_dataset(
         dataset,
         DatasetMaterializeRequestData(
@@ -1981,11 +1995,9 @@ def prepare_lora_training_run(
             optimizer_args=request.optimizer_args,
             optimizer_low_vram=request.optimizer_low_vram,
         ),
+        preset=preset,
     )
     try:
-        preset = get_lora_training_preset(dataset.preset_id)
-        if preset is None:
-            raise ValueError("lora_training_preset_not_found")
         command_args = _with_accelerate_command(materialized.command_args, request.accelerate_command, request.project_root)
         preflight = _build_run_preflight(
             preset=preset,
@@ -1995,6 +2007,7 @@ def prepare_lora_training_run(
         )
         return repository.create(
             dataset=dataset,
+            preset=preset,
             materialized=materialized,
             output_dir=request.output_dir,
             output_name=request.output_name,
@@ -2175,7 +2188,7 @@ def refresh_lora_training_run(
     if run.status == "completed":
         _finalize_anima_training_output(run, project_root=project_root, completed_now=completed_now)
     if run.status == "completed":
-        _apply_run_trained_model_paths(run, project_root=project_root)
+        _apply_run_trained_model_paths(run, repository, project_root=project_root)
         _apply_run_sample_image_paths(run, project_root=project_root)
         _apply_run_sample_image_scores(run, project_root=project_root)
     _apply_preserved_sdxl_output(run, stage)
@@ -2231,8 +2244,8 @@ def cancel_lora_training_run(
     project_root: Path | None = None,
 ) -> LoRATrainingRun | None:
     run = repository.get(run_id)
-    if run is None:
-        return None
+    if run is None or run.status in {"completed", "failed", "cancelled"}:
+        return run
     process = _RUN_PROCESSES.get(run.id)
     stage = _sdxl_attempt_directory(run, project_root)
     if process is None and stage is not None and run.status == "running":
@@ -2248,7 +2261,9 @@ def cancel_lora_training_run(
             return refresh_lora_training_run(run.id, repository, project_root=project_root)
         if not terminate_process_tree(relay):
             raise ValueError(_TRAINING_EXIT_UNCONFIRMED)
-    _stop_training_process(process)
+    if process is not None and not _stop_training_process(process):
+        # The trainer exited before we could stop it. Publish its real result.
+        return refresh_lora_training_run(run.id, repository, project_root=project_root)
     _RUN_PROCESSES.pop(run.id, None)
     run.status = "cancelled"
     run.exit_code = process.returncode if process is not None else run.exit_code
@@ -2262,7 +2277,8 @@ def cancel_lora_training_run(
     return run
 
 
-def _stop_training_process(process: subprocess.Popen | None) -> None:
+def _stop_training_process(process: subprocess.Popen | None) -> bool:
+    """Return whether a stop was sent, not merely whether the process has exited."""
     if process is not None and process.poll() is None:
         if os.name == "nt":
             killer = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/taskkill.exe"
@@ -2278,11 +2294,13 @@ def _stop_training_process(process: subprocess.Popen | None) -> None:
             except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 if process.poll() is None:
                     raise
+                return False
         else:
             try:
                 os.killpg(process.pid, signal.SIGTERM)
             except ProcessLookupError:
-                pass
+                process.wait(timeout=5)
+                return False
         try:
             process.wait(timeout=5)
         except subprocess.TimeoutExpired:
@@ -2291,6 +2309,9 @@ def _stop_training_process(process: subprocess.Popen | None) -> None:
             else:
                 os.killpg(process.pid, signal.SIGKILL)
             process.wait(timeout=5)
+
+        return True
+    return False
 
 
 def register_lora_training_run_models(
@@ -2315,8 +2336,8 @@ def register_lora_training_run_models(
         raise LoRATrainingStorageError("lora_training_storage_unavailable") from exc
 
     source_paths = [path for path in run.trained_model_paths if path.strip()]
-    if not source_paths:
-        _apply_run_trained_model_paths(run, project_root=project_root)
+    if not source_paths or run.profile == "anima":
+        _apply_run_trained_model_paths(run, repository, project_root=project_root)
         source_paths = [path for path in run.trained_model_paths if path.strip()]
     if not source_paths:
         raise ValueError("lora_training_no_trained_models_to_register")
@@ -2325,6 +2346,7 @@ def register_lora_training_run_models(
     warnings: list[str] = []
     root_loras = (root / "loras").resolve()
     source_root = project_root or Path.cwd()
+    previous = {Path(value) for value in run.registered_model_paths if value}
     for source_text in source_paths:
         source = _resolve_source_path(source_text, source_root)
         if not _path_is_file(source) or source.suffix.lower() != ".safetensors":
@@ -2333,11 +2355,15 @@ def register_lora_training_run_models(
         if _path_is_relative_to(source, root_loras):
             installed = source.resolve()
         else:
-            installed = _unique_registered_lora_path(target_dir, source.name, run.id)
-            try:
-                _copy_registered_lora_file(source, installed)
-            except OSError as exc:
-                raise LoRATrainingStorageError("lora_training_storage_unavailable") from exc
+            installed = _reuse_registered_lora_file(source, target_dir, run.id, previous)
+            if installed is not None:
+                previous.remove(installed)
+            else:
+                installed = _unique_registered_lora_path(target_dir, source.name, run.id)
+                try:
+                    _copy_registered_lora_file(source, installed)
+                except OSError as exc:
+                    raise LoRATrainingStorageError("lora_training_storage_unavailable") from exc
         installed_paths.append(str(installed))
 
     installed_paths = sorted(set(installed_paths), key=lambda value: value.lower())
@@ -2456,15 +2482,21 @@ def import_lora_training_caption_sources_from_directory(
     if not _path_is_dir(directory):
         raise ValueError("lora_training_caption_source_import_directory_not_found")
     extension = _safe_caption_source_extension(source_extension)
-    source_files = _caption_source_sidecar_index(directory, extension, recursive=recursive)
+    source_files = _caption_source_sidecars(directory, extension, recursive=recursive)
+    layout = TrainingSidecarPaths({item.id: _source_path_candidate(item.image_path, project_root)
+                                  for item in dataset.items})
+    sources, ambiguous = layout.match(directory, source_files, extension)
     warnings: list[str] = []
     imported_count = 0
     missing_count = 0
     skipped_count = 0
     updated = dataset
     for item in dataset.items:
-        item_key = Path(item.image_path).stem.casefold()
-        source_path = source_files.get(item_key)
+        if item.id in ambiguous:
+            skipped_count += 1
+            warnings.append(f"caption_source_ambiguous:{item.image_path}")
+            continue
+        source_path = sources.get(item.id)
         if source_path is None:
             missing_count += 1
             continue
@@ -2637,13 +2669,23 @@ def export_lora_training_anima_tagger_ron_sidecars(
     skipped_count = 0
     existing_count = 0
     timestamp = _utc_now().replace("+00:00", "Z")
+    layout = TrainingSidecarPaths({item.id: _source_path_candidate(item.image_path, project_root)
+                                  for item in dataset.items})
     for item in dataset.items:
-        stem = Path(item.image_path).stem.strip()
-        if not stem:
+        relative = layout.output.get(item.id)
+        if relative is None:
             skipped_count += 1
             warnings.append(f"anima_tagger_ron_missing_stem:{item.id}")
             continue
-        sidecar_path = (directory / f"{stem}.ron").resolve()
+        sidecar_path = directory / relative.parent / (relative.name + ".ron")
+        try:
+            if sidecar_path.resolve() != sidecar_path or not sidecar_path.is_relative_to(directory):
+                raise OSError("Sidecar destination is outside the selected directory or redirected")
+            sidecar_path.parent.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            skipped_count += 1
+            warnings.append(f"anima_tagger_ron_write_failed:{sidecar_path}:{exc}")
+            continue
         if not overwrite:
             try:
                 sidecar_exists = sidecar_path.exists()
@@ -2656,7 +2698,14 @@ def export_lora_training_anima_tagger_ron_sidecars(
                 continue
         text = _anima_tagger_ron_text_for_dataset_item(dataset, item, timestamp=timestamp)
         try:
-            _write_anima_tagger_ron_atomic(sidecar_path, text)
+            _write_anima_tagger_ron_atomic(sidecar_path, text, overwrite=overwrite)
+        except FileExistsError:
+            if overwrite:
+                skipped_count += 1
+                warnings.append(f"anima_tagger_ron_write_failed:{sidecar_path}")
+            else:
+                existing_count += 1
+            continue
         except OSError as exc:
             skipped_count += 1
             warnings.append(f"anima_tagger_ron_write_failed:{sidecar_path}:{exc}")
@@ -2673,13 +2722,16 @@ def export_lora_training_anima_tagger_ron_sidecars(
     )
 
 
-def _write_anima_tagger_ron_atomic(path: Path, text: str) -> None:
+def _write_anima_tagger_ron_atomic(path: Path, text: str, *, overwrite: bool) -> None:
     temporary_path = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
     try:
         temporary_path.write_text(text, encoding="utf-8")
         with temporary_path.open("r+b") as temporary_file:
             os.fsync(temporary_file.fileno())
-        temporary_path.replace(path)
+        if overwrite:
+            temporary_path.replace(path)
+        else:
+            move_without_replacement(temporary_path, path)
     except OSError:
         try:
             temporary_path.unlink(missing_ok=True)
@@ -3707,11 +3759,11 @@ def _render_sample_prompts(dataset: LoRATrainingDataset, preset: LoRATrainingPre
     captions = [item.caption.strip() for item in dataset.items if item.caption.strip()]
     trigger = _shared_caption_lead_token(captions)
     caption_terms = _ordered_caption_terms(captions)
-    if trigger and dataset.training_type == "style_lora":
+    if trigger and preset.training_type == "style_lora":
         caption_terms = [term for term in caption_terms if term.casefold() != trigger.casefold()]
-    style_terms = _sample_prompt_terms(caption_terms, dataset.training_type)
+    style_terms = _sample_prompt_terms(caption_terms, preset.training_type)
     width, height = _sample_prompt_dimensions(preset.resolution)
-    prompt = _sample_prompt_base(dataset.training_type, trigger=trigger if dataset.training_type != "style_lora" else "")
+    prompt = _sample_prompt_base(preset.training_type, trigger=trigger if preset.training_type != "style_lora" else "")
     if style_terms:
         prompt = ", ".join([prompt, *style_terms])
     negative = "low quality, worst quality, blurry, text, watermark, bad anatomy"
@@ -4012,7 +4064,7 @@ def _safe_caption_extension(value: str) -> str:
     extension = value.strip() or ".txt"
     if not extension.startswith("."):
         extension = f".{extension}"
-    if not re.fullmatch(r"\.[A-Za-z0-9_-]{1,16}", extension):
+    if len(extension) > 17 or not is_caption_file_suffix(extension):
         raise ValueError("lora_training_caption_extension_invalid")
     return extension
 
@@ -4216,9 +4268,16 @@ def _read_text_tail(path: Path, *, max_chars: int = 8000) -> str:
     if not _path_is_file(path):
         return ""
     try:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        with path.open("rb") as stream:
+            end = stream.seek(0, os.SEEK_END)
+            # Four bytes per UTF-8 character, plus one boundary character.
+            start = max(0, end - 4 * (max_chars + 1)) if max_chars > 0 else 0
+            stream.seek(start)
+            data = stream.read(end - start)
     except OSError:
         return ""
+    # Match open(..., newline=None), including the carriage returns in progress bars.
+    text = data.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
     return text[-max_chars:]
 
 
@@ -4550,7 +4609,71 @@ def _finalize_anima_training_output(
             run.log_tail = _append_log_tail_note(run.log_path, f"Anima LoRA temporary cleanup failed: {exc}")
 
 
-def _apply_run_trained_model_paths(run: LoRATrainingRun, *, project_root: Path | None) -> None:
+def _anima_checkpoint_name(name: str, stem: str) -> bool:
+    return re.fullmatch(rf"{re.escape(stem)}(?:_unet)?-(?:[0-9]{{6,}}|step[0-9]{{8,}})", name) is not None
+
+
+def _neighbor_training_outputs(run: LoRATrainingRun, repository: "LoRATrainingRunRepository",
+                               directory: Path, root: Path, stem: str) -> set[Path]:
+    # Both sides of an old record may be polluted. A shared prefix or an
+    # unconfirmed output name in a planned job is not an ownership claim.
+    paths = set()
+    for other in repository.list():
+        base = Path(other.output_name).stem
+        if (other.id == run.id or not base.startswith((stem + "_", stem + "-"))
+                or _resolve_source_path(other.output_dir, root) != directory):
+            continue
+        for item in other.trained_model_paths:
+            path = _resolve_source_path(item, root)
+            if path.parent == directory and (
+                path.stem in (base, base + "_unet", base + "_comfy") or _anima_checkpoint_name(path.stem, base)
+            ):
+                paths.add(path)
+    return paths
+
+
+def _anima_result_paths(run: LoRATrainingRun, repository: "LoRATrainingRunRepository",
+                        directory: Path, root: Path, stem: str) -> list[str]:
+    # The trainer writes <output>_unet and appends an epoch or a step number.
+    # A shared filename prefix alone never attributes a new file to this run.
+    names = {stem, stem + "_unet", stem + "_comfy"}
+    recorded = [_resolve_source_path(p, root) for p in run.trained_model_paths if p.strip()]
+    candidates = recorded or directory.glob("*.safetensors")
+    converted = _path_is_file(directory / f"{stem}_comfy.safetensors")
+    siblings: set[Path] | None = None
+    accepted = set()
+    for path in candidates:
+        if path.suffix.lower() != ".safetensors":
+            continue
+        name = path.stem
+        if name == stem + "_unet" and converted:
+            continue
+        if not recorded and not _path_is_file(path):
+            continue
+        if name not in names:
+            if not recorded and not name.startswith((stem + "_", stem + "-")):
+                continue
+            if not _anima_checkpoint_name(name, stem):
+                try:
+                    owner = read_safetensors_header(path).metadata.get("ss_output_name")
+                except SafetensorsHeaderError:
+                    owner = None
+                if owner and owner not in (stem, stem + "_unet"):
+                    continue
+                if not recorded and not owner:
+                    continue
+            # Older records could contain files from a longer, similarly named run.
+            # Only trust a sibling's own identified outputs, not its historical prefix scan.
+            if siblings is None:
+                siblings = _neighbor_training_outputs(run, repository, directory, root, stem)
+            if path in siblings:
+                continue
+        accepted.add(path.resolve())
+    return [str(path) for path in sorted(accepted, key=lambda item: (item.name.casefold(), str(item)))]
+
+
+def _apply_run_trained_model_paths(run: LoRATrainingRun, repository: "LoRATrainingRunRepository",
+                                   *, project_root: Path | None) -> None:
     if run.sdxl_output_stage:
         # Only files published by this attempt belong to a new SDXL run.
         run.trained_model_paths = [value for value in run.trained_model_paths if _path_is_file(Path(value))]
@@ -4562,23 +4685,22 @@ def _apply_run_trained_model_paths(run: LoRATrainingRun, *, project_root: Path |
         return
     root = project_root or Path.cwd()
     directory = _resolve_source_path(output_dir, root)
+    stem = Path(output_name).stem
+    if run.profile == "anima":
+        run.trained_model_paths = _anima_result_paths(run, repository, directory, root, stem)
+        return
     if not _path_is_dir(directory):
         run.trained_model_paths = []
         return
-    stem = Path(output_name).stem
     exact_names = {f"{stem}.safetensors"}
     if output_name.lower().endswith(".safetensors"):
         exact_names.add(Path(output_name).name)
-    if run.profile == "anima":
-        exact_names.add(f"{stem}_comfy.safetensors")
     candidates: list[Path] = []
     try:
         for path in directory.glob("*.safetensors"):
             if not _path_is_file(path):
                 continue
             name = path.name
-            if run.profile == "anima" and name == f"{stem}_unet.safetensors" and _path_is_file(directory / f"{stem}_comfy.safetensors"):
-                continue
             if name in exact_names or name.startswith(f"{stem}-") or name.startswith(f"{stem}_"):
                 try:
                     candidates.append(path.resolve())
@@ -4747,10 +4869,39 @@ def _copy_registered_lora_file(source: Path, target: Path) -> None:
         raise
 
 
-def _unique_registered_lora_path(target_dir: Path, source_name: str, run_id: str) -> Path:
+def _registered_lora_name(source_name: str) -> tuple[str, str]:
     source = Path(source_name)
     suffix = source.suffix if source.suffix.lower() == ".safetensors" else ".safetensors"
     stem = _safe_slug(source.stem) or "trained_lora"
+    return stem, suffix
+
+
+def _reuse_registered_lora_file(source: Path, target_dir: Path, run_id: str, previous: set[Path]) -> Path | None:
+    if not previous:
+        return None
+    stem, suffix = _registered_lora_name(source.name)
+    name = re.compile(rf"{re.escape(stem)}(?:-{re.escape(run_id[:8])}(?:-[0-9]+)?)?{re.escape(suffix)}")
+    for path in sorted(previous):
+        if path.parent != target_dir or not name.fullmatch(path.name):
+            continue
+        try:
+            if not _is_local_training_entry(path, stat.S_ISREG) or path.stat().st_size != source.stat().st_size:
+                continue
+            # Size and timestamps alone cannot detect a replacement of equal length.
+            with source.open("rb") as original, path.open("rb") as installed:
+                while chunk := original.read(1024 * 1024):
+                    if chunk != installed.read(len(chunk)):
+                        break
+                else:
+                    if not installed.read(1):
+                        return path
+        except OSError:
+            continue  # Not reusable; publish separately without modifying the existing file.
+    return None
+
+
+def _unique_registered_lora_path(target_dir: Path, source_name: str, run_id: str) -> Path:
+    stem, suffix = _registered_lora_name(source_name)
     candidate = target_dir / f"{stem}{suffix}"
     if _new_file_candidate_is_available(candidate):
         return candidate
@@ -5660,6 +5811,7 @@ class LoRATrainingRunRepository:
         self,
         *,
         dataset: LoRATrainingDataset,
+        preset: LoRATrainingPreset,
         materialized: MaterializedDataset,
         output_dir: str,
         output_name: str,
@@ -5673,11 +5825,13 @@ class LoRATrainingRunRepository:
             id=uuid4().hex,
             dataset_id=dataset.id,
             dataset_name=dataset.name,
-            preset_id=dataset.preset_id,
-            profile=dataset.profile,
-            training_type=dataset.training_type,
+            preset_id=preset.id,
+            profile=preset.profile,
+            training_type=preset.training_type,
             status="planned" if preflight.ready else "blocked",
             materialized_root=materialized.root_dir,
+            prepared_image_count=materialized.item_count,
+            skipped_image_count=len(materialized.skipped_items),
             image_dir=materialized.image_dir,
             dataset_config_path=materialized.dataset_config_path,
             sample_prompts_path=materialized.sample_prompts_path,
@@ -5818,13 +5972,13 @@ def _normalize_tags(tags: list[str]) -> list[str]:
     return normalized[:64]
 
 
-def _caption_source_sidecar_index(
+def _caption_source_sidecars(
     directory: Path,
     extension: str,
     *,
     recursive: bool,
-) -> dict[str, Path]:
-    files: dict[str, Path] = {}
+) -> list[Path]:
+    files: list[Path] = []
     iterator = directory.rglob(f"*{extension}") if recursive else directory.glob(f"*{extension}")
     for path in sorted(iterator, key=lambda candidate: str(candidate).lower()):
         if not _path_is_file(path):
@@ -5833,11 +5987,8 @@ def _caption_source_sidecar_index(
         if not name.lower().endswith(extension.lower()):
             continue
         key = name[: -len(extension)].casefold()
-        if key and key not in files:
-            try:
-                files[key] = path.resolve()
-            except OSError:
-                continue
+        if key:
+            files.append(path)
     return files
 
 

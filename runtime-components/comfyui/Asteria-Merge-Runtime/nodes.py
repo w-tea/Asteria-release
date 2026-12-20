@@ -134,8 +134,20 @@ def _payload(recipe_payload: str, contract_version: str, expected_family: str) -
     return payload
 
 
+_CLIP_POSITION = ".embeddings.position_embedding.weight"
+
+
 def _patch_entries(owner, prefix: str | None = None) -> dict:
-    return owner.get_key_patches(prefix) if prefix is not None else owner.get_key_patches()
+    if prefix is not None:
+        return owner.get_key_patches(prefix)
+    entries = owner.get_key_patches()
+    if hasattr(owner, "patcher"):
+        for key, entry in entries.items():
+            if key.endswith(_CLIP_POSITION):
+                # A previously loaded cell can still own the shared module.
+                # Read this source patcher's object, not the active cell's.
+                entries[key] = [(owner.patcher.get_model_object(key), entry[0][1]), *entry[1:]]
+    return entries
 
 
 def _materialize_entry(key: str, entry) -> torch.Tensor:
@@ -182,7 +194,11 @@ def _merge_patcher(source_a, source_b, source_c, payload: dict, domain: str):
             cosine_context=context,
         )
         if not torch.equal(merged, tensor_a):
-            candidate.add_patches({key: ("set", (merged,))}, 1.0, 1.0)
+            if domain == "clip" and key.endswith(_CLIP_POSITION):
+                # CLIP reads .weight directly, bypassing deferred embedding patches.
+                candidate.patcher.add_object_patch(key, torch.nn.Parameter(merged, requires_grad=False))
+            else:
+                candidate.add_patches({key: ("set", (merged,))}, 1.0, 1.0)
     return candidate
 
 

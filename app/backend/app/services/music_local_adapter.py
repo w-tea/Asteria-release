@@ -9,13 +9,13 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 from typing import Callable
-from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from app.schemas.media_model_catalog import MediaModelComponentRole
 from app.schemas.music import MusicRequest
 from app.services.music_local_setup import MusicModelProfileRepository
+from app.services.media_output_file import publish_media_bytes
 from app.services.music_packet import MusicSubmissionPacket
 from app.services.runtime import ComfyClient, RuntimeCancellationConfirmed, RuntimeErrorResponse
 
@@ -254,12 +254,7 @@ class LocalMusic3ExecutionAdapter:
                 if not data:
                     raise MusicLocalAdapterError("music_runtime_output_invalid", retryable=True)
                 path = destination / filename
-                temporary = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
-                try:
-                    temporary.write_bytes(data)
-                    os.replace(temporary, path)
-                finally:
-                    temporary.unlink(missing_ok=True)
+                publish_media_bytes(path, data)
                 written.append(path)
             progress_callback(total, total)
             return LocalMusicExecutionResult(

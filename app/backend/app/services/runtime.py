@@ -12,6 +12,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.error import URLError
 from urllib.parse import urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -41,6 +42,7 @@ from app.services.external_model_libraries import ExternalModelRoot
 from app.services.controlnet_preprocessor import (
     COMFY_CONTROLNET_PREPROCESSOR_NODES,
     ControlNetPreprocessorError,
+    PoseDetectorUnavailable,
     preprocess_control_image,
 )
 from app.services.controlnet_mode import (
@@ -60,6 +62,7 @@ from app.services.topaz import TopazSettings, process_topaz_image
 from app.services.upscaler_catalog import upscaler_model_name, upscaler_option
 from app.services.prompt_syntax import PromptSyntaxError, PromptSyntaxPlan, prompt_syntax_plan_from_dict
 from app.schemas.prompt_input import join_prompt_contract_fragments
+from app.schemas.generation import initial_rega_gain, initial_rega_window, initial_ssg_strength
 from app.schemas.spatial_prompt_runtime import (
     SpatialMaskBundle,
     SpatialModelProfileReceipt,
@@ -92,6 +95,27 @@ class RuntimeErrorResponse(Exception):
 
 class RuntimeCancellationConfirmed(RuntimeErrorResponse):
     pass
+
+
+class RuntimePoseDetectorUnavailable(RuntimeErrorResponse):
+    pass
+
+
+class InpaintCompositeFailure(RuntimeErrorResponse):
+    def __init__(self, paths, seed, message="inpaint_composite_failed", *, generated_seeds, finished=()):
+        super().__init__(message)
+        self.paths = tuple(Path(p) for p in paths)
+        self.seed = seed
+        self.generated_seeds = list(generated_seeds)
+        # Only final, successfully composited primary images may enter normal publication.
+        self.partial = None
+        if finished:
+            jobs = list(dict.fromkeys(row["runtime_job_id"] for row in finished))
+            self.partial = {
+                "status": "failed", "output_paths": [row["path"] for row in finished],
+                "primary_outputs": list(finished), "generated_seeds": self.generated_seeds,
+                "runtime_adapter": "comfy_workflow", "runtime_job_id": jobs[0], "runtime_job_ids": jobs,
+            }
 
 
 def _valid_sha256(value: object) -> bool:
@@ -184,6 +208,17 @@ def _refiner_checkpoint_setting(settings: dict) -> str:
 
 LORA_BLOCK_WEIGHT_CLASS = "LoraLoaderBlockWeight //Inspire"
 INSPIRE_KSAMPLER_CLASS = "KSampler //Inspire"
+
+
+def record_sdxl_sampler_support(settings: dict, object_info: dict) -> None:
+    """Resolve the sampler once from this generation's live engine capabilities."""
+    if "use_inspire_ksampler" in settings:
+        return
+    available = INSPIRE_KSAMPLER_CLASS in object_info
+    settings["use_inspire_ksampler"] = available
+    settings["inspire_ksampler_runtime"] = "available" if available else "fallback_standard_ksampler"
+
+
 CONTROLNET_COMFY_PREPROCESSOR_DEFAULTS: dict[str, dict[str, object]] = {
     "canny": {"low_threshold": 100, "high_threshold": 200},
     "lineart": {"guassian_sigma": 6.0, "intensity_threshold": 8},
@@ -222,6 +257,8 @@ class ComfyClient:
         self.base_url = base_url.rstrip("/") + "/"
         self.timeout_seconds = timeout_seconds
         self.client_id = f"asteria-{uuid4().hex}"
+        self._history_changed = threading.Condition()
+        self._last_history_notice: tuple[str, int] = ("", 0)
 
     def health(self) -> bool:
         return self.system_stats() is not None
@@ -274,12 +311,20 @@ class ComfyClient:
         while deadline is None or time.monotonic() < deadline:
             if callable(runtime_stop_confirmed) and runtime_stop_confirmed():
                 raise RuntimeCancellationConfirmed(f"ComfyUI prompt stopped: {prompt_id}")
+            with self._history_changed:
+                seen = self._last_history_notice
             history = self._request_json("GET", f"history/{prompt_id}")
             if prompt_id in history:
                 return history
             if callable(runtime_stop_confirmed) and runtime_stop_confirmed():
                 raise RuntimeCancellationConfirmed(f"ComfyUI prompt stopped: {prompt_id}")
-            time.sleep(interval_seconds)
+            # The socket is optional. History remains authoritative even if a
+            # notification is late, absent or belongs to another generation.
+            with self._history_changed:
+                self._history_changed.wait_for(
+                    lambda: self._last_history_notice != seen and self._last_history_notice[0] == prompt_id,
+                    timeout=interval_seconds,
+                )
         raise RuntimeErrorResponse(f"ComfyUI generation timed out: {prompt_id}")
 
     def _queue_prompt_ids(self, rows: object) -> list[str]:
@@ -317,7 +362,8 @@ class ComfyClient:
                 with path.open("rb") as file:
                     response = client.post(
                         urljoin(self.base_url, "upload/image"),
-                        data={"type": "input", "overwrite": "true"},
+                        # Let the engine reuse identical bytes or choose a free name.
+                        data={"type": "input"},
                         files={"image": (path.name, file, "application/octet-stream")},
                     )
             response.raise_for_status()
@@ -375,21 +421,35 @@ class ComfyClient:
             yield
             return
         stop_event = threading.Event()
+        connection_decided = threading.Event()
+        ownership = threading.Lock()
         socket = None
 
         def listen() -> None:
             nonlocal socket
             try:
-                socket = websocket.create_connection(
+                connected = websocket.create_connection(
                     self._websocket_url(),
                     timeout=1,
                     enable_multithread=True,
                 )
             except Exception:
+                connection_decided.set()
+                return
+            with ownership:
+                late = stop_event.is_set()
+                if not late:
+                    socket = connected
+            connection_decided.set()
+            if late:
+                try:
+                    connected.close()
+                except Exception:
+                    pass
                 return
             while not stop_event.is_set():
                 try:
-                    message = socket.recv()
+                    message = connected.recv()
                 except websocket.WebSocketTimeoutException:
                     continue
                 except Exception:
@@ -406,13 +466,15 @@ class ComfyClient:
         thread = threading.Thread(target=listen, daemon=True)
         thread.start()
         try:
-            time.sleep(0.1)
+            connection_decided.wait(timeout=0.1)
             yield
         finally:
-            stop_event.set()
-            if socket is not None:
+            with ownership:
+                stop_event.set()
+                owned_socket = socket
+            if owned_socket is not None:
                 try:
-                    socket.close()
+                    owned_socket.close()
                 except Exception:
                     pass
             thread.join(timeout=1)
@@ -461,16 +523,25 @@ class ComfyClient:
         return ".jpg"
 
     def _handle_preview_status_message(self, message: str, progress_callback: Callable[[int, int], None] | None) -> None:
-        if progress_callback is None:
-            return
         try:
             payload = json.loads(message)
         except json.JSONDecodeError:
             return
-        if payload.get("type") != "progress":
+        if not isinstance(payload, dict):
             return
         data = payload.get("data")
         if not isinstance(data, dict):
+            return
+        # The runtime emits this after it publishes history (execution_success
+        # is earlier). Keep only the most recent notice, not an unbounded ID set.
+        if payload.get("type") == "executing" and "node" in data and data["node"] is None:
+            prompt_id = data.get("prompt_id")
+            if isinstance(prompt_id, str) and prompt_id:
+                with self._history_changed:
+                    self._last_history_notice = (prompt_id, self._last_history_notice[1] + 1)
+                    self._history_changed.notify_all()
+            return
+        if progress_callback is None or payload.get("type") != "progress":
             return
         try:
             value = int(data.get("value", 0))
@@ -572,6 +643,47 @@ class ComfyTxt2ImgWorkflowBuilder:
                 inputs = node["inputs"]
                 inputs["filename_prefix"] = f"{inputs['filename_prefix']}_{operation_id}"
 
+    def _append_sdxl_model_adjustments(
+        self, workflow: dict, next_id: int, model: list, settings: dict, mapping: WorkflowMapping,
+    ) -> tuple[list, int]:
+        if settings.get("freeu_enabled"):
+            node, next_id = self._allocate_prompt_node_id(workflow, next_id)
+            workflow[node] = {"class_type": mapping.class_type("freeu_v2", "FreeU_V2"), "inputs": {
+                "model": model, "b1": settings.get("freeu_b1", 1.3), "b2": settings.get("freeu_b2", 1.4),
+                "s1": settings.get("freeu_s1", 0.9), "s2": settings.get("freeu_s2", 0.2),
+            }}
+            model = [node, 0]
+        return self._append_guidance(workflow, next_id, model, settings, mapping)
+
+    def _append_guidance(self, workflow: dict, next_id: int, model: list, settings: dict, mapping: WorkflowMapping) -> tuple[list, int]:
+        if settings.get("sag_enabled"):
+            node, next_id = self._allocate_prompt_node_id(workflow, next_id)
+            workflow[node] = {"class_type": mapping.class_type("sag", "SelfAttentionGuidance"), "inputs": {
+                "model": model, "scale": settings.get("sag_scale", 0.5), "blur_sigma": settings.get("sag_blur_sigma", 2.0),
+            }}
+            model = [node, 0]
+        if settings.get("rega_enabled"):
+            node, next_id = self._allocate_prompt_node_id(workflow, next_id)
+            workflow[node] = {"class_type": mapping.class_type("rega", "AsteriaRetrievalGuidance"), "inputs": {
+                "model": model, "gain": settings.get("rega_gain", initial_rega_gain(mapping.profile)),
+                "window": settings.get("rega_window", initial_rega_window(mapping.profile)),
+            }}
+            model = [node, 0]
+        if settings.get("ssg_enabled"):
+            node, next_id = self._allocate_prompt_node_id(workflow, next_id)
+            workflow[node] = {"class_type": mapping.class_type("ssg", "AsteriaSelfSwapGuidance"), "inputs": {
+                "model": model, "strength": settings.get("ssg_strength", initial_ssg_strength(mapping.profile)), "ratio": settings.get("ssg_ratio", .2),
+            }}
+            model = [node, 0]
+        if not settings.get("apg_enabled"):
+            return model, next_id
+        node, next_id = self._allocate_prompt_node_id(workflow, next_id)
+        workflow[node] = {"class_type": mapping.class_type("apg", "AsteriaAdaptiveProjectedGuidance"), "inputs": {
+            "model": model, "eta": settings.get("apg_eta", 0.0),
+            "norm_threshold": settings.get("apg_norm_threshold", 0.0), "momentum": settings.get("apg_momentum", 0.0),
+        }}
+        return [node, 0], next_id
+
     def _build_sdxl(self, request: dict) -> dict:
         mapping = self._mapping("sdxl")
         settings = request["settings"]
@@ -653,6 +765,7 @@ class ComfyTxt2ImgWorkflowBuilder:
             model_ref = [node_id, 0]
             clip_ref = [node_id, 1]
 
+        model_ref, next_id = self._append_sdxl_model_adjustments(workflow, next_id, model_ref, settings, mapping)
         clip_skip = int(settings.get("clip_skip") or 1)
         if clip_skip > 1:
             node_id = str(next_id)
@@ -1038,12 +1151,14 @@ class ComfyTxt2ImgWorkflowBuilder:
                     "class_type": mapping.class_type("checkpoint_loader", "CheckpointLoaderSimple"),
                     "inputs": {"ckpt_name": self._model_name(hires_checkpoint, "checkpoints")},
                 }
-                hires_model_ref = [hires_checkpoint_node, 0]
+                hires_model_ref, next_id = self._append_sdxl_model_adjustments(
+                    workflow, next_id, [hires_checkpoint_node, 0], settings, mapping,
+                )
                 hires_clip_ref = [hires_checkpoint_node, 1]
                 if not vae:
                     hires_vae_ref = [hires_checkpoint_node, 2]
                 settings["hires_checkpoint_runtime"] = "second_pass_checkpoint_loader"
-            hires_width, hires_height = self._hires_target_dimensions(settings)
+            hires_width, hires_height = self.hires_target_dimensions(settings)
             positive_node = str(next_id)
             negative_node = str(next_id + 1)
             next_id += 2
@@ -1239,12 +1354,15 @@ class ComfyTxt2ImgWorkflowBuilder:
                 refiner_scheduler = self._hires_scheduler(settings)
             refiner_stage_settings = settings | {
                 "_prompt_trace_stage": "refiner",
+                **({"denoise":settings.get("hires_denoising_strength",0.7)} if refiner_sampler=="HiWave" else {}),
                 "steps": refiner_steps,
                 "cfg_scale": refiner_cfg_scale,
                 "sampler": refiner_sampler,
                 "scheduler": refiner_scheduler,
             }
-            refiner_model_ref: list[str | int] = [refiner_checkpoint_node, 0]
+            refiner_model_ref, next_id = self._append_sdxl_model_adjustments(
+                workflow, next_id, [refiner_checkpoint_node, 0], settings, mapping,
+            )
             refiner_positive_ref: list[str | int] = [refiner_positive_node, 0]
             refiner_negative_ref: list[str | int] = [refiner_negative_node, 0]
             spatial_refiner_global = self._append_sdxl_spatial_global(
@@ -1562,7 +1680,7 @@ class ComfyTxt2ImgWorkflowBuilder:
         hires_sampling_ref: list[str | int] | None = None
         if hires_model_ref is not None:
             hires_sampling_node = str(next_id)
-            hires_width, hires_height = self._hires_target_dimensions(settings)
+            hires_width, hires_height = self.hires_target_dimensions(settings)
             workflow[hires_sampling_node] = {
                 "class_type": mapping.class_type("model_sampling", "ModelSamplingFlux"),
                 "inputs": {
@@ -2269,8 +2387,8 @@ class ComfyTxt2ImgWorkflowBuilder:
                 clip_ref=clip_ref,
                 vae_ref=[vae_node, 0],
                 negative_ref=hires_negative_ref,
-                width=self._hires_target_dimensions(settings)[0],
-                height=self._hires_target_dimensions(settings)[1],
+                width=self.hires_target_dimensions(settings)[0],
+                height=self.hires_target_dimensions(settings)[1],
                 is_anima_3_8b=is_anima_3_8b,
                 qwen35_ref=[qwen35_loader_node, 0] if is_anima_3_8b else None,
                 progressive_adapter=(
@@ -2415,6 +2533,37 @@ class ComfyTxt2ImgWorkflowBuilder:
         output_crop_size: tuple[int, int] | None = None,
     ) -> dict:
         next_id = max(int(node_id) for node_id in workflow) + 1
+        if mapping.profile in {"flux1", "flux2"}:
+            # Distilled guidance stays on the encoded conditioning. True CFG
+            # compares against an encoded empty prompt with the SAME guidance.
+            def empty_condition(pos):
+                nonlocal next_id
+                src = deepcopy(workflow[pos[0]])
+                if mapping.profile == "flux2":
+                    encoded = deepcopy(workflow[src["inputs"]["conditioning"][0]])
+                    encoded["inputs"]["text"] = ""
+                    workflow[str(next_id)] = encoded
+                    src["inputs"]["conditioning"] = [str(next_id), 0]
+                    next_id += 1
+                else:
+                    src["inputs"].update(clip_l="", t5xxl="")
+                key = str(next_id)
+                workflow[key] = src
+                next_id += 1
+                return [key, 0]
+
+            paired = settings.get("flux_true_cfg", 1.) != 1. or settings.get("sag_enabled")
+            if paired:
+                negative_ref = empty_condition(conditioning_ref)
+            if self._uses_comfy_hires(settings) and (paired or self._hires_sampler(settings) == "HiWave"):
+                hires_negative_ref = (negative_ref if negative_ref and not hires_conditioning_ref
+                                      else empty_condition(hires_conditioning_ref or conditioning_ref))
+        original_model = model_ref
+        model_ref, next_id = self._append_guidance(workflow, next_id, model_ref, settings, mapping)
+        if hires_model_ref == original_model:
+            hires_model_ref = model_ref
+        elif hires_model_ref is not None and self._uses_comfy_hires(settings):
+            hires_model_ref, next_id = self._append_guidance(workflow, next_id, hires_model_ref, settings, mapping)
         sample_node = self._append_custom_sample(
             workflow,
             next_id,
@@ -2437,6 +2586,17 @@ class ComfyTxt2ImgWorkflowBuilder:
                 samples_ref=[sample_node, 0],
             )
         if self._uses_comfy_hires(settings):
+            # Work on the model's latent grid, but publish each stage at its
+            # own requested size. A base-pass crop must never truncate Hires.
+            native_stride = {"moss_image": 16, "krea2": 8}.get(mapping.profile)
+            working_settings = settings
+            final_crop = None
+            if native_stride:
+                from app.services.comfy_native_image_families import native_image_latent_size
+                target = self.hires_target_dimensions(settings)
+                working = native_image_latent_size(mapping.profile, *target)
+                working_settings = {**settings, "hires_resize_width": working[0], "hires_resize_height": working[1]}
+                final_crop = target if working != target else None
             if settings.get("hires_keep_first_pass"):
                 first_pass_decode_node = str(next_id)
                 first_pass_save_node = str(next_id + 1)
@@ -2445,15 +2605,24 @@ class ComfyTxt2ImgWorkflowBuilder:
                     "class_type": mapping.class_type("vae_decode", "VAEDecode"),
                     "inputs": {"samples": [sample_node, 0], "vae": vae_ref},
                 }
+                first_image = [first_pass_decode_node, 0]
+                if output_crop_size:
+                    workflow[str(next_id)] = self._image_crop_node(mapping, first_image, output_crop_size)
+                    first_image = [str(next_id), 0]
+                    next_id += 1
                 workflow[first_pass_save_node] = {
                     "class_type": mapping.class_type("save_image", "SaveImage"),
-                    "inputs": {"images": [first_pass_decode_node, 0], "filename_prefix": "Asteria_first_pass"},
+                    "inputs": {"images": first_image, "filename_prefix": "Asteria_first_pass"},
                 }
             if self._hires_is_latent(settings):
                 upscale_node = str(next_id)
                 next_id += 1
                 resize_dimensions = self._hires_resize_dimensions(settings)
-                if resize_dimensions is not None:
+                if native_stride:
+                    workflow[upscale_node] = {"class_type": "AsteriaResizeLatentGrid", "inputs": {
+                        "samples": [sample_node, 0], "method": self._latent_upscale_method(settings),
+                        "width": working[0] // native_stride, "height": working[1] // native_stride}}
+                elif resize_dimensions is not None:
                     workflow[upscale_node] = {
                         "class_type": mapping.class_type("latent_upscale", "LatentUpscale"),
                         "inputs": {
@@ -2481,11 +2650,16 @@ class ComfyTxt2ImgWorkflowBuilder:
                     "class_type": mapping.class_type("vae_decode", "VAEDecode"),
                     "inputs": {"samples": [sample_node, 0], "vae": vae_ref},
                 }
+                first_image = [first_decode_node, 0]
+                if output_crop_size:
+                    workflow[str(upscale_start_node)] = self._image_crop_node(mapping, first_image, output_crop_size)
+                    first_image = [str(upscale_start_node), 0]
+                    upscale_start_node += 1
                 upscale_ref, next_id = self._append_image_hires_upscale(
                     workflow,
                     upscale_start_node,
-                    [first_decode_node, 0],
-                    settings,
+                    first_image,
+                    working_settings,
                     mapping,
                 )
                 encode_node = str(next_id)
@@ -2495,6 +2669,8 @@ class ComfyTxt2ImgWorkflowBuilder:
                     "inputs": {"pixels": upscale_ref, "vae": vae_ref},
                 }
                 hires_latent_ref = [encode_node, 0]
+            if native_stride:
+                output_crop_size = final_crop
             hires_sample_settings = settings | {
                 "_prompt_trace_stage": "hires",
                     "steps": settings.get("hires_steps") or settings["steps"],
@@ -2503,7 +2679,7 @@ class ComfyTxt2ImgWorkflowBuilder:
                     "scheduler": self._hires_scheduler(settings),
                     "denoise": settings.get("hires_denoising_strength", 0.7),
                     **(
-                        dict(zip(("width", "height"), self._hires_target_dimensions(settings), strict=True))
+                        dict(zip(("width", "height"), self.hires_target_dimensions(settings), strict=True))
                         if scheduler_kind == "flux2"
                         else {}
                     ),
@@ -2542,11 +2718,7 @@ class ComfyTxt2ImgWorkflowBuilder:
         if output_crop_size is not None:
             crop_node = str(next_id)
             next_id += 1
-            workflow[crop_node] = {
-                "class_type": mapping.class_type("image_crop", "ImageCrop"),
-                "inputs": {"image": image_ref, "width": output_crop_size[0],
-                           "height": output_crop_size[1], "x": 0, "y": 0},
-            }
+            workflow[crop_node] = self._image_crop_node(mapping, image_ref, output_crop_size)
             image_ref = [crop_node, 0]
         save_node = str(next_id)
         workflow[save_node] = {
@@ -2556,6 +2728,11 @@ class ComfyTxt2ImgWorkflowBuilder:
         mark_stage(settings, decoded_stage_kind(settings), images=image_ref)
         settings["primary_output_node_ids"] = [save_node]
         return workflow
+
+    @staticmethod
+    def _image_crop_node(mapping, image, size):
+        return {"class_type": mapping.class_type("image_crop", "ImageCrop"),
+                "inputs": {"image": image, "width": size[0], "height": size[1], "x": 0, "y": 0}}
 
     def _append_custom_sample(
         self,
@@ -2569,6 +2746,21 @@ class ComfyTxt2ImgWorkflowBuilder:
         negative_ref: list[str | int] | None = None,
         scheduler_kind: str = "basic",
     ) -> str:
+        if settings.get("_prompt_trace_stage") == "hires" and settings.get("sampler") == "HiWave":
+            if negative_ref is None:
+                raise RuntimeErrorResponse("HiWave needs positive and negative conditioning for wavelet guidance.")
+            wave = self._hiwave_node(settings,model_ref,conditioning_ref,negative_ref,latent_ref,mapping)
+            if scheduler_kind == "flux2":
+                sched = str(next_id + 1)
+                workflow[sched] = {"class_type": mapping.class_type("flux2_scheduler", "Flux2Scheduler"),
+                    "inputs": {k: settings[k] for k in ("steps", "width", "height")}}
+                # Use precisely the same tail of the resolution-dependent schedule as ordinary Hires.
+                split = str(next_id + 2)
+                workflow[split] = {"class_type": mapping.class_type("split_sigmas", "SplitSigmas"),
+                    "inputs": {"sigmas": [sched, 0], "step": round(settings["steps"] * (1. - settings["denoise"]))}}
+                wave["inputs"]["sigmas"] = [split, 1]
+            workflow[str(next_id)] = wave
+            return str(next_id)
         seed = settings.get("seed", -1)
         if seed is None or seed < 0:
             seed = random.randint(0, 2**32 - 1)
@@ -2588,7 +2780,7 @@ class ComfyTxt2ImgWorkflowBuilder:
                     "model": model_ref,
                     "positive": conditioning_ref,
                     "negative": negative_ref,
-                    "cfg": settings.get("cfg_scale", 4.5),
+                    "cfg": settings.get("flux_true_cfg", 1.) if mapping.profile in {"flux1","flux2"} else settings.get("cfg_scale", 4.5),
                 },
             }
         else:
@@ -2644,9 +2836,22 @@ class ComfyTxt2ImgWorkflowBuilder:
         return sample_node
 
     def _custom_sample_node_count(self, settings: dict, scheduler_kind: str) -> int:
+        if settings.get("_prompt_trace_stage") == "hires" and settings.get("sampler") == "HiWave":
+            return 3 if scheduler_kind == "flux2" else 1
         if scheduler_kind == "flux2" and float(settings.get("denoise", 1.0)) < 1.0:
             return 6
         return 5
+
+    def _hiwave_node(self, settings, model, positive, negative, latent, mapping, start=0, end=-1):
+        stage = settings["_prompt_trace_stage"]
+        seed = settings.get("seed")
+        return {"class_type": mapping.class_type("hiwave_redraw","AsteriaHiWaveRedraw"),
+                "_meta": {"asteria_stage": stage}, "inputs": {
+                    "model":model,"positive":positive,"negative":negative,"latent_image":latent,
+                    "seed":random.randint(0, 2**32 - 1) if seed is None or seed<0 else seed,
+                    "steps":settings["steps"],"cfg":settings.get("flux_true_cfg", 1.) if mapping.profile in {"flux1","flux2"} else settings["cfg_scale"],
+                    "scheduler":"flux2" if mapping.profile == "flux2" else self._scheduler_name(settings["scheduler"]),"denoise":settings["denoise"],
+                    "start":start,"end":end,"continuation":stage=="refiner"}}
 
     def _ksampler_node(
         self,
@@ -2658,6 +2863,8 @@ class ComfyTxt2ImgWorkflowBuilder:
         mapping: WorkflowMapping | None = None,
         use_inspire: bool = False,
     ) -> dict:
+        if settings.get("_prompt_trace_stage") == "hires" and settings.get("sampler") == "HiWave":
+            return self._hiwave_node(settings,model_ref,positive_ref,negative_ref,latent_ref,mapping)
         seed = settings.get("seed", -1)
         if seed is None or seed < 0:
             seed = random.randint(0, 2**32 - 1)
@@ -2711,6 +2918,9 @@ class ComfyTxt2ImgWorkflowBuilder:
         add_noise: bool,
         return_with_leftover_noise: bool,
     ) -> dict:
+        if settings.get("_prompt_trace_stage") in {"hires","refiner"} and settings.get("sampler") == "HiWave":
+            return self._hiwave_node(settings,model_ref,positive_ref,negative_ref,latent_ref,mapping,
+                                     start_at_step,end_at_step)
         seed = settings.get("seed", -1)
         if seed is None or seed < 0:
             seed = random.randint(0, 2**32 - 1)
@@ -3638,7 +3848,7 @@ class ComfyTxt2ImgWorkflowBuilder:
             loader_node = str(next_id)
             model_upscale_node = str(next_id + 1)
             resize_node = str(next_id + 2)
-            target_width, target_height = self._hires_target_dimensions(settings)
+            target_width, target_height = self.hires_target_dimensions(settings)
             workflow[loader_node] = {
                 "class_type": mapping.class_type("upscale_model_loader", "UpscaleModelLoader"),
                 "inputs": {"model_name": self._upscale_model_name(settings)},
@@ -3695,7 +3905,8 @@ class ComfyTxt2ImgWorkflowBuilder:
             return scheduler
         return settings["scheduler"]
 
-    def _hires_resize_dimensions(self, settings: dict) -> tuple[int, int] | None:
+    @classmethod
+    def _hires_resize_dimensions(cls, settings: dict) -> tuple[int, int] | None:
         resize_width = int(settings.get("hires_resize_width") or 0)
         resize_height = int(settings.get("hires_resize_height") or 0)
         width = int(settings.get("width") or 0)
@@ -3703,21 +3914,23 @@ class ComfyTxt2ImgWorkflowBuilder:
         if resize_width <= 0 and resize_height <= 0:
             return None
         if resize_width > 0 and resize_height > 0:
-            return self._round_to_step(resize_width), self._round_to_step(resize_height)
+            return cls._round_to_step(resize_width), cls._round_to_step(resize_height)
         if width <= 0 or height <= 0:
             return None
         if resize_width > 0:
-            return self._round_to_step(resize_width), self._round_to_step(resize_width * (height / width))
-        return self._round_to_step(resize_height * (width / height)), self._round_to_step(resize_height)
+            return cls._round_to_step(resize_width), cls._round_to_step(resize_width * (height / width))
+        return cls._round_to_step(resize_height * (width / height)), cls._round_to_step(resize_height)
 
-    def _hires_target_dimensions(self, settings: dict) -> tuple[int, int]:
-        resize_dimensions = self._hires_resize_dimensions(settings)
+    @classmethod
+    def hires_target_dimensions(cls, settings: dict) -> tuple[int, int]:
+        resize_dimensions = cls._hires_resize_dimensions(settings)
         if resize_dimensions is not None:
             return resize_dimensions
         scale = float(settings.get("hires_scale") or 1)
-        return self._round_to_step(int(settings["width"]) * scale), self._round_to_step(int(settings["height"]) * scale)
+        return cls._round_to_step(int(settings["width"]) * scale), cls._round_to_step(int(settings["height"]) * scale)
 
-    def _round_to_step(self, value: int | float, step: int = 8) -> int:
+    @staticmethod
+    def _round_to_step(value: int | float, step: int = 8) -> int:
         return int(float(value) / step + 0.5) * step
 
     def _model_name(self, value: str, model_dir_name: str) -> str:
@@ -4057,9 +4270,23 @@ class ComfyGenerationRuntime:
         self._apply_runtime_node_fallbacks(request)
         if only_masked:
             self._prepare_only_masked_inpaint(request, output_dir / "_inpaint_regions")
-        else:
-            self._prepare_init_image(request)
-            self._prepare_mask_image(request)
+            return self._run_prepared_inpaint(request, output_dir, only_masked=True)
+
+        work_dir = output_dir / "_inpaint_regions"
+        work_dir.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=work_dir, prefix="inputs-") as scratch:
+            snapshot_dir = Path(scratch)
+            init = self._prepare_init_image(request, snapshot_dir=snapshot_dir)
+            mask = self._prepare_mask_image(request, work_dir, snapshot_dir=snapshot_dir)
+            # Local to this job; history and reusable settings keep the original input paths.
+            request["_whole_inpaint_inputs"] = (init, mask)
+            try:
+                return self._run_prepared_inpaint(request, output_dir, only_masked=False)
+            finally:
+                request.pop("_whole_inpaint_inputs", None)
+
+    def _run_prepared_inpaint(self, request: dict, output_dir: Path, *, only_masked: bool) -> dict:
+        settings = request["settings"]
         if self._uses_image_check(request):
             result = self._generate_checked(request, output_dir)
             if only_masked:
@@ -4190,12 +4417,7 @@ class ComfyGenerationRuntime:
             nodes = self.client.object_info()
         except (AttributeError, RuntimeErrorResponse):
             return
-        if INSPIRE_KSAMPLER_CLASS in nodes:
-            settings["use_inspire_ksampler"] = True
-            settings["inspire_ksampler_runtime"] = "available"
-        else:
-            settings["use_inspire_ksampler"] = False
-            settings["inspire_ksampler_runtime"] = "fallback_standard_ksampler"
+        record_sdxl_sampler_support(settings, nodes)
 
     def _ensure_controlnet_mode_runtime(self, request: dict) -> None:
         settings = request.get("settings", {})
@@ -4374,6 +4596,7 @@ class ComfyGenerationRuntime:
                 stage_nodes = settings.get('_enhancement_output_nodes', {})
                 stage_image_indices: dict[str, int] = {}
                 output_image_indices: dict[str, int] = {}
+                uncomposited_paths: list[Path] = []
                 for image in images:
                     filename = self._safe_filename(image.get("filename", "comfy-output.png"))
                     path = output_dir / f"{uuid4().hex}_{filename}"
@@ -4427,7 +4650,11 @@ class ComfyGenerationRuntime:
                                 self._merge_builder_runtime_settings(request, iteration_request)
                                 raise RuntimeErrorResponse(exc.code) from None
                         else:
-                            self._composite_inpaint_output(path, settings)
+                            self._composite_inpaint_output(path, settings, retained_inputs=request.get("_whole_inpaint_inputs"))
+                            if not settings["inpaint_composited"]:
+                                # Finish siblings already delivered by this prompt, but do not submit another batch.
+                                uncomposited_paths.append(path)
+                                continue
                         self._merge_builder_runtime_settings(request, iteration_request)
                     if str(image.get("node_id", "")) in primary_node_ids:
                         primary_outputs.append(
@@ -4440,6 +4667,9 @@ class ComfyGenerationRuntime:
                         )
                     if self.comfy_output_dir is not None and not self._remove_local_comfy_intermediate(image):
                         settings["comfy_intermediate_cleanup_warning"] = True
+                if uncomposited_paths:
+                    raise InpaintCompositeFailure(uncomposited_paths, seed, generated_seeds=generated_seeds,
+                                                  finished=primary_outputs)
                 self._publish_generation_progress(
                     progress_callback,
                     batch_index + 1,
@@ -4598,9 +4828,13 @@ class ComfyGenerationRuntime:
         path: Path,
         settings: dict,
         base_image_path: Path | None = None,
+        *,
+        retained_inputs: tuple[Path, Path] | None = None,
     ) -> None:
-        init_path = base_image_path or Path(str(settings.get("source_init_image_path", "")))
-        source_mask_path = settings.get("source_mask_image_path")
+        init_path = base_image_path or (
+            retained_inputs[0] if retained_inputs else Path(str(settings.get("source_init_image_path", "")))
+        )
+        source_mask_path = retained_inputs[1] if retained_inputs else settings.get("source_mask_image_path")
         processed_mask_path = settings.get("processed_mask_image_path")
         mask_path = Path(str(source_mask_path or processed_mask_path or ""))
         using_processed_mask = not source_mask_path and bool(processed_mask_path)
@@ -4612,6 +4846,7 @@ class ComfyGenerationRuntime:
         ):
             settings["inpaint_composited"] = False
             return
+        temporary = None
         try:
             with Image.open(path).convert("RGB") as generated:
                 with Image.open(init_path).convert("RGB") as init_image:
@@ -4632,11 +4867,19 @@ class ComfyGenerationRuntime:
                             mask = ImageOps.grayscale(mask_image.convert("RGB"))
                         if mask.size != generated.size:
                             mask = mask.resize(generated.size, Image.Resampling.LANCZOS)
-                        composited = Image.composite(generated, init_resized, mask)
-                        composited.save(path)
+                        with Image.composite(generated, init_resized, mask) as composited:
+                            with NamedTemporaryFile(dir=path.parent, prefix=".composite-", suffix=path.suffix,
+                                                    delete=False) as stream:
+                                temporary = Path(stream.name)
+                                composited.save(stream, format=Image.registered_extensions()[path.suffix.lower()])
+            temporary.replace(path)
+            temporary = None
             settings["inpaint_composited"] = True
         except OSError:
             settings["inpaint_composited"] = False
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     def _generate_topaz_hires(self, request: dict, output_dir: Path, *, first_result: dict | None = None) -> dict:
         settings = request.setdefault("settings", {})
@@ -4664,7 +4907,12 @@ class ComfyGenerationRuntime:
         settings["topaz_first_pass_batch_count"] = first_pass_count
         self._prepare_spatial_runtime_masks(first_request)
         if first_result is None:
-            first_result = self._generate(first_request, output_dir)
+            try:
+                first_result = self._generate(first_request, output_dir)
+            except InpaintCompositeFailure as exc:
+                # The first pass is input to Topaz, not the requested final image.
+                exc.partial = None
+                raise
         self._merge_builder_runtime_settings(request, first_request)
         # Topaz uses a copied request; retain the base execution evidence in the
         # owning request so history and final-image sidecars receive it too.
@@ -4834,15 +5082,21 @@ class ComfyGenerationRuntime:
                 composite_failed_paths: list[str] = []
                 for final_path_value in second_result["output_paths"]:
                     final_path = Path(final_path_value)
-                    self._composite_inpaint_output(final_path, settings, base_image_path=topaz_path)
+                    self._composite_inpaint_output(final_path, settings, base_image_path=topaz_path,
+                                                   retained_inputs=request.get("_whole_inpaint_inputs"))
                     if not settings.get("inpaint_composited"):
                         composite_failed_paths.append(str(final_path))
                 settings.setdefault("topaz_inpaint_composite_base_paths", []).append(str(topaz_path))
                 if composite_failed_paths:
                     settings["topaz_inpaint_composite_failed_paths"] = composite_failed_paths
-                    raise RuntimeErrorResponse(
+                    finished = primary_outputs.copy()
+                    for row in second_result.get("primary_outputs", []):
+                        if row["path"] not in composite_failed_paths:
+                            finished.append({**row, "output_index": len(finished)})
+                    raise InpaintCompositeFailure(composite_failed_paths, second_settings["seed"],
                         "Topaz Hires failed to composite inpaint second-pass outputs: "
-                        + ", ".join(composite_failed_paths)
+                        + ", ".join(composite_failed_paths), generated_seeds=generated_seeds[:index + 1],
+                        finished=finished,
                     )
             final_paths.extend(second_result["output_paths"])
             topaz_image_outputs.extend({**item, 'batch_index': index, 'image_index': 0}
@@ -5051,7 +5305,19 @@ class ComfyGenerationRuntime:
 
         return publish
 
-    def _prepare_init_image(self, request: dict) -> None:
+    @staticmethod
+    def _retain_inpaint_input(path: Path, directory: Path, kind: str) -> Path:
+        # Separate directories also handle a source and mask with identical basenames.
+        target = directory / kind / path.name
+        try:
+            target.parent.mkdir()
+            with path.open("rb") as src, target.open("xb") as dst:
+                shutil.copyfileobj(src, dst)
+        except OSError as exc:
+            raise RuntimeErrorResponse(f"Failed to prepare inpaint {kind} image: {path}") from exc
+        return target
+
+    def _prepare_init_image(self, request: dict, *, snapshot_dir: Path | None = None) -> Path:
         if request.get("profile") not in {"sdxl", "anima", "flux1", "flux2"}:
             raise RuntimeErrorResponse("ComfyUI img2img currently supports the sdxl, anima, flux1, and flux2 profiles.")
         settings = request.get("settings", {})
@@ -5061,6 +5327,9 @@ class ComfyGenerationRuntime:
         path = Path(str(image_path))
         if not _path_exists_safely(path) or not _path_is_file_safely(path):
             raise RuntimeErrorResponse(f"Init image not found: {path}")
+        source = path
+        if snapshot_dir is not None:
+            path = self._retain_inpaint_input(path, snapshot_dir, "init")
         try:
             with Image.open(path) as image:
                 source_width, source_height = image.size
@@ -5080,8 +5349,9 @@ class ComfyGenerationRuntime:
         settings["base_size_runtime"] = "source_image_dimensions_aligned_to_vae"
         settings["width"] = effective_width
         settings["height"] = effective_height
-        settings["source_init_image_path"] = str(path)
+        settings["source_init_image_path"] = str(source)
         settings["init_image_path"] = self.client.upload_image(path)
+        return path
 
     def _prepare_spatial_runtime_masks(self, request: dict) -> None:
         context = request.get("_spatial_runtime_context")
@@ -5099,7 +5369,7 @@ class ComfyGenerationRuntime:
         uploaded["mask_transport"] = "comfy_upload"
         request["_spatial_runtime_context"] = uploaded
 
-    def _prepare_mask_image(self, request: dict) -> None:
+    def _prepare_mask_image(self, request: dict, work_dir: Path, *, snapshot_dir: Path | None = None) -> Path:
         if request.get("profile") not in {"sdxl", "anima", "flux1", "flux2"}:
             raise RuntimeErrorResponse("ComfyUI inpaint currently supports the sdxl, anima, flux1, and flux2 profiles.")
         settings = request.get("settings", {})
@@ -5110,14 +5380,17 @@ class ComfyGenerationRuntime:
         if not _path_exists_safely(path) or not _path_is_file_safely(path):
             raise RuntimeErrorResponse(f"Mask image not found: {path}")
         settings["source_mask_image_path"] = str(path)
+        if snapshot_dir is not None:
+            path = self._retain_inpaint_input(path, snapshot_dir, "mask")
         blur_radius = int(settings.get("mask_blur") or 0)
-        normalized_path = self._normalize_inpaint_mask(path, blur_radius)
+        normalized_path = self._normalize_inpaint_mask(path, work_dir, blur_radius)
         if normalized_path != path:
             settings["processed_mask_image_path"] = str(normalized_path)
         settings["mask_image_path"] = self.client.upload_image(normalized_path)
+        return path
 
-    def _normalize_inpaint_mask(self, path: Path, blur_radius: int = 0) -> Path:
-        output_path = path.with_name(f"{path.stem}_comfy_mask.png")
+    def _normalize_inpaint_mask(self, path: Path, work_dir: Path, blur_radius: int = 0) -> Path:
+        output_path = work_dir / f"{uuid4().hex}_comfy_mask.png"
         try:
             with Image.open(path) as image:
                 if image.mode == "RGBA":
@@ -5135,7 +5408,9 @@ class ComfyGenerationRuntime:
                     mask = mask.filter(ImageFilter.GaussianBlur(radius=blur_radius))
                 rgba = Image.new("RGBA", image.size, (255, 255, 255, 0))
                 rgba.putalpha(ImageOps.invert(mask))
-                rgba.save(output_path)
+                work_dir.mkdir(parents=True, exist_ok=True)
+                with output_path.open("xb") as output:
+                    rgba.save(output, format="PNG")
         except OSError as exc:
             raise RuntimeErrorResponse(f"Failed to prepare inpaint mask: {path}") from exc
         return output_path
@@ -5174,7 +5449,8 @@ class ComfyGenerationRuntime:
                 path = saved
             preprocessor = str(unit.get("preprocessor") or "none").lower()
             node_class = COMFY_CONTROLNET_PREPROCESSOR_NODES.get(preprocessor)
-            if preprocessor != "none" and node_class and node_class in available_preprocessor_nodes:
+            if node_class and (node_class in (available_preprocessor_nodes or ())
+                               or (preprocessor == "openpose" and available_preprocessor_nodes is None)):
                 processed_path = path
                 unit["preprocessor_runtime"] = "comfy_node"
                 unit["preprocessor_node_class"] = node_class
@@ -5183,6 +5459,8 @@ class ComfyGenerationRuntime:
                     raise RuntimeErrorResponse('Depth estimation is unavailable. Use a prepared depth map or install the depth preprocessor.')
                 try:
                     processed_path = preprocess_control_image(path, preprocessor, output_dir)
+                except PoseDetectorUnavailable as exc:
+                    raise RuntimePoseDetectorUnavailable(str(exc)) from exc
                 except ControlNetPreprocessorError as exc:
                     raise RuntimeErrorResponse(str(exc)) from exc
                 unit["preprocessor_runtime"] = "none" if preprocessor == "none" else "local_fallback"
@@ -5199,13 +5477,13 @@ class ComfyGenerationRuntime:
             unit["image_path"] = self.client.upload_image(processed_path)
             unit["uploaded_image_name"] = unit["image_path"]
 
-    def _available_controlnet_preprocessor_nodes(self) -> set[str]:
+    def _available_controlnet_preprocessor_nodes(self) -> set[str] | None:
         try:
             object_info = self.client.object_info()
         except (AttributeError, RuntimeErrorResponse):
-            return set()
+            return None
         if not isinstance(object_info, dict):
-            return set()
+            return None
         return set(object_info.keys())
 
     def _prepare_controlnet_resize(self, path: Path, unit: dict, settings: dict, output_dir: Path,

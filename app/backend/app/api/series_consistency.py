@@ -10,7 +10,7 @@ from app.core.config import AppConfig
 from app.schemas.image_conditions import ConditionCorrection, ConditionRequest
 from app.schemas.series_consistency import SeriesRequest
 from app.services.history import HistoryRepository
-from app.services.image_conditions import prepare_registered_image, registered_output_path
+from app.services.image_conditions import prepare_registered_image, registered_image_sha256, registered_output_path
 from app.services.series_consistency import SeriesRepository
 from app.services.user_settings import UserSettingsRepository, resolve_output_root
 
@@ -44,8 +44,9 @@ def load(repo, run_id):
 def annotate_sources(repo, document, root):
     def current(image):
         try:
-            return prepare(repo, image, root).receipt.source_sha256 == image['source_sha256']
-        except HTTPException:
+            item = history_item(repo, image['generation_id'])
+            return registered_image_sha256(item, image['output_path'], root) == image['source_sha256']
+        except (ValueError, OSError):
             return False
     reference_current = current(document['reference'])
     return {**document, 'reference_current': reference_current, 'members': [

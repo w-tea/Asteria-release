@@ -26,6 +26,15 @@ if (Test-Path -LiteralPath $maintenanceJournalPath -PathType Leaf) {
         }
         exit 75
     }
+    if ($maintenanceRecovery.status -eq "busy") {
+        if ($Json) {
+            Write-Output (@{ status = "blocked"; code = "launcher_maintenance_busy"; exit_code = 75 } | ConvertTo-Json -Compress)
+        }
+        else {
+            Write-Output "[Asteria] An update or repair is still running. Try again after it finishes."
+        }
+        exit 75
+    }
     if ($maintenanceRecovery.status -eq "recovery_required") {
         if ($Json) {
             Write-Output (@{ status = "blocked"; code = "launcher_maintenance_recovery_required"; exit_code = 75 } | ConvertTo-Json -Compress)

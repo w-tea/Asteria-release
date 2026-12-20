@@ -390,6 +390,29 @@ function Repair-AsteriaMaintenanceTransaction {
         [Parameter(Mandatory = $true)][string]$ExpectedAppRoot
     )
 
+    if (-not [System.IO.File]::Exists($JournalPath)) {
+        return [pscustomobject]@{ status = "no_action" }
+    }
+    # A second Start or Repair must not recover a transaction still being written.
+    $directory = [System.IO.Path]::GetDirectoryName((Get-AsteriaMaintenanceFullPath $JournalPath))
+    try {
+        $lock = [System.IO.File]::Open([System.IO.Path]::Combine($directory, "maintenance.lock"), "OpenOrCreate", "ReadWrite", "None")
+    }
+    catch [System.IO.IOException] {
+        if (($_.Exception.HResult -band 0xffff) -notin @(32, 33)) { throw }
+        return [pscustomobject]@{ status = "busy" }
+    }
+    try {
+        return Invoke-AsteriaMaintenanceRecovery -JournalPath $JournalPath -ExpectedAppRoot $ExpectedAppRoot
+    }
+    finally {
+        $lock.Dispose()
+    }
+}
+
+function Invoke-AsteriaMaintenanceRecovery {
+    param([string]$JournalPath, [string]$ExpectedAppRoot)
+
     $journal = Read-AsteriaMaintenanceJournal -Path $JournalPath
     if ($null -eq $journal) {
         return [pscustomobject][ordered]@{ status = "no_action" }
@@ -409,7 +432,39 @@ function Repair-AsteriaMaintenanceTransaction {
         return [pscustomobject][ordered]@{ status = "completed" }
     }
 
-    $beforeApplicationCommit = $journal.phase -in @("ownership_acquired", "backup_complete", "application_staged", "data_staged")
+    if ($journal.phase -eq "data_staged") {
+        # These two renames precede the next journal write. Data has not moved.
+        # Use the transaction's actual directories, not backup copies of live data.
+        $transaction = [System.IO.Path]::GetDirectoryName((Get-AsteriaMaintenanceFullPath $JournalPath))
+        if ((Get-AsteriaMaintenanceFullPath $paths.transaction_root) -ne $transaction) {
+            return [pscustomobject]@{ status = "recovery_required" }
+        }
+        $candidate = [System.IO.Path]::Combine($transaction, "candidate-app")
+        $retired = [System.IO.Path]::Combine($transaction, "retired-app")
+        $hasApp = [System.IO.Directory]::Exists($expected)
+        $hasCandidate = [System.IO.Directory]::Exists($candidate)
+        $hasRetired = [System.IO.Directory]::Exists($retired)
+        if ([System.IO.File]::Exists($candidate) -or [System.IO.File]::Exists($retired)) {
+            return [pscustomobject]@{ status = "recovery_required" }
+        }
+        if ($hasRetired -and ($hasApp -xor $hasCandidate) -and
+            (Test-AsteriaMaintenancePair -AppRoot $retired -DataRoot $paths.data_root)) {
+            if ($hasApp) {
+                [System.IO.Directory]::Move($expected, $candidate)
+            }
+            [System.IO.Directory]::Move($retired, $expected)
+        }
+        elseif ($hasRetired -or -not $hasCandidate -or -not $hasApp) {
+            # Preserve the last known phase and all files for another attempt.
+            return [pscustomobject]@{ status = "recovery_required" }
+        }
+        if (-not (Test-AsteriaMaintenancePair -AppRoot $expected -DataRoot $paths.data_root)) {
+            return [pscustomobject]@{ status = "recovery_required" }
+        }
+        Set-AsteriaMaintenancePhase -JournalPath $JournalPath -Journal $journal -Phase "rolled_back" -Status "completed"
+        return [pscustomobject]@{ status = "rolled_back" }
+    }
+    $beforeApplicationCommit = $journal.phase -in @("ownership_acquired", "backup_complete", "application_staged")
     if ($beforeApplicationCommit -and (Test-AsteriaMaintenancePair -AppRoot $paths.app_root -DataRoot $paths.data_root)) {
         Set-AsteriaMaintenancePhase -JournalPath $JournalPath -Journal $journal -Phase "rolled_back" -Status "completed"
         return [pscustomobject][ordered]@{ status = "rolled_back" }

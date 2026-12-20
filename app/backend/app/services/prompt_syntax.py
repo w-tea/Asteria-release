@@ -317,7 +317,7 @@ def _matching_square_end(text: str, start: int) -> int:
     raise AssertionError("lexical validation must run before square matching")
 
 
-def _split_inner(text: str, delimiter: str) -> list[str]:
+def inner_separator_positions(text: str, delimiter: str) -> list[int]:
     quote: str | None = None
     escaped = False
     round_depth = 0
@@ -347,9 +347,13 @@ def _split_inner(text: str, delimiter: str) -> list[str]:
             square_depth -= 1
         elif char == delimiter and round_depth == 0 and square_depth == 0:
             positions.append(index)
+    return positions
+
+
+def _split_inner(text: str, delimiter: str) -> list[str]:
     parts: list[str] = []
     start = 0
-    for position in positions:
+    for position in inner_separator_positions(text, delimiter):
         parts.append(text[start:position].strip())
         start = position + 1
     parts.append(text[start:].strip())

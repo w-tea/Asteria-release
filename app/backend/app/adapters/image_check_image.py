@@ -86,6 +86,12 @@ def _read_source(source: str | Path, output_root: str | Path, *, max_bytes: int 
     return root, path, content
 
 
+def saved_image_source_sha256(source: str | Path, *, output_root: str | Path) -> str:
+    """Compare the original bytes of a previously prepared image, not a new JPEG."""
+    _, _, content = _read_source(source, output_root)
+    return hashlib.sha256(content).hexdigest()
+
+
 def prepare_image_check_image(source: str | Path, *, output_root: str | Path,
                               generated_final: bool = False) -> PreparedImageCheckImage:
     """Prepare one bounded static image without writing or changing its source."""

@@ -90,10 +90,14 @@ def main():
             for index, value in enumerate(spec['candidates']):
                 candidate = CandidateBox.model_validate(value)
                 box = np.asarray(candidate.box) * np.array([*image.size, *image.size])
-                mask, quality, _ = predictor.predict(box=box.astype('float32'), multimask_output=False)
+                # A face box can describe the entire face or just one salient
+                # detail (an eye or blush). Use SAM's own mask quality ranking;
+                # do not guess a skin color or force a rectangle-shaped mask.
+                mask, quality, _ = predictor.predict(box=box.astype('float32'), multimask_output=candidate.label == 'face')
+                chosen = int(np.argmax(quality))
                 name = f"{spec['mask_prefix']}-{index}.png"
-                Image.fromarray(mask[0].astype('uint8')*255).save(output.parent / name)
-                masks.append(dict(id=candidate.id, file=name, quality=float(quality[0])))
+                Image.fromarray(mask[chosen].astype('uint8')*255).save(output.parent / name)
+                masks.append(dict(id=candidate.id, file=name, quality=float(quality[chosen])))
         write_json_atomic(output, dict(masks=masks, models={'sam_sha256': SAM_SHA}))
     else:
         raise ValueError('invalid stage')

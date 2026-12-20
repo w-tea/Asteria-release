@@ -19,6 +19,8 @@
 
 ### 2. 制御画像を選んで生成する
 
+![MOSS-Imageの設定例。右のControlNet欄で「深度画像」と「用意した制御画像をそのまま使用」を選んだ状態。](images/moss-control-dark-ja.png)
+
 1. 生成画面でKrea 2またはMOSS-Imageを選び、プロンプトを入力します。
 2. 「生成設定を開く」→「ControlNet」を選び、「追加」を押します。
 3. 対応する「ControlNetモデル」と、入力の種類を選びます。Krea 2では深度画像、MOSS-Imageでは深度画像または色分け画像を選べます。
@@ -40,7 +42,7 @@ MOSS-Imageで両方を使う場合は、もう一つ追加して別の入力の�
 
 MOSS-Imageでは、幅・高さが16の倍数でなくても指定できます。内部の処理領域だけを16の倍数へ切り上げ、保存前に右端・下端の余剰部分を切り落とします。完成画像は指定サイズになり、履歴・metadataも同じ値を記録します。制御画像も同じ原点と処理領域へ合わせ、端数のために引き伸ばすことはありません。
 
-この機能は構図や形の手掛かりを与えるものです。任意の姿勢、人物の所属、人体の正常性を保証しません。入力画像の形が出力にも強く残る場合があります。骨格ポーズ、輪郭専用の制御、Hires.fix、ADetailer、参照画像の部分編集を、新モデルで利用できるようにする機能ではありません。
+この機能は構図や形の手掛かりを与えるものです。任意の姿勢、人物の所属、人体の正常性を保証しません。入力画像の形が出力にも強く残る場合があります。骨格ポーズや輪郭専用の制御、ADetailer、参照画像の部分編集とは別の機能です。拡大時の描き直しについては、[通常のHiresとHiWaveの比較](GENERATION_ADJUSTMENTS.md#hiwave)を参照してください。
 
 ## English
 
@@ -58,6 +60,8 @@ First set up ordinary generation with Krea 2 Turbo or MOSS-Image SFT. Then insta
 For manual installation, place the file under `loras` in your model location and refresh assets. Select it in ControlNet, rather than also adding it to the regular LoRA stack. Krea 2 downloads require acceptance of its license. Check the download screen and publisher for each model's terms.
 
 ### 2. Select a map and generate
+
+![Japanese UI: the MOSS-Image ControlNet unit on the right uses a depth map without preprocessing.](images/moss-control-dark-ja.png)
 
 1. Select Krea 2 or MOSS-Image in Generate and enter your prompt.
 2. Click **Open generation settings**, select **ControlNet**, then click **Add**.
@@ -80,7 +84,7 @@ For MOSS-Image depth and color together, add a second unit with the other input 
 
 MOSS-Image accepts widths and heights that are not multiples of 16. Only the internal canvas is rounded up; excess pixels at the right and bottom are cropped before saving. The final image, history and metadata retain the requested size. Control maps use the same origin and internal canvas, without stretching to fit the alignment padding.
 
-These inputs guide composition and shape. They do not guarantee arbitrary poses, person ownership or correct anatomy. Input geometry may strongly influence the output. This does not add skeleton-pose control, edge-specific control, Hires.fix, ADetailer or masked reference-image editing to these models.
+These inputs guide composition and shape. They do not guarantee arbitrary poses, person ownership or correct anatomy. Input geometry may strongly influence the output. This is separate from skeleton-pose or edge-specific control, ADetailer and masked reference-image editing. For high-resolution redrawing, see [standard Hires compared with HiWave](GENERATION_ADJUSTMENTS.md#hiwave).
 
 ### Model references / モデル配布元
 

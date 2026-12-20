@@ -143,6 +143,8 @@ def cancel_download(operation_id: str, discard_partial: bool = False) -> dict:
         raise HTTPException(status_code=404, detail={"code": "operation_not_found"})
     if discard_partial and operation.status == "cancelled":
         spec = ManagedDownloadOperationExecutor._spec(operation.request_snapshot)
-        ManagedArtifactService(AppConfig().data_dir / "temp").discard_partial(spec)
+        model_download = any(operation.request_snapshot.get(k) is True for k in ("civitai","huggingface"))
+        stage_root = spec.destination.parent / ".asteria-downloads" if model_download else AppConfig().data_dir / "temp"
+        ManagedArtifactService(stage_root).discard_partial(spec)
         consume_partial_discard(operation_id)
     return _download_payload(operation_id)

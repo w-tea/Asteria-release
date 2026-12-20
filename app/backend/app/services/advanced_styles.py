@@ -11,6 +11,8 @@ from typing import Any
 
 from PIL import Image
 
+from app.services.atomic_json import json_update_lock
+
 
 @dataclass(frozen=True)
 class AdvancedStyle:
@@ -65,34 +67,36 @@ class AdvancedStylesRepository:
         return AdvancedStylesLibrary(groups=groups, styles=styles, source_path=self.styles_path)
 
     def save_style(self, group: str, name: str, prompt: str, negative: str) -> AdvancedStyle:
-        group_name = str(group or "default").strip() or "default"
-        style_name = str(name or "untitled").strip() or "untitled"
-        data = self._load_styles(strict=True)
-        data.setdefault(group_name, {})
-        data[group_name][style_name] = {
-            "prompt": str(prompt or ""),
-            "negative": str(negative or ""),
-        }
-        self._save_styles(data)
-        return AdvancedStyle(
-            id=f"{group_name}/{style_name}",
-            group=group_name,
-            name=style_name,
-            prompt=str(prompt or ""),
-            negative=str(negative or ""),
-            thumbnail_path=self._thumbnail_relative_path(group_name, style_name),
-        )
+        with json_update_lock(self.styles_path):
+            group_name = str(group or "default").strip() or "default"
+            style_name = str(name or "untitled").strip() or "untitled"
+            data = self._load_styles(strict=True)
+            data.setdefault(group_name, {})
+            data[group_name][style_name] = {
+                "prompt": str(prompt or ""),
+                "negative": str(negative or ""),
+            }
+            self._save_styles(data)
+            return AdvancedStyle(
+                id=f"{group_name}/{style_name}",
+                group=group_name,
+                name=style_name,
+                prompt=str(prompt or ""),
+                negative=str(negative or ""),
+                thumbnail_path=self._thumbnail_relative_path(group_name, style_name),
+            )
 
     def delete_style(self, group: str, name: str) -> bool:
-        data = self._load_styles(strict=True)
-        group_styles = data.get(group)
-        if not group_styles or name not in group_styles:
-            return False
-        del group_styles[name]
-        if not group_styles and group != "default":
-            del data[group]
-        self._save_styles(data)
-        return True
+        with json_update_lock(self.styles_path):
+            data = self._load_styles(strict=True)
+            group_styles = data.get(group)
+            if not group_styles or name not in group_styles:
+                return False
+            del group_styles[name]
+            if not group_styles and group != "default":
+                del data[group]
+            self._save_styles(data)
+            return True
 
     def save_thumbnail(self, group: str, name: str, image_bytes: bytes) -> str:
         if not image_bytes:
@@ -146,30 +150,31 @@ class AdvancedStylesRepository:
         from io import StringIO
 
         group_name = str(target_group or "default").strip() or "default"
-        data = self._load_styles(strict=True)
-        data.setdefault(group_name, {})
-        reader = csv.reader(StringIO(csv_text))
-        count = 0
-        for row in reader:
-            if not row:
-                continue
-            if row[0].strip().lower() in {"name", "style name"}:
-                continue
-            name = row[0].strip()
-            if not name:
-                continue
-            prompt = row[1] if len(row) > 1 else ""
-            negative = row[2] if len(row) > 2 else ""
-            if not update_existing and name in data[group_name]:
-                continue
-            data[group_name][name] = {
-                "prompt": str(prompt or ""),
-                "negative": str(negative or ""),
-            }
-            count += 1
-        if count:
-            self._save_styles(data)
-        return count
+        with json_update_lock(self.styles_path):
+            data = self._load_styles(strict=True)
+            data.setdefault(group_name, {})
+            reader = csv.reader(StringIO(csv_text))
+            count = 0
+            for row in reader:
+                if not row:
+                    continue
+                if row[0].strip().lower() in {"name", "style name"}:
+                    continue
+                name = row[0].strip()
+                if not name:
+                    continue
+                prompt = row[1] if len(row) > 1 else ""
+                negative = row[2] if len(row) > 2 else ""
+                if not update_existing and name in data[group_name]:
+                    continue
+                data[group_name][name] = {
+                    "prompt": str(prompt or ""),
+                    "negative": str(negative or ""),
+                }
+                count += 1
+            if count:
+                self._save_styles(data)
+            return count
 
     def _load_styles(self, *, strict: bool = False) -> dict[str, dict[str, dict[str, str]]]:
         try:

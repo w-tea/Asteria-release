@@ -147,17 +147,8 @@ class DiscordGatewayService:
                 if preset is None:
                     raise DiscordGatewayError("discord_preset_unresolved")
 
-            model_references = dict(published.model_references)
-            if command.model_id:
-                if command.model_id not in self.policy.allowed_model_ids:
-                    raise DiscordGatewayError("discord_model_not_allowed")
-                model_references["checkpoint"] = command.model_id
-            resolved_model_slots: dict[str, str] = {}
-            for slot_id, stable_model_id in model_references.items():
-                resolved = self.model_resolver(stable_model_id)
-                if not resolved:
-                    raise DiscordGatewayError("discord_model_unresolved")
-                resolved_model_slots[slot_id] = resolved
+            if command.model_id and command.model_id not in self.policy.allowed_model_ids:
+                raise DiscordGatewayError("discord_model_not_allowed")
 
             session_overrides = self.overrides.resolve(
                 guild_id=context.guild_id,
@@ -171,11 +162,13 @@ class DiscordGatewayService:
                 command_overrides=dict(command.overrides),
                 prompt=command.prompt,
                 negative_prompt=command.negative_prompt,
-                resolved_model_slots=resolved_model_slots,
+                selected_model_id=command.model_id,
             )
+            for stable_model_id in composition.snapshot["model_references"].values():
+                if not self.model_resolver(stable_model_id):
+                    raise DiscordGatewayError("discord_model_unresolved")
             snapshot = {
                 **composition.snapshot,
-                "model_references": model_references,
                 "provider": "discord",
                 "application_id": context.application_id,
                 "interaction_id": context.interaction_id,
