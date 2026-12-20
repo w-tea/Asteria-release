@@ -7,18 +7,28 @@ from pathlib import Path
 from PIL import Image
 
 
-def _matching_image(path: Path, root: Path, row, settings: dict, relative: Path) -> bool:
-    if path.resolve(strict=True) != path or not path.is_file():
+def _matching_file(path: Path, root: Path, row, settings: dict, relative: Path) -> bool:
+    if path.resolve(strict=True) != path or not path.is_file() or path.stat().st_nlink != 1:
         return False
+    if path.name.endswith(".asteria.json"):
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        metadata = _image_metadata(path)
+    return _matches_history(metadata, root, row, settings, relative)
+
+
+def _image_metadata(path: Path) -> dict:
     with Image.open(path) as image:
         if image.format == "PNG":
             # The sidecar can outlive its original PNG. Require the image's own identity.
-            metadata = json.loads(image.info["Asteria"])
-        else:
-            sidecar = path.with_suffix(".asteria.json")
-            if sidecar.resolve(strict=True) != sidecar or path.stat().st_mtime_ns > sidecar.stat().st_mtime_ns:
-                return False
-            metadata = json.loads(sidecar.read_text(encoding="utf-8"))
+            return json.loads(image.info["Asteria"])
+        sidecar = path.with_suffix(".asteria.json")
+        if sidecar.resolve(strict=True) != sidecar or path.stat().st_mtime_ns > sidecar.stat().st_mtime_ns:
+            return {}
+        return json.loads(sidecar.read_text(encoding="utf-8"))
+
+
+def _matches_history(metadata: dict, root: Path, row, settings: dict, relative: Path) -> bool:
     saved = metadata["settings"]
     source = Path(saved["output_root"])
     if (metadata["schema"] != "asteria.generation.v1" or metadata["generation_id"] != row["id"]
@@ -43,13 +53,16 @@ def relocated_payload(row, data: Path, paths: list[str]):
             or old.anchor.startswith(("//", "\\\\")) or ".." in old.parts):
         return None
     replacements = {}
+    # A registered sidecar identifies the paired image, not the JSON path itself.
+    pairs = {Path(p).with_suffix(".asteria.json"): Path(p) for p in paths if not p.endswith(".asteria.json")}
     for raw in paths:
         original = Path(raw)
         relative = original.relative_to(old)
         if ".." in relative.parts or any(":" in part for part in relative.parts):
             return None
         moved = current / relative
-        if not _matching_image(moved, old, row, settings, relative):
+        image = pairs[original] if original.name.endswith(".asteria.json") else original
+        if not _matching_file(moved, old, row, settings, image.relative_to(old)):
             return None
         try:
             original.stat()

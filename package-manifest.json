@@ -3,8 +3,8 @@
   "product": "Asteria",
   "version": "1.2.3",
   "platform": "windows-x64",
-  "source_commit": "169ab5787fb202bfb0e45443caea8314817ac1ec",
-  "build_timestamp_utc": "2026-12-20T06:06:08Z",
+  "source_commit": "f3911ea9fa7889efff3d2e0ed1211e05019d1855",
+  "build_timestamp_utc": "2026-12-20T06:14:36Z",
   "files": [
     {
       "path": ".gitattributes",
@@ -1538,8 +1538,8 @@
     },
     {
       "path": "app/backend/app/services/portable_image_history.py",
-      "size_bytes": 3440,
-      "sha256": "8a56d792ca582aede77f4182bcde125813f0a2574025cc1540f713bed910181d"
+      "size_bytes": 4102,
+      "sha256": "d0a4b61d83b40bb6e79aa4a10c5ba95dcc7f06fecfc33df74a70ed7c9c8dfec3"
     },
     {
       "path": "app/backend/app/services/presets.py",
@@ -1989,12 +1989,12 @@
     {
       "path": "app/frontend/public/_nuxt/builds/latest.json",
       "size_bytes": 71,
-      "sha256": "b1bdbe00c5370b6c068be6d6b76ab80d8593a75f50a5a2e35d6a3409b537df48"
+      "sha256": "bec7b5ffd9f4754e04db05dd0268152175c7d3516241d12df513c936ca548a85"
     },
     {
-      "path": "app/frontend/public/_nuxt/builds/meta/db5b1493-814b-4561-9cfb-5e6306592f98.json",
+      "path": "app/frontend/public/_nuxt/builds/meta/6a3204b0-a8c7-4e91-99d2-6f6c39690aef.json",
       "size_bytes": 88,
-      "sha256": "7ece2bd4ff4cc4f3a07e360619fc040fbe1e20877b71f21af7d07eb00618fff2"
+      "sha256": "6125b91d568e7bb85e7781831aa6e44254a7096f034865c3c5b18f5e8863563e"
     },
     {
       "path": "app/frontend/public/_nuxt/entry.CeWo8eJt.css",
@@ -2169,7 +2169,7 @@
     {
       "path": "app/frontend/server/chunks/_/nitro.mjs",
       "size_bytes": 169520,
-      "sha256": "42a41bb658b49760fd5055b3cce852ac098e1d1081aa3511106fc06e7b9bf208"
+      "sha256": "69722d34350b01702a1ec252596c0e14a0ff9f0445a142069b17434e1e4bc701"
     },
     {
       "path": "app/frontend/server/chunks/build/AdvancedStylesPanel-styles.Br3zh7eU.mjs",
@@ -3119,7 +3119,7 @@
     {
       "path": "app/frontend/server/chunks/build/styles.mjs",
       "size_bytes": 24867,
-      "sha256": "d5f7080d5ba396e238af01d19851cf7d3ebca376fef784e3ad2131cd3a0ad505"
+      "sha256": "a372f3957c7e08494704ce1b689b8d57d4de243d3091957ae639b696bbdac643"
     },
     {
       "path": "app/frontend/server/chunks/routes/renderer.mjs",
