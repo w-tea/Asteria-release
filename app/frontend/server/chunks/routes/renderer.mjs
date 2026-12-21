@@ -76,7 +76,7 @@ function createHead(options = {}) {
 const NUXT_PAYLOAD_INLINE = false;
 const NUXT_RUNTIME_PAYLOAD_EXTRACTION = false;
 
-const appHead = {"meta":[{"name":"viewport","content":"width=device-width, initial-scale=1"},{"charset":"utf-8"}],"link":[{"rel":"preconnect","href":"https://fonts.googleapis.com"},{"rel":"preconnect","href":"https://fonts.gstatic.com","crossorigin":""},{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"},{"rel":"icon","type":"image/svg+xml","href":"/brand/asteria-mark-navy.svg","media":"(prefers-color-scheme: light)"},{"rel":"icon","type":"image/svg+xml","href":"/brand/asteria-mark-white.svg","media":"(prefers-color-scheme: dark)"}],"style":[],"script":[],"noscript":[],"title":"Asteria"};
+const appHead = {"meta":[{"name":"viewport","content":"width=device-width, initial-scale=1"},{"charset":"utf-8"}],"link":[{"rel":"icon","type":"image/svg+xml","href":"/brand/asteria-mark-navy.svg","media":"(prefers-color-scheme: light)"},{"rel":"icon","type":"image/svg+xml","href":"/brand/asteria-mark-white.svg","media":"(prefers-color-scheme: dark)"}],"style":[],"script":[],"noscript":[],"title":"Asteria"};
 
 const appRootTag = "div";
 

@@ -187,9 +187,9 @@ V1.2.1はこの不具合への修正版です。新しい生成モデルへの�
 
 ### Asteria Hybridで2つのSamplerを使い分ける
 
-**Generate → 生成設定を開く → 基本設定** で、Samplerに **Asteria Hybrid** を選びます。初期設定はEulerからDPM++ 2Mへ徐々に切り替わるカーブです。Schedulerは別に選べます。
+**Generate → 生成設定を開く** で、Samplerに **Asteria Hybrid** を選びます。初期設定はEulerからDPM++ 2Mへ徐々に切り替わるカーブです。Schedulerは別に選べます。
 
-「混合カーブ」の「詳細設定」を開くと、グラフに点を追加してドラッグできます。横軸は生成の進み具合、縦軸は100%側のSamplerの割合です。
+グラフの下の「カーブの詳細を開く」を押すと、点を追加してドラッグできます。横軸は生成の進み具合、縦軸は100%側のSamplerの割合です。山型など、途中で配分が戻るカーブでは、グラフの下に始点・終点ではなく縦軸の0%側と100%側を表示します。
 
 ![混合カーブの編集画面。序盤はEulerを使い、中盤からDPM++ 2Mの割合を増やします。](guides/images/hybrid-dark-ja.jpg)
 
@@ -635,9 +635,9 @@ Open **Generate → Prompt tools → Prompt Chain** to combine prompts for a per
 
 ### Blend two samplers with Asteria Hybrid
 
-In **Generate**, open generation settings and under **Base Settings**, set **Sampling method** to **Asteria Hybrid**. The default curve shifts from Euler to DPM++ 2M. Choose the Scheduler separately.
+In **Generate**, open generation settings and select **Asteria Hybrid** as the sampler. The default curve shifts from Euler to DPM++ 2M. Choose the Scheduler separately.
 
-Open **Details** under **Blend curve**. Click to add points and drag them to reshape the curve. The horizontal axis shows progress. The vertical axis shows the share of the sampler labeled 100%.
+Select **Open curve details** below the graph. Click to add points and drag them to reshape the curve. The horizontal axis shows progress. The vertical axis shows the share of the sampler labeled 100%. If the curve does not start at 0% and finish at 100%, the labels identify the two ends of the vertical axis, not the starting and ending mix.
 
 ![The blend curve starts with Euler and increases the share of DPM++ 2M midway through generation.](guides/images/hybrid-dark-ja.jpg)
 
