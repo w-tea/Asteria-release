@@ -10,7 +10,7 @@
 
 左の「設定」→「外観」で、ライト・ダーク・システムから選びます。変更はすぐに反映されます。表示言語は上部のEN／日本語から切り替えられます。
 
-![外観設定でダークを選択した画面](images/appearance-dark-ja.jpg)
+![外観設定でシステムを選び、ダークで表示している画面](images/appearance-dark-ja.jpg)
 
 ### 2. 一枚生成する
 
@@ -73,7 +73,7 @@ Mediaで画像を選び、「Editで開く」を押します。描き直した�
 
 LoRA学習では画像とキャプションを用意し、学習内容を確認してから開始します。キャラクター用キャプションは、先頭のトリガーを残し、それに覚えさせたい固定特徴を文章から外してください。AIの点検候補は自動適用されません。
 
-![LoRA学習の入力と保存済み実行履歴を確認する画面](images/lora-training-dark-ja.jpg)
+![LoRA学習で選択した画像とキャプションを確認する画面](images/lora-training-dark-ja.jpg)
 
 #### モデルをマージする
 
@@ -108,7 +108,7 @@ See the [README](../README.md) for installation and hardware requirements. This 
 
 Open Settings → Appearance and choose Light, Dark or System. The theme changes immediately. Use EN / 日本語 at the top to switch language.
 
-![Dark selected in Appearance settings](images/appearance-dark-ja.jpg)
+![Dark appearance with System selected](images/appearance-dark-ja.jpg)
 
 ### 2. Generate one image
 
@@ -171,7 +171,7 @@ In Edit, paint the fabric or other area under **Mask**. Open **Source → Color 
 
 Prepare images and captions in LoRA Training, inspect the configuration, then explicitly start training. For character captions, keep the trigger first and omit stable features that the trigger should recall. AI review suggestions do not apply themselves.
 
-![LoRA Training inputs and previously saved run history](images/lora-training-dark-ja.jpg)
+![LoRA Training: the selected image and its caption](images/lora-training-dark-ja.jpg)
 
 #### Merge models
 

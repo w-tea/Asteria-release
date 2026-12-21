@@ -191,7 +191,7 @@ V1.2.1はこの不具合への修正版です。新しい生成モデルへの�
 
 「混合カーブ」の「詳細設定」を開くと、グラフに点を追加してドラッグできます。横軸は生成の進み具合、縦軸は100%側のSamplerの割合です。
 
-![右側に混合カーブを開いた例。序盤はEulerを使い、中盤からDPM++ 2Mの割合を増やします。](guides/images/hybrid-dark-ja.jpg)
+![混合カーブの編集画面。序盤はEulerを使い、中盤からDPM++ 2Mの割合を増やします。](guides/images/hybrid-dark-ja.jpg)
 
 - **始点と終点を入れ替え**：カーブの形を変えずに、EulerとDPM++ 2Mの順番を入れ替えます。初期設定ならDPM++ 2MからEulerへ切り替わります。
 - **カーブを上下反転**：Samplerの割り当てはそのままです。例えばDPM++ 2Mの割合が25%だった位置では75%になります。
@@ -639,7 +639,7 @@ In **Generate**, open generation settings and under **Base Settings**, set **Sam
 
 Open **Details** under **Blend curve**. Click to add points and drag them to reshape the curve. The horizontal axis shows progress. The vertical axis shows the share of the sampler labeled 100%.
 
-![The blend curve on the right starts with Euler and increases the share of DPM++ 2M midway through generation.](guides/images/hybrid-dark-ja.jpg)
+![The blend curve starts with Euler and increases the share of DPM++ 2M midway through generation.](guides/images/hybrid-dark-ja.jpg)
 
 - **Swap start and end** switches the samplers without changing the shape. With the default curve, sampling now shifts from DPM++ 2M to Euler.
 - **Flip vertically** keeps the sampler assignments. Where the share of DPM++ 2M was 25%, for example, it becomes 75%.
