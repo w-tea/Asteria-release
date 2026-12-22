@@ -18,6 +18,7 @@ import 'unhead/utils';
 import 'pinia';
 import '@vue/shared';
 import 'markdown-it';
+import 'qrcode';
 
 const _sfc_main = {
   __name: "error-500",

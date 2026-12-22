@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from base64 import b64encode
+from io import BytesIO
 from pathlib import Path
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request
+from PIL import Image, ImageOps
 
 from app.core.config import AppConfig
 from app.schemas.image_metadata import (
@@ -44,6 +47,21 @@ def _resource_context() -> tuple[object, set[str]]:
     return library, style_ids
 
 
+def _preview_thumbnail(staged_path: Path) -> str | None:
+    """Return just the selected pixels, with no metadata or permanent copy."""
+    try:
+        with Image.open(staged_path) as source:
+            source.thumbnail((400, 400))
+            thumb = ImageOps.exif_transpose(source).convert("RGBA")
+            thumb.info.clear()
+            out = BytesIO()
+            thumb.save(out, format="PNG")
+            return b64encode(out.getvalue()).decode("ascii")
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        # A bad thumbnail should never make the settings unusable.
+        return None
+
+
 def _metadata_preview(
     receipt: ImageMetadataReceipt | None,
     *,
@@ -51,7 +69,7 @@ def _metadata_preview(
     sidecar_path: Path | None = None,
 ) -> ImageMetadataPreview:
     library, style_ids = _resource_context()
-    return build_image_metadata_preview(
+    preview = build_image_metadata_preview(
         receipt.staged_path if receipt else None,
         preview_token=receipt.token if receipt else None,
         expires_at=receipt.expires_at if receipt else None,
@@ -65,6 +83,9 @@ def _metadata_preview(
         sidecar_path=sidecar_path,
         data_dir=AppConfig().data_dir,
     )
+    if receipt and preview.source:
+        preview.source.thumbnail_png = _preview_thumbnail(receipt.staged_path)
+    return preview
 
 
 def _raise_receipt_error(exc: ImageMetadataReceiptError) -> None:

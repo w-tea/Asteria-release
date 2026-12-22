@@ -44,7 +44,8 @@ def _db(data):
     return data / 'model-library' / 'civitai.sqlite'
 
 
-def import_fields(data, item, digest, version, *, thumbnail=thumbnail_bytes, description=''):
+def import_fields(data, item, digest, version, *, thumbnail=thumbnail_bytes, description='',
+                  fields=frozenset({'preview', 'description', 'words'})):
     kind = next((k for k,c in CATEGORIES.items() if c==item.type),None)
     if not kind or not any(
         accepts_file(kind,version.get('model',{}).get('type'),f) and (f.get('hashes',{}).get('SHA256') or '').lower()==digest for f in version.get('files',[])
@@ -55,9 +56,11 @@ def import_fields(data, item, digest, version, *, thumbnail=thumbnail_bytes, des
     actual=index.strong_hash(item.path)
     if actual != digest and (kind!='Detection' or actual not in index.detector_members([digest])[digest]):
         raise ValueError('model_file_changed')
-    desc = plain(version.get('description')) or plain(description)
-    words = ', '.join(dict.fromkeys(s.strip() for s in (version.get('trainedWords') or []) if isinstance(s,str) and s.strip()))
-    url = _public_thumbnail(version.get('images'))
+    desc = (plain(version.get('description')) or plain(description)) if 'description' in fields else None
+    words = None
+    if 'words' in fields:
+        words = ', '.join(dict.fromkeys(s.strip() for s in (version.get('trainedWords') or []) if isinstance(s,str) and s.strip()))
+    url = _public_thumbnail(version.get('images')) if 'preview' in fields else None
     image = None
     preview_failed = False
     if url:
@@ -80,9 +83,10 @@ def import_fields(data, item, digest, version, *, thumbnail=thumbnail_bytes, des
         db.execute('CREATE TABLE IF NOT EXISTS info(asset TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, sha TEXT NOT NULL, version INTEGER NOT NULL, description TEXT, words TEXT, image BLOB)')
         db.execute('''INSERT INTO info VALUES(?,?,?,?,?,?,?) ON CONFLICT(asset) DO UPDATE SET
             fingerprint=excluded.fingerprint,sha=excluded.sha,version=excluded.version,
-            description=excluded.description,words=excluded.words,
-            image=COALESCE(excluded.image,CASE WHEN excluded.sha=info.sha AND excluded.version=info.version THEN info.image END)''',
-            (item.stable_model_id,item.fingerprint_value,digest,version['id'],desc,words,image))
+            description=COALESCE(excluded.description,CASE WHEN excluded.sha=info.sha THEN info.description END),
+            words=COALESCE(excluded.words,CASE WHEN excluded.sha=info.sha THEN info.words END),
+            image=COALESCE(excluded.image,CASE WHEN excluded.sha=info.sha AND (excluded.version=info.version OR ?) THEN info.image END)''',
+            (item.stable_model_id,item.fingerprint_value,digest,version['id'],desc,words,image,'preview' not in fields))
     return {'preview':image is not None,'preview_failed':preview_failed,'description':bool(desc),'words':bool(words)}
 
 

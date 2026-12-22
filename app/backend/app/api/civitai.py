@@ -59,6 +59,9 @@ class FileSelection(BaseModel):
 
 class SupplementSelection(FileSelection):
     asset: str
+    fields: set[Literal['description', 'words', 'preview']] = Field(
+        default_factory=lambda: {'description', 'words', 'preview'}, min_length=1
+    )
 
 
 @router.post('/supplement')
@@ -75,9 +78,9 @@ def import_supplement(selection: SupplementSelection):
         if version.get('id')!=selection.version_id:
             raise ValueError('model_file_changed')
         description=''
-        if not plain(version.get('description')) and isinstance(version.get('modelId'),int):
+        if 'description' in selection.fields and not plain(version.get('description')) and isinstance(version.get('modelId'),int):
             description=_get(f"models/{version['modelId']}",{}, site=selection.site).get('description') or ''
-        result=import_fields(config.data_dir,item,selection.sha256,version,description=description)
+        result=import_fields(config.data_dir,item,selection.sha256,version,description=description,fields=selection.fields)
     except (OSError, ValueError) as exc:
         raise HTTPException(409,detail='model_file_changed') from exc
     except httpx.HTTPError as exc:

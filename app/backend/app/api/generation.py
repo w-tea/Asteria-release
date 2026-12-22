@@ -6032,6 +6032,8 @@ def history_media_artifact(
     if byte_range is not None:
         headers["Content-Range"] = f"bytes {start}-{end}/{size}"
     if request.method == "HEAD":
+        if download:
+            headers["Access-Control-Expose-Headers"] = "Content-Disposition"
         return Response(
             status_code=status_code,
             media_type=artifact.mime_type,

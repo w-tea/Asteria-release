@@ -1,0 +1,8 @@
+const AssistantMediaCard_vue_vue_type_style_index_0_scoped_62da1685_lang = ".assistant-media[data-v-62da1685]{display:grid;min-width:0;gap:16px;padding:16px;border:1px solid var(--asteria-border-soft);border-radius:var(--asteria-radius-strong);background:var(--asteria-surface-panel)}footer[data-v-62da1685],header[data-v-62da1685]{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header[data-v-62da1685]{justify-content:space-between}details[data-v-62da1685],header span[data-v-62da1685]{color:var(--asteria-muted);font-size:12px}footer[data-v-62da1685]:empty{display:none}dd[data-v-62da1685],figure[data-v-62da1685],p[data-v-62da1685]{margin:0;min-width:0;overflow-wrap:anywhere}figcaption[data-v-62da1685],p[role=alert][data-v-62da1685]{color:var(--asteria-danger-text)}.result-file[data-v-62da1685]{font-size:12px;line-height:1.55;color:var(--asteria-muted);overflow-wrap:anywhere}figure[data-v-62da1685]{display:grid;gap:10px}details[open] p[data-v-62da1685]{color:var(--asteria-text);margin-block:12px}progress[data-v-62da1685]{width:100%;accent-color:var(--asteria-action-primary)}.assistant-media button[data-v-62da1685]{padding:8px 12px;background:var(--asteria-surface-panel);border:1px solid var(--asteria-border)}.assistant-media button[data-v-62da1685]:enabled:hover{background:var(--asteria-tertiary-hover);border-color:var(--asteria-selection)}summary[data-v-62da1685]{cursor:pointer}dl[data-v-62da1685]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}";
+
+const AssistantMediaCardStyles_Dqv6SOa6 = [
+  AssistantMediaCard_vue_vue_type_style_index_0_scoped_62da1685_lang
+];
+
+export { AssistantMediaCardStyles_Dqv6SOa6 as default };
+//# sourceMappingURL=AssistantMediaCard-styles.Dqv6SOa6.mjs.map

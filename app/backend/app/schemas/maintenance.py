@@ -51,6 +51,7 @@ class MaintenanceRestorePreviewResponse(BaseModel):
     file_count: int
     total_bytes: int
     valid: bool
+    application_version: str | None = None
 
 
 class MaintenanceStatusResponse(BaseModel):

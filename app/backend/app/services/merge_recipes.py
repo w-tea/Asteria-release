@@ -364,6 +364,8 @@ class MergeAnalysis(BaseModel):
     block_similarities: list[MergeBlockSimilarity] = Field(default_factory=list)
     attention_similarities: list[MergeAttentionSimilarity] = Field(default_factory=list)
     block_counts: dict[str, int]
+    mergeable_block_counts: dict[str, int] = Field(default_factory=dict)
+    excluded_block_counts: dict[str, int] = Field(default_factory=dict)
     elemental_matches: list[MergeElementalMatch]
 
 
@@ -1330,6 +1332,7 @@ def analyze_merge_recipe(recipe: MergeRecipe) -> MergeAnalysis:
     mergeable_keys = 0
     skipped_keys = 0
     block_counts: Counter[str] = Counter()
+    mergeable_block_counts: Counter[str] = Counter()
     block_similarity_scores: dict[str, list[float]] = defaultdict(list)
     attn2_similarity_scores: dict[str, float] = {}
     for key in common_keys:
@@ -1349,6 +1352,7 @@ def analyze_merge_recipe(recipe: MergeRecipe) -> MergeAnalysis:
             shape_mismatches.append(MergeShapeMismatch(key=key, a_shape=list(tensors_a[key].shape), b_shape=list(tensor_b.shape)))
             continue
         mergeable_keys += 1
+        mergeable_block_counts[block_id] += 1
         delta = (tensor_b.float() - tensors_a[key].float()).abs()
         tensor_differences.append(
             MergeTensorDifference(
@@ -1412,6 +1416,9 @@ def analyze_merge_recipe(recipe: MergeRecipe) -> MergeAnalysis:
         block_similarities=block_similarities,
         attention_similarities=_attention_similarities(tensors_a, tensors_b, recipe.block_schema),
         block_counts=dict(sorted(block_counts.items())),
+        mergeable_block_counts=dict(sorted(mergeable_block_counts.items())),
+        # Exclusions include shape mismatches as well as explicitly skipped keys.
+        excluded_block_counts=dict(sorted((block_counts - mergeable_block_counts).items())),
         elemental_matches=elemental_matches,
     )
 

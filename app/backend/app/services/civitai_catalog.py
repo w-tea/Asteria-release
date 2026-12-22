@@ -96,7 +96,11 @@ def list_models(query: str, kind: str, field: str, cursor: str | None, get=None,
                 files.append({"name": f["name"], "sha256": digest.lower() if re.fullmatch("[a-fA-F0-9]{64}", digest) else None,
                               "bytes": round(size * 1024) if isinstance(size,(float,int)) and size > 0 else None})
             if parent == kind or files:
-                versions.append({"id": v["id"], "name": v.get("name") or str(v["id"]), "files": files})
+                entry = {"id": v["id"], "name": v.get("name") or str(v["id"]), "files": files}
+                base = v.get("baseModel")
+                if isinstance(base, str) and base.strip():
+                    entry["base_model"] = base.strip()
+                versions.append(entry)
         if versions or (parent == kind and version is None):
             items.append({"id": model["id"], "name": model["name"], "kind": kind, "site": site, "versions": versions,
                           "thumbnail": thumbnail, "version_id": int(version) if version else None})

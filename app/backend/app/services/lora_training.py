@@ -578,6 +578,9 @@ class MaterializedDataset(BaseModel):
     dataset_config_path: str
     sample_prompts_path: str = ""
     item_count: int
+    prepared_repeats: int | None = None
+    prepared_batch_size: int | None = None
+    prepared_epochs: int | None = None
     items: list[MaterializedDatasetItem] = Field(default_factory=list)
     skipped_items: list[str] = Field(default_factory=list)
     command_args: list[str] = Field(default_factory=list)
@@ -607,6 +610,9 @@ class LoRATrainingRun(BaseModel):
     status: LoRATrainingRunStatus
     materialized_root: str
     prepared_image_count: int | None = None
+    prepared_repeats: int | None = None
+    prepared_batch_size: int | None = None
+    prepared_epochs: int | None = None
     skipped_image_count: int | None = None
     image_dir: str
     dataset_config_path: str
@@ -1961,6 +1967,9 @@ def _write_materialized_dataset(
         dataset_config_path=str(dataset_config_path),
         sample_prompts_path=str(sample_prompts_path),
         item_count=len(items),
+        prepared_repeats=request.repeats if request.repeats is not None else preset.repeats,
+        prepared_batch_size=preset.batch_size,
+        prepared_epochs=request.max_train_epochs if request.max_train_epochs is not None else preset.max_train_epochs,
         items=items,
         skipped_items=skipped_items,
         command_args=command_args,
@@ -5831,6 +5840,9 @@ class LoRATrainingRunRepository:
             status="planned" if preflight.ready else "blocked",
             materialized_root=materialized.root_dir,
             prepared_image_count=materialized.item_count,
+            prepared_repeats=materialized.prepared_repeats,
+            prepared_batch_size=materialized.prepared_batch_size,
+            prepared_epochs=materialized.prepared_epochs,
             skipped_image_count=len(materialized.skipped_items),
             image_dir=materialized.image_dir,
             dataset_config_path=materialized.dataset_config_path,

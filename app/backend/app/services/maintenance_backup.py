@@ -61,6 +61,7 @@ class MaintenanceRestorePreview:
     file_count: int
     total_bytes: int
     valid: bool
+    application_version: str | None = None
 
 
 class MaintenanceBackupService:
@@ -173,12 +174,15 @@ class MaintenanceBackupService:
         backup_dir = self._backup_dir(backup_id)
         manifest = self._validate_backup_directory(backup_dir)
         summary = self._summary(manifest)
+        schemas = manifest.get("schemas")
+        version = schemas.get("application") if isinstance(schemas, dict) else None
         return MaintenanceRestorePreview(
             backup_id=summary.backup_id,
             created_at=summary.created_at,
             file_count=summary.file_count,
             total_bytes=summary.total_bytes,
             valid=True,
+            application_version=(version.strip() or None) if isinstance(version, str) else None,
         )
 
     def restore_backup(self, backup_id: str) -> MaintenanceBackupSummary:

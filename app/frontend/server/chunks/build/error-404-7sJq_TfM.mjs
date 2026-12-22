@@ -18,6 +18,7 @@ import 'unhead/utils';
 import 'pinia';
 import '@vue/shared';
 import 'markdown-it';
+import 'qrcode';
 
 const firstNonUndefined = (...args) => args.find((arg) => arg !== void 0);
 // @__NO_SIDE_EFFECTS__

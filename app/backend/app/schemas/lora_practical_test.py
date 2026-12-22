@@ -22,6 +22,7 @@ class PracticalTestRequest(BaseModel):
     learned_features: str = Field(min_length=1, max_length=2000)
     weight: float = Field(default=0.8, allow_inf_nan=False)
     seed_count: int = Field(default=2, ge=2, le=4)
+    seeds: list[int] | None = None
     reviewed_training: Literal[True]
     training_fingerprint: str = Field(pattern=r'^[a-f0-9]{64}$')
     base: Txt2ImgRequest
@@ -35,7 +36,12 @@ class PracticalTestRequest(BaseModel):
         return data
 
     @model_validator(mode='after')
-    def nonzero_weight(self):
+    def check_comparison_values(self):
+        if self.seeds is not None and (
+            len(self.seeds) != self.seed_count or len(set(self.seeds)) != self.seed_count
+            or any(n < 0 or n > 2**64 - 1 for n in self.seeds)
+        ):
+            raise ValueError('comparison_seeds_invalid')
         if not self.weight:
             raise ValueError('comparison_no_difference')
         return self

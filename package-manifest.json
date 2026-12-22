@@ -3,8 +3,8 @@
   "product": "Asteria",
   "version": "1.2.4",
   "platform": "windows-x64",
-  "source_commit": "c33bfead7fa991b2df732de636756a222db1759a",
-  "build_timestamp_utc": "2026-12-21T10:16:25Z",
+  "source_commit": "9deba053ff7a91960527f1b48b7783d7261f93f6",
+  "build_timestamp_utc": "2026-12-22T09:45:05Z",
   "files": [
     {
       "path": ".gitattributes",
@@ -133,8 +133,8 @@
     },
     {
       "path": "app/backend/app/api/civitai.py",
-      "size_bytes": 6917,
-      "sha256": "000015eb6f5f9c6fad15d28871e388556d363c81a4293f944e3a3f0929ed4361"
+      "size_bytes": 7136,
+      "sha256": "730d44d47c10cda6c81e2728b2690850ca2cfb86d2a22414e237f3940cc0af36"
     },
     {
       "path": "app/backend/app/api/color_mura.py",
@@ -183,8 +183,8 @@
     },
     {
       "path": "app/backend/app/api/generation.py",
-      "size_bytes": 285752,
-      "sha256": "eda17c7996213e23cd6833d7814aff92b4b114473b1584aaff194614c5dd26fa"
+      "size_bytes": 285852,
+      "sha256": "e25fd7c1eb8f312135cf29eee00b333c58dd694084b047621bb3ce4ab8154cb1"
     },
     {
       "path": "app/backend/app/api/generation_repeats.py",
@@ -203,8 +203,8 @@
     },
     {
       "path": "app/backend/app/api/image_metadata.py",
-      "size_bytes": 7670,
-      "sha256": "1cafcd7e8f435d737767fac0b42555708d7643a23c5840d431d3d95b97b5d265"
+      "size_bytes": 8541,
+      "sha256": "1c5be8a71509537ac70daf7971d28c50a12267aab4fb608a779bb7975c8792dd"
     },
     {
       "path": "app/backend/app/api/integration_image_source.py",
@@ -343,8 +343,8 @@
     },
     {
       "path": "app/backend/app/api/video_sequences.py",
-      "size_bytes": 23123,
-      "sha256": "dedc6780bd8b793c26e3c342eae81abf54b7c9fc83c5db58a1feb05e5837c91c"
+      "size_bytes": 23330,
+      "sha256": "ee249ef01eab9044fa5b7294893ffd461e5246606139cc6e18a964addb6bd117"
     },
     {
       "path": "app/backend/app/api/video_setup.py",
@@ -543,8 +543,8 @@
     },
     {
       "path": "app/backend/app/schemas/image_metadata.py",
-      "size_bytes": 8170,
-      "sha256": "339bd6b7abef0ad37378fdfa6437f95835863de09b2d07924abf508f7af6523c"
+      "size_bytes": 8208,
+      "sha256": "4561bdbcb4685fe9a41e1a3235d07ab002cc0b13c31644eb918ab9534076e496"
     },
     {
       "path": "app/backend/app/schemas/library_body_review.py",
@@ -563,13 +563,13 @@
     },
     {
       "path": "app/backend/app/schemas/lora_practical_test.py",
-      "size_bytes": 2403,
-      "sha256": "e027006d298da0e0136890007a9fae04b21f3c3d5660bb0f798c30b50caa38b6"
+      "size_bytes": 2714,
+      "sha256": "72eeb9847e98d841754641709b1d2c4e6cb6fe7f5241f8b4009fac11321936de"
     },
     {
       "path": "app/backend/app/schemas/maintenance.py",
-      "size_bytes": 1776,
-      "sha256": "88505b9b40c0a4a679bde7d99e9c3986fcfc87c47bdd099a61f7bc8088d00f38"
+      "size_bytes": 1820,
+      "sha256": "d6d9c6540c8173fdd34b98ff57f09f26082578bcfef9494fed56a7d3f49381cf"
     },
     {
       "path": "app/backend/app/schemas/media.py",
@@ -808,8 +808,8 @@
     },
     {
       "path": "app/backend/app/services/civitai_catalog.py",
-      "size_bytes": 4568,
-      "sha256": "fa349c9c7a668b81a8fb43fd43bb6505f43e30ca6c9c85a4118996553d0cd8de"
+      "size_bytes": 4754,
+      "sha256": "9388ae5f5931f2df086f65b0ec45b9e03515bdc5dbf7961ae6e1f0d1d9e20e84"
     },
     {
       "path": "app/backend/app/services/civitai_detector_archive.py",
@@ -833,8 +833,8 @@
     },
     {
       "path": "app/backend/app/services/civitai_supplements.py",
-      "size_bytes": 6187,
-      "sha256": "37b7b6a0d43abff51e0e48be77e22eb0e0cc2667b6de96b55264d1f448eababe"
+      "size_bytes": 6553,
+      "sha256": "162e8ca91d66b181ee064df9bd4b75c3748c81449b8d83f0d567f262df442076"
     },
     {
       "path": "app/backend/app/services/civitai_types.py",
@@ -1303,18 +1303,18 @@
     },
     {
       "path": "app/backend/app/services/lora_practical_test.py",
-      "size_bytes": 7908,
-      "sha256": "34f9459e6699a73321bde2ee38027bfa12278dadeda39442ee5511bb702ea9a4"
+      "size_bytes": 7955,
+      "sha256": "5a30988c65660ce9053120399bf1673a8e8922f6e305cb7540bbddd68f67ea10"
     },
     {
       "path": "app/backend/app/services/lora_training.py",
-      "size_bytes": 270219,
-      "sha256": "3805059ddfab33aef835a40005f19d9cc4909f079e222e3199729f08577faa32"
+      "size_bytes": 270918,
+      "sha256": "2a6c4f28a892984a4b9a69374b416c403d86d3f6adf0b01c6c43f317bdb70656"
     },
     {
       "path": "app/backend/app/services/maintenance_backup.py",
-      "size_bytes": 25833,
-      "sha256": "041ab900f7ab37e167d58d2b800f33435640acf46e4193b0ca234d3fb6e4e8fa"
+      "size_bytes": 26103,
+      "sha256": "f4e94db77566e861542a5984d77501c815f7dc01452d5eba8464dbc958bbeee7"
     },
     {
       "path": "app/backend/app/services/maintenance_journal.py",
@@ -1388,8 +1388,8 @@
     },
     {
       "path": "app/backend/app/services/merge_recipes.py",
-      "size_bytes": 151887,
-      "sha256": "a3a59abf8e5f791a9915054a67f4ad2f54a83090e0d94edf4128baac2f8353fc"
+      "size_bytes": 152390,
+      "sha256": "25f4464b41b4aab64a7a8884974b08e1008c682ce62fb4cbe1f7418ce608168e"
     },
     {
       "path": "app/backend/app/services/merge_runtime_contract.py",
@@ -1992,34 +1992,34 @@
       "sha256": "a1dbe5fb43dc9308341cc39a74782e8aab3844e0001735e6903932bbf4f0800e"
     },
     {
-      "path": "app/frontend/public/_nuxt/CuEUTPPG.js",
-      "size_bytes": 3451,
-      "sha256": "8f3518c3b68d97a21d3d49b6e574f299137a58adaeb21e074508c2de5f997d6d"
+      "path": "app/frontend/public/_nuxt/7DOccFhm.js",
+      "size_bytes": 9504,
+      "sha256": "75118d48e24353424356129dcdfe5040ed1da40f88d5ba5c3cfc0f5f2ee9b13c"
     },
     {
-      "path": "app/frontend/public/_nuxt/D5ayg1W7.js",
-      "size_bytes": 9504,
-      "sha256": "f1741ae440e4c82f5249dee483400809dddbb775317247b981252da6d02e5121"
+      "path": "app/frontend/public/_nuxt/DVzgjCld.js",
+      "size_bytes": 3200527,
+      "sha256": "81481eb706c1cd316a81b4a0db1c36b7b3369e152e4bcbfb21c6404de62967ba"
     },
     {
       "path": "app/frontend/public/_nuxt/builds/latest.json",
       "size_bytes": 71,
-      "sha256": "3b7e7dd684b732130a7df089d53a0dac8499d3aa2263f966d504b0a61e501911"
+      "sha256": "60c6e85160f4273cb0a6224498164f8f339f82370f936cf773de745ca61f8118"
     },
     {
-      "path": "app/frontend/public/_nuxt/builds/meta/63ea90bd-53f9-4999-96b0-3508287d15d3.json",
+      "path": "app/frontend/public/_nuxt/builds/meta/653d2ec4-f806-4842-ab92-df9d8b3871ba.json",
       "size_bytes": 88,
-      "sha256": "07db48bd54956609f05ecba3a37548160d6dedc53c0cc61c78761360ca5f06a3"
+      "sha256": "d4a978b5bccfc5d01434621ee1dbedcf49850772204545e09b1f104058fab23b"
     },
     {
-      "path": "app/frontend/public/_nuxt/eVWlnq4Q.js",
-      "size_bytes": 2942316,
-      "sha256": "e5acf76efacc4843b25b713bc686c3c24b5cbb6838001b0ed7f49344a8d8dbb4"
+      "path": "app/frontend/public/_nuxt/crGgn_wg.js",
+      "size_bytes": 3451,
+      "sha256": "381bb1d927001b5b6c3bef32fbecfbf6b1c87fb727baf0f0b8d942b2163c1fc1"
     },
     {
-      "path": "app/frontend/public/_nuxt/entry.CePY1sq_.css",
-      "size_bytes": 666739,
-      "sha256": "3ca3f7e04e3ad5b48596324bd90191d886a36477142689af9245c746c3029837"
+      "path": "app/frontend/public/_nuxt/entry.CELwSt99.css",
+      "size_bytes": 861587,
+      "sha256": "ee02cec129bcd7615c5deb51cfca4296959b0cf62949255b6776dd9689cf740b"
     },
     {
       "path": "app/frontend/public/_nuxt/error-404.BBhU_iaz.css",
@@ -2053,23 +2053,23 @@
     },
     {
       "path": "app/frontend/public/help/images/ai-prompt-dark-ja.jpg",
-      "size_bytes": 129636,
-      "sha256": "1d83b890b096135fb00b043285262fca947a82bd227130fc56b2d90357f1c1e8"
+      "size_bytes": 122746,
+      "sha256": "633d4aeea64cc0e90a0fe689e90ebadff7844d32326905b53fc510e1d7200fdb"
     },
     {
       "path": "app/frontend/public/help/images/ai-provider-dark-ja.jpg",
-      "size_bytes": 84856,
-      "sha256": "2e6ad1601a06d71641bd3c38196be0ffac446f98e9d254effda4c14792d66eec"
+      "size_bytes": 86319,
+      "sha256": "1091af367063fb2c4bce6ef698d30055c11c2e89b12e6001356c1b668cd54996"
     },
     {
       "path": "app/frontend/public/help/images/appearance-dark-ja.jpg",
-      "size_bytes": 96752,
-      "sha256": "48d989063922888a6a7e04df453e7497ddc8d44ccffa0e60a6328f1a784e01e4"
+      "size_bytes": 89483,
+      "sha256": "5b83f8d6b386465a449a5ae2b141a2f100b669d56ff91a53ba6086600f57204b"
     },
     {
       "path": "app/frontend/public/help/images/assistant-first-dark-ja.jpg",
-      "size_bytes": 84545,
-      "sha256": "45edb0a55cfd9167fa617ec636d59e0ad7f87bdd7ccc8ec0f3bd35e9a143795d"
+      "size_bytes": 94651,
+      "sha256": "122dbfe84230723f24d002dab83afa453abce672dd077a4960139028152233e0"
     },
     {
       "path": "app/frontend/public/help/images/body-parts-comparison-dark-ja.jpg",
@@ -2093,73 +2093,73 @@
     },
     {
       "path": "app/frontend/public/help/images/discord-connection-dark-ja.jpg",
-      "size_bytes": 38778,
-      "sha256": "c414da355465ee6ad61bbd68020340217aa12b36f870c4acebaba221a0db29e0"
+      "size_bytes": 26019,
+      "sha256": "5519266997cacd79b87da71ee8511a8ccca8770f10c74cad3abdc25808c32f1a"
     },
     {
       "path": "app/frontend/public/help/images/discord-ids-dark-ja.jpg",
-      "size_bytes": 110935,
-      "sha256": "fbfeb1013b7d19676ad8458117da3152a7f410ffdd7dc2b18d7b11df4e09e69c"
+      "size_bytes": 125830,
+      "sha256": "938f2d1a59e3d8eb337f21e8bb59002c5a6cf3a26c44ad718a407ee1a6a26d72"
     },
     {
       "path": "app/frontend/public/help/images/extensions-dark-ja.jpg",
-      "size_bytes": 73109,
-      "sha256": "0cd643835fcf09b4bb9e7b2ae42a575ed5dbb44a5606d822a15cc1e009dd7466"
+      "size_bytes": 66429,
+      "sha256": "815988c487ebb204b1003aa4e6aef65c3a6c780474eb6576effa9a9f7ed39532"
     },
     {
       "path": "app/frontend/public/help/images/generate-dark-ja.jpg",
-      "size_bytes": 200853,
-      "sha256": "1e41f67037256822ca13af88ba25ee41e19a55b7499f629ffcbd7a79f04bd9db"
+      "size_bytes": 207879,
+      "sha256": "68ebb6eb1c851c67e8eb26ec68e9d693570d385d3798b246cf92f6123fde1e16"
     },
     {
       "path": "app/frontend/public/help/images/hybrid-dark-ja.jpg",
-      "size_bytes": 137530,
-      "sha256": "d149c91c988049740447fa7d912b21d253a7e1b2a8f787db32bc035d5eaf445e"
+      "size_bytes": 109298,
+      "sha256": "9b04be20a3f7545476191ad23826a3e2dd0437e649b1908333740ca5d96130bc"
     },
     {
       "path": "app/frontend/public/help/images/image-check-settings-dark-ja.jpg",
-      "size_bytes": 137450,
-      "sha256": "f713d210d0529e34ac00376635c1cfbe9366fc03b0f1e0247d1ee29a8f6e7782"
+      "size_bytes": 124657,
+      "sha256": "ffec4d94e3caef358dada3af19f39bc6452733bdebe5d5f257b34bf5df5c030f"
     },
     {
       "path": "app/frontend/public/help/images/image-edit-mask-dark-ja.jpg",
-      "size_bytes": 218234,
-      "sha256": "3955f0a11d6708a1ad4c38ecb0397ee0e0edb05b02b8bf899113343c6a8d7b14"
+      "size_bytes": 220929,
+      "sha256": "6dd959d01f0a9097a65e07b4339cfe7c4e3ab663589c5171d8ef85cd5e7f56cc"
     },
     {
       "path": "app/frontend/public/help/images/lora-training-dark-ja.jpg",
-      "size_bytes": 141408,
-      "sha256": "7fbaf485187b2685eef5775bb16cafbcf6645032fb58bc16b9cf188e561cc622"
+      "size_bytes": 156222,
+      "sha256": "a5cc2b67420808862ab52b31e4e3a673662d09debfa9642064ed66d799365813"
     },
     {
       "path": "app/frontend/public/help/images/materials-dark-ja.jpg",
-      "size_bytes": 150511,
-      "sha256": "53c9405e0ac3fb7eb5a85503ecb07a0e9d461351393eb09ebf858feceedc2c81"
+      "size_bytes": 148196,
+      "sha256": "db934791083f3fb73cab77bdb160bd5f42956d0a44973c23d1933b1cdd3d6e09"
     },
     {
       "path": "app/frontend/public/help/images/materials-insertion-dark-ja.jpg",
-      "size_bytes": 30113,
-      "sha256": "cc92721ab60414b02cddbcc1c656ae50da08cdca5ca6ebe1b946e6d15d96af7a"
+      "size_bytes": 32859,
+      "sha256": "f24bb6c5b8ac0c5195dd0e0ae34825eecb33689a0fc8777b3e807a537b6e6249"
     },
     {
       "path": "app/frontend/public/help/images/media-library-dark-ja.jpg",
-      "size_bytes": 298564,
-      "sha256": "c340d845d3e1663c3a02a1bb8fc1992c41347e45b8ebc8edf27343b2ff84db9e"
+      "size_bytes": 307513,
+      "sha256": "f007a7dc4e42f7aa88a4fdaeb09d96ca239c17e3cf14670f4e931568f025efaa"
     },
     {
       "path": "app/frontend/public/help/images/merge-dark-ja.jpg",
-      "size_bytes": 146317,
-      "sha256": "1aeb0653c5de854bf18c16d270a4bb3599884586c0395440d6b658fd1c4a10ff"
+      "size_bytes": 152115,
+      "sha256": "0b6302d8b482718d63b5dcdfd8e20910f2cda260fd8e2d79dd85174045e54a85"
     },
     {
       "path": "app/frontend/public/help/images/music-studio-dark-ja.jpg",
-      "size_bytes": 143155,
-      "sha256": "c335502af59f50c00cd6d1dec5694ae16749df4d52b0f67659ecba874b4c253d"
+      "size_bytes": 154695,
+      "sha256": "241a82ecb24bff35067de9738c1c322694b69ffffec7177362a7ae17c514ba41"
     },
     {
       "path": "app/frontend/public/help/images/prompt-chain-dark-ja.jpg",
-      "size_bytes": 149292,
-      "sha256": "f47953d08ef6426bd131e6702b1d485efa3872a04b2ea093489d831291276e74"
+      "size_bytes": 114772,
+      "sha256": "77e06b95ee28e50570edb9b2b3414375e217e4c671af712816ef118c4baef533"
     },
     {
       "path": "app/frontend/public/help/images/prompt-interpretation-dark-ja.jpg",
@@ -2218,13 +2218,13 @@
     },
     {
       "path": "app/frontend/public/help/images/video-studio-dark-ja.jpg",
-      "size_bytes": 149968,
-      "sha256": "56c3aad48c46c7f2ee9fa763f3298ea2b5835128c765f2f1ba73ad75474cf66d"
+      "size_bytes": 158685,
+      "sha256": "2b56aacbfaabf357c824c5ae9fac7444224e7d56844d86ca4885011a860588d6"
     },
     {
       "path": "app/frontend/public/help/images/wildcards-dark-ja.jpg",
-      "size_bytes": 85210,
-      "sha256": "39ce3c5f29cfab3994c58b94a92ce96bf1a0ea245903ab60565ae22fad9b357c"
+      "size_bytes": 34718,
+      "sha256": "8b829f7c68ca3f06e7dc1e6f853f09814d465170dc0b90e8ede7d3707d216285"
     },
     {
       "path": "app/frontend/server/chunks/_/error-500.mjs",
@@ -2233,23 +2233,23 @@
     },
     {
       "path": "app/frontend/server/chunks/_/nitro.mjs",
-      "size_bytes": 171629,
-      "sha256": "8a58036790d864940a5c6bf6ac3fe6d0bb99d105f7c9037ac4e7528de1c2f2a0"
+      "size_bytes": 171628,
+      "sha256": "dcc513de9ede2f69c534da81f9689f8ea388785918d5f25abfe8e41fa9d71581"
     },
     {
-      "path": "app/frontend/server/chunks/build/AdvancedStylesPanel-styles.ByyBEhQB.mjs",
-      "size_bytes": 3959,
-      "sha256": "14e1bffedc1ef877e863af267a340a66053a683e4493f00ff0d7d12508f24ccb"
+      "path": "app/frontend/server/chunks/build/AdvancedStylesPanel-styles.CVaK65uM.mjs",
+      "size_bytes": 6873,
+      "sha256": "943ceefc8d8d68f7c4449a2d049e5ef7ac080900e91805e4e135895d81d0fab4"
     },
     {
-      "path": "app/frontend/server/chunks/build/AnimaLLLitePanel-styles.D4oaDbQq.mjs",
+      "path": "app/frontend/server/chunks/build/AnimaLLLitePanel-styles.6ONu4jqB.mjs",
       "size_bytes": 2475,
-      "sha256": "94915c1984dcc5ba360e24f8f84e0202a071d9763cc0cff6efd2e078b39c8f7b"
+      "sha256": "a5d61a8f1d185af50ffdd75cdc9e8f391891bcd2e4133efa05bd86395d8350c2"
     },
     {
-      "path": "app/frontend/server/chunks/build/AppliedGenerationSummary-styles.B8frD3x4.mjs",
-      "size_bytes": 1652,
-      "sha256": "51a761925ebb543135cc48141b7597ab7ccec0770b083a0e08067dca453b6064"
+      "path": "app/frontend/server/chunks/build/AppliedGenerationSummary-styles.DRTZBOdu.mjs",
+      "size_bytes": 2069,
+      "sha256": "3a0e8364d727ae9900f2f5e9b5da55450789c1cb7d96d521493297fb8b6dbf1b"
     },
     {
       "path": "app/frontend/server/chunks/build/AssetRefreshIndicator-styles.D3xQMMH6.mjs",
@@ -2257,9 +2257,9 @@
       "sha256": "589d8464d3139efcd5bb2224ce7737e246c9f290eff63302b0f4c5463a8c8750"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantConversationList-styles.Br1Sy2uk.mjs",
-      "size_bytes": 1983,
-      "sha256": "21323ccd956090d93f04c48dccd6ea53ca77947b1a9581d2f4898a456acdf0b6"
+      "path": "app/frontend/server/chunks/build/AssistantConversationList-styles.g1aWuidq.mjs",
+      "size_bytes": 2411,
+      "sha256": "ce4a86a03efe98c23cc578114244e99bf0a9f8294a9e92c0c44727fe31e5134b"
     },
     {
       "path": "app/frontend/server/chunks/build/AssistantFileDownload-styles.DUSw65SC.mjs",
@@ -2267,19 +2267,19 @@
       "sha256": "157f8aacdb9bc8da10a2e754d543f7ab3ac8dcad1abd97f9c939d704aaea4783"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantGenerationCard-styles.BXHstwgs.mjs",
-      "size_bytes": 2687,
-      "sha256": "678732d64170b5373d87217853e653697de77ce912cfb3268715a3f75ac6a2fe"
+      "path": "app/frontend/server/chunks/build/AssistantGenerationCard-styles.DuFvf9x0.mjs",
+      "size_bytes": 3970,
+      "sha256": "095a2c9e113d722416f1d3bfee94062e356e94478c7b91eb1dd8c509632c022c"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantImageAttachments-styles.B04c458a.mjs",
+      "path": "app/frontend/server/chunks/build/AssistantImageAttachments-styles.BiL_Hob9.mjs",
       "size_bytes": 1336,
-      "sha256": "0738d4a06f43236a995684b41438d7d023b150bfaa24d4b9155ab994902bb2cb"
+      "sha256": "4e327f9145ea8e7eefe0651ce985049caaa525cf321e821bbc015f2be8a92d54"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantImageSeriesCard-styles.DjjlATXI.mjs",
-      "size_bytes": 1439,
-      "sha256": "3f2684cdf6b3b556c4ea0068bc2ed5095cf14092c9c614ca7f0f638048a21512"
+      "path": "app/frontend/server/chunks/build/AssistantImageSeriesCard-styles.5y8Y7yZ0.mjs",
+      "size_bytes": 1605,
+      "sha256": "2bd69847ba5947dc1f40f09c8152abad9b576ec9d6d9d1e8e312bd5a12099b67"
     },
     {
       "path": "app/frontend/server/chunks/build/AssistantLibraryPreview-styles.B0Qjp18d.mjs",
@@ -2287,109 +2287,114 @@
       "sha256": "6585b40560fb797bc84788b2a406da2ff226e479f8f7701a8d31c2dc69683b8d"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantLibraryResults-styles.CzOcn3Dn.mjs",
-      "size_bytes": 1325,
-      "sha256": "fa7cfd5909a4e98a28b93b8c0eb988dec8d7ad477fdf9d0afd4abe0b907d6666"
+      "path": "app/frontend/server/chunks/build/AssistantLibraryResults-styles.D2dR3bWF.mjs",
+      "size_bytes": 2760,
+      "sha256": "65af3d664f325f1a19b5c48fd3ee97b218599a08c0da63761f6ffb98bca51cd8"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantMaskEditor-styles.BQrOxkJH.mjs",
-      "size_bytes": 3443,
-      "sha256": "57df09e477e079bd00f71e37ca3ba990a0b143d38a262e7447e398220f159e69"
+      "path": "app/frontend/server/chunks/build/AssistantMaskEditor-styles.B2X_EdQh.mjs",
+      "size_bytes": 6021,
+      "sha256": "a4ed4f79d582d0be0b7df5ae097777dabe53d927c996b32f71fecefae2579a96"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantMediaAttachments-styles.CR3nR6T_.mjs",
+      "path": "app/frontend/server/chunks/build/AssistantMediaAttachments-styles.DOpL6ovv.mjs",
       "size_bytes": 1145,
-      "sha256": "abd006c2badb58b1704939e38888571901dda5dd08c5c711ab3c43db1e9cfe1f"
+      "sha256": "153c4f43d0d34c6df7efde14040aa7828009d0627099ac4d924a4b9d02bd74ad"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantMediaCard-styles.Dn0jg0gT.mjs",
-      "size_bytes": 1265,
-      "sha256": "1b3d4b4aaf9e132655769783b91c2da06b925845d613031a3b86161bc174e590"
+      "path": "app/frontend/server/chunks/build/AssistantMediaCard-styles.Dqv6SOa6.mjs",
+      "size_bytes": 1730,
+      "sha256": "7805f426e3adb4a44e4657415b77fa7019e2d6963963cdaef82e86387fce3fcb"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantRepeatCard-styles.CbEbzK6c.mjs",
-      "size_bytes": 1503,
-      "sha256": "255f6d17b1e4c3b268dd7a6926544591a8175330680daac30c6d9579b7bc4b78"
+      "path": "app/frontend/server/chunks/build/AssistantRepeatCard-styles.Dal5mKuW.mjs",
+      "size_bytes": 1696,
+      "sha256": "6fe00ee5966b60754ea4053f6d9940480334c1ffa052006be581cffe6952fdf0"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantSavedMaskCard-styles.RMadOduD.mjs",
-      "size_bytes": 1497,
-      "sha256": "a19a66802314f0bfdd3daee89149c26af1b313ee540c6c3ad12b0b2cf1a1cbc4"
+      "path": "app/frontend/server/chunks/build/AssistantSavedMaskCard-styles.qHCtx22C.mjs",
+      "size_bytes": 2277,
+      "sha256": "7623a9ab8df16b0d2048c35374c568e963df02eac4cd8226e5a8188e2ebac819"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantTurn-styles.BIpJwFhG.mjs",
-      "size_bytes": 3566,
-      "sha256": "5014e37ebc07a7e229351c52ffc2af95d5879cb9b974f719619e6b227484da26"
+      "path": "app/frontend/server/chunks/build/AssistantTurn-styles.o0nugUf0.mjs",
+      "size_bytes": 4200,
+      "sha256": "59d06120b7b8aa421de19751395b05baf7297cd902b5828ba8f4bfc91e4b56eb"
     },
     {
-      "path": "app/frontend/server/chunks/build/AssistantWorkspace-styles.CnlSgubq.mjs",
-      "size_bytes": 9463,
-      "sha256": "ba1e07987077051bdf341109845b04fb9bd787278a64fef3d94182868470dfc1"
+      "path": "app/frontend/server/chunks/build/AssistantWorkspace-styles.DMMLCcBx.mjs",
+      "size_bytes": 13493,
+      "sha256": "08ac0164f2bb2d1640541119163caba2c285c70a0e2a78b14efbe5d57e596d9a"
     },
     {
-      "path": "app/frontend/server/chunks/build/BodyPartComparison-styles.DXYROXdx.mjs",
-      "size_bytes": 2237,
-      "sha256": "05bb2535bd0d324ebf4df7172eecd40279944239ffc64010a19618209681cfb6"
+      "path": "app/frontend/server/chunks/build/AssistantXYZCell-styles.BQd7-Aso.mjs",
+      "size_bytes": 1094,
+      "sha256": "9653abe2662e8d69dcbd9a15f4d0a065b906997333aebad3cde2bc68fa2ece9d"
     },
     {
-      "path": "app/frontend/server/chunks/build/BodyPartReview-styles.DKOU28mh.mjs",
-      "size_bytes": 4139,
-      "sha256": "0d238808f6fcd02fc40874f3993e02df882aa0c692fffc58c55084c2c14e964f"
+      "path": "app/frontend/server/chunks/build/BodyPartComparison-styles.Cd0PDulx.mjs",
+      "size_bytes": 2604,
+      "sha256": "836d86ffb51665edefdb6093d7188f7162d4361983ed00edfbf696813bf045ae"
     },
     {
-      "path": "app/frontend/server/chunks/build/ControlModulesInspector-styles.CpCB0b2f.mjs",
+      "path": "app/frontend/server/chunks/build/BodyPartReview-styles.D9_mTfc7.mjs",
+      "size_bytes": 9358,
+      "sha256": "5005692e772d2b8bc324eb819a1ea757bc49bd2dc5722fb582bf845d489e6059"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/ControlModulesInspector-styles.BBxgcPKK.mjs",
       "size_bytes": 2361,
-      "sha256": "330fb70ccde4f0ffb73f653405c1b76990bf8a0d949d4b008ed25bdba8612329"
+      "sha256": "a4a1336dac9f098d73c3fba0611047a759bb904d78096b5b1101e4b057bad0e0"
     },
     {
-      "path": "app/frontend/server/chunks/build/ControlNetPanel-styles.pYjj32Pf.mjs",
+      "path": "app/frontend/server/chunks/build/ControlNetPanel-styles.WseRJY8G.mjs",
       "size_bytes": 1872,
-      "sha256": "fe4a40648295b73cef71b03b25e6f97ed1bad9e9e10f4ca1eccb6cc039e68bb5"
+      "sha256": "b819e2c5081a70326c7ea06f4ed74391bffc1bcac47bfa2c5e1b8ecd7b81f849"
     },
     {
-      "path": "app/frontend/server/chunks/build/DetailerPanel-styles.CukmupFK.mjs",
-      "size_bytes": 1667,
-      "sha256": "b33fab77728481a7a2323c7c86333bdadf2838d31830f644af48f5e90b933e77"
+      "path": "app/frontend/server/chunks/build/DetailerPanel-styles.B21tNwIK.mjs",
+      "size_bytes": 1729,
+      "sha256": "04ed71ca50fdcf94da30d2af3c91d1f42013ceb2eea0fce02fa2df63d14a471b"
     },
     {
-      "path": "app/frontend/server/chunks/build/EagleFolderSelect-styles.D8GUdZ7o.mjs",
-      "size_bytes": 2563,
-      "sha256": "45a384d06522e3e076c212b3d5af38655ebdb502c5ec3059989e35c701388bb2"
+      "path": "app/frontend/server/chunks/build/EagleFolderSelect-styles.DF30MGMI.mjs",
+      "size_bytes": 2864,
+      "sha256": "dd8f7229bfdda51b936a5c5349c5fa87282be9a75b3116e24aaed80a9ad5d269"
     },
     {
-      "path": "app/frontend/server/chunks/build/EnhancementComparison-styles.D8owTrvA.mjs",
-      "size_bytes": 2206,
-      "sha256": "2cdc327009db207e918c61220b9caf477f643b12dcd1cc5e50534138c5ae5009"
+      "path": "app/frontend/server/chunks/build/EnhancementComparison-styles.Cas4zmLO.mjs",
+      "size_bytes": 2651,
+      "sha256": "b072ec4d46cbd496bd599f897af2ec9af21e2efa632a03bf8431611efa57840f"
     },
     {
-      "path": "app/frontend/server/chunks/build/EnhancementInspector-styles.DhcjszWg.mjs",
+      "path": "app/frontend/server/chunks/build/EnhancementInspector-styles.BKILnFY3.mjs",
       "size_bytes": 1910,
-      "sha256": "843223427cf2a00c89704d1130f30d440dbc6ac26db389701ce37d8a57b2d260"
+      "sha256": "159514228559836834bf4f4a0e869d5277a0e3c0ce5e110e5b0effbba8d6f46e"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExpertToolsInspector-styles.BdQVNg1Y.mjs",
-      "size_bytes": 1557,
-      "sha256": "66c2adb93c5b724fcaa227f139ad5a773a8cfa62ec0e9c7e7f93f7adc2977620"
+      "path": "app/frontend/server/chunks/build/ExpertToolsInspector-styles.BTckS4wi.mjs",
+      "size_bytes": 3586,
+      "sha256": "50142eaa90144978243bec629e8a77e0a7f098970db37644e66fe39d0d87fb05"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExtensionCatalogTab-styles.lx-TSMfL.mjs",
-      "size_bytes": 3947,
-      "sha256": "6d5868400437a28135f79361fe3d81299ebe8118aa06bf697ee9dbb8a01931b9"
+      "path": "app/frontend/server/chunks/build/ExtensionCatalogTab-styles.LdwvW3rA.mjs",
+      "size_bytes": 5539,
+      "sha256": "d72b7f2a5acfa973c3732bba53c75d6dede3fb1a51d2c345ee85160c4d0cbcad"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExtensionDeveloperTab-styles.CXKFa4rs.mjs",
-      "size_bytes": 2579,
-      "sha256": "291755aee072dd208e7057ab0ba1323fa471f07d77e82a791ba6f2c3cf6dd651"
+      "path": "app/frontend/server/chunks/build/ExtensionDeveloperTab-styles.Co-LCg6A.mjs",
+      "size_bytes": 3930,
+      "sha256": "63d277cd184146979a32d0f0c561c5c50869951a5f22469482a0b27199111544"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExtensionInstallTab-styles.CgucE3PS.mjs",
-      "size_bytes": 3004,
-      "sha256": "921611a06f08f72cc4785f97b1c2e01178def39dfbb6e096be572714bff9d1c8"
+      "path": "app/frontend/server/chunks/build/ExtensionInstallTab-styles.DO9Teg7l.mjs",
+      "size_bytes": 4714,
+      "sha256": "cbb48316d0cc4d0261b461298142b548aae512f393b44520a57909214a8d830d"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExtensionInstalledTab-styles.D0C3Khfp.mjs",
-      "size_bytes": 3542,
-      "sha256": "276ad3e78e1943729cd163b5e7824c47c8b96452b4baa5fbaabb6a975322f146"
+      "path": "app/frontend/server/chunks/build/ExtensionInstalledTab-styles.B3DonuYv.mjs",
+      "size_bytes": 4095,
+      "sha256": "67383f78dbecd86d3601499d05c1c1c2d2294a29ea1dcd6510a4ad89bc4a4b0f"
     },
     {
       "path": "app/frontend/server/chunks/build/ExtensionSurfaceDock-styles.DY4NAqZ7.mjs",
@@ -2397,64 +2402,64 @@
       "sha256": "69fcd9a9c9749cb0bb9ded9021ecc28ea21bfacc9324c8d8bd4b532dc38ecbda"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExtensionWorkspaceBody-styles.BIJjimFg.mjs",
-      "size_bytes": 2536,
-      "sha256": "cdcb65c53b9ced24f1daf7efd3594d36c1477ce89a728ca6f0d365c220fcfdc4"
+      "path": "app/frontend/server/chunks/build/ExtensionWorkspaceBody-styles.bKQ3AkDa.mjs",
+      "size_bytes": 2556,
+      "sha256": "bbe84b10a9e5447d59be4063017c6bb0297ee0c210343ef2fed3bfb38f5a4b43"
     },
     {
-      "path": "app/frontend/server/chunks/build/ExtensionsView-styles.BlVyqCqi.mjs",
-      "size_bytes": 4156,
-      "sha256": "49799bb55d47add219736667fba49a45dbae4407a124691377402432a4d0acf3"
+      "path": "app/frontend/server/chunks/build/ExtensionsView-styles.CTwLGuj8.mjs",
+      "size_bytes": 4349,
+      "sha256": "5f536489e9d926e711d3d8d04be8ed9b2c2d35ec04a546a30c5e791687e0f80c"
     },
     {
-      "path": "app/frontend/server/chunks/build/FullAccessExtensionHost-styles.B4j2aSR5.mjs",
+      "path": "app/frontend/server/chunks/build/FullAccessExtensionHost-styles.BOi92L8_.mjs",
       "size_bytes": 1661,
-      "sha256": "d4cc9cd730fcaf2b9eab4ab61e60f8c86339de5e0603606ef93f2460a1440d15"
+      "sha256": "aa09e8bdf035eee56c2cb624119c13da8d3aff86fa8cf271b7cf0cf61761e237"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerateActionStrip-styles.iO3JhhCM.mjs",
-      "size_bytes": 3735,
-      "sha256": "e8210b5c2c7508f0daf6a4a890335a5e662c4186234197d28ea8c9bb943e4e0e"
+      "path": "app/frontend/server/chunks/build/GenerateActionStrip-styles.CB8-xRWT.mjs",
+      "size_bytes": 4472,
+      "sha256": "dd9738cb6a4bfb20f4f36b9e98a4b5512e97ec759b12c649a76a888daac60b1a"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerateBaseControlsPanel-styles.BohPbqW0.mjs",
-      "size_bytes": 2653,
-      "sha256": "e7c9a5069958c3e864bdf6deca10ebf9582ee4c061e31bbd0239d14684de9f6a"
+      "path": "app/frontend/server/chunks/build/GenerateBaseControlsPanel-styles.CsxAbfYJ.mjs",
+      "size_bytes": 3390,
+      "sha256": "e69046221ab4b1cf66dd6178c0491fd4198716bf3b47d36048b45148373158ec"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerateModeSourcePanel-styles.D2yPz9Zf.mjs",
-      "size_bytes": 2948,
-      "sha256": "e1cc9e7e727ca0ad7141a7466cc6217398f155429c4270b3f8cd0dd8cf43153e"
+      "path": "app/frontend/server/chunks/build/GenerateModeSourcePanel-styles.Dn9MVCcp.mjs",
+      "size_bytes": 4187,
+      "sha256": "5e65404764f7775e0d06201ddd75609a9fcfe9958899e8de41eb7792eb066ccb"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerateStudio-styles.Bk6O7w0A.mjs",
-      "size_bytes": 3484,
-      "sha256": "72daf9519ad9e3b5c1c54a145dd9139abfe6767b0a49bc92da52b4987e499b6c"
+      "path": "app/frontend/server/chunks/build/GenerateStudio-styles.G7H7IhX4.mjs",
+      "size_bytes": 4451,
+      "sha256": "e64aa5629f0f5777c9f2ab91fde7a977acc08bd8ce276cb0af402e736270b70e"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerateWorkspace-styles.DyxzrdQ0.mjs",
-      "size_bytes": 3775,
-      "sha256": "3a3e2748f6e7d0c3b5812b56346dfd016d7d6a04388f2fb0df2732dc64c210ee"
+      "path": "app/frontend/server/chunks/build/GenerateWorkspace-styles.FQhMKdNr.mjs",
+      "size_bytes": 3837,
+      "sha256": "9ff1ae7afc1964fbc5187744ce0b9650d3097f00849d360ba2df832c92777945"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerationBranch-styles.Bq0tF3ZO.mjs",
-      "size_bytes": 1622,
-      "sha256": "aeb8371a5a4652e2deed8c422a3f72fe24da7da837c93149381289775a2ed683"
+      "path": "app/frontend/server/chunks/build/GenerationBranch-styles.DK_gpV8H.mjs",
+      "size_bytes": 2167,
+      "sha256": "fe6dcdca78ee73a86ea0aebf4591a24752c39141f77fe4ee10f0b18e3141473a"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerationPresetBar-styles.B8CIcfhj.mjs",
-      "size_bytes": 3733,
-      "sha256": "7628bde5936c9869d4d0b0dc7449937a93cc515f264271923cfaca8198007360"
+      "path": "app/frontend/server/chunks/build/GenerationPresetBar-styles.BM4WAIMr.mjs",
+      "size_bytes": 5440,
+      "sha256": "b27f21d40fd3fddee99de38803c79911b743e2e0cd63c827e37d12a0b0fb332f"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerationReproduction-styles.eiRb5Kbk.mjs",
-      "size_bytes": 2051,
-      "sha256": "1dcac15fc6153075de00de040baa54a87c4850dc99e11887ae6000c1fa32f797"
+      "path": "app/frontend/server/chunks/build/GenerationReproduction-styles.Bjn04TSe.mjs",
+      "size_bytes": 4950,
+      "sha256": "48992ec6f8e38d04335bdd91d36be562556a416c61f7a4d885727731ad42ee10"
     },
     {
-      "path": "app/frontend/server/chunks/build/GenerationSettingsDrawer-styles.BdLbU3rz.mjs",
-      "size_bytes": 2735,
-      "sha256": "700e6f12b805e6afbef6b4f6f1dee0d3729f93618f0a0abae0233ece79063e81"
+      "path": "app/frontend/server/chunks/build/GenerationSettingsDrawer-styles.DTdGjUY-.mjs",
+      "size_bytes": 5239,
+      "sha256": "9b7152d2b6734ff6cc101b000bd58536c253b4b14ebb308b9a7aaf7d9d1cc29b"
     },
     {
       "path": "app/frontend/server/chunks/build/HelpArticleCanvas-styles.D1TYlLJv.mjs",
@@ -2462,29 +2467,34 @@
       "sha256": "4ac9548d579eb08a14bf36752bd984b16e370665929b7d824ef808ff65205508"
     },
     {
-      "path": "app/frontend/server/chunks/build/HelpGuideDrawer-styles.Crv929ux.mjs",
-      "size_bytes": 2023,
-      "sha256": "09f474fc6160978b5833094f78ca4ad1567a30033bb5ca879528fa747cdbd55e"
+      "path": "app/frontend/server/chunks/build/HelpGuideDrawer-styles.wyqS6a-6.mjs",
+      "size_bytes": 2021,
+      "sha256": "b6ece382f3299c136cb49db48d7259fc1f923fabfcd5fca8206a0831f9750309"
     },
     {
-      "path": "app/frontend/server/chunks/build/HelpRelatedActions-styles.BDYelIy2.mjs",
+      "path": "app/frontend/server/chunks/build/HelpQuickGuide-styles.ZqfkLViV.mjs",
       "size_bytes": 1456,
-      "sha256": "323939a0b43fa8fddb2796f80a19e1e1fa43e8ed5a4ad11e65a64b0cb14ae791"
+      "sha256": "5be0176d676ba1170b44f999a3737278e4bbe8b8ba9c30a80ef53f716945777b"
     },
     {
-      "path": "app/frontend/server/chunks/build/HelpTopicRail-styles.B-H9T2MM.mjs",
-      "size_bytes": 3307,
-      "sha256": "7c9c6797c0183767d23f6fd8fe47f243f9e38ce56ad8e84e426260b1158cbfed"
+      "path": "app/frontend/server/chunks/build/HelpRelatedActions-styles.eUMOZUKU.mjs",
+      "size_bytes": 1946,
+      "sha256": "e7acb6b3e81087406d036854fe7bcffd4fe2639c3362462edec8bc777c7db1fe"
     },
     {
-      "path": "app/frontend/server/chunks/build/HelpView-styles.CYqa6uKk.mjs",
-      "size_bytes": 2156,
-      "sha256": "888b9b33fed0237f43572b0128a5960396557c515a62e7df8d94365f827f1161"
+      "path": "app/frontend/server/chunks/build/HelpTopicRail-styles.xp_JQufQ.mjs",
+      "size_bytes": 3576,
+      "sha256": "5ca69913154b5f46bc84c1e0b82e4431af59a79c24b165a41b80760f1652b53c"
     },
     {
-      "path": "app/frontend/server/chunks/build/HistoryPanel-styles.C8iBly5e.mjs",
-      "size_bytes": 1940,
-      "sha256": "1582d44e5e301957331aa8c5eb1f6bae79ee553c664a65e92fb1827ad4917ae5"
+      "path": "app/frontend/server/chunks/build/HelpView-styles.UL8p7DhG.mjs",
+      "size_bytes": 3988,
+      "sha256": "29af6737228d0fa0d55f8155fb5ddfb53c51131482a95ba0d86f84081e4bcb2b"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/HistoryPanel-styles.BhZrr8Hz.mjs",
+      "size_bytes": 7194,
+      "sha256": "012d3b0bf7eb0fbc19c937b85753afc28e51885acf3797bbb96d25702758be55"
     },
     {
       "path": "app/frontend/server/chunks/build/HybridAxisValues-styles.Dr0K3Sgl.mjs",
@@ -2492,34 +2502,34 @@
       "sha256": "fd5d682d9c2b99d6a0c4435cb6496ff7cddf5d06fc15202c36f6d77169517f11"
     },
     {
-      "path": "app/frontend/server/chunks/build/HybridCurveEditor-styles.BQCnYdYm.mjs",
-      "size_bytes": 8667,
-      "sha256": "91302926a908798c581b5aeedf7411fa7e9aa3cb3807073090ed5814e76c692f"
+      "path": "app/frontend/server/chunks/build/HybridCurveEditor-styles.DcUuYbxH.mjs",
+      "size_bytes": 9950,
+      "sha256": "48cbb70ad2b3420778e307a8fe4944f62c8a07c1c3a258769fbe2edadecf32e6"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageConditionCheck-styles.BSV2B8ub.mjs",
-      "size_bytes": 2367,
-      "sha256": "d4d9d1a111f5619b77eb74cd72b65028529e0c6e034a5025dec612be632c0369"
+      "path": "app/frontend/server/chunks/build/ImageConditionCheck-styles.6wfUEFci.mjs",
+      "size_bytes": 2802,
+      "sha256": "002ee112c35294529679c9de391a0557829cd2906c8064774aff91161a16b26b"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditBackgroundCutout-styles.De_JEyAN.mjs",
-      "size_bytes": 980,
-      "sha256": "9c77780e8c55baff4274e94fdfc9d35caa45cc605ad6865eb72706c8cbffc648"
+      "path": "app/frontend/server/chunks/build/ImageEditBackgroundCutout-styles.Bd4lqhco.mjs",
+      "size_bytes": 1202,
+      "sha256": "2f83a5368c5bbd8f98b23a4a14d3b28f7dd6559a0641785a830d33d17abee7bd"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditCanvasToolbar-styles.C0o15YCO.mjs",
-      "size_bytes": 2423,
-      "sha256": "fcaecc8094bbf45f33dded810f3fc50485ef03dfa8b1c2bd4060ee61f6601f11"
+      "path": "app/frontend/server/chunks/build/ImageEditCanvasToolbar-styles.DXwIzb24.mjs",
+      "size_bytes": 2781,
+      "sha256": "7fd7785020119ea30b0a9bce89d9c8aa43aaf865477ed1a092191e9c901f3b9e"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditColorMura-styles.DqBxWFGg.mjs",
-      "size_bytes": 703,
-      "sha256": "d2f5e9242bce8c6a74f36ca8fba20b83cbeecc330cfaf3d2c54c87defd436884"
+      "path": "app/frontend/server/chunks/build/ImageEditColorMura-styles.wfMy1-Z5.mjs",
+      "size_bytes": 993,
+      "sha256": "78919b9d6bec337e3b5f1d4c152a1f58ae8750f0e5ac244ead303963c98c5048"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditControlNetPresets-styles.0nzlR6DG.mjs",
-      "size_bytes": 1564,
-      "sha256": "c8b727b94ebc824c60f1b57b9a762ab143e07d2ac5b24233b204eeaaea4732d7"
+      "path": "app/frontend/server/chunks/build/ImageEditControlNetPresets-styles.a7ZFSisO.mjs",
+      "size_bytes": 1874,
+      "sha256": "9c227809bb8bf68f3da3303317f6129fe8d2a96611e4bc479dfb77a0db5563ad"
     },
     {
       "path": "app/frontend/server/chunks/build/ImageEditCropInspector-styles.BDRA26kN.mjs",
@@ -2527,39 +2537,44 @@
       "sha256": "8902bc45b0b4ea7c4a461681d5268db94b7c45c282ac73999efc147e8090afdd"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditDraftNavigationDialog-styles.B2QsiATe.mjs",
-      "size_bytes": 957,
-      "sha256": "f79ad46ab3cdc246cedfe39480af883b58bb4fcafd4aa77a59da1aebd82b60a7"
+      "path": "app/frontend/server/chunks/build/ImageEditDraftNavigationDialog-styles.B2Bb0Ng1.mjs",
+      "size_bytes": 764,
+      "sha256": "fa8359d0e6da7167e1fb24f8951307a0128e69a115d7e1b456f8125583e15623"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditMaskInspector-styles.BGgmbnyR.mjs",
-      "size_bytes": 2248,
-      "sha256": "77512f213fca180850686df44d8e0784be170d7d330354ccf405f012a18563b4"
+      "path": "app/frontend/server/chunks/build/ImageEditMaskInspector-styles.qnzfp7G0.mjs",
+      "size_bytes": 2473,
+      "sha256": "29e74ecfc52bc99aeda0580be08de49d70c471f91811b325ff1f9d003599af18"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditOpenPoseInspector-styles.xFqInCyc.mjs",
-      "size_bytes": 1800,
-      "sha256": "f661904400b588d934fbc18cf01b7011b4779998cff727a199c26261ac29ea2e"
+      "path": "app/frontend/server/chunks/build/ImageEditMediaPicker-styles.C4srDmSy.mjs",
+      "size_bytes": 825,
+      "sha256": "d4d6c22767484e2c69cbf04894df20cd7f49cc1de9f1281ecbb7078bb3c1f843"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditReferenceInspector-styles.DvlYbP5F.mjs",
-      "size_bytes": 2703,
-      "sha256": "ba0360fc9771f9cc77080b461b4869cc074b170b4813b1f95849e118a2b84ca6"
+      "path": "app/frontend/server/chunks/build/ImageEditOpenPoseInspector-styles.Cgu9Byxj.mjs",
+      "size_bytes": 2453,
+      "sha256": "34dcf1b11df6a8ac11ab9accd4efe00c022d6db41536a71164f57da77a47f3b3"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditSourceInspector-styles.Dt400hVw.mjs",
-      "size_bytes": 4518,
-      "sha256": "227f51ca3810e0abc88671d858c6eba07c0b82492d4c493d61985a45fdb8a99b"
+      "path": "app/frontend/server/chunks/build/ImageEditReferenceInspector-styles.D_zZAZyc.mjs",
+      "size_bytes": 3142,
+      "sha256": "44fbdac6ce60a52c6620be80530d33bf8f4ea14214236fbf95d015dd31c4da42"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditSourceRemasterInspector-styles.B3hvW7mD.mjs",
-      "size_bytes": 2176,
-      "sha256": "30b2c3e4e0905b6a7c28536124f421802236ccdc2bc6b2787184667d78414763"
+      "path": "app/frontend/server/chunks/build/ImageEditSourceInspector-styles._mn609_e.mjs",
+      "size_bytes": 2804,
+      "sha256": "9dac9f20434d90444e9cf25424e9f89d108155a49e45d82296fc94aadda18cc3"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditSummaryBar-styles.BCIT4VOQ.mjs",
-      "size_bytes": 1145,
-      "sha256": "55a5b474309ef54044990051f624f24638a6f4d9f313cb82318ad47d2ae6ab39"
+      "path": "app/frontend/server/chunks/build/ImageEditSourceRemasterInspector-styles.DchG6jAL.mjs",
+      "size_bytes": 2885,
+      "sha256": "b1ada010f2344689082bb6c3e515e326c9f725375e5f61bd9d9461fce77fbe9c"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/ImageEditSummaryBar-styles.kHvlhn9N.mjs",
+      "size_bytes": 1010,
+      "sha256": "42a54a9a552b5e1f1887d150834264ac001ff0f7a18fc29d3174afa5487f79a4"
     },
     {
       "path": "app/frontend/server/chunks/build/ImageEditToolRail-styles.DGo98YVs.mjs",
@@ -2567,9 +2582,9 @@
       "sha256": "3ab249dafc031dc0336b2c8f38c670bd686dbe05e25178359152ff637e136df1"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageEditWorkspaceBody-styles.BgdOOSNl.mjs",
-      "size_bytes": 3122,
-      "sha256": "b6c212a7783bb7ff71193bed77a8c50ad05039764d49c9d6023bb0d335047b03"
+      "path": "app/frontend/server/chunks/build/ImageEditWorkspaceBody-styles.BdVLAGVL.mjs",
+      "size_bytes": 3220,
+      "sha256": "8f9a71b004dcdb4e78b981a8ce51ed1e69b8aade7c102c6b95b1343c29e8dc04"
     },
     {
       "path": "app/frontend/server/chunks/build/ImageEditorCanvas-styles.DsG7h5gv.mjs",
@@ -2577,19 +2592,19 @@
       "sha256": "ed94a891543ac655c626f532d9ff511caf514001514a51c66c6eeceb539b43f6"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageLibraryView-styles.DHyicmY2.mjs",
-      "size_bytes": 24234,
-      "sha256": "4af24928d96cc079df35803d300f5773719fbf5d8c4598f98b0bf78cdfd5675e"
+      "path": "app/frontend/server/chunks/build/ImageLibraryView-styles.DA42BAMm.mjs",
+      "size_bytes": 28384,
+      "sha256": "c6b700e0e08a59a6d30e9d01a809284bebdc6d43d1ae41626bd2e719942cfb99"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageMetadataImportDialog-styles.C2RfLdnO.mjs",
-      "size_bytes": 5115,
-      "sha256": "d58748a78335b31df697f8de44e356661baafda3c3592e23390cf98210464a80"
+      "path": "app/frontend/server/chunks/build/ImageMetadataImportDialog-styles.CaQHDFHS.mjs",
+      "size_bytes": 8375,
+      "sha256": "74bd977a423f46d408dd6306ec165c1ae6df2e0980d8901be041346cb9b61e9a"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageMetadataImportFlow-styles.oekE95Fx.mjs",
-      "size_bytes": 1373,
-      "sha256": "85f3f55bc0493d7f72a6aa3261d3bd6e8372314b1ca22bcf7fabc8ae8d42ba2b"
+      "path": "app/frontend/server/chunks/build/ImageMetadataImportFlow-styles.w0_mUBZU.mjs",
+      "size_bytes": 1131,
+      "sha256": "5f97f1ad77a3ec32a9e3f8541fe2337b98f7ce493e49586f8385978d97fd0d7a"
     },
     {
       "path": "app/frontend/server/chunks/build/ImageReviewStage-styles.BC1hUvZj.mjs",
@@ -2597,44 +2612,44 @@
       "sha256": "f802e87dbd14bc446b6dc17a0b743a82d2398ece904f8acfd43ffd7ea16d8e3b"
     },
     {
-      "path": "app/frontend/server/chunks/build/ImageWorkspace-styles.BH3PUY5K.mjs",
-      "size_bytes": 7024,
-      "sha256": "5602bf36ebd10e0ffd9da8537d0df68bf75c56b680dd5bdeb1ab97e0937b5da3"
+      "path": "app/frontend/server/chunks/build/ImageWorkspace-styles.F-6DdQrX.mjs",
+      "size_bytes": 8895,
+      "sha256": "a9fe6a0230369ef2c54f48b2a415273bc8ad14a32a663614e7581e53e1180551"
     },
     {
-      "path": "app/frontend/server/chunks/build/InpaintRecovery-styles.BGMoxwa5.mjs",
-      "size_bytes": 597,
-      "sha256": "18857c5420d1b91df91b651f0366c46ac7220e526d56035e9604b60e90a46ef3"
+      "path": "app/frontend/server/chunks/build/InpaintRecovery-styles.tKkP5W44.mjs",
+      "size_bytes": 818,
+      "sha256": "aeb3be44ce44c0f3aa1a497a38b4718c77feab255fa15ccae267502b72a3334a"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryActionQueueDrawer-styles.C8QVwRMg.mjs",
-      "size_bytes": 3012,
-      "sha256": "9e1e5c29c2ca14063459f6cd75214d5512b32a0fb2b512b2ca188a78ea3a90a6"
+      "path": "app/frontend/server/chunks/build/LibraryActionQueueDrawer-styles.DtI0AO-J.mjs",
+      "size_bytes": 3010,
+      "sha256": "a067e6781e2e0cfd72e6fe242b6d79c33da4383f05193293e8a3a244c18eccc3"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryAudioPlayer-styles.BxYQzUll.mjs",
-      "size_bytes": 1351,
-      "sha256": "8b33dc7561af41d54f93bcd4d1705f28035112b32aa2e7325f175b6a9e1d3327"
+      "path": "app/frontend/server/chunks/build/LibraryAudioPlayer-styles.DOyzFtvd.mjs",
+      "size_bytes": 1841,
+      "sha256": "436cf778b0e31de514ede687d3532029161cf9a463203fd816243dd5c769529c"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryBoardView-styles.ioljbe8H.mjs",
-      "size_bytes": 2195,
-      "sha256": "6ffa8a9a65933b1bb864a90ddf975ed0db739ad09711274ab07f008ed36306da"
+      "path": "app/frontend/server/chunks/build/LibraryBoardView-styles.DnNq0-EF.mjs",
+      "size_bytes": 2599,
+      "sha256": "cdbf80c64c71abe39f9f2802ea6e35e50183935f7391631894f065f78c91f256"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryCompareView-styles.wNMQjZ3b.mjs",
-      "size_bytes": 7550,
-      "sha256": "687dc2bac8be8f75f0051ffac19d4bfc277b9bea6d9f3dbedb975f1d30e42b42"
+      "path": "app/frontend/server/chunks/build/LibraryCompareView-styles.CceksuFP.mjs",
+      "size_bytes": 10601,
+      "sha256": "bbda27f53d332b2a588d5c80534fd7e11480e37b2cfc1af545b6d33e5ddd895b"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryDetailsInspector-styles.wq8KWLat.mjs",
-      "size_bytes": 5939,
-      "sha256": "c353c502443712dee5304b4e36bb62fc1a46540ce910b43e6d2fa222743ea0f9"
+      "path": "app/frontend/server/chunks/build/LibraryDetailsInspector-styles.WWH0nZbQ.mjs",
+      "size_bytes": 6801,
+      "sha256": "32ed44d9017521b49c67315b61a97514cfb69660aed6d4a5801f0a3e19d484e5"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryFilterBar-styles.CzZ5FZ5h.mjs",
-      "size_bytes": 4859,
-      "sha256": "5e14887172f9e7f1e344a8f89ef6b2db5afdbc3619098b2b7b1a2a9efaef7518"
+      "path": "app/frontend/server/chunks/build/LibraryFilterBar-styles.CGywRl_o.mjs",
+      "size_bytes": 7055,
+      "sha256": "7b2a48837cfda6251b1f5af4855fc402438b1f92496c6b00f46755ce8dbb421d"
     },
     {
       "path": "app/frontend/server/chunks/build/LibraryFolderRail-styles.RjvdYota.mjs",
@@ -2642,24 +2657,24 @@
       "sha256": "21685fdd0ce51272187339e64a2028eb10aab80a99c71014d7254f5cdb0910c5"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryImageGrid-styles.gI0H7IyC.mjs",
-      "size_bytes": 1585,
-      "sha256": "26de3be2b4eadf5da7fecd80211c79f03f1a6b2457e7c2ba6f0e697d696aa2cc"
+      "path": "app/frontend/server/chunks/build/LibraryImageGrid-styles.nexE7Lfu.mjs",
+      "size_bytes": 1590,
+      "sha256": "aae88fb2ee6e506e028a688c5ee360c067be5ba9ce48b47dbf4751edaae061d6"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryMediaCard-styles.I2L-v34H.mjs",
-      "size_bytes": 3915,
-      "sha256": "1f52b65a9d3649c49bd4d617f3c8fe101397aa1d00fe4fae8acd41b6b4465a11"
+      "path": "app/frontend/server/chunks/build/LibraryMediaCard-styles.CkbBbosB.mjs",
+      "size_bytes": 3969,
+      "sha256": "509398d2cdc62fe6c4b4e40c9eba1e53e275a69f8a0cf857495edfa90cd61004"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryProcessDeliverInspector-styles.d3AVmS2l.mjs",
-      "size_bytes": 5792,
-      "sha256": "4b652596c035aa40e1993ee71e29d0ae1872647a9bea6b91a1c16d3ecbb95868"
+      "path": "app/frontend/server/chunks/build/LibraryProcessDeliverInspector-styles.TSawJrRg.mjs",
+      "size_bytes": 8174,
+      "sha256": "3bacea78a67e1d31d78ef754e0db99b0eb91cce42631bb1fd85b0d65a45efe51"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibrarySelectionInspector-styles.DJXfJHsm.mjs",
-      "size_bytes": 3206,
-      "sha256": "1d4bf1180c8edc581aaeaf21851737ff59325d2e7f15ee58e071ed195f76e34a"
+      "path": "app/frontend/server/chunks/build/LibrarySelectionInspector-styles.CH_TOUf_.mjs",
+      "size_bytes": 3364,
+      "sha256": "bcf721ff8bc09e0e845f6c3b2bd57cfa1e63d2d8d02993572cda205404d9d08d"
     },
     {
       "path": "app/frontend/server/chunks/build/LibraryVideoPlayer-styles.M236VA7f.mjs",
@@ -2667,9 +2682,9 @@
       "sha256": "77924b1b3df3dded2c31b10d5c3cb081b71eb828b912f32396310c903ab54be8"
     },
     {
-      "path": "app/frontend/server/chunks/build/LibraryVideoSequenceDetails-styles.QSjlo7gd.mjs",
-      "size_bytes": 2388,
-      "sha256": "b0d50ac8d536413dbcc0d475ca600b98077ce4736b27fd03ccae784e99454edc"
+      "path": "app/frontend/server/chunks/build/LibraryVideoSequenceDetails-styles.2kS2COL4.mjs",
+      "size_bytes": 2838,
+      "sha256": "e1110c53318d0c2806d2c2d2983aa82dcb06877c87860f572dffa28de4561c2f"
     },
     {
       "path": "app/frontend/server/chunks/build/LibraryWorkspaceBody-styles.DuUrVqaD.mjs",
@@ -2677,54 +2692,54 @@
       "sha256": "5645ea3d97f80fea6373ce8e0b193a37ad7de8f9978159c9928e86854e5d3f0b"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRABrowser-styles.ktD__0cK.mjs",
-      "size_bytes": 2198,
-      "sha256": "0de50f35da46ce1f1de42d14ba4c463f00e3acb38012eeea9227fb0e59767ad0"
+      "path": "app/frontend/server/chunks/build/LoRABrowser-styles.DRLloZ6o.mjs",
+      "size_bytes": 3400,
+      "sha256": "0c588a4a27721faf244233110346db4c50d7da60b5b750690c2d73ac01363109"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRACaptionInspector-styles.BhmBQQn7.mjs",
-      "size_bytes": 1894,
-      "sha256": "4804b2dd79f505de15af1388fb3523643b0d976e615be43894118227c6b305c4"
+      "path": "app/frontend/server/chunks/build/LoRACaptionInspector-styles.Du4PdYnc.mjs",
+      "size_bytes": 2538,
+      "sha256": "9eee8dba69122299b61462a24e3f82773550f46741fedd2e4c3599d7b6c4268c"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRACaptionReviewBoard-styles.DYJTyngr.mjs",
-      "size_bytes": 2563,
-      "sha256": "87f9e36868cf917567c5115c6a5ad0097952febfbf2b1c6e8170f57e9b50105c"
+      "path": "app/frontend/server/chunks/build/LoRACaptionReviewBoard-styles.NS7JpX_d.mjs",
+      "size_bytes": 2602,
+      "sha256": "19b042165af4846cc4a63fdf8dff9ee793cac383c3b99f26caba015a1792af81"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRACopyMachineWorkspace-styles.Dmq_Gq3N.mjs",
-      "size_bytes": 7048,
-      "sha256": "2972cea40bb331374b65e8b62742a24492370dba7db2c6848fc6014f5840da4f"
+      "path": "app/frontend/server/chunks/build/LoRACopyMachineWorkspace-styles.D2lsqkf-.mjs",
+      "size_bytes": 9678,
+      "sha256": "81d20d5e3d65744817216de07db2f42ab8f384fce3df5256ab4c4151688d780a"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRADatasetCaptionStudio-styles.Dk3S-rCZ.mjs",
-      "size_bytes": 2784,
-      "sha256": "1cb781b51dd4077920c1098003483252a9972bb2477c32654184815021578caf"
+      "path": "app/frontend/server/chunks/build/LoRADatasetCaptionStudio-styles.DXQdvXm3.mjs",
+      "size_bytes": 4238,
+      "sha256": "7018d8e4474bf897865779b18e0e5d02a5f8da86b4385d44476fb2d02fdaf17b"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRADatasetRail-styles.Bgdqi1-p.mjs",
-      "size_bytes": 1041,
-      "sha256": "46e455e48355bae47b8d19a0ab8e5d6abc89a8d88d45c6bfec2203e1f7b901d4"
+      "path": "app/frontend/server/chunks/build/LoRADatasetRail-styles.B1wqJTqW.mjs",
+      "size_bytes": 3534,
+      "sha256": "b5a4f575a8fcb0ac23291988754a07b7f3b791c3ddb17f7e3340f98f737b338e"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRADatasetReview-styles.DFn2j5gC.mjs",
-      "size_bytes": 3497,
-      "sha256": "cdb9bca3280679e48b3c2926ec44805ae468c374294bfbe5846e1555752c524f"
+      "path": "app/frontend/server/chunks/build/LoRADatasetReview-styles.CB7czpe4.mjs",
+      "size_bytes": 5651,
+      "sha256": "8aba66b99b95efdeca8752a851fad021e3632c8137ebdbe093506b13034f7b02"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRAPracticalTest-styles.DfcTaiDi.mjs",
-      "size_bytes": 4184,
-      "sha256": "636d53d1d4c6a09df054046336d52192f615dc357f0d92f70271760e61bc5ee3"
+      "path": "app/frontend/server/chunks/build/LoRAPracticalTest-styles.C7Mn0q9B.mjs",
+      "size_bytes": 6950,
+      "sha256": "670ed7488728494077ec7ed0c6e9e5153ff9d46b68f90ba1a22f48ccd0597fbb"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRAStandardWorkspace-styles.VFy2VCP8.mjs",
-      "size_bytes": 9740,
-      "sha256": "ba63d38e189b0942b5e9e4e4aac115848c07b2d54a115f52159d7dc4545a2b27"
+      "path": "app/frontend/server/chunks/build/LoRAStandardWorkspace-styles.DhekZNE1.mjs",
+      "size_bytes": 16700,
+      "sha256": "7eee64f889612aed43d26df38e7f7c5f07718a906c146bd26f3a29356409fe54"
     },
     {
-      "path": "app/frontend/server/chunks/build/LoRATrainingView-styles.D5DBRNtD.mjs",
-      "size_bytes": 25126,
-      "sha256": "7a54e2e1078a4846ca20a060a39df60b9d7f613bf2d156bc9327ce0513f1cae6"
+      "path": "app/frontend/server/chunks/build/LoRATrainingView-styles.B52UtT-Z.mjs",
+      "size_bytes": 26976,
+      "sha256": "f0f3837623096b38d0c8c6371b8b2c61b59ceadd1aefbf907c526a12d84a2a29"
     },
     {
       "path": "app/frontend/server/chunks/build/LoRATrainingWorkspaceBody-styles.Bl7hRu1A.mjs",
@@ -2732,49 +2747,49 @@
       "sha256": "f468aaa1be215c6dc63f0c1506d88691918529ca9b8e10e581fcb317c1b58a8f"
     },
     {
-      "path": "app/frontend/server/chunks/build/MakingVideo-styles.amsBMK53.mjs",
-      "size_bytes": 1471,
-      "sha256": "24c427bd30498d6277b1b87722ea7921f1a13312d35ca1ca01db685a0ab23fef"
+      "path": "app/frontend/server/chunks/build/MakingVideo-styles.DuQIvMXi.mjs",
+      "size_bytes": 1600,
+      "sha256": "d3bcc1d2df83025daf59c80f0bbc4991888d8ab5d32174f130b3425e4ca22703"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeAdvancedWorkbench-styles.LvBRd1Dz.mjs",
-      "size_bytes": 3792,
-      "sha256": "662a63b12b4b8b224cfd68b42101c314564f2e49ce4439426915956da6a928dd"
+      "path": "app/frontend/server/chunks/build/MergeAdvancedWorkbench-styles.BVDbPHZy.mjs",
+      "size_bytes": 4132,
+      "sha256": "665786dac813fb2025977fef0c8a2a142841c9ed49b2d3d67e0915eaa60957b9"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeAnalysisPanel-styles.JTBG09Bl.mjs",
-      "size_bytes": 2441,
-      "sha256": "3a2ff14b0b0ef32d432c74ef1883b0f184faa8eecb8ae1314369cbf010b428ed"
+      "path": "app/frontend/server/chunks/build/MergeAnalysisPanel-styles.BmfOJZ9D.mjs",
+      "size_bytes": 3503,
+      "sha256": "336f8bbb25e49f911346bda7c65e2c7b833fa4763036f3798ed1f3508e61fc93"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeBlockProfile-styles.BlbWzz-y.mjs",
-      "size_bytes": 2802,
-      "sha256": "ba180226b2925a6d7681dd040a91ad91857dde8b3d1bd1445bc451672831d81c"
+      "path": "app/frontend/server/chunks/build/MergeBlockProfile-styles.CWBDvULf.mjs",
+      "size_bytes": 3299,
+      "sha256": "fa14837a4a75e54e076902a640caf01b00d3fd4bdadcc56a2827088d29b00af3"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeCandidateBoard-styles.BJfrhqdx.mjs",
-      "size_bytes": 6017,
-      "sha256": "b46be55b6f64c86bf6464bf81692c95773d6b3d1f14bb0766b53b993ab3b2206"
+      "path": "app/frontend/server/chunks/build/MergeCandidateBoard-styles.hq496jAe.mjs",
+      "size_bytes": 7102,
+      "sha256": "2a68a76c6b4efb67501477b713e7fae96eec9574b1473bae0ced29bcc4adf39a"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeCandidateStudio-styles.B8D2f9eE.mjs",
-      "size_bytes": 8342,
-      "sha256": "ce1e61727d16775837d1ee4155bcc8a5f8ad3641795bb3e7e42e995cf687dca4"
+      "path": "app/frontend/server/chunks/build/MergeCandidateStudio-styles.CtpG3QMW.mjs",
+      "size_bytes": 14193,
+      "sha256": "249abfdcf076e66df63b4767edfc2e608a58a310a0b1436b87ff52e14b8cc146"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeComparisonDialog-styles.CcG-INqK.mjs",
-      "size_bytes": 2851,
-      "sha256": "65c89a47c9f6acef2ee226ac0a36b6f6e7fbb169f1aa4a0cca4d02d795b0090d"
+      "path": "app/frontend/server/chunks/build/MergeComparisonDialog-styles.CA2YOWxx.mjs",
+      "size_bytes": 3916,
+      "sha256": "42c8ff1f7082bda287d6921c9f6da42b58f721998942c873f6820db03ad7dc00"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeComparisonViewer-styles.zkna9cMH.mjs",
-      "size_bytes": 4697,
-      "sha256": "86b6d56b25e0659de8f161f23ab429f9d3761d84c5f642327ccccd8595fa6d40"
+      "path": "app/frontend/server/chunks/build/MergeComparisonViewer-styles.BJ7AzQof.mjs",
+      "size_bytes": 5235,
+      "sha256": "9085279c2fb8510282b3fd2e9bb8620a994a67332d2ee56a2f45548efa593bce"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeExecutionBar-styles.DrTdx2Zx.mjs",
-      "size_bytes": 1098,
-      "sha256": "07d06b5709f15b1636463c2ef2a99d0d572a973517279b7dbd256d83378f2a4c"
+      "path": "app/frontend/server/chunks/build/MergeExecutionBar-styles.BxQpGoUc.mjs",
+      "size_bytes": 1360,
+      "sha256": "36720b633dd5c8c389cbab6d70060091145ff5e50c2335ae68c0696ed9c95f5e"
     },
     {
       "path": "app/frontend/server/chunks/build/MergeLayerComparison-styles.C66LgnjZ.mjs",
@@ -2787,14 +2802,14 @@
       "sha256": "0e26c3df7436c5158b4be913b117fd6e5bb7dbd33a75caefe3ccd6b3ffc49749"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeOutputHistoryRail-styles.CbvxQWeY.mjs",
-      "size_bytes": 2984,
-      "sha256": "d6539b3cd4981e3a95f533f801106be91aa06670591aeb5afebfcc9bc8f45b9f"
+      "path": "app/frontend/server/chunks/build/MergeOutputHistoryRail-styles.Cmju_dCM.mjs",
+      "size_bytes": 5095,
+      "sha256": "bb91f51f06a1de994f21f8a0546743e572f30b994b3cdf6316c33a62cf430cc5"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeRecipeConsole-styles.kt8N7iED.mjs",
-      "size_bytes": 2740,
-      "sha256": "a8dfc9eb15ac93ee15d036376dd7d1efcc578155a694373fd824a04bf1a36c63"
+      "path": "app/frontend/server/chunks/build/MergeRecipeConsole-styles.DFQkgTDT.mjs",
+      "size_bytes": 2966,
+      "sha256": "35fe18e6f656b204722aaa4a36e86b1e141eb776ee6cfe50e373c99044fb53a1"
     },
     {
       "path": "app/frontend/server/chunks/build/MergeRecipeSavePanel-styles.RP8kEj8Y.mjs",
@@ -2802,54 +2817,54 @@
       "sha256": "d3fa69c590d68cc28a444fc790ac2868b469afb402169dfec3152018e0638743"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeSingleAdjust-styles.BTd3IPx0.mjs",
-      "size_bytes": 4701,
-      "sha256": "00e085887b4d956d5e36899cc6c76748bd46e2534934f05a844fd7fe800bf820"
+      "path": "app/frontend/server/chunks/build/MergeSingleAdjust-styles.Cqs0EjSL.mjs",
+      "size_bytes": 5116,
+      "sha256": "5b802a9aeffe3fb6c7da65a1e4c38fac3127b111f5403b165f9670c90be233b2"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeStudioView-styles.D5yLP3iY.mjs",
-      "size_bytes": 30244,
-      "sha256": "6649f93d928ef519547dda6a01fde9d3e81acccb0f271523de5f73a231ee3dac"
+      "path": "app/frontend/server/chunks/build/MergeStudioView-styles.B2AH8D3Z.mjs",
+      "size_bytes": 31436,
+      "sha256": "f60e83bca12e0a44e6f2b68d3a6bd0f560d4430ff99b56e5aaf06a68f5ef5d68"
     },
     {
-      "path": "app/frontend/server/chunks/build/MergeWorkspaceBody-styles.MLkBM61k.mjs",
-      "size_bytes": 2149,
-      "sha256": "eb9982c814e59bc5744e940a26bcdbd290b300dff41174d3c3225a71bfba0c48"
+      "path": "app/frontend/server/chunks/build/MergeWorkspaceBody-styles.B4CpEGwy.mjs",
+      "size_bytes": 2173,
+      "sha256": "4c8434d0e6928004d84844690f2446e0c4565cd91232825b61806d33b1ca6de6"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelAdjustmentPanel-styles.DvvqYLRG.mjs",
-      "size_bytes": 922,
-      "sha256": "203947ccd286409339b9c3f098fa657954c253b958dc3f459207f508c13a8a36"
+      "path": "app/frontend/server/chunks/build/ModelAdjustmentPanel-styles.DPCNxeM8.mjs",
+      "size_bytes": 1326,
+      "sha256": "addb8f932ee7ac619e4062112da32f008da5c25d71c42d96a0feb64528ed69b3"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelDownloadControl-styles.BChESwKV.mjs",
-      "size_bytes": 841,
-      "sha256": "889f0a7194525263e5fd225f033c678a3cc1b51581b80216d1943f0a2c5acccb"
+      "path": "app/frontend/server/chunks/build/ModelDownloadControl-styles.L23LjGN3.mjs",
+      "size_bytes": 1068,
+      "sha256": "a4a360566b859d51b0b9a99953d7a9ba3dafdb358ce8b7ad7ee28935422b8ff0"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelMediaView-styles.DhzUHJdw.mjs",
-      "size_bytes": 5388,
-      "sha256": "2e620aed657bf3419ffbe1050006e482c312411e6deeb1e2aa7445a8dee4db29"
+      "path": "app/frontend/server/chunks/build/ModelMediaView-styles.5cUjKxAs.mjs",
+      "size_bytes": 9141,
+      "sha256": "06f8eb1a42e4df13e79f91d66e696194d45ba2c996da99d6939d42b062311417"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelSettingsDrawer-styles.B8oz1tYY.mjs",
-      "size_bytes": 2029,
-      "sha256": "6b99c538216c95e901cc4ca24ca8cfbd2fc03e4ab28d0a0826e538db1d088713"
+      "path": "app/frontend/server/chunks/build/ModelSettingsDrawer-styles.CfzmcVFG.mjs",
+      "size_bytes": 2215,
+      "sha256": "7723aa09f38a54a89674ad6ec95e5ca4a2f914bd2fe649b5792593772e61e3cf"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelSettingsPanel-styles.DnfbdSci.mjs",
-      "size_bytes": 4114,
-      "sha256": "a5b4cc4c7f308ea8ba65aeb8b38d3a71dfcbbc99c154a85098f4bec483360262"
+      "path": "app/frontend/server/chunks/build/ModelSettingsPanel-styles.DURvYf5l.mjs",
+      "size_bytes": 5606,
+      "sha256": "72f9deeec3cb008811f9eefe42fcfa8673da14d03baf949c2fc1d38f68d9c341"
     },
     {
-      "path": "app/frontend/server/chunks/build/ModelSupplementControl-styles.ExlHWgBY.mjs",
-      "size_bytes": 490,
-      "sha256": "d403cd30360dc0ac3d0b6c3b6d5e49bded47a24d4b696e9aea34f0c671222e0e"
+      "path": "app/frontend/server/chunks/build/ModelSupplementControl-styles.Bo-A9VrL.mjs",
+      "size_bytes": 867,
+      "sha256": "b33eccb317374e54c7b8fd3decb007de8bb93a8b30c92cdd82670d435af55c12"
     },
     {
-      "path": "app/frontend/server/chunks/build/MusicGenerationForm-styles.DSFlDsS_.mjs",
-      "size_bytes": 3124,
-      "sha256": "3f6fc6f2e08eacb3e4872e20f2c88d69f476a7bfd76ae76b46ed7bb1dc8b589a"
+      "path": "app/frontend/server/chunks/build/MusicGenerationForm-styles.DwYI0W7i.mjs",
+      "size_bytes": 4362,
+      "sha256": "6635c9644f1620358dc1c5bf5b76a8d7f9a3775c298eccfe24913fdbc9ceeb36"
     },
     {
       "path": "app/frontend/server/chunks/build/MusicJobStatus-styles.DSCaEM6C.mjs",
@@ -2862,124 +2877,129 @@
       "sha256": "d413e5ed76024081a048e716f07db69926de550c946ffb660c85b9fa5b5c7f3b"
     },
     {
-      "path": "app/frontend/server/chunks/build/MusicModelSelector-styles.DeTe0ZNJ.mjs",
+      "path": "app/frontend/server/chunks/build/MusicModelSelector-styles.DFMkWJ1U.mjs",
       "size_bytes": 6098,
-      "sha256": "ee8e4d7b6e437e146f155aeabaca19282b4d198e2d26226c2eb724fffa4d9adf"
+      "sha256": "593e0946e35a6f9e1f0873183be278a3d434ef69c49a4f689b0bc976119f0db7"
     },
     {
-      "path": "app/frontend/server/chunks/build/MusicResultPlayer-styles.CtlZ7R7K.mjs",
-      "size_bytes": 3120,
-      "sha256": "8d2b208c9a8a09561daa6a97104934810308167d9b57e2a7de9b5562a4358ce2"
+      "path": "app/frontend/server/chunks/build/MusicResultPlayer-styles.CPBPzzvQ.mjs",
+      "size_bytes": 3307,
+      "sha256": "a9aa84172047d832f9a5ef5a86784f4be80f33ea36430ce0bb9d3efff2008d3f"
     },
     {
-      "path": "app/frontend/server/chunks/build/MusicSetupCard-styles.CTRJOlcc.mjs",
-      "size_bytes": 3148,
-      "sha256": "0b8a5d035ec97b236c6a31ac799a021f64184961839bfe2abc85d222d4136982"
+      "path": "app/frontend/server/chunks/build/MusicSetupCard-styles.LZ9A8Mz9.mjs",
+      "size_bytes": 3394,
+      "sha256": "3124532ec394ac3a84202872c6bf73db8923a37e66cefeb8961819640e279d8e"
     },
     {
-      "path": "app/frontend/server/chunks/build/MusicStudioView-styles.Bu9FNbA5.mjs",
-      "size_bytes": 3309,
-      "sha256": "5f68f6f14d5c3bfc3e0724e86a4baa5493229cfcf40e33a4a1cd6be7d76799f7"
+      "path": "app/frontend/server/chunks/build/MusicStudioView-styles.B5bEbYTy.mjs",
+      "size_bytes": 5901,
+      "sha256": "4cc851b71620935e0c5b30fbda95206e10592b0c2b3049e4fccb46d67b9bfe26"
     },
     {
-      "path": "app/frontend/server/chunks/build/PreviewDesk-styles.CgZPApFY.mjs",
-      "size_bytes": 3869,
-      "sha256": "8b3eb522d1ee2d670e4aee97c61f9c0bec63d05ea658cc2eb6dc431ae5c26741"
+      "path": "app/frontend/server/chunks/build/PreviewDesk-styles.CNRC2DE3.mjs",
+      "size_bytes": 9861,
+      "sha256": "3864640da3973dc7a177d14e023d3bf060863c46bcef4f13daaad346b6fa1570"
     },
     {
-      "path": "app/frontend/server/chunks/build/ProgressiveResourceList-styles.pogaAKb2.mjs",
-      "size_bytes": 2171,
-      "sha256": "7d3acc06d3396559ae207651c7e944ee9e16fccd34512617f17c8ff824e27a3c"
+      "path": "app/frontend/server/chunks/build/ProgressiveResourceList-styles.BfXa1jku.mjs",
+      "size_bytes": 2419,
+      "sha256": "21211158e4f024ea3a04e3fb39916b2c9e95d6f70b975e700a37feee16a26c00"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptAssetsDrawer-styles.BZWdEeUx.mjs",
-      "size_bytes": 5286,
-      "sha256": "8bfac9788bb5da6aac9bf76e3ae79c196e2e2d224364cfafc1288b415c09d9e7"
+      "path": "app/frontend/server/chunks/build/PromptAssetsDrawer-styles.HRSJaZX4.mjs",
+      "size_bytes": 5336,
+      "sha256": "25e7ef9c34cc2ee4f3c52c4b70fa1c43a9dd0f77b13ac3ff545a30a6b5a64e5b"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptChoicesPreview-styles.C8Fp1OR1.mjs",
+      "path": "app/frontend/server/chunks/build/PromptChoicesPreview-styles.B_d1LnQY.mjs",
       "size_bytes": 1510,
-      "sha256": "95f7c5e0081b9160cf42cd63c4674c3f20c7472ae4d19c9dec2b76afc50bad7c"
+      "sha256": "089c3a43eaa25dcf0a2b20ddb9bbd022f340082ddf5a708da57ee5dc226b9cc4"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptComparisonPanel-styles.H2XJBRk2.mjs",
-      "size_bytes": 2879,
-      "sha256": "0f7f69f13c2a11b71a256ba1596e428b2eb552a00a5664ff43da1dc39d71f3bb"
+      "path": "app/frontend/server/chunks/build/PromptComparisonPanel-styles.Bqhz5BPj.mjs",
+      "size_bytes": 5828,
+      "sha256": "11cf5fbbd207eab03612945335be920c24d072b322b6fb24bd524b77ef8492f9"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptInterpretation-styles.BsR-TTE0.mjs",
-      "size_bytes": 2165,
-      "sha256": "dfc7c32bbc9dd8b3c767cc65f2a5d0baff1634b5ee30a66afd3439a0886f1160"
+      "path": "app/frontend/server/chunks/build/PromptInterpretation-styles.DZQsDT2u.mjs",
+      "size_bytes": 3636,
+      "sha256": "6938b67389cb07795f37b7ddf3ce28193af2f461247b027a9bef262ab3c59c70"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptMaterialsPanel-styles.CEGABhUm.mjs",
-      "size_bytes": 3588,
-      "sha256": "95e870ee3f32c9a799ea5f937ece3544a59dc1836bafb95414093d26bedda641"
+      "path": "app/frontend/server/chunks/build/PromptMaterialsPanel-styles.BInMV_ot.mjs",
+      "size_bytes": 4928,
+      "sha256": "5216cc5241994edce68aefc63a3b579684d74d61ebd6d2e3385105f0c3ac3981"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptPane-styles.vIdcQoR2.mjs",
-      "size_bytes": 12459,
-      "sha256": "188b1c2205e1af50732afe3afb433a981ff815ccb09ec966dd27195f6d753df8"
+      "path": "app/frontend/server/chunks/build/PromptPane-styles.DJwIPmEE.mjs",
+      "size_bytes": 14685,
+      "sha256": "aacc0e0df75bb8ec1dfb41eb0437c6454b33ae8b3c5b8fb5d5bffffb93168c6c"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptSectionsEditor-styles.CXasYr9J.mjs",
-      "size_bytes": 3481,
-      "sha256": "9540ad52f32fd01d0c201147b8c136e2e3319d2ea1576a11621b46a035ee9b06"
+      "path": "app/frontend/server/chunks/build/PromptSectionsEditor-styles.CCo_N1_q.mjs",
+      "size_bytes": 3362,
+      "sha256": "0ec1b412006b6980e0ed3f9784e8e34f1cb1df59c9a8a17d5136d139ed7d2628"
     },
     {
-      "path": "app/frontend/server/chunks/build/PromptWorkshopPanel-styles._1GEtTQS.mjs",
-      "size_bytes": 2333,
-      "sha256": "03aabce295c40ca4631f97a2ef3f6cc749e56d1eb75143a26f4b4cb1b61774b9"
+      "path": "app/frontend/server/chunks/build/PromptWorkshopPanel-styles.ByioA3Pc.mjs",
+      "size_bytes": 2745,
+      "sha256": "4c88c1c4b0192c85bcfe5e21fb65738b14de4feeebe3d5a0dc112a2e389e00c1"
     },
     {
-      "path": "app/frontend/server/chunks/build/RecentMediaResults-styles.BhZSi9TI.mjs",
-      "size_bytes": 1196,
-      "sha256": "b152631e28e214d48e39d019fcbdaf8db8ec0220a7ff6d02dc3e6992a814245e"
+      "path": "app/frontend/server/chunks/build/RecentMediaResults-styles.5FkXYds0.mjs",
+      "size_bytes": 2595,
+      "sha256": "1291101dbc5da123e9dd9f5a75e5ae7ca78a91be73d15655621d2fa87b132068"
     },
     {
-      "path": "app/frontend/server/chunks/build/RemasterSettingsPanel-styles.7iTaZVhi.mjs",
-      "size_bytes": 1009,
-      "sha256": "44511da825fd38926b532d71517bbb22a3849263682fa9e5e36450c79d4465db"
+      "path": "app/frontend/server/chunks/build/RemasterResultSheet-styles.CmoEzAC9.mjs",
+      "size_bytes": 1145,
+      "sha256": "c7bd878cb27faa217b1c1ea63b2aec28690637880da632358f4b8f5b0a1a6dda"
     },
     {
-      "path": "app/frontend/server/chunks/build/RepeatLimitsDialog-styles.BfxbLiTm.mjs",
-      "size_bytes": 1491,
-      "sha256": "cadb54de3293906769d38dec937e368a4135c1a93c217f8886a9c778cc5dfada"
+      "path": "app/frontend/server/chunks/build/RemasterSettingsPanel-styles.tGd8UqRo.mjs",
+      "size_bytes": 2053,
+      "sha256": "07a6ebc7ca558463dce0fae5a5463130d87243d2494fcd6c62ce93c8c9e8285b"
     },
     {
-      "path": "app/frontend/server/chunks/build/ResultDetailsDrawer-styles.DN3XT-3p.mjs",
-      "size_bytes": 1885,
-      "sha256": "bd843231ef00f4aea950485f006ecbe7a11725f2939f77892712bef4c1add2e0"
+      "path": "app/frontend/server/chunks/build/RepeatLimitsDialog-styles.i6fdmT4F.mjs",
+      "size_bytes": 2268,
+      "sha256": "160b38c78a9741769a6e5d296350d4c8404bd0d12d253ceb4d7bdbf35db0efbc"
     },
     {
-      "path": "app/frontend/server/chunks/build/ResultPane-styles.B8c3F-Yo.mjs",
-      "size_bytes": 7235,
-      "sha256": "ef9ea672f9edc5ebb8eda0f47a1af9f203b2819c88ee6dd381dc76d8bea549e4"
+      "path": "app/frontend/server/chunks/build/ResultDetailsDrawer-styles.-kIZvUeL.mjs",
+      "size_bytes": 2691,
+      "sha256": "04c73d869106fe11dc96336a7440dbe1f62ab5600ae84ccf5be4425a92e99e0d"
     },
     {
-      "path": "app/frontend/server/chunks/build/RuntimeSettingsPane-styles.Bb_VoExx.mjs",
-      "size_bytes": 4530,
-      "sha256": "bb3c65d33cdce5b06a2114c74ae79fc60d55b34bd1a79440b2cbb5661e2f8b6e"
+      "path": "app/frontend/server/chunks/build/ResultPane-styles.CwZn0jzP.mjs",
+      "size_bytes": 11021,
+      "sha256": "aa92a6671529d741f9de6fe0a5807ac5712f97894c27568d07c8aabfb67d81b2"
     },
     {
-      "path": "app/frontend/server/chunks/build/SelectedLoRAStack-styles.DckBRagG.mjs",
-      "size_bytes": 3151,
-      "sha256": "a2bc30f3b3314c4c0681bf084759910f523cb25645413a378590c7b669546bfa"
+      "path": "app/frontend/server/chunks/build/RuntimeSettingsPane-styles.BjMtDoQ6.mjs",
+      "size_bytes": 6804,
+      "sha256": "6bced2463760104b3ab4f2e639a535729d51df67186d0acc4f6f792c186ec1cc"
     },
     {
-      "path": "app/frontend/server/chunks/build/SeriesConsistency-styles.eSszd0vp.mjs",
-      "size_bytes": 2581,
-      "sha256": "dc89bfbe71e7a8ccf64cb828f81fcfec0f62a8bfb5156aac0f61d5f67c8d0902"
+      "path": "app/frontend/server/chunks/build/SelectedLoRAStack-styles.PPI0ci6I.mjs",
+      "size_bytes": 4515,
+      "sha256": "f31a0d3c5f85a829b154c4ec05336bae3dacf1a1771fb0888f5a305574867801"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsAIProviderTool-styles.DpKfeERU.mjs",
+      "path": "app/frontend/server/chunks/build/SeriesConsistency-styles.DtmP3Yom.mjs",
+      "size_bytes": 3439,
+      "sha256": "4b8a88726824235108b1ee441555bc696b93c49ce4225d9273483eb7d3b75dde"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/SettingsAIProviderTool-styles.CraywY3t.mjs",
       "size_bytes": 6353,
-      "sha256": "914df6feac1ba9b0991ca2a2288077cb0adde970a08f6d7cf20cfbe0de0e016e"
+      "sha256": "590adb615c5ee01ce3c934a246550070f84024d03db38c3e821fcd23ce33a0ea"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsAppearanceTool-styles.pPtARSjm.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsAppearanceTool-styles.DGrza1xA.mjs",
       "size_bytes": 4428,
-      "sha256": "2ff3e7d909b0a478362b6b871acf1770682a89f993f14fc00648b47c99ce0a1c"
+      "sha256": "85f29b5dde97d4a7bc732014a884edc4eded570f34f0a7e40652b72fc401ea14"
     },
     {
       "path": "app/frontend/server/chunks/build/SettingsCategoryRail-styles.BWRrbWR0.mjs",
@@ -2987,19 +3007,19 @@
       "sha256": "e1fa6633bc2b978d2d6572dafad9ca9890c6dc2589687d52a3325fc99580ba2e"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsCivitaiKey-styles.BwvZjbDI.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsCivitaiKey-styles.DECiSrqU.mjs",
       "size_bytes": 970,
-      "sha256": "49f529e9fa4cc18d7d4f7b1671227bc558e0921abe71f0daa8f78900bd86a4bb"
+      "sha256": "8e75c495361c04c0acfc27b928c36ff2c96787f336b1bfab691887509a8c950e"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsDiagnosticsTool-styles.CxDZ4WXh.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsDiagnosticsTool-styles.Doss7ekD.mjs",
       "size_bytes": 1821,
-      "sha256": "832698779c99af64573fe42a4de8c0278ec6f965e128cf5e110ea2c233a5ff2e"
+      "sha256": "1348193b4ef4629386950da3ea1ca008b9e5578f3aa952c8b8cd776223d84bfe"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsDiscordTool-styles.o4b-mrwR.mjs",
-      "size_bytes": 2127,
-      "sha256": "2e0d286da6167ed1cdba898eb59fb7678713c4dfa44da867e509b4f2e72c84c5"
+      "path": "app/frontend/server/chunks/build/SettingsDiscordTool-styles.D8HbLNmw.mjs",
+      "size_bytes": 2129,
+      "sha256": "6c2e8d9f1276fb2a38ae176dbd8b9a5d78377a85258b8d62286b912b0e1c7b49"
     },
     {
       "path": "app/frontend/server/chunks/build/SettingsEditAssetsTool-styles.BC5cNCtn.mjs",
@@ -3007,9 +3027,14 @@
       "sha256": "ad0f143620f39ea5330216958cd11b130ba1ad330581b0910b644aa10a3c07c9"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsExternalModelLibraries-styles.CEppz-RR.mjs",
-      "size_bytes": 5949,
-      "sha256": "772847601a86ae610d057e6ae22e969a1f0e9560c11b75590c342aaad4459ce7"
+      "path": "app/frontend/server/chunks/build/SettingsExternalModelLibraries-styles.j_QeyHm5.mjs",
+      "size_bytes": 6313,
+      "sha256": "ac7fc5a43e41b57c930649c5a70c50e226fc7076a1380b5fb1f58cab348cb4cf"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/SettingsFocus-styles.CieGKca4.mjs",
+      "size_bytes": 968,
+      "sha256": "d2e89cb26574fca3e8ce08a5934124c9045fcaa31087d87d46e8a7d318d3693f"
     },
     {
       "path": "app/frontend/server/chunks/build/SettingsImageCheckTest-styles.CSRWE0Ft.mjs",
@@ -3017,39 +3042,39 @@
       "sha256": "27c20b2cd5dbb6506793257e5d53303b44cb395f52ac79316c94f91146549115"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsImageCheckTool-styles.Cl13ENPU.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsImageCheckTool-styles.UuPAtK6L.mjs",
       "size_bytes": 1271,
-      "sha256": "c544b3477660f177c31fcd2be4c217f14ee93bd2e5aceb5e35a4197aeedc715b"
+      "sha256": "95955399ca687c46fe3165daed1f49c0efaecf132ad8a7afea5e0891c02af33a"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsIntegrationsTool-styles.C1XsseyG.mjs",
-      "size_bytes": 4935,
-      "sha256": "8f0ac1a1a3d54b78950569fb4c3f258efaa14cb159aad624ece10a517df23dc8"
+      "path": "app/frontend/server/chunks/build/SettingsIntegrationsTool-styles.6Jr2gTwu.mjs",
+      "size_bytes": 5144,
+      "sha256": "a43023e53e54d7e334a61be578b2a98dea36be5a1c5150d53c4836d49e44f1d0"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsLanTool-styles.BJGFSSM4.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsLanTool-styles.DwxEyHVI.mjs",
       "size_bytes": 3539,
-      "sha256": "2bc5159eab37ab87c39b36fd9e939b9d30be7ca8e5d2da89273cba74e76cf142"
+      "sha256": "314e51825b22840556e0cf2c263d12c6b13658ac5b1e9f2d808e59368a8cdc15"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsMaintenanceTool-styles.DWBTOgin.mjs",
-      "size_bytes": 3748,
-      "sha256": "607fb961ffce92aec49f6ee49b79ab8f474599ab29fa6f63148a93a91658dfbf"
+      "path": "app/frontend/server/chunks/build/SettingsMaintenanceTool-styles.D2mLWpp2.mjs",
+      "size_bytes": 3967,
+      "sha256": "15d51c4f5e133c26e91080f8abdff8bda88392538123aad6e7e0f689ec284d45"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsMcpTool-styles.-FE2G8Eb.mjs",
-      "size_bytes": 2652,
-      "sha256": "eccc96ec02aef27710cc06154a51cc7748a2bd5f6e626a72e522a8c42cc484a6"
+      "path": "app/frontend/server/chunks/build/SettingsMcpTool-styles.DvBgQ7Qz.mjs",
+      "size_bytes": 2654,
+      "sha256": "4f7e44a8e1082e3cad8ff5d4a95d0348d863c0aa23bca6019de3ab2b691db40f"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsModelAssetsTool-styles.DBYg4mY6.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsModelAssetsTool-styles.DrwI1AnQ.mjs",
       "size_bytes": 6112,
-      "sha256": "636017ecf16b6f9dbe02da83d6618fd49eb4d53d248d2cf5c99323b8c16341bb"
+      "sha256": "d8c1005028636a774e4ae21eb739dc34652862cbdbb08a12bfbec0da94684622"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsOperationsConsole-styles.j-D8YEAm.mjs",
-      "size_bytes": 2819,
-      "sha256": "de9be0f6043aaaada2d674bc7991e774c1a890045b733d78a8454a0b8314b830"
+      "path": "app/frontend/server/chunks/build/SettingsOperationsConsole-styles.BtIRvEb5.mjs",
+      "size_bytes": 2821,
+      "sha256": "e47f0e352894c7fada59088459f630b619b544ec2495858285b86af181b9825d"
     },
     {
       "path": "app/frontend/server/chunks/build/SettingsOutputStorageWorkbench-styles.CuiJlG9s.mjs",
@@ -3057,29 +3082,29 @@
       "sha256": "7b1f1aebb877545dea6790312f5d0c5daa25d3191667525076c46af5dbe34eda"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsPathPicker-styles.BBkh71kq.mjs",
-      "size_bytes": 5046,
-      "sha256": "464e32350eb503c60db0d726675e43824e02cc07abf6eccd38884b7284428b50"
+      "path": "app/frontend/server/chunks/build/SettingsPathPicker-styles.m0A4c6Np.mjs",
+      "size_bytes": 4979,
+      "sha256": "f5dc779b72ad2327fc79dcb804284bdaf33311018f413a509d5ed52e38887e01"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsRuntimeTool-styles.C8c6SV-G.mjs",
-      "size_bytes": 4600,
-      "sha256": "abd00357e85e34de9d0e3a0074b1789a9a095e45bbe791fe32b6a567e555e4f6"
+      "path": "app/frontend/server/chunks/build/SettingsRuntimeTool-styles.1uPUfDcH.mjs",
+      "size_bytes": 4602,
+      "sha256": "c993ff62fdd80fa5868e69b9cef65f9474a80ba191cdffbefb901c6591e4c139"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsStartupOverview-styles.CEqABDlZ.mjs",
-      "size_bytes": 6984,
-      "sha256": "ea5c99ecc21d1dfb6756c15ce7cd3362ff93d723fb7ab75f88f815c39ff2a7a3"
+      "path": "app/frontend/server/chunks/build/SettingsStartupOverview-styles.B0nb-kZk.mjs",
+      "size_bytes": 7289,
+      "sha256": "f56de0f853f2bd5c8363c967fac7d08c104c7a72c8d177f815950823d2660e3c"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsValidationInspector-styles.B35qT7uv.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsValidationInspector-styles.BhmSQ6ou.mjs",
       "size_bytes": 3965,
-      "sha256": "47d1f09a8573ec6edfc7a1ef8eecc6e431a404aa53df8dcb7777c628a0a0094f"
+      "sha256": "f0c9296b1dda5d896922f585ed6c5bd153e1609b0dfc2628ceeec46e616f5e47"
     },
     {
-      "path": "app/frontend/server/chunks/build/SettingsView-styles.BBigbEkZ.mjs",
+      "path": "app/frontend/server/chunks/build/SettingsView-styles.D__Pk9pZ.mjs",
       "size_bytes": 8305,
-      "sha256": "56bf31ba27bd2911c3d77b96a536a2b49f8340683f727a0cae714a3cf09dee08"
+      "sha256": "b8c6ab5897861a94cf4a7560d1d3ff6e1c38706d71835fc90e754626b1b43df0"
     },
     {
       "path": "app/frontend/server/chunks/build/SettingsWorkspaceBody-styles.BAQAk_gW.mjs",
@@ -3087,19 +3112,19 @@
       "sha256": "03b51c3a713ab80fc1fe897cc53385218127730a895b52096ae5edaab99d9128"
     },
     {
-      "path": "app/frontend/server/chunks/build/StandardExtensionFrame-styles.Co2S1X2X.mjs",
+      "path": "app/frontend/server/chunks/build/StandardExtensionFrame-styles.AEHRZoSg.mjs",
       "size_bytes": 2022,
-      "sha256": "a599179372992b6a54392bdc42ac2b2746a22a308f20e2528e178925dea8277d"
+      "sha256": "0fd13ba652eb3b53d1aabf79e3f9900278dbde48d14b93ce4040f4ecd2f51414"
     },
     {
-      "path": "app/frontend/server/chunks/build/StartupLoadingOverlay-styles.B3GCivrK.mjs",
-      "size_bytes": 2662,
-      "sha256": "fd5d3b5d2ad439b701b88fa0306634286f27bdb7a5535f3d5e1cc1e6840f8ea6"
+      "path": "app/frontend/server/chunks/build/StartupLoadingOverlay-styles.CALoix3s.mjs",
+      "size_bytes": 2764,
+      "sha256": "217306dd0084add74c4cf3fcdf044d5d929d44f83c46a08740348e3e68a51fcb"
     },
     {
-      "path": "app/frontend/server/chunks/build/StudioRail-styles.B1Gm5idR.mjs",
-      "size_bytes": 3768,
-      "sha256": "d3628c58978f08728f55c4702ed5070c04959935371f9ee6563a47e453e70aaf"
+      "path": "app/frontend/server/chunks/build/StudioRail-styles.C4N9-rm_.mjs",
+      "size_bytes": 3763,
+      "sha256": "8f8d20e4bd99f37583faddc892cb76e087403f78afcfc4587be41499f83af7b2"
     },
     {
       "path": "app/frontend/server/chunks/build/StudioShell-styles.CbKLVR9W.mjs",
@@ -3107,14 +3132,14 @@
       "sha256": "78e6ea06ad18dc5cba3b6f9f2aa7128b45fcbfe09bfcca50ecd42a845d6cbe54"
     },
     {
-      "path": "app/frontend/server/chunks/build/StyleChain-styles.CyfttrWH.mjs",
-      "size_bytes": 1009,
-      "sha256": "5d6d6144041aa7baeb673ae1cfa4fde0bac7369b56e712474cebf835cccb2bb7"
+      "path": "app/frontend/server/chunks/build/StyleChain-styles.DCxazoSi.mjs",
+      "size_bytes": 2006,
+      "sha256": "02dbb4ae85ba320a72225a533001b1d5b96ff922aa4685f30b5284a77fa9ffae"
     },
     {
-      "path": "app/frontend/server/chunks/build/TopStatusBar-styles.C3kLoyKU.mjs",
-      "size_bytes": 2814,
-      "sha256": "aa468c91ee8c66029f3b2e1794421bd7412e00fa42b496787f48fcbe2f4d3973"
+      "path": "app/frontend/server/chunks/build/TopStatusBar-styles.C1AriXDh.mjs",
+      "size_bytes": 3134,
+      "sha256": "892fc126c256d3a2adce508ec67d7d6898f5e69db582bc63f24c0fd3534ab71e"
     },
     {
       "path": "app/frontend/server/chunks/build/TrackWaveform-styles.BZeU24bk.mjs",
@@ -3122,14 +3147,14 @@
       "sha256": "4583e9133dcedac8df7bb40f33bea561417c54c32413b3ab7c9481ee00a4e502"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoAdvancedControls-styles.cTiEP44G.mjs",
-      "size_bytes": 2333,
-      "sha256": "9c86ba34a5e9bda2ebe512e5c41f532f382887b9a567b71274e6bcfe10304beb"
+      "path": "app/frontend/server/chunks/build/VideoAdvancedControls-styles.BLRvFNL_.mjs",
+      "size_bytes": 2662,
+      "sha256": "d0d45bbe93b82589203fa8b6411eedbfd69e2ae21c99dce971887696d716e77a"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoCommonControls-styles.Dg2__Eya.mjs",
-      "size_bytes": 3243,
-      "sha256": "a98d39b6be6f03062c280fb976b532744bbd6bf441771edf18744a6bab50384e"
+      "path": "app/frontend/server/chunks/build/VideoCommonControls-styles.Dg_MRNsy.mjs",
+      "size_bytes": 3266,
+      "sha256": "d7bddfc09fbf66eab4fb36e4d642a5458d538643212d83ed596afaa21bae9e84"
     },
     {
       "path": "app/frontend/server/chunks/build/VideoLoraStack-styles.CFZCh1YA.mjs",
@@ -3142,19 +3167,19 @@
       "sha256": "caee18becebcd24d7f5327605980f93720bf8a79acff3ed766ea883a44026d6a"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoResultActions-styles.Djho4nlN.mjs",
-      "size_bytes": 1131,
-      "sha256": "1b53bf670bbe905dd3bee07f31e15b24bbb0c12de2e77383ac6e00e91db691c3"
+      "path": "app/frontend/server/chunks/build/VideoResultActions-styles.CkFVZ2H2.mjs",
+      "size_bytes": 1358,
+      "sha256": "bd1c84e4071c74b7dc96054863b92b2b4aa12ce2a7fa6f6ddea11aaacccebbd7"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoResultPanel-styles.CY-O45Ja.mjs",
-      "size_bytes": 5109,
-      "sha256": "7aca71c6f6a2e5543383cf221b89aaf95c1289c4faa6246625ad0497468df7ed"
+      "path": "app/frontend/server/chunks/build/VideoResultPanel-styles.8sRCnXNe.mjs",
+      "size_bytes": 5765,
+      "sha256": "2073aeb108798996c1f06b582fa94b56c87861d8a9bc7b18cbab72ad7ef5a4ea"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoSequenceAssemblyResult-styles.bDb1qBQa.mjs",
-      "size_bytes": 2126,
-      "sha256": "8fe70d71eb377413fba1573bd7361a5384210510ae3800b44a22e17ee9b35495"
+      "path": "app/frontend/server/chunks/build/VideoSequenceAssemblyResult-styles.DzyDUMCs.mjs",
+      "size_bytes": 2281,
+      "sha256": "21d5d3b76358ced6e126bfc52c1e0a7f98ca0fbd717688ffff3db3cac0b6001a"
     },
     {
       "path": "app/frontend/server/chunks/build/VideoSequenceClipCard-styles.STDITfZc.mjs",
@@ -3162,29 +3187,29 @@
       "sha256": "acda24c4f27a65b352d1086f1fa9a4585b8fc921ac4bfacdf3e4acc425834535"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoSequencePanel-styles.SWzHf5HH.mjs",
-      "size_bytes": 6093,
-      "sha256": "587ba763fd83939fa3415b1cbb043fd9cad43e7644f43c4674aee96b8bdbd1a1"
+      "path": "app/frontend/server/chunks/build/VideoSequencePanel-styles.Bv7yb_rQ.mjs",
+      "size_bytes": 9139,
+      "sha256": "82667886f2926b62cd213b8381871a5b5cb11ee15d5d09298734dd5d74923cbe"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoSequenceReview-styles.CljEiV7j.mjs",
+      "path": "app/frontend/server/chunks/build/VideoSequenceReview-styles.CONLLT6k.mjs",
       "size_bytes": 2464,
-      "sha256": "bee90956ebbe45f36f11c7d600edf7a5f22e1b5f14ea9c331396abb14c1c7fe1"
+      "sha256": "1b41f019c8bb5649b55a1751501cb7e60780fdc211c75e33cb873e99a11b52c6"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoSetupDialog-styles.B1T0Zn6Y.mjs",
-      "size_bytes": 4476,
-      "sha256": "e61eea108cf61b36c1f1c760773951763b2eef9b4ec605fc2737073ca4928cca"
+      "path": "app/frontend/server/chunks/build/VideoSetupDialog-styles.Bd0hK_Ql.mjs",
+      "size_bytes": 5403,
+      "sha256": "53218289afa43169655873c4070208f7ef0a373d1bb2086b2b8151304e0627ee"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoSourcePanel-styles.5clEROu-.mjs",
-      "size_bytes": 4139,
-      "sha256": "4d69d5bf03ce61478ae260bc6f4aedc579db1c97e5ba89411074565baf41535f"
+      "path": "app/frontend/server/chunks/build/VideoSourcePanel-styles.Bas2OADk.mjs",
+      "size_bytes": 4981,
+      "sha256": "dbebca9c8dcff0274006c071dfbc583e373fbf5ac784fea45b11c617ba25497e"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoStudioView-styles.DzOVhEDS.mjs",
-      "size_bytes": 6059,
-      "sha256": "4f3b6e7ee274bab45ff7a2f7e926bc23375c47aa1d1d63f1910ec6a35a8d3c44"
+      "path": "app/frontend/server/chunks/build/VideoStudioView-styles.CLCYvT15.mjs",
+      "size_bytes": 8030,
+      "sha256": "f38b9217afc9f7c6cd26c7ee11c2a16144b1d86225739165a80fd370d377a326"
     },
     {
       "path": "app/frontend/server/chunks/build/VideoTaskTabs-styles.XIbuS4GX.mjs",
@@ -3192,24 +3217,39 @@
       "sha256": "284620ea88410a0fa3321a274134c58aacd1741013b2fa1868892e82ec4409ec"
     },
     {
-      "path": "app/frontend/server/chunks/build/VideoUpscalePanel-styles.BY_jLAz5.mjs",
-      "size_bytes": 9311,
-      "sha256": "35129b71a711f81af6aa3c44cfb5ad19ce478a8e3723cc8ad04c0bb5ef20cc8c"
+      "path": "app/frontend/server/chunks/build/VideoUpscalePanel-styles.DjlCgOCT.mjs",
+      "size_bytes": 11578,
+      "sha256": "cba7a2072c0ad1b1c8561efb576c3b677d1777ecfedb43080232e96c0030f4c0"
     },
     {
-      "path": "app/frontend/server/chunks/build/WordMaskEdit-styles.B5CvWL87.mjs",
-      "size_bytes": 2570,
-      "sha256": "6e9b7ddf14916bc2c4b308b8e54f6fce588ad81df2c5cf7eef1b82945b1bf8e8"
+      "path": "app/frontend/server/chunks/build/WordMaskEdit-styles.BwfX1rQR.mjs",
+      "size_bytes": 3684,
+      "sha256": "80b42be6df1ddde77977ef33cd49c1378311e24cf0278759373f436d5eaaa979"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/WorkbenchIcon-styles.Ci7a803R.mjs",
+      "size_bytes": 358,
+      "sha256": "44c3ee7363d2b4914083cc58014f16a5d25ff8512c9e1cb6401cdf098c45e1a7"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/WorkbenchPlayback-styles.wwgzMSrB.mjs",
+      "size_bytes": 1129,
+      "sha256": "b98e7bc141f38e9676684dc1c7426d0624c7cf59bfa826d79097c74d4a214ee5"
+    },
+    {
+      "path": "app/frontend/server/chunks/build/WorkbenchSheet-styles.Po5vhPw3.mjs",
+      "size_bytes": 1820,
+      "sha256": "299c28180d67721b8619fe705a6ec077af0973fa076b7a0dabebed9908e37ab6"
     },
     {
       "path": "app/frontend/server/chunks/build/client.precomputed.mjs",
       "size_bytes": 3335,
-      "sha256": "2b5b9a9a1c4c70bc4e141f416cfce6a3bffb2b570469fe9e2e27475399ee4b6f"
+      "sha256": "4705ad06d17688184f0795d71f3d62648894a7059d50db8dae9f6ed6bf913c57"
     },
     {
       "path": "app/frontend/server/chunks/build/error-404-7sJq_TfM.mjs",
-      "size_bytes": 15094,
-      "sha256": "89082315b9373cafb02a173f1def06cd14012348458a2d69837ac0e2c58357a3"
+      "size_bytes": 15111,
+      "sha256": "e5a6f4396bfbcdaae2030946343e36e72777f4d0b7b7f37946bfa67af1f8eccd"
     },
     {
       "path": "app/frontend/server/chunks/build/error-404-styles.xf2R7Kcb.mjs",
@@ -3218,8 +3258,8 @@
     },
     {
       "path": "app/frontend/server/chunks/build/error-500-ThFB3xQS.mjs",
-      "size_bytes": 4810,
-      "sha256": "2b5973a85e2e10c39927afaeb2a9a0217a2aebe2d58bd45d513bfee890fa7a59"
+      "size_bytes": 4827,
+      "sha256": "59429b211f009c32496960c512214a5971655a4d9d73691f5fb447c1b5cbfb66"
     },
     {
       "path": "app/frontend/server/chunks/build/error-500-styles.CkOlAevR.mjs",
@@ -3228,13 +3268,13 @@
     },
     {
       "path": "app/frontend/server/chunks/build/server.mjs",
-      "size_bytes": 4474560,
-      "sha256": "03001aa6ec211bb8a7162332fccd4b69be2882685097eb7ae66701a0cd09f026"
+      "size_bytes": 5754033,
+      "sha256": "4e94aef419a45784fc94bf911ee4e54bd48b8b459fdbeca00cfe6317d20abb9f"
     },
     {
       "path": "app/frontend/server/chunks/build/styles.mjs",
-      "size_bytes": 26162,
-      "sha256": "cd7daa671740f86368497aed95bf58fdcb602e08a237949be07e24878d7c65ef"
+      "size_bytes": 27126,
+      "sha256": "9ec6c0f0138483215792d1d3f057a626a79649ae793f06a9fa8b5596fceec855"
     },
     {
       "path": "app/frontend/server/chunks/routes/renderer.mjs",
@@ -4508,13 +4548,13 @@
     },
     {
       "path": "guides/images/appearance-dark-ja.jpg",
-      "size_bytes": 96752,
-      "sha256": "48d989063922888a6a7e04df453e7497ddc8d44ccffa0e60a6328f1a784e01e4"
+      "size_bytes": 89483,
+      "sha256": "5b83f8d6b386465a449a5ae2b141a2f100b669d56ff91a53ba6086600f57204b"
     },
     {
       "path": "guides/images/assistant-first-dark-ja.jpg",
-      "size_bytes": 84545,
-      "sha256": "45edb0a55cfd9167fa617ec636d59e0ad7f87bdd7ccc8ec0f3bd35e9a143795d"
+      "size_bytes": 94651,
+      "sha256": "122dbfe84230723f24d002dab83afa453abce672dd077a4960139028152233e0"
     },
     {
       "path": "guides/images/body-parts-comparison-dark-ja.jpg",
@@ -4533,68 +4573,68 @@
     },
     {
       "path": "guides/images/editor-part-mask-face-dark-ja.png",
-      "size_bytes": 670456,
-      "sha256": "4112f305c25a51466776dede150aa47859e6692df300dd803e19d78375e327d9"
+      "size_bytes": 543252,
+      "sha256": "f88aac2ad200c722be90aee4e98377ba8dde8c242041f486024bf08a0e99fb60"
     },
     {
       "path": "guides/images/extensions-dark-ja.jpg",
-      "size_bytes": 73109,
-      "sha256": "0cd643835fcf09b4bb9e7b2ae42a575ed5dbb44a5606d822a15cc1e009dd7466"
+      "size_bytes": 66429,
+      "sha256": "815988c487ebb204b1003aa4e6aef65c3a6c780474eb6576effa9a9f7ed39532"
     },
     {
       "path": "guides/images/generate-dark-ja.jpg",
-      "size_bytes": 200853,
-      "sha256": "1e41f67037256822ca13af88ba25ee41e19a55b7499f629ffcbd7a79f04bd9db"
+      "size_bytes": 207879,
+      "sha256": "68ebb6eb1c851c67e8eb26ec68e9d693570d385d3798b246cf92f6123fde1e16"
     },
     {
       "path": "guides/images/hybrid-dark-ja.jpg",
-      "size_bytes": 137530,
-      "sha256": "d149c91c988049740447fa7d912b21d253a7e1b2a8f787db32bc035d5eaf445e"
+      "size_bytes": 109298,
+      "sha256": "9b04be20a3f7545476191ad23826a3e2dd0437e649b1908333740ca5d96130bc"
     },
     {
       "path": "guides/images/image-check-settings-dark-ja.jpg",
-      "size_bytes": 137450,
-      "sha256": "f713d210d0529e34ac00376635c1cfbe9366fc03b0f1e0247d1ee29a8f6e7782"
+      "size_bytes": 124657,
+      "sha256": "ffec4d94e3caef358dada3af19f39bc6452733bdebe5d5f257b34bf5df5c030f"
     },
     {
       "path": "guides/images/image-edit-mask-dark-ja.jpg",
-      "size_bytes": 218234,
-      "sha256": "3955f0a11d6708a1ad4c38ecb0397ee0e0edb05b02b8bf899113343c6a8d7b14"
+      "size_bytes": 220929,
+      "sha256": "6dd959d01f0a9097a65e07b4339cfe7c4e3ab663589c5171d8ef85cd5e7f56cc"
     },
     {
       "path": "guides/images/lora-training-dark-ja.jpg",
-      "size_bytes": 141408,
-      "sha256": "7fbaf485187b2685eef5775bb16cafbcf6645032fb58bc16b9cf188e561cc622"
+      "size_bytes": 156222,
+      "sha256": "a5cc2b67420808862ab52b31e4e3a673662d09debfa9642064ed66d799365813"
     },
     {
       "path": "guides/images/media-library-dark-ja.jpg",
-      "size_bytes": 298564,
-      "sha256": "c340d845d3e1663c3a02a1bb8fc1992c41347e45b8ebc8edf27343b2ff84db9e"
+      "size_bytes": 307513,
+      "sha256": "f007a7dc4e42f7aa88a4fdaeb09d96ca239c17e3cf14670f4e931568f025efaa"
     },
     {
       "path": "guides/images/merge-dark-ja.jpg",
-      "size_bytes": 146317,
-      "sha256": "1aeb0653c5de854bf18c16d270a4bb3599884586c0395440d6b658fd1c4a10ff"
+      "size_bytes": 152115,
+      "sha256": "0b6302d8b482718d63b5dcdfd8e20910f2cda260fd8e2d79dd85174045e54a85"
     },
     {
       "path": "guides/images/model-search-dark-ja.jpg",
-      "size_bytes": 117981,
-      "sha256": "98f877a2ff88376b3efdd4c250a6eefdcca06eb22bf41183b59bdb047d0abcf8"
+      "size_bytes": 119585,
+      "sha256": "2adbf2ee16f5eaeadc2aa5d4d29e3d488948e8c6e98bf6c0ce11233466ba7fdc"
     },
     {
       "path": "guides/images/moss-control-dark-ja.png",
-      "size_bytes": 138574,
-      "sha256": "20e47450a644dfa10362acf629a1f825c33ea4c45f9425379ce61157d3d76e4e"
+      "size_bytes": 207183,
+      "sha256": "5b712158ca459eeb57034dee66e1754833777afd880b7b53a47396922a496d3e"
     },
     {
       "path": "guides/images/music-studio-dark-ja.jpg",
-      "size_bytes": 143155,
-      "sha256": "c335502af59f50c00cd6d1dec5694ae16749df4d52b0f67659ecba874b4c253d"
+      "size_bytes": 154695,
+      "sha256": "241a82ecb24bff35067de9738c1c322694b69ffffec7177362a7ae17c514ba41"
     },
     {
       "path": "guides/images/prompt-chain-dark-ja.jpg",
-      "size_bytes": 149292,
-      "sha256": "f47953d08ef6426bd131e6702b1d485efa3872a04b2ea093489d831291276e74"
+      "size_bytes": 114772,
+      "sha256": "77e06b95ee28e50570edb9b2b3414375e217e4c671af712816ef118c4baef533"
     },
     {
       "path": "guides/images/prompt-interpretation-dark-ja.jpg",
@@ -4608,8 +4648,8 @@
     },
     {
       "path": "guides/images/video-studio-dark-ja.jpg",
-      "size_bytes": 149968,
-      "sha256": "56c3aad48c46c7f2ee9fa763f3298ea2b5835128c765f2f1ba73ad75474cf66d"
+      "size_bytes": 158685,
+      "sha256": "2b56aacbfaabf357c824c5ae9fac7444224e7d56844d86ca4885011a860588d6"
     },
     {
       "path": "licenses/body-review/Apache-2.0.txt",

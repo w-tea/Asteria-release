@@ -92,7 +92,7 @@ def prepare_practical_test(request: PracticalTestRequest, run, training: dict, *
         raise ValueError('practical_source_changed')
     if training_overlaps(request.scenes, training):
         raise ValueError('practical_training_overlap')
-    seeds = []
+    seeds = list(request.seeds or [])
     while len(seeds) < request.seed_count:
         seed = secrets.randbits(32)
         if seed not in seeds:
@@ -118,7 +118,7 @@ def prepare_practical_test(request: PracticalTestRequest, run, training: dict, *
                 raise ValueError('practical_inline_lora')
             cell['pair'] += offset
             cell['index'] += offset * 2
-        mapping.extend({'scene': scene_index, 'seed': seed} for seed in seeds)
+        mapping.extend({'scene': scene_index, 'seed': seed, 'seed_text': str(seed)} for seed in seeds)
         if plan is None:
             plan = part
         else:

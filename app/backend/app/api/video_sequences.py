@@ -234,7 +234,11 @@ def reflect_sequence_cancellation(operation: OperationRecord, request: Request) 
 
 
 def _sequence_payload(value: VideoSequence) -> dict[str, Any]:
-    return value.model_dump(mode="json")
+    payload = value.model_dump(mode="json")
+    for segment in payload["segments"]:
+        # The JSON number alone can lose precision in JavaScript.
+        segment["seed_decimal"] = str(segment["request_snapshot"]["seed"])
+    return payload
 
 
 def _operation_payload(value) -> dict[str, Any]:

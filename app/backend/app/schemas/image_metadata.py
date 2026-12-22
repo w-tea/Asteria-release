@@ -165,6 +165,7 @@ class CompatibleTxt2ImgSettings(StrictModel):
 
 class ImageMetadataSource(StrictModel):
     filename: str
+    thumbnail_png: str | None = None
     format: Literal["png", "jpeg", "webp"]
     width: int = Field(ge=1)
     height: int = Field(ge=1)
